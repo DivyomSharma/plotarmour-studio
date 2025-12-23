@@ -21,7 +21,7 @@ export function Footer() {
           
           <div className="flex items-center gap-6">
             <a
-              href="https://wa.me/your-number"
+              href="https://wa.me/8744069597"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground transition-colors duration-300 hover:text-foreground"
@@ -31,7 +31,7 @@ export function Footer() {
               </svg>
             </a>
             <a
-              href="https://instagram.com/plotarmour"
+              href="https://instagram.com/plotarmourstudio"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground transition-colors duration-300 hover:text-foreground"
