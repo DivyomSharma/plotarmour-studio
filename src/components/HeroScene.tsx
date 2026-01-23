@@ -1,148 +1,326 @@
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-function Box({ position, size, speed = 1 }: { position: [number, number, number]; size: [number, number, number]; speed?: number }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3 * speed) * 0.1;
-      meshRef.current.rotation.y = state.clock.elapsedTime * 0.1 * speed;
-    }
-  });
-
-  return (
-    <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
-      <mesh ref={meshRef} position={position}>
-        <boxGeometry args={size} />
-        <meshStandardMaterial color="#ffffff" roughness={0.9} metalness={0.1} />
-      </mesh>
-    </Float>
-  );
-}
-
-function Torus({ position, args, speed = 1 }: { position: [number, number, number]; args: [number, number, number, number]; speed?: number }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x = state.clock.elapsedTime * 0.2 * speed;
-      meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.4 * speed) * 0.3;
-    }
-  });
-
-  return (
-    <Float speed={2} rotationIntensity={0.3} floatIntensity={0.6}>
-      <mesh ref={meshRef} position={position}>
-        <torusGeometry args={args} />
-        <meshStandardMaterial color="#e5e5e5" roughness={0.85} metalness={0.15} />
-      </mesh>
-    </Float>
-  );
-}
-
-function Cylinder({ position, args, rotation, speed = 1 }: { position: [number, number, number]; args: [number, number, number, number]; rotation?: [number, number, number]; speed?: number }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.25 * speed) * 0.15;
-    }
-  });
-
-  return (
-    <Float speed={1.2} rotationIntensity={0.15} floatIntensity={0.4}>
-      <mesh ref={meshRef} position={position} rotation={rotation}>
-        <cylinderGeometry args={args} />
-        <meshStandardMaterial color="#d4d4d4" roughness={0.95} metalness={0.05} />
-      </mesh>
-    </Float>
-  );
-}
-
-function Frame({ position, speed = 1 }: { position: [number, number, number]; speed?: number }) {
+// Wireframe room/corridor geometry - ghost-like level blockout
+function WireframeWorld() {
   const groupRef = useRef<THREE.Group>(null);
-  
+
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.15 * speed;
-      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.2 * speed) * 0.1;
+      groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.05) * 0.03;
+      groupRef.current.rotation.x = Math.cos(state.clock.elapsedTime * 0.03) * 0.015;
     }
   });
 
   return (
-    <Float speed={1.8} rotationIntensity={0.25} floatIntensity={0.5}>
-      <group ref={groupRef} position={position}>
-        <mesh position={[0, 0.9, 0]}>
-          <boxGeometry args={[2, 0.15, 0.15]} />
-          <meshStandardMaterial color="#a3a3a3" roughness={0.9} metalness={0.1} />
-        </mesh>
-        <mesh position={[0, -0.9, 0]}>
-          <boxGeometry args={[2, 0.15, 0.15]} />
-          <meshStandardMaterial color="#a3a3a3" roughness={0.9} metalness={0.1} />
-        </mesh>
-        <mesh position={[0.9, 0, 0]}>
-          <boxGeometry args={[0.15, 1.95, 0.15]} />
-          <meshStandardMaterial color="#a3a3a3" roughness={0.9} metalness={0.1} />
-        </mesh>
-        <mesh position={[-0.9, 0, 0]}>
-          <boxGeometry args={[0.15, 1.95, 0.15]} />
-          <meshStandardMaterial color="#a3a3a3" roughness={0.9} metalness={0.1} />
-        </mesh>
+    <group ref={groupRef} position={[0, 0, -12]}>
+      {/* Large room wireframe - more visible */}
+      <lineSegments>
+        <edgesGeometry args={[new THREE.BoxGeometry(18, 10, 25)]} />
+        <lineBasicMaterial color="#3d3d3d" transparent opacity={0.6} />
+      </lineSegments>
+
+      {/* Inner corridor */}
+      <group position={[0, -1.5, 4]}>
+        <lineSegments>
+          <edgesGeometry args={[new THREE.BoxGeometry(7, 5, 12)]} />
+          <lineBasicMaterial color="#333333" transparent opacity={0.5} />
+        </lineSegments>
       </group>
-    </Float>
+
+      {/* Distant room - left */}
+      <group position={[-10, 2, -6]}>
+        <lineSegments>
+          <edgesGeometry args={[new THREE.BoxGeometry(8, 6, 10)]} />
+          <lineBasicMaterial color="#2a2a2a" transparent opacity={0.4} />
+        </lineSegments>
+      </group>
+
+      {/* Distant room - right */}
+      <group position={[10, -1, -4]} rotation={[0, 0.2, 0]}>
+        <lineSegments>
+          <edgesGeometry args={[new THREE.BoxGeometry(6, 5, 8)]} />
+          <lineBasicMaterial color="#2a2a2a" transparent opacity={0.35} />
+        </lineSegments>
+      </group>
+
+      {/* Abstract geometry - level blockout feel */}
+      <group position={[8, 0, 2]} rotation={[0, 0.3, 0]}>
+        <lineSegments>
+          <edgesGeometry args={[new THREE.BoxGeometry(5, 3.5, 6)]} />
+          <lineBasicMaterial color="#383838" transparent opacity={0.45} />
+        </lineSegments>
+      </group>
+    </group>
   );
 }
 
-function MouseParallax({ children }: { children: React.ReactNode }) {
+// Modular frames - floating rectangles representing scenes/panels - MORE VISIBLE
+function ModularFrames() {
+  const groupRef = useRef<THREE.Group>(null);
+
+  const frames = useMemo(() => [
+    { pos: [5, 2.5, -2] as [number, number, number], size: [3, 2, 0.08] as [number, number, number], solid: true },
+    { pos: [-6, 1.5, -4] as [number, number, number], size: [3.5, 2.2, 0.05] as [number, number, number], solid: false },
+    { pos: [7, -1, -3] as [number, number, number], size: [2, 2, 0.05] as [number, number, number], solid: true },
+    { pos: [-4, -2.5, -1] as [number, number, number], size: [2.5, 1.5, 0.04] as [number, number, number], solid: false },
+    { pos: [3, 3.5, -5] as [number, number, number], size: [2.2, 1.5, 0.04] as [number, number, number], solid: false },
+    { pos: [-7, 3, -3] as [number, number, number], size: [1.8, 1.8, 0.05] as [number, number, number], solid: true },
+    { pos: [0, -3, -2] as [number, number, number], size: [4, 0.1, 0.1] as [number, number, number], solid: true },
+  ], []);
+
+  useFrame((state) => {
+    if (groupRef.current) {
+      groupRef.current.children.forEach((child, i) => {
+        const offset = i * 0.5;
+        child.position.y += Math.sin(state.clock.elapsedTime * 0.4 + offset) * 0.002;
+        child.rotation.y = Math.sin(state.clock.elapsedTime * 0.15 + offset) * 0.03;
+      });
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {frames.map((frame, i) => (
+        <group key={i} position={frame.pos}>
+          {frame.solid ? (
+            <mesh>
+              <boxGeometry args={frame.size} />
+              <meshStandardMaterial
+                color="#1f1f1f"
+                roughness={0.9}
+                metalness={0.15}
+                transparent
+                opacity={0.75}
+              />
+            </mesh>
+          ) : (
+            <lineSegments>
+              <edgesGeometry args={[new THREE.BoxGeometry(...frame.size)]} />
+              <lineBasicMaterial color="#4a4a4a" transparent opacity={0.65} />
+            </lineSegments>
+          )}
+          {/* Add subtle glow outline to solid frames */}
+          {frame.solid && (
+            <lineSegments>
+              <edgesGeometry args={[new THREE.BoxGeometry(frame.size[0] + 0.02, frame.size[1] + 0.02, frame.size[2] + 0.02)]} />
+              <lineBasicMaterial color="#555555" transparent opacity={0.4} />
+            </lineSegments>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// Blueprint grid overlay - MORE VISIBLE
+function BlueprintGrid() {
+  const gridRef = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    if (gridRef.current) {
+      gridRef.current.rotation.x = Math.PI / 2 + Math.sin(state.clock.elapsedTime * 0.02) * 0.02;
+    }
+  });
+
+  return (
+    <group ref={gridRef} position={[0, -4, -3]} rotation={[Math.PI / 2, 0, 0]}>
+      <gridHelper args={[40, 40, '#2a2a2a', '#1a1a1a']} />
+      {/* Secondary finer grid */}
+      <gridHelper args={[40, 80, '#1f1f1f', '#151515']} position={[0, 0.01, 0]} />
+    </group>
+  );
+}
+
+// Core nodes with connections - MORE VISIBLE with glow
+function CoreNodes() {
+  const nodesRef = useRef<THREE.Group>(null);
+
+  const nodes = useMemo(() => [
+    { pos: [0, 0, -6] as [number, number, number], size: 0.2, pulse: 1 },
+    { pos: [4, 1.5, -8] as [number, number, number], size: 0.15, pulse: 1.2 },
+    { pos: [-3.5, 2, -5] as [number, number, number], size: 0.18, pulse: 0.8 },
+    { pos: [3, -2, -4] as [number, number, number], size: 0.12, pulse: 1.1 },
+    { pos: [-4, -1.5, -7] as [number, number, number], size: 0.14, pulse: 0.9 },
+    { pos: [5.5, 2.5, -10] as [number, number, number], size: 0.1, pulse: 1.3 },
+    { pos: [-5.5, 3, -9] as [number, number, number], size: 0.12, pulse: 1.0 },
+    { pos: [2, -3, -5] as [number, number, number], size: 0.1, pulse: 1.15 },
+  ], []);
+
+  // Create connection lines between nodes
+  const connections = useMemo(() => {
+    const lines: [number, number][] = [
+      [0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 6], [3, 4], [5, 6], [3, 7], [0, 7]
+    ];
+    return lines;
+  }, []);
+
+  useFrame((state) => {
+    if (nodesRef.current) {
+      nodesRef.current.children.forEach((node, i) => {
+        if (node instanceof THREE.Mesh && nodes[i]) {
+          const pulse = nodes[i].pulse;
+          const scale = 1 + Math.sin(state.clock.elapsedTime * pulse * 1.5) * 0.25;
+          node.scale.setScalar(scale);
+        }
+      });
+    }
+  });
+
+  return (
+    <group>
+      {/* Connection lines - more visible */}
+      {connections.map(([from, to], i) => {
+        const start = new THREE.Vector3(...nodes[from].pos);
+        const end = new THREE.Vector3(...nodes[to].pos);
+        const points = [start, end];
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+
+        return (
+          <line key={`line-${i}`} geometry={geometry}>
+            <lineBasicMaterial color="#3a3a3a" transparent opacity={0.45} />
+          </line>
+        );
+      })}
+
+      {/* Nodes - brighter with glow effect */}
+      <group ref={nodesRef}>
+        {nodes.map((node, i) => (
+          <mesh key={i} position={node.pos}>
+            <sphereGeometry args={[node.size, 16, 16]} />
+            <meshStandardMaterial
+              color="#5a5a5a"
+              emissive="#4a4a4a"
+              emissiveIntensity={0.5}
+              roughness={0.5}
+              metalness={0.4}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+// Technical markers - larger and more visible
+function TechMarkers() {
+  const groupRef = useRef<THREE.Group>(null);
+
+  const markers = useMemo(() => [
+    { pos: [8, 3.5, -6] as [number, number, number] },
+    { pos: [-8, -2.5, -4] as [number, number, number] },
+    { pos: [6, -3.5, -8] as [number, number, number] },
+    { pos: [-6, 4.5, -5] as [number, number, number] },
+    { pos: [0, 4, -7] as [number, number, number] },
+  ], []);
+
+  useFrame((state) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.1) * 0.02;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {markers.map((marker, i) => (
+        <group key={i} position={marker.pos}>
+          {/* Cross marker - larger */}
+          <mesh rotation={[0, 0, Math.PI / 4]}>
+            <boxGeometry args={[0.5, 0.03, 0.03]} />
+            <meshBasicMaterial color="#3a3a3a" transparent opacity={0.6} />
+          </mesh>
+          <mesh rotation={[0, 0, -Math.PI / 4]}>
+            <boxGeometry args={[0.5, 0.03, 0.03]} />
+            <meshBasicMaterial color="#3a3a3a" transparent opacity={0.6} />
+          </mesh>
+          {/* Center dot */}
+          <mesh>
+            <sphereGeometry args={[0.04, 8, 8]} />
+            <meshBasicMaterial color="#4a4a4a" transparent opacity={0.7} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// Floating horizontal lines - additional visual element
+function FloatingLines() {
+  const lines = useMemo(() => [
+    { start: [-10, 2, -8], end: [-4, 2, -8] },
+    { start: [4, -1, -6], end: [10, -1, -6] },
+    { start: [-8, -3, -5], end: [-2, -3, -5] },
+    { start: [2, 3, -7], end: [8, 3, -7] },
+  ], []);
+
+  return (
+    <group>
+      {lines.map((line, i) => {
+        const geometry = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(...line.start as [number, number, number]),
+          new THREE.Vector3(...line.end as [number, number, number])
+        ]);
+        return (
+          <line key={i} geometry={geometry}>
+            <lineBasicMaterial color="#2d2d2d" transparent opacity={0.5} />
+          </line>
+        );
+      })}
+    </group>
+  );
+}
+
+// Mouse and scroll parallax controller
+function ParallaxController({ children }: { children: React.ReactNode }) {
   const groupRef = useRef<THREE.Group>(null);
   const { viewport } = useThree();
-  
+
   useFrame((state) => {
     if (groupRef.current) {
+      // Mouse parallax - more responsive
       const x = (state.pointer.x * viewport.width) / 20;
       const y = (state.pointer.y * viewport.height) / 20;
-      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, x, 0.05);
-      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, y, 0.05);
+
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, x, 0.04);
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, y, 0.04);
+
+      // Subtle rotation based on mouse
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        state.pointer.x * 0.08,
+        0.03
+      );
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        -state.pointer.y * 0.05,
+        0.03
+      );
     }
   });
 
   return <group ref={groupRef}>{children}</group>;
 }
 
+// Main scene composition
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[10, 10, 5]} intensity={0.8} color="#ffffff" />
-      <directionalLight position={[-10, -10, -5]} intensity={0.3} color="#a3a3a3" />
-      <pointLight position={[0, 5, 0]} intensity={0.5} color="#ffffff" />
-      
-      <MouseParallax>
-        {/* Hoodie representation - large box */}
-        <Box position={[3, 1, -2]} size={[1.5, 2, 0.8]} speed={0.8} />
-        
-        {/* T-shirt representation - flat box */}
-        <Box position={[-3.5, -0.5, -1]} size={[1.8, 1.4, 0.3]} speed={1.2} />
-        
-        {/* Fabric roll - cylinder */}
-        <Cylinder position={[4, -1.5, 0]} args={[0.4, 0.4, 2.5, 32]} rotation={[0, 0, Math.PI / 4]} speed={0.9} />
-        
-        {/* Package box */}
-        <Box position={[-2.5, 2, -3]} size={[1.2, 1.2, 1.2]} speed={0.7} />
-        
-        {/* Abstract geometric frame */}
-        <Frame position={[2, -2, -1]} speed={1.1} />
-        
-        {/* Decorative torus */}
-        <Torus position={[-4, 1.5, -2]} args={[0.6, 0.15, 16, 48]} speed={1.3} />
-        
-        {/* Small accent cubes */}
-        <Box position={[5, 0.5, -4]} size={[0.5, 0.5, 0.5]} speed={1.5} />
-        <Box position={[-5, -1, -3]} size={[0.4, 0.4, 0.4]} speed={1.4} />
-      </MouseParallax>
+      {/* Brighter ambient lighting */}
+      <ambientLight intensity={0.25} />
+      <directionalLight position={[10, 10, 5]} intensity={0.4} color="#ffffff" />
+      <directionalLight position={[-10, -5, -10]} intensity={0.15} color="#888888" />
+      {/* Additional point lights for depth */}
+      <pointLight position={[0, 0, -5]} intensity={0.2} color="#666666" />
+
+      <ParallaxController>
+        <WireframeWorld />
+        <ModularFrames />
+        <BlueprintGrid />
+        <CoreNodes />
+        <TechMarkers />
+        <FloatingLines />
+      </ParallaxController>
     </>
   );
 }
@@ -152,9 +330,14 @@ export function HeroScene() {
     <div className="absolute inset-0 z-0">
       <Suspense fallback={null}>
         <Canvas
-          camera={{ position: [0, 0, 10], fov: 45 }}
-          gl={{ antialias: true, alpha: true }}
+          camera={{ position: [0, 0, 8], fov: 55 }}
+          gl={{
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          }}
           style={{ background: 'transparent' }}
+          dpr={[1, 1.5]}
         >
           <Scene />
         </Canvas>

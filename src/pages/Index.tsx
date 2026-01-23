@@ -3,22 +3,23 @@ import { AboutSection } from '@/components/AboutSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { PortfolioSection } from '@/components/PortfolioSection';
-import { AudienceSection } from '@/components/AudienceSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 
 const Index = () => {
   return (
-    <main className="relative">
-      {/* Noise overlay for texture */}
+    <main className="relative bg-background">
+      {/* Noise overlay for texture - persistent across all sections */}
       <div className="noise-overlay" />
-      
+
+      {/* Scanline effect - very subtle */}
+      <div className="scanline-overlay" />
+
       <HeroSection />
       <AboutSection />
       <ServicesSection />
       <WhyChooseSection />
       <PortfolioSection />
-      <AudienceSection />
       <CTASection />
       <Footer />
     </main>
