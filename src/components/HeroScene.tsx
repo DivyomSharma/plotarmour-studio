@@ -1,5 +1,6 @@
 import { Suspense, useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Wireframe room/corridor geometry - ghost-like level blockout
@@ -170,19 +171,17 @@ function CoreNodes() {
 
   return (
     <group>
-      {/* Connection lines - more visible */}
-      {connections.map(([from, to], i) => {
-        const start = new THREE.Vector3(...nodes[from].pos);
-        const end = new THREE.Vector3(...nodes[to].pos);
-        const points = [start, end];
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
-
-        return (
-          <line key={`line-${i}`} geometry={geometry}>
-            <lineBasicMaterial color="#3a3a3a" transparent opacity={0.45} />
-          </line>
-        );
-      })}
+      {/* Connection lines - using drei Line component */}
+      {connections.map(([from, to], i) => (
+        <Line
+          key={`line-${i}`}
+          points={[nodes[from].pos, nodes[to].pos]}
+          color="#3a3a3a"
+          lineWidth={1}
+          transparent
+          opacity={0.45}
+        />
+      ))}
 
       {/* Nodes - brighter with glow effect */}
       <group ref={nodesRef}>
@@ -248,25 +247,24 @@ function TechMarkers() {
 // Floating horizontal lines - additional visual element
 function FloatingLines() {
   const lines = useMemo(() => [
-    { start: [-10, 2, -8], end: [-4, 2, -8] },
-    { start: [4, -1, -6], end: [10, -1, -6] },
-    { start: [-8, -3, -5], end: [-2, -3, -5] },
-    { start: [2, 3, -7], end: [8, 3, -7] },
+    { start: [-10, 2, -8] as [number, number, number], end: [-4, 2, -8] as [number, number, number] },
+    { start: [4, -1, -6] as [number, number, number], end: [10, -1, -6] as [number, number, number] },
+    { start: [-8, -3, -5] as [number, number, number], end: [-2, -3, -5] as [number, number, number] },
+    { start: [2, 3, -7] as [number, number, number], end: [8, 3, -7] as [number, number, number] },
   ], []);
 
   return (
     <group>
-      {lines.map((line, i) => {
-        const geometry = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(...line.start as [number, number, number]),
-          new THREE.Vector3(...line.end as [number, number, number])
-        ]);
-        return (
-          <line key={i} geometry={geometry}>
-            <lineBasicMaterial color="#2d2d2d" transparent opacity={0.5} />
-          </line>
-        );
-      })}
+      {lines.map((line, i) => (
+        <Line
+          key={i}
+          points={[line.start, line.end]}
+          color="#2d2d2d"
+          lineWidth={1}
+          transparent
+          opacity={0.5}
+        />
+      ))}
     </group>
   );
 }

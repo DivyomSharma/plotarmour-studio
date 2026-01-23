@@ -50,7 +50,7 @@ export function AboutSection() {
             <div className="grid grid-cols-3 gap-8 pt-8 border-t border-grey-800">
               {[
                 { number: '03', label: 'Active IPs' },
-                { number: '05', label: 'Sub-Studios' },
+                { number: '09', label: 'Sub-Studios' },
                 { number: '∞', label: 'Worlds Possible' },
               ].map((stat, i) => (
                 <motion.div
