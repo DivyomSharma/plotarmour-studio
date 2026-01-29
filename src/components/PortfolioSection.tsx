@@ -57,7 +57,7 @@ const projects = [
     label: 'Elev8 Media',
     type: 'Growth Agency',
     status: 'In Development',
-    description: 'Marketing and community systems',
+    description: 'Marketing and Media Development',
     image: '/elev8.png'
   },
   {
