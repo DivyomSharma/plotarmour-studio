@@ -101,6 +101,13 @@ export function Footer() {
                 <span className="w-1 h-1 bg-grey-600 group-hover:bg-foreground transition-colors" />
                 About Studio
               </a>
+              <a
+                href="/intern"
+                className="flex items-center gap-2 text-sm text-grey-500 hover:text-foreground transition-colors duration-300 group"
+              >
+                <span className="w-1 h-1 bg-grey-600 group-hover:bg-foreground transition-colors" />
+                Internships
+              </a>
             </div>
           </motion.div>
 
