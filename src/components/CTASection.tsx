@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { ArrowRight, Mail, MessageSquare } from 'lucide-react';
+import { ArrowRight, Mail, MessageSquare, Users } from 'lucide-react';
 
 export function CTASection() {
   const ref = useRef(null);
@@ -67,6 +67,15 @@ export function CTASection() {
             >
               <MessageSquare className="w-4 h-4" />
               Quick Chat
+            </a>
+
+            <a
+              href="/intern"
+              className="group inline-flex items-center justify-center gap-3 px-10 py-5 border border-grey-600 text-foreground font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:border-foreground hover:bg-grey-900/50"
+            >
+              <Users className="w-4 h-4" />
+              Join Us
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </motion.div>
         </motion.div>

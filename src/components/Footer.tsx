@@ -127,7 +127,7 @@ export function Footer() {
                 <span>theplotarmour@gmail.com</span>
               </a>
               <a
-                href="mailto:career.theplotarmour@gmail.com"
+                href="/intern"
                 className="flex items-center gap-3 text-sm text-grey-500 hover:text-foreground transition-colors duration-300 group"
               >
                 <Briefcase className="w-4 h-4 text-grey-600 group-hover:text-foreground transition-colors" />
