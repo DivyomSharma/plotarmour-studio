@@ -1,49 +1,115 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useMemo } from 'react';
 import { ArrowRight, ArrowLeft, ExternalLink, FileText, Award, Shield, BarChart3 } from 'lucide-react';
-import { Canvas } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Float, MeshTransmissionMaterial } from '@react-three/drei';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
+import * as THREE from 'three';
 
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog';
 
-/* ─── 3D Floating Torus ─── */
-function FloatingTorus() {
+/* ─── Reusable glass card classes ─── */
+const glassCard = 'relative bg-white/[0.03] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15] hover:shadow-[0_8px_40px_rgba(120,120,255,0.06)]';
+const glassCardInner = 'absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.05] via-transparent to-white/[0.02] pointer-events-none';
+const glassShimmer = 'absolute -inset-px rounded-2xl bg-gradient-to-r from-transparent via-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none';
+
+/* ─── Animated background orbs ─── */
+function GlassOrbs() {
     return (
-        <Float speed={1.5} rotationIntensity={0.8} floatIntensity={1.5}>
-            <mesh>
-                <torusGeometry args={[1.2, 0.35, 32, 100]} />
-                <meshStandardMaterial
-                    color="#ffffff"
-                    wireframe
-                    transparent
-                    opacity={0.15}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.div
+                className="absolute w-[500px] h-[500px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(100,120,255,0.08) 0%, transparent 70%)',
+                    top: '10%', left: '-10%',
+                    filter: 'blur(80px)',
+                }}
+                animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
+                transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <motion.div
+                className="absolute w-[400px] h-[400px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(180,100,255,0.06) 0%, transparent 70%)',
+                    top: '50%', right: '-5%',
+                    filter: 'blur(80px)',
+                }}
+                animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
+                transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <motion.div
+                className="absolute w-[350px] h-[350px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(50,200,220,0.05) 0%, transparent 70%)',
+                    bottom: '10%', left: '30%',
+                    filter: 'blur(100px)',
+                }}
+                animate={{ x: [0, 40, 0], y: [0, -50, 0] }}
+                transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+            />
+        </div>
+    );
+}
+
+/* ─── 3D Glass Torus ─── */
+function GlassTorus() {
+    const meshRef = useRef<THREE.Mesh>(null);
+
+    useFrame((state) => {
+        if (meshRef.current) {
+            meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
+            meshRef.current.rotation.y += 0.003;
+        }
+    });
+
+    return (
+        <Float speed={1.2} rotationIntensity={0.4} floatIntensity={1.8}>
+            <mesh ref={meshRef}>
+                <torusGeometry args={[1.4, 0.4, 48, 120]} />
+                <MeshTransmissionMaterial
+                    backside
+                    thickness={0.3}
+                    chromaticAberration={0.3}
+                    anisotropy={0.3}
+                    distortion={0.2}
+                    distortionScale={0.5}
+                    temporalDistortion={0.1}
+                    transmission={0.95}
+                    roughness={0.1}
+                    ior={1.5}
+                    color="#aaaaff"
+                    attenuationDistance={0.5}
+                    attenuationColor="#ffffff"
                 />
             </mesh>
+            {/* Inner glow ring */}
             <mesh>
-                <torusGeometry args={[1.2, 0.35, 32, 100]} />
+                <torusGeometry args={[1.4, 0.42, 48, 120]} />
                 <meshStandardMaterial
-                    color="#888888"
+                    color="#8888ff"
                     transparent
-                    opacity={0.06}
+                    opacity={0.04}
+                    side={THREE.DoubleSide}
                 />
             </mesh>
         </Float>
     );
 }
 
-/* ─── Role Card with 3D tilt ─── */
+/* ─── Role Card with glass tilt ─── */
 function RoleCard({ title, index }: { title: string; index: number }) {
     const [tilt, setTilt] = useState({ x: 0, y: 0 });
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
     const cardRef = useRef<HTMLDivElement>(null);
 
     const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current) return;
         const rect = cardRef.current.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        setTilt({ x: y * -12, y: x * 12 });
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        setTilt({ x: (y - 0.5) * -10, y: (x - 0.5) * 10 });
+        setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
     }, []);
 
     const handleMouseLeave = useCallback(() => {
@@ -53,11 +119,8 @@ function RoleCard({ title, index }: { title: string; index: number }) {
     return (
         <motion.div
             ref={cardRef}
-            className="group relative studio-card p-8 cursor-default"
-            style={{
-                perspective: '1000px',
-                transformStyle: 'preserve-3d',
-            }}
+            className={`group relative ${glassCard} p-8 cursor-default overflow-hidden`}
+            style={{ perspective: '1000px' }}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
@@ -65,28 +128,44 @@ function RoleCard({ title, index }: { title: string; index: number }) {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
         >
+            {/* Glass inner gradient */}
+            <div className={glassCardInner} />
+
+            {/* Mouse-follow spotlight */}
+            <div
+                className="absolute w-[200px] h-[200px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                style={{
+                    background: 'radial-gradient(circle, rgba(150,150,255,0.1) 0%, transparent 70%)',
+                    left: mousePos.x - 100,
+                    top: mousePos.y - 100,
+                }}
+            />
+
+            {/* Shimmer edge */}
+            <div className={glassShimmer} />
+
             <motion.div
                 style={{
                     transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
                     transition: 'transform 0.15s ease-out',
                 }}
+                className="relative z-10"
             >
-                {/* Index number */}
-                <span className="text-[10px] text-grey-600 tracking-[0.3em] uppercase font-medium">
+                <span className="text-[10px] text-white/30 tracking-[0.3em] uppercase font-medium">
                     {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <h3 className="text-lg font-bold mt-3 mb-4 group-hover:text-foreground transition-colors duration-300">
+                <h3 className="text-lg font-bold mt-3 mb-4 text-white/80 group-hover:text-white transition-colors duration-300">
                     {title}
                 </h3>
 
-                <span className="inline-block text-[10px] text-grey-500 tracking-[0.15em] uppercase border border-grey-800 px-3 py-1.5">
+                <span className="inline-block text-[10px] text-white/30 tracking-[0.15em] uppercase border border-white/[0.08] rounded-full px-4 py-1.5 backdrop-blur-sm">
                     Remote &nbsp;|&nbsp; Project-Based &nbsp;|&nbsp; Performance-Evaluated
                 </span>
             </motion.div>
 
-            {/* Hover glow line */}
-            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-grey-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Bottom glow line */}
+            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </motion.div>
     );
 }
@@ -101,22 +180,24 @@ function TimelineNode({ label, index, total }: { label: string; index: number; t
             viewport={{ once: true, margin: '-30px' }}
             transition={{ duration: 0.5, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
-            {/* Node */}
+            {/* Glass node */}
             <div className="relative">
-                <div className="w-4 h-4 border border-grey-500 rotate-45 bg-background z-10 relative transition-all duration-300 group-hover:border-foreground" />
-                <div className="absolute inset-0 w-4 h-4 border border-grey-700 rotate-45 animate-pulse opacity-30" />
+                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.1] backdrop-blur-xl flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.3)] rotate-45">
+                    <span className="text-[10px] text-white/50 font-bold -rotate-45">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="absolute inset-0 w-10 h-10 rounded-xl border border-white/[0.05] rotate-45 animate-pulse" />
             </div>
 
             {/* Label */}
-            <span className="mt-4 text-[11px] tracking-[0.15em] uppercase text-grey-400 text-center max-w-[100px]">
+            <span className="mt-5 text-[11px] tracking-[0.15em] uppercase text-white/40 text-center max-w-[120px]">
                 {label}
             </span>
 
-            {/* Connecting line (except on last node) */}
+            {/* Connecting line */}
             {index < total - 1 && (
-                <div className="hidden md:block absolute top-2 left-[calc(50%+12px)] w-[calc(100%)] h-px">
+                <div className="hidden md:block absolute top-5 left-[calc(50%+28px)] w-[calc(100%-56px)] h-px">
                     <motion.div
-                        className="h-full bg-gradient-to-r from-grey-600 to-grey-800"
+                        className="h-full bg-gradient-to-r from-white/10 via-white/[0.06] to-transparent"
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
                         viewport={{ once: true }}
@@ -128,6 +209,10 @@ function TimelineNode({ label, index, total }: { label: string; index: number; t
         </motion.div>
     );
 }
+
+/* ─── Glass button styles ─── */
+const primaryBtn = 'group inline-flex items-center justify-center gap-3 px-10 py-5 rounded-xl bg-white/90 text-black font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:bg-white hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]';
+const secondaryBtn = 'group inline-flex items-center justify-center gap-3 px-10 py-5 rounded-xl border border-white/[0.12] bg-white/[0.04] backdrop-blur-xl text-white/80 font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:bg-white/[0.08] hover:border-white/[0.2] hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]';
 
 /* ─── MAIN PAGE ─── */
 const Intern = () => {
@@ -164,10 +249,12 @@ const Intern = () => {
     ];
 
     return (
-        <main className="relative bg-background">
-            {/* Overlays */}
+        <main className="relative bg-[#050508] text-white font-chakra overflow-hidden">
+            {/* Global ambient orbs */}
+            <GlassOrbs />
+
+            {/* Subtle noise texture */}
             <div className="noise-overlay" />
-            <div className="scanline-overlay" />
 
             {/* ─── Back Navigation ─── */}
             <motion.div
@@ -178,7 +265,7 @@ const Intern = () => {
             >
                 <Link
                     to="/"
-                    className="inline-flex items-center gap-2 text-xs text-grey-500 tracking-[0.2em] uppercase hover:text-foreground transition-colors duration-300 group"
+                    className={`inline-flex items-center gap-2 text-xs text-white/40 tracking-[0.2em] uppercase hover:text-white transition-colors duration-300 group px-4 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl`}
                 >
                     <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
                     Studio
@@ -192,21 +279,16 @@ const Intern = () => {
                 {/* 3D Canvas */}
                 <div className="absolute inset-0 z-0">
                     <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-                        <ambientLight intensity={0.3} />
-                        <directionalLight position={[3, 3, 3]} intensity={0.5} />
-                        <pointLight position={[-3, -3, 2]} intensity={0.2} color="#666" />
-                        <FloatingTorus />
+                        <ambientLight intensity={0.5} />
+                        <directionalLight position={[5, 5, 5]} intensity={0.4} />
+                        <pointLight position={[-3, -2, 3]} intensity={0.3} color="#7777ff" />
+                        <pointLight position={[3, 2, -3]} intensity={0.2} color="#ff77ff" />
+                        <GlassTorus />
                     </Canvas>
                 </div>
 
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-background z-[1]" />
-
-                {/* Subtle grid */}
-                <div className="absolute inset-0 opacity-[0.02] z-[1]" style={{
-                    backgroundImage: 'radial-gradient(circle at 1px 1px, #666 1px, transparent 0)',
-                    backgroundSize: '50px 50px',
-                }} />
+                {/* Radial gradient overlay */}
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#050508_80%)] z-[1]" />
 
                 <div className="container-studio relative z-10">
                     <div className="max-w-3xl mx-auto text-center">
@@ -215,8 +297,8 @@ const Intern = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <span className="inline-flex items-center gap-2 text-grey-500 text-sm tracking-[0.3em] uppercase mb-8">
-                                <span className="w-2 h-2 bg-green-500/60 animate-pulse" />
+                            <span className="inline-flex items-center gap-3 text-white/40 text-sm tracking-[0.3em] uppercase mb-8 px-5 py-2 rounded-full bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl">
+                                <span className="w-2 h-2 rounded-full bg-emerald-400/60 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.4)]" />
                                 Now Accepting Applications
                             </span>
                         </motion.div>
@@ -227,13 +309,15 @@ const Intern = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            Intern at
+                            <span className="text-white/90">Intern at</span>
                             <br />
-                            <span className="text-gradient-subtle">PlotArmour Studio</span>
+                            <span className="bg-gradient-to-r from-white/80 via-blue-200/80 to-purple-200/60 bg-clip-text text-transparent">
+                                PlotArmour Studio
+                            </span>
                         </motion.h1>
 
                         <motion.p
-                            className="text-lg md:text-xl text-grey-300 max-w-2xl mx-auto mb-12 leading-relaxed"
+                            className="text-lg md:text-xl text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed"
                             initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -246,12 +330,7 @@ const Intern = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <a
-                                href={FORM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group inline-flex items-center justify-center gap-3 px-10 py-5 border border-foreground bg-foreground text-background font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:bg-transparent hover:text-foreground"
-                            >
+                            <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
                                 Apply Now
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </a>
@@ -266,9 +345,9 @@ const Intern = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.2, duration: 0.8 }}
                 >
-                    <span className="text-[10px] text-grey-500 tracking-[0.4em] uppercase">Scroll to Explore</span>
+                    <span className="text-[10px] text-white/30 tracking-[0.4em] uppercase">Scroll to Explore</span>
                     <motion.div
-                        className="w-px h-12 bg-gradient-to-b from-grey-500 via-grey-600 to-transparent"
+                        className="w-px h-12 bg-gradient-to-b from-white/20 via-white/10 to-transparent"
                         animate={{ scaleY: [1, 1.3, 1] }}
                         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
                     />
@@ -279,11 +358,6 @@ const Intern = () => {
           SECTION 2 — ABOUT THE INTERNSHIP
       ═══════════════════════════════════════════════════ */}
             <section className="py-32 md:py-40 relative" ref={aboutRef}>
-                <div className="absolute inset-0 opacity-[0.015]" style={{
-                    backgroundImage: 'radial-gradient(circle at 1px 1px, #666 1px, transparent 0)',
-                    backgroundSize: '40px 40px',
-                }} />
-
                 <div className="container-studio relative z-10">
                     <motion.div
                         className="max-w-3xl mx-auto text-center mb-16"
@@ -291,32 +365,35 @@ const Intern = () => {
                         animate={isAboutInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-3 text-grey-500 text-sm tracking-[0.3em] uppercase mb-6">
-                            <span className="w-4 h-px bg-grey-600" />
+                        <span className="inline-flex items-center gap-3 text-white/30 text-sm tracking-[0.3em] uppercase mb-6">
+                            <span className="w-8 h-px bg-gradient-to-r from-transparent to-white/20" />
                             About the Internship
-                            <span className="w-4 h-px bg-grey-600" />
+                            <span className="w-8 h-px bg-gradient-to-l from-transparent to-white/20" />
                         </span>
 
-                        <p className="text-lg md:text-xl text-grey-300 leading-relaxed mb-12">
+                        <p className="text-lg md:text-xl text-white/40 leading-relaxed mb-12">
                             PlotArmour Studio offers structured, project-driven internships designed to provide
                             hands-on experience in creative technology, digital systems, and research-led execution.
                         </p>
                     </motion.div>
 
-                    {/* Emphasis Points */}
+                    {/* Emphasis Points as glass cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {emphasisPoints.map((point, i) => (
                             <motion.div
                                 key={point}
-                                className="studio-card p-6 text-center"
+                                className={`group ${glassCard} p-6 text-center`}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={isAboutInView ? { opacity: 1, y: 0 } : {}}
                                 transition={{ duration: 0.5, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                             >
-                                <span className="text-[10px] text-grey-600 tracking-[0.3em] uppercase block mb-3">
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-                                <p className="text-sm text-grey-300 font-medium">{point}</p>
+                                <div className={glassCardInner} />
+                                <div className="relative z-10">
+                                    <span className="text-[10px] text-white/20 tracking-[0.3em] uppercase block mb-3">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <p className="text-sm text-white/60 font-medium">{point}</p>
+                                </div>
                             </motion.div>
                         ))}
                     </div>
@@ -326,17 +403,12 @@ const Intern = () => {
             {/* ═══════════════════════════════════════════════════
           SECTION 3 — OPEN ROLES
       ═══════════════════════════════════════════════════ */}
-            <section className="py-32 md:py-40 bg-grey-900/30 relative">
-                <div className="absolute inset-0 opacity-[0.02]" style={{
-                    backgroundImage: 'linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)',
-                    backgroundSize: '80px 80px',
+            <section className="py-32 md:py-40 relative">
+                {/* Ambient glow */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-30 pointer-events-none" style={{
+                    background: 'radial-gradient(circle, rgba(80,80,200,0.05) 0%, transparent 60%)',
+                    filter: 'blur(60px)',
                 }} />
-
-                {/* Corner brackets */}
-                <div className="absolute top-12 left-12 w-12 h-12 border-l border-t border-grey-800 opacity-30" />
-                <div className="absolute top-12 right-12 w-12 h-12 border-r border-t border-grey-800 opacity-30" />
-                <div className="absolute bottom-12 left-12 w-12 h-12 border-l border-b border-grey-800 opacity-30" />
-                <div className="absolute bottom-12 right-12 w-12 h-12 border-r border-b border-grey-800 opacity-30" />
 
                 <div className="container-studio relative z-10">
                     <motion.div
@@ -346,13 +418,13 @@ const Intern = () => {
                         viewport={{ once: true, margin: '-100px' }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-3 text-grey-500 text-sm tracking-[0.3em] uppercase mb-6">
-                            <span className="w-4 h-px bg-grey-600" />
+                        <span className="inline-flex items-center gap-3 text-white/30 text-sm tracking-[0.3em] uppercase mb-6">
+                            <span className="w-8 h-px bg-gradient-to-r from-transparent to-white/20" />
                             Open Roles
-                            <span className="w-4 h-px bg-grey-600" />
+                            <span className="w-8 h-px bg-gradient-to-l from-transparent to-white/20" />
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                            Find Your <span className="text-grey-400">Position.</span>
+                            Find Your <span className="text-white/30">Position.</span>
                         </h2>
                     </motion.div>
 
@@ -368,11 +440,6 @@ const Intern = () => {
           SECTION 4 — INTERNSHIP JOURNEY TIMELINE
       ═══════════════════════════════════════════════════ */}
             <section className="py-32 md:py-40 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-[0.015]" style={{
-                    backgroundImage: 'radial-gradient(circle at 1px 1px, #666 1px, transparent 0)',
-                    backgroundSize: '40px 40px',
-                }} />
-
                 <div className="container-studio relative z-10">
                     <motion.div
                         className="text-center mb-20"
@@ -381,13 +448,13 @@ const Intern = () => {
                         viewport={{ once: true, margin: '-100px' }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-3 text-grey-500 text-sm tracking-[0.3em] uppercase mb-6">
-                            <span className="w-4 h-px bg-grey-600" />
+                        <span className="inline-flex items-center gap-3 text-white/30 text-sm tracking-[0.3em] uppercase mb-6">
+                            <span className="w-8 h-px bg-gradient-to-r from-transparent to-white/20" />
                             Internship Structure
-                            <span className="w-4 h-px bg-grey-600" />
+                            <span className="w-8 h-px bg-gradient-to-l from-transparent to-white/20" />
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                            Your <span className="text-grey-400">Journey.</span>
+                            Your <span className="text-white/30">Journey.</span>
                         </h2>
                     </motion.div>
 
@@ -412,23 +479,29 @@ const Intern = () => {
                                 { label: 'Mode', value: 'Remote' },
                                 { label: 'Stipend', value: 'Unpaid' },
                                 { label: 'Growth', value: 'Performance-Based' },
-                            ].map((item, i) => (
-                                <div key={item.label} className="studio-card p-5 text-center">
-                                    <span className="text-[10px] text-grey-600 tracking-[0.2em] uppercase block mb-2">{item.label}</span>
-                                    <span className="text-sm font-bold text-foreground">{item.value}</span>
+                            ].map((item) => (
+                                <div key={item.label} className={`group ${glassCard} p-5 text-center`}>
+                                    <div className={glassCardInner} />
+                                    <div className="relative z-10">
+                                        <span className="text-[10px] text-white/20 tracking-[0.2em] uppercase block mb-2">{item.label}</span>
+                                        <span className="text-sm font-bold text-white/80">{item.value}</span>
+                                    </div>
                                 </div>
                             ))}
                         </div>
 
-                        <motion.p
-                            className="text-sm text-grey-400 text-center mt-8 leading-relaxed border border-grey-800/50 px-6 py-4"
+                        <motion.div
+                            className={`${glassCard} mt-8 px-6 py-4 text-center`}
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.3 }}
                         >
-                            Exceptional performance may lead to paid extensions or long-term roles at management discretion.
-                        </motion.p>
+                            <div className={glassCardInner} />
+                            <p className="text-sm text-white/35 leading-relaxed relative z-10">
+                                Exceptional performance may lead to paid extensions or long-term roles at management discretion.
+                            </p>
+                        </motion.div>
                     </motion.div>
                 </div>
             </section>
@@ -436,10 +509,10 @@ const Intern = () => {
             {/* ═══════════════════════════════════════════════════
           SECTION 5 — CERTIFICATION & VERIFICATION
       ═══════════════════════════════════════════════════ */}
-            <section className="py-32 md:py-40 bg-grey-900/30 relative" ref={certRef}>
-                <div className="absolute inset-0 opacity-[0.02]" style={{
-                    backgroundImage: 'linear-gradient(to right, #333 1px, transparent 1px)',
-                    backgroundSize: '40px 40px',
+            <section className="py-32 md:py-40 relative" ref={certRef}>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-25 pointer-events-none" style={{
+                    background: 'radial-gradient(circle, rgba(120,80,200,0.06) 0%, transparent 60%)',
+                    filter: 'blur(80px)',
                 }} />
 
                 <div className="container-studio relative z-10">
@@ -449,13 +522,13 @@ const Intern = () => {
                         animate={isCertInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-3 text-grey-500 text-sm tracking-[0.3em] uppercase mb-6">
-                            <span className="w-4 h-px bg-grey-600" />
+                        <span className="inline-flex items-center gap-3 text-white/30 text-sm tracking-[0.3em] uppercase mb-6">
+                            <span className="w-8 h-px bg-gradient-to-r from-transparent to-white/20" />
                             Certification & Verification
-                            <span className="w-4 h-px bg-grey-600" />
+                            <span className="w-8 h-px bg-gradient-to-l from-transparent to-white/20" />
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-                            Every Intern <span className="text-grey-400">Receives.</span>
+                            Every Intern <span className="text-white/30">Receives.</span>
                         </h2>
                     </motion.div>
 
@@ -465,20 +538,24 @@ const Intern = () => {
                             return (
                                 <motion.div
                                     key={item.label}
-                                    className="studio-card p-8 text-center group"
+                                    className={`group ${glassCard} p-8 text-center`}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={isCertInView ? { opacity: 1, y: 0 } : {}}
                                     transition={{ duration: 0.5, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                                 >
-                                    <Icon className="w-6 h-6 text-grey-500 mx-auto mb-4 group-hover:text-foreground transition-colors duration-300" />
-                                    <p className="text-sm text-grey-300 font-medium">{item.label}</p>
+                                    <div className={glassCardInner} />
+                                    <div className={glassShimmer} />
+                                    <div className="relative z-10">
+                                        <Icon className="w-6 h-6 text-white/25 mx-auto mb-4 group-hover:text-white/60 transition-colors duration-300" />
+                                        <p className="text-sm text-white/50 font-medium">{item.label}</p>
+                                    </div>
                                 </motion.div>
                             );
                         })}
                     </div>
 
                     <motion.p
-                        className="text-xs text-grey-600 text-center mt-8 tracking-[0.15em] uppercase"
+                        className="text-xs text-white/20 text-center mt-8 tracking-[0.15em] uppercase"
                         initial={{ opacity: 0 }}
                         animate={isCertInView ? { opacity: 1 } : {}}
                         transition={{ duration: 0.5, delay: 0.6 }}
@@ -492,17 +569,11 @@ const Intern = () => {
           SECTION 6 — APPLY CTA
       ═══════════════════════════════════════════════════ */}
             <section className="py-32 md:py-40 relative overflow-hidden" ref={ctaRef}>
-                {/* Background grid */}
-                <div className="absolute inset-0 opacity-[0.03]" style={{
-                    backgroundImage: 'linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)',
-                    backgroundSize: '80px 80px',
+                {/* Ambient CTA glow */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full pointer-events-none" style={{
+                    background: 'radial-gradient(ellipse, rgba(100,100,255,0.04) 0%, transparent 60%)',
+                    filter: 'blur(60px)',
                 }} />
-
-                {/* Corner brackets */}
-                <div className="absolute top-12 left-12 w-16 h-16 border-l-2 border-t-2 border-grey-800 opacity-40" />
-                <div className="absolute top-12 right-12 w-16 h-16 border-r-2 border-t-2 border-grey-800 opacity-40" />
-                <div className="absolute bottom-12 left-12 w-16 h-16 border-l-2 border-b-2 border-grey-800 opacity-40" />
-                <div className="absolute bottom-12 right-12 w-16 h-16 border-r-2 border-b-2 border-grey-800 opacity-40" />
 
                 <div className="container-studio relative z-10">
                     <motion.div
@@ -511,18 +582,18 @@ const Intern = () => {
                         animate={isCtaInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-2 text-grey-500 text-sm tracking-[0.3em] uppercase mb-8">
-                            <span className="w-2 h-2 bg-green-500/60 animate-pulse" />
+                        <span className="inline-flex items-center gap-3 text-white/40 text-sm tracking-[0.3em] uppercase mb-8 px-5 py-2 rounded-full bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400/60 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.4)]" />
                             Applications Open
                         </span>
 
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8">
-                            Ready to Build
+                            <span className="text-white/90">Ready to Build</span>
                             <br />
-                            <span className="text-grey-400">With Us?</span>
+                            <span className="text-white/30">With Us?</span>
                         </h2>
 
-                        <p className="text-lg text-grey-400 mx-auto max-w-xl mb-12">
+                        <p className="text-lg text-white/35 mx-auto max-w-xl mb-12">
                             Submit your application and join the team building the next generation
                             of digital experiences, games, and brands.
                         </p>
@@ -533,23 +604,15 @@ const Intern = () => {
                             animate={isCtaInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <a
-                                href={FORM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group inline-flex items-center justify-center gap-3 px-10 py-5 border border-foreground bg-foreground text-background font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:bg-transparent hover:text-foreground"
-                            >
+                            <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
                                 <ExternalLink className="w-4 h-4" />
                                 Apply Now
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </a>
 
-                            <a
-                                href="mailto:career.theplotarmour@gmail.com"
-                                className="group inline-flex items-center justify-center px-10 py-5 border border-grey-600 text-foreground font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:border-foreground hover:bg-grey-900/50"
-                            >
+                            <a href="mailto:career.theplotarmour@gmail.com" className={secondaryBtn}>
                                 Contact Careers
-                                <span className="ml-3 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-4" />
+                                <span className="ml-1 w-0 h-px bg-white transition-all duration-300 group-hover:w-4" />
                             </a>
                         </motion.div>
                     </motion.div>
