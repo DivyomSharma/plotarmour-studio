@@ -152,7 +152,7 @@ const Team = () => {
             });
     }, []);
 
-    // Group by department
+    // Group by department and sort
     const grouped = useMemo(() => {
         const map = new Map<string, TeamMember[]>();
         members.forEach(m => {
@@ -160,7 +160,13 @@ const Team = () => {
             if (!map.has(dept)) map.set(dept, []);
             map.get(dept)!.push(m);
         });
-        return Array.from(map.entries());
+
+        return Array.from(map.entries())
+            .sort((a, b) => a[0].localeCompare(b[0]))
+            .map(([dept, deptMembers]) => {
+                deptMembers.sort((a, b) => a.name.localeCompare(b.name));
+                return [dept, deptMembers] as [string, TeamMember[]];
+            });
     }, [members]);
 
     return (
