@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useCallback, useMemo } from 'react';
-import { ArrowRight, ArrowLeft, ExternalLink, FileText, Award, Shield, BarChart3 } from 'lucide-react';
+import { ArrowRight, ArrowLeft, ExternalLink, FileText, Award, Shield, BarChart3, Users } from 'lucide-react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import { Link } from 'react-router-dom';
@@ -600,6 +600,11 @@ const Intern = () => {
                                 <ExternalLink className="w-4 h-4" />
                                 Apply Now
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                            </a>
+
+                            <a href="/team" className={secondaryBtn}>
+                                <Users className="w-4 h-4" />
+                                Meet the Team
                             </a>
 
                             <a href="mailto:career.theplotarmour@gmail.com" className={secondaryBtn}>

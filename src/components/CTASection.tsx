@@ -75,6 +75,13 @@ export function CTASection() {
             >
               <Users className="w-4 h-4" />
               Join Us
+            </a>
+
+            <a
+              href="/team"
+              className="group inline-flex items-center justify-center gap-3 px-10 py-5 border border-grey-600 text-foreground font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:border-foreground hover:bg-grey-900/50"
+            >
+              Meet the Team
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </motion.div>

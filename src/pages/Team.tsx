@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, Users, Calendar, Building2, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Users, Calendar, Building2, Loader2, AlertCircle, Crown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
 
@@ -13,6 +13,21 @@ interface TeamMember {
     department: string;
     startDate: string;
 }
+
+/* ─── Leaders hard-coded ─── */
+interface Leader {
+    name: string;
+    title: string;
+    accent: string;
+}
+
+const LEADERS: Leader[] = [
+    { name: 'Divyom Sharma', title: 'Founder & Lead', accent: 'from-blue-500/20 to-indigo-500/20' },
+    { name: 'Nakshatra Aggarwal', title: 'Co-Founder', accent: 'from-violet-500/20 to-purple-500/20' },
+    { name: 'Rishit Sansanwal', title: 'Business & Marketing Lead', accent: 'from-emerald-500/20 to-teal-500/20' },
+    { name: 'Ayushmaan Gaur', title: 'Operations Lead', accent: 'from-amber-500/20 to-orange-500/20' },
+    { name: 'Aryan Samantaray', title: 'Creative Director — Aryn', accent: 'from-rose-500/20 to-pink-500/20' },
+];
 
 /* ─── CSV Parser (handles quoted fields) ─── */
 function parseCSVRow(row: string): string[] {
@@ -200,6 +215,44 @@ const Team = () => {
             {/* ─── Content ─── */}
             <section className="pb-32 relative">
                 <div className="container-studio relative z-10">
+
+                    {/* ─── Leaders ─── */}
+                    <motion.div
+                        className="mb-16"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        <div className="flex items-center gap-4 mb-8">
+                            <Crown className="w-4 h-4 text-amber-400/60" />
+                            <span className="text-xs text-white/40 tracking-[0.25em] uppercase font-medium">Leadership</span>
+                            <span className="flex-1 h-px bg-white/[0.06]" />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            {LEADERS.map((leader, i) => (
+                                <motion.div
+                                    key={leader.name}
+                                    className="group relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: '-40px' }}
+                                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                                >
+                                    {/* Accent gradient */}
+                                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${leader.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
+                                    <div className="relative z-10">
+                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-white/[0.1] to-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-4">
+                                            <span className="text-lg font-bold text-white/70">{leader.name.charAt(0)}</span>
+                                        </div>
+                                        <h3 className="text-base font-bold text-white/90 mb-1">{leader.name}</h3>
+                                        <p className="text-[12px] text-white/50">{leader.title}</p>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </motion.div>
+
                     {/* Loading */}
                     {loading && (
                         <div className="flex items-center justify-center py-20">
