@@ -57,9 +57,9 @@ function parseSheetData(csv: string): TeamMember[] {
         const cols = parseCSVRow(line);
         return {
             name: cols[2] || '',
-            role: cols[6] || '',
-            department: cols[7] || '',
-            startDate: cols[8] || '',
+            role: cols[5] || '',
+            department: cols[6] || '',
+            startDate: cols[7] || '',
         };
     }).filter(m => {
         const n = m.name.trim();
@@ -163,7 +163,7 @@ export function TeamPreviewSection() {
                         <span className="text-xs text-grey-400 tracking-[0.25em] uppercase font-medium">Leadership</span>
                         <span className="flex-1 h-px bg-grey-800" />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         {LEADERS.map((leader, i) => (
                             <motion.div
                                 key={leader.name}

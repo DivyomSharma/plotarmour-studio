@@ -25,11 +25,18 @@ export function ClientsSection() {
     const sectionRef = useRef(null);
     const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
+    interface ClientItem {
+        name: string;
+        type: string;
+        color?: string;
+        font?: string;
+    }
+
     // Component to render a single logo block
-    const LogoBlock = ({ item }: { item: any }) => {
+    const LogoBlock = ({ item }: { item: ClientItem }) => {
         if (item.type === "block") {
             return (
-                <div className={`w-32 h-14 rounded-xl ${item.color} flex items-center justify-center shadow-lg`}>
+                <div className={`w-32 h-14 rounded-xl ${item.color} flex items-center justify-center shadow-lg`} key={item.name}>
                     <span className="text-white font-bold text-lg tracking-wide">{item.name}</span>
                 </div>
             );

@@ -22,11 +22,11 @@ interface Leader {
 }
 
 const LEADERS: Leader[] = [
-    { name: 'Divyom Sharma', title: 'Founder & MD', accent: 'from-blue-500/20 to-indigo-500/20' },
-    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO', accent: 'from-violet-500/20 to-purple-500/20' },
-    { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO', accent: 'from-emerald-500/20 to-teal-500/20' },
-    { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head — Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
-    { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', accent: 'from-amber-500/20 to-orange-500/20' },
+    { name: 'Divyom Sharma', title: 'Founder & MD — PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
+    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO — PlotArmour', accent: 'from-violet-500/20 to-purple-500/20' },
+    { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO — PlotArmour Studio', accent: 'from-emerald-500/20 to-teal-500/20' },
+    { name: 'Ujjwal Khera', title: 'Co-Founder & COO — Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
+    { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience — Elev8 Media', accent: 'from-amber-500/20 to-orange-500/20' },
     { name: 'Aryan Samantaray', title: 'Creative Director — Aryn', accent: 'from-rose-500/20 to-pink-500/20' },
 ];
 
@@ -60,9 +60,9 @@ function parseSheetData(csv: string): TeamMember[] {
         const cols = parseCSVRow(line);
         return {
             name: cols[2] || '',
-            role: cols[6] || '',
-            department: cols[7] || '',
-            startDate: cols[8] || '',
+            role: cols[5] || '',
+            department: cols[6] || '',
+            startDate: cols[7] || '',
         };
     }).filter(m => {
         const n = m.name.trim();
@@ -239,7 +239,7 @@ const Team = () => {
                             <span className="text-xs text-white/40 tracking-[0.25em] uppercase font-medium">Leadership</span>
                             <span className="flex-1 h-px bg-white/[0.06]" />
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             {LEADERS.map((leader, i) => (
                                 <motion.div
                                     key={leader.name}
