@@ -2,9 +2,10 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useCallback, useMemo } from 'react';
 import { ArrowRight, ArrowLeft, ExternalLink, FileText, Award, Shield, BarChart3 } from 'lucide-react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshTransmissionMaterial } from '@react-three/drei';
+import { Float } from '@react-three/drei';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
+import { useDeviceCapability } from '@/hooks/useDeviceCapability';
 import * as THREE from 'three';
 
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog';
@@ -14,45 +15,39 @@ const glassCard = 'relative bg-white/[0.03] border border-white/[0.08] rounded-2
 const glassCardInner = 'absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.05] via-transparent to-white/[0.02] pointer-events-none';
 const glassShimmer = 'absolute -inset-px rounded-2xl bg-gradient-to-r from-transparent via-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none';
 
-/* ─── Animated background orbs ─── */
+/* ─── Animated background orbs — DESKTOP ONLY (expensive blur filters) ─── */
 function GlassOrbs() {
     return (
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <motion.div
+            <div
                 className="absolute w-[500px] h-[500px] rounded-full"
                 style={{
                     background: 'radial-gradient(circle, rgba(100,120,255,0.08) 0%, transparent 70%)',
                     top: '10%', left: '-10%',
                     filter: 'blur(80px)',
                 }}
-                animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <motion.div
+            <div
                 className="absolute w-[400px] h-[400px] rounded-full"
                 style={{
                     background: 'radial-gradient(circle, rgba(180,100,255,0.06) 0%, transparent 70%)',
                     top: '50%', right: '-5%',
                     filter: 'blur(80px)',
                 }}
-                animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
-                transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <motion.div
+            <div
                 className="absolute w-[350px] h-[350px] rounded-full"
                 style={{
                     background: 'radial-gradient(circle, rgba(50,200,220,0.05) 0%, transparent 70%)',
                     bottom: '10%', left: '30%',
                     filter: 'blur(100px)',
                 }}
-                animate={{ x: [0, 40, 0], y: [0, -50, 0] }}
-                transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
             />
         </div>
     );
 }
 
-/* ─── 3D Glass Torus ─── */
+/* ─── 3D Glass Torus — uses lightweight MeshPhysicalMaterial instead of MeshTransmissionMaterial ─── */
 function GlassTorus() {
     const meshRef = useRef<THREE.Mesh>(null);
 
@@ -66,31 +61,25 @@ function GlassTorus() {
     return (
         <Float speed={1.2} rotationIntensity={0.4} floatIntensity={1.8}>
             <mesh ref={meshRef}>
-                <torusGeometry args={[1.4, 0.4, 48, 120]} />
-                <MeshTransmissionMaterial
-                    backside
-                    thickness={0.3}
-                    chromaticAberration={0.3}
-                    anisotropy={0.3}
-                    distortion={0.2}
-                    distortionScale={0.5}
-                    temporalDistortion={0.1}
-                    transmission={0.95}
-                    roughness={0.1}
-                    ior={1.5}
+                <torusGeometry args={[1.4, 0.4, 32, 64]} />
+                <meshPhysicalMaterial
                     color="#aaaaff"
-                    attenuationDistance={0.5}
-                    attenuationColor="#ffffff"
+                    transparent
+                    opacity={0.15}
+                    roughness={0.05}
+                    metalness={0.3}
+                    envMapIntensity={0.5}
+                    side={THREE.DoubleSide}
                 />
             </mesh>
-            {/* Inner glow ring */}
+            {/* Wireframe overlay for glass edge effect */}
             <mesh>
-                <torusGeometry args={[1.4, 0.42, 48, 120]} />
-                <meshStandardMaterial
+                <torusGeometry args={[1.4, 0.41, 32, 64]} />
+                <meshBasicMaterial
                     color="#8888ff"
+                    wireframe
                     transparent
-                    opacity={0.04}
-                    side={THREE.DoubleSide}
+                    opacity={0.06}
                 />
             </mesh>
         </Float>
@@ -216,6 +205,7 @@ const secondaryBtn = 'group inline-flex items-center justify-center gap-3 px-10 
 
 /* ─── MAIN PAGE ─── */
 const Intern = () => {
+    const { isLowEnd } = useDeviceCapability();
     const aboutRef = useRef(null);
     const isAboutInView = useInView(aboutRef, { once: true, margin: '-100px' });
     const certRef = useRef(null);
@@ -250,11 +240,11 @@ const Intern = () => {
 
     return (
         <main className="relative bg-[#050508] text-white font-chakra overflow-hidden">
-            {/* Global ambient orbs */}
-            <GlassOrbs />
+            {/* Global ambient orbs — desktop only */}
+            {!isLowEnd && <GlassOrbs />}
 
-            {/* Subtle noise texture */}
-            <div className="noise-overlay" />
+            {/* Subtle noise texture — desktop only */}
+            {!isLowEnd && <div className="noise-overlay" />}
 
             {/* ─── Back Navigation ─── */}
             <motion.div
@@ -276,16 +266,18 @@ const Intern = () => {
           SECTION 1 — HERO
       ═══════════════════════════════════════════════════ */}
             <section className="relative min-h-screen flex items-center overflow-hidden">
-                {/* 3D Canvas */}
-                <div className="absolute inset-0 z-0">
-                    <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-                        <ambientLight intensity={0.5} />
-                        <directionalLight position={[5, 5, 5]} intensity={0.4} />
-                        <pointLight position={[-3, -2, 3]} intensity={0.3} color="#7777ff" />
-                        <pointLight position={[3, 2, -3]} intensity={0.2} color="#ff77ff" />
-                        <GlassTorus />
-                    </Canvas>
-                </div>
+                {/* 3D Canvas — desktop only */}
+                {!isLowEnd && (
+                    <div className="absolute inset-0 z-0">
+                        <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[0.75, 1.25]} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
+                            <ambientLight intensity={0.5} />
+                            <directionalLight position={[5, 5, 5]} intensity={0.4} />
+                            <pointLight position={[-3, -2, 3]} intensity={0.3} color="#7777ff" />
+                            <pointLight position={[3, 2, -3]} intensity={0.2} color="#ff77ff" />
+                            <GlassTorus />
+                        </Canvas>
+                    </div>
+                )}
 
                 {/* Radial gradient overlay */}
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#050508_80%)] z-[1]" />

@@ -2,6 +2,7 @@ import { Suspense, useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
+import { useDeviceCapability } from '@/hooks/useDeviceCapability';
 
 // Wireframe room/corridor geometry - ghost-like level blockout
 function WireframeWorld() {
@@ -323,19 +324,41 @@ function Scene() {
   );
 }
 
+// Lightweight static fallback for mobile/low-end devices
+function StaticHeroBackground() {
+  return (
+    <div className="absolute inset-0">
+      {/* Grid pattern */}
+      <div className="absolute inset-0 opacity-[0.04]" style={{
+        backgroundImage: 'linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)',
+        backgroundSize: '60px 60px'
+      }} />
+      {/* Subtle radial depth glow */}
+      <div className="absolute inset-0" style={{
+        background: 'radial-gradient(ellipse at 60% 40%, rgba(50,50,70,0.15) 0%, transparent 60%)'
+      }} />
+    </div>
+  );
+}
+
 export function HeroScene() {
+  const { isLowEnd } = useDeviceCapability();
+
+  // Mobile / low-end: skip WebGL entirely
+  if (isLowEnd) return <StaticHeroBackground />;
+
   return (
     <div className="absolute inset-0 z-0">
       <Suspense fallback={null}>
         <Canvas
           camera={{ position: [0, 0, 8], fov: 55 }}
           gl={{
-            antialias: true,
+            antialias: false,
             alpha: true,
             powerPreference: 'high-performance'
           }}
           style={{ background: 'transparent' }}
-          dpr={[1, 1.5]}
+          dpr={[0.75, 1.25]}
         >
           <Scene />
         </Canvas>

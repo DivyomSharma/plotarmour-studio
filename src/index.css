@@ -149,6 +149,14 @@
     z-index: 9998;
   }
 
+  /* Performance: hide heavy overlays on mobile */
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .noise-overlay,
+    .scanline-overlay {
+      display: none !important;
+    }
+  }
+
   /* Studio card style */
   .studio-card {
     @apply relative border border-grey-800 bg-background/50 backdrop-blur-sm;
