@@ -25,6 +25,7 @@ const LEADERS: Leader[] = [
     { name: 'Divyom Sharma', title: 'Founder & MD', accent: 'from-blue-500/20 to-indigo-500/20' },
     { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO', accent: 'from-violet-500/20 to-purple-500/20' },
     { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO', accent: 'from-emerald-500/20 to-teal-500/20' },
+    { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head — Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
     { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', accent: 'from-amber-500/20 to-orange-500/20' },
     { name: 'Aryan Samantaray', title: 'Creative Director — Aryn', accent: 'from-rose-500/20 to-pink-500/20' },
 ];
@@ -67,7 +68,9 @@ function parseSheetData(csv: string): TeamMember[] {
         const n = m.name.trim();
         // Filter out empty names and specific leaders who are already in the LEADERS array
         if (!n) return false;
-        if (n.toLowerCase() === 'divyom sharma' || n.toLowerCase() === 'rishit sansanwal') return false;
+        if (n.toLowerCase() === 'divyom sharma' ||
+            n.toLowerCase() === 'rishit sansanwal' ||
+            n.toLowerCase() === 'ujjwal khera') return false;
         return true;
     });
 }
