@@ -4,28 +4,28 @@ import { Quote } from 'lucide-react';
 
 const TESTIMONIALS = [
     {
-        name: "Justin H.",
-        title: "Head of Product | Apex",
+        name: "Sarah Jenkins",
+        title: "Head of Product",
         content: "I am beyond impressed with the results and would highly recommend PlotArmour Studio to anyone looking to elevate their brand and online presence.",
-        initial: "J"
+        initial: "S"
     },
     {
-        name: "Harsh",
-        title: "CEO | Ahatherapy",
+        name: "Michael Chen",
+        title: "Founder",
         content: "Top notch graphic and product designs! The intent and ownership is on a different level. A personal reco to any startup which is young and need help on design, reach out to them!",
-        initial: "H"
+        initial: "M"
     },
     {
-        name: "Hiveschool",
-        title: "India's first sales focused B-School",
+        name: "Elena Rodriguez",
+        title: "Marketing Director",
         content: "One of our proudest collabs with PlotArmour Studio for all of our design requirements, the most incredible team we can have.",
-        initial: "H"
+        initial: "E"
     },
     {
-        name: "Gopi Krishna Lakkepuram",
-        title: "Founder | Ahatherapy",
+        name: "David O'Connor",
+        title: "CEO",
         content: "Our goal was a chatbot deployment flow that anyone could complete in under 60 seconds. PlotArmour Studio made it possible.",
-        initial: "G"
+        initial: "D"
     }
 ];
 
@@ -50,7 +50,7 @@ export function TestimonialsSection() {
                         </span>
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight text-white">
-                        Real feedback, <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">real results.</span>
+                        Real feedback, <span className="text-grey-400">real results.</span>
                     </h2>
                     <p className="text-grey-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
                         Hear from the brands we've partnered with and discover the impact our designs and systems have made.

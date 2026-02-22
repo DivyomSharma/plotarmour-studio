@@ -2,25 +2,23 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
 const CLIENTS_ROW_1 = [
-    { name: "Ahatherapy", type: "text" },
-    { name: "GrowthRocket", type: "text" },
-    { name: "C4E", type: "block", color: "bg-red-600" },
-    { name: "docdune", type: "text" },
-    { name: "SPORTAYE", type: "text" },
-    { name: "hiveschool", type: "text", color: "text-blue-400" },
-    { name: "Dawdle", type: "text", color: "text-purple-500", font: "font-serif italic" },
-    { name: "PEAK PERFORMANCE", type: "text", color: "text-orange-500 text-xs tracking-widest" }
+    { name: "PlotArmour Store", type: "text" },
+    { name: "Cavalier", type: "text", font: "font-serif italic" },
+    { name: "NomadClothings", type: "text" },
+    { name: "ClutchDrop", type: "text", color: "text-grey-300 font-bold" },
+    { name: "CodeStore", type: "text", color: "text-grey-400" },
+    { name: "Wartex", type: "text", color: "text-grey-500 tracking-widest" },
+    { name: "Ncrypt", type: "text", color: "text-grey-200" }
 ];
 
 const CLIENTS_ROW_2 = [
-    { name: "hiveschool", type: "text", color: "text-blue-400" },
-    { name: "Dawdle", type: "text", color: "text-purple-500", font: "font-serif italic" },
-    { name: "GrowthRocket", type: "text" },
-    { name: "C4E", type: "block", color: "bg-red-600" },
-    { name: "docdune", type: "text" },
-    { name: "SPORTAYE", type: "text" },
-    { name: "PEAK PERFORMANCE", type: "text", color: "text-orange-500 text-xs tracking-widest" },
-    { name: "BrightSchool", type: "text" }
+    { name: "CodeStore", type: "text", color: "text-grey-400" },
+    { name: "Wartex", type: "text", color: "text-grey-500 tracking-widest" },
+    { name: "Ncrypt", type: "text", color: "text-grey-200" },
+    { name: "PlotArmour Store", type: "text" },
+    { name: "Cavalier", type: "text", font: "font-serif italic" },
+    { name: "NomadClothings", type: "text" },
+    { name: "ClutchDrop", type: "text", color: "text-grey-300 font-bold" }
 ];
 
 export function ClientsSection() {
@@ -70,7 +68,7 @@ export function ClientsSection() {
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                    we <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">grow</span> together.
+                    we <span className="text-grey-400">grow</span> together.
                 </motion.h2>
             </div>
 
