@@ -21,7 +21,7 @@ interface Leader {
 }
 
 const LEADERS: Leader[] = [
-    { name: 'Divyom Sharma', title: 'Founder & Lead', accent: 'from-blue-500/20 to-indigo-500/20' },
+    { name: 'Divyom Sharma', title: 'Founder & MD', accent: 'from-blue-500/20 to-indigo-500/20' },
     { name: 'Nakshatra Aggarwal', title: 'Co-Founder', accent: 'from-violet-500/20 to-purple-500/20' },
     { name: 'Rishit Sansanwal', title: 'Co-Founder', accent: 'from-emerald-500/20 to-teal-500/20' },
     { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', accent: 'from-amber-500/20 to-orange-500/20' },
