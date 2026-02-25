@@ -78,6 +78,7 @@ const projects = [
     type: 'Creative Production',
     status: 'Active',
     description: 'Dedicated creative production and manufacturing wing',
+    image: '/suruchi.png',
     link: 'https://suruchi.theplotarmour.store/'
   },
 ];
