@@ -28,7 +28,8 @@ const projects = [
     type: 'Clothing Brand',
     status: 'Active',
     description: 'Premium Clothing Brand',
-    image: '/cavalier.png'
+    image: '/cavalier.png',
+    link: 'https://theplotarmour.store/cavalier'
   },
   {
     id: 4,
@@ -73,11 +74,11 @@ const projects = [
   },
   {
     id: 9,
-    label: 'Future IP',
-    type: 'Classified',
-    status: 'Planning',
-    description: 'World in development',
-    image: '/futureip.png'
+    label: 'Suruchi',
+    type: 'Creative Production',
+    status: 'Active',
+    description: 'Dedicated creative production and manufacturing wing',
+    link: 'https://suruchi.theplotarmour.store/'
   },
 ];
 

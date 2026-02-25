@@ -23,7 +23,7 @@ interface Leader {
 
 const LEADERS: Leader[] = [
     { name: 'Divyom Sharma', title: 'Founder & MD — PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
-    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO — PlotArmour', accent: 'from-violet-500/20 to-purple-500/20' },
+    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO — PlotArmour Store', accent: 'from-violet-500/20 to-purple-500/20' },
     { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO — PlotArmour Studio', accent: 'from-emerald-500/20 to-teal-500/20' },
     { name: 'Ujjwal Khera', title: 'Co-Founder & COO — Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
     { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience — Elev8 Media', accent: 'from-amber-500/20 to-orange-500/20' },
