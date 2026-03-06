@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Gamepad2, Palette, Code2, Megaphone } from 'lucide-react';
+import { Gamepad2, Palette, Code2, Megaphone, Factory } from 'lucide-react';
 
 const capabilities = [
   {
@@ -32,6 +32,13 @@ const capabilities = [
     description: 'Digital marketing, brand strategy, content systems, and audience growth. Building reach with precision and data-driven intent.',
     features: ['Brand Strategy', 'Content Marketing', 'Social Media', 'Growth Analytics'],
   },
+  {
+    icon: Factory,
+    name: 'Manufacturing',
+    subtitle: 'Production & Supply',
+    description: 'End-to-end product manufacturing, from sourcing and prototyping to production and fulfillment. Physical products that match the vision.',
+    features: ['Product Sourcing', 'Prototyping', 'Quality Control', 'Fulfillment'],
+  },
 ];
 
 export function ServicesSection() {
@@ -59,11 +66,11 @@ export function ServicesSection() {
             <span className="w-2 h-2 bg-grey-600" />
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-            Four Pillars. One Vision.
+            Five Pillars. One Vision.
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 lg:gap-8">
           {capabilities.map((capability, i) => (
             <motion.div
               key={capability.name}
@@ -85,7 +92,7 @@ export function ServicesSection() {
                 <capability.icon className="w-8 h-8 text-grey-400 group-hover:text-foreground transition-colors duration-300" strokeWidth={1.5} />
               </div>
 
-              <h3 className="text-2xl lg:text-3xl font-bold mb-2">{capability.name}</h3>
+              <h3 className="text-2xl lg:text-3xl xl:text-xl font-bold mb-2">{capability.name}</h3>
               <p className="text-grey-500 text-sm tracking-wide uppercase mb-6">
                 {capability.subtitle}
               </p>
