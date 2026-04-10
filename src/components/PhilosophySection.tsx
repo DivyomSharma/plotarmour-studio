@@ -40,8 +40,8 @@ function FloatingParticles() {
                         top: `${p.y}%`,
                         width: p.size,
                         height: p.size,
-                        background: `radial-gradient(circle, rgba(139,92,246,${p.opacity}), rgba(96,165,250,${p.opacity * 0.5}))`,
-                        boxShadow: `0 0 ${p.size * 3}px rgba(139,92,246,${p.opacity * 0.3})`,
+                        background: `radial-gradient(circle, rgba(255,255,255,${p.opacity}), rgba(150,150,150,${p.opacity * 0.5}))`,
+                        boxShadow: `0 0 ${p.size * 3}px rgba(255,255,255,${p.opacity * 0.3})`,
                     }}
                     animate={{
                         y: [0, -30 - Math.random() * 40, 0],
@@ -70,7 +70,7 @@ function AnimatedGradientLine() {
                 className="absolute inset-0"
                 style={{
                     background:
-                        'linear-gradient(90deg, transparent, #60a5fa, #a78bfa, #818cf8, transparent)',
+                        'linear-gradient(90deg, transparent, #a3a3a3, #e5e5e5, #a3a3a3, transparent)',
                     backgroundSize: '200% 100%',
                 }}
                 animate={{ backgroundPosition: ['200% 0', '-200% 0'] }}
@@ -102,7 +102,7 @@ export function PhilosophySection() {
                     className="w-[300px] h-[300px] md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] rounded-full"
                     style={{
                         background:
-                            'radial-gradient(circle, rgba(139,92,246,0.07) 0%, rgba(96,165,250,0.04) 40%, transparent 70%)',
+                            'radial-gradient(circle, rgba(255,255,255,0.04) 0%, rgba(200,200,200,0.02) 40%, transparent 70%)',
                     }}
                     animate={{
                         scale: [1, 1.15, 1],
@@ -122,7 +122,7 @@ export function PhilosophySection() {
                     className="w-[150px] h-[150px] md:w-[250px] md:h-[250px] rounded-full"
                     style={{
                         background:
-                            'radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 60%)',
+                            'radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 60%)',
                     }}
                     animate={{
                         scale: [1.1, 0.9, 1.1],
@@ -187,23 +187,8 @@ export function PhilosophySection() {
                         }}
                     >
                         They are{' '}
-                        <span className="text-gradient-blue relative inline-block">
+                        <span className="text-foreground relative inline-block">
                             worlds
-                            {/* Animated underline beam */}
-                            <motion.span
-                                className="absolute -bottom-1 left-0 h-px w-full"
-                                style={{
-                                    background:
-                                        'linear-gradient(90deg, transparent, #60a5fa, #a78bfa, transparent)',
-                                }}
-                                initial={{ scaleX: 0, transformOrigin: 'left' }}
-                                animate={isInView ? { scaleX: 1 } : {}}
-                                transition={{
-                                    duration: 0.8,
-                                    delay: 1.4,
-                                    ease: [0.16, 1, 0.3, 1],
-                                }}
-                            />
                         </span>{' '}
                         people step into.
                     </motion.p>
@@ -224,7 +209,7 @@ export function PhilosophySection() {
                         }}
                     >
                         At PlotArmour, we build those{' '}
-                        <span className="text-gradient-blue">worlds.</span>
+                        <span className="text-foreground">worlds.</span>
                     </motion.p>
 
                     {/* Bottom accent line */}
