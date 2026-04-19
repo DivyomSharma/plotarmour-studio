@@ -1,0 +1,19 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06070A"/>
+      <stop offset="1" stop-color="#181C22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect x="110" y="90" width="980" height="520" rx="30" fill="#10131A" stroke="#2B313C"/>
+  <rect x="220" y="175" width="310" height="350" rx="18" fill="#161B25" stroke="#303849"/>
+  <line x1="260" y1="245" x2="490" y2="245" stroke="#6B7280" stroke-width="10"/>
+  <line x1="260" y1="295" x2="490" y2="295" stroke="#6B7280" stroke-width="10"/>
+  <line x1="260" y1="345" x2="420" y2="345" stroke="#6B7280" stroke-width="10"/>
+  <path d="M670 255L740 195L810 255" stroke="#E5E7EB" stroke-width="10"/>
+  <line x1="740" y1="195" x2="740" y2="455" stroke="#E5E7EB" stroke-width="10"/>
+  <path d="M640 455H840" stroke="#E5E7EB" stroke-width="10"/>
+  <text x="620" y="355" fill="#F3F4F6" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="700">CourtwiseAI</text>
+  <text x="620" y="405" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="30">AI legal study assistant</text>
+</svg>

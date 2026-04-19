@@ -1,0 +1,24 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050507"/>
+      <stop offset="1" stop-color="#17131E"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 240) rotate(128) scale(290)">
+      <stop stop-color="#A1A1AA" stop-opacity="0.27"/>
+      <stop offset="1" stop-color="#A1A1AA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect x="110" y="90" width="980" height="520" rx="30" fill="#0D0D12" stroke="#2A2A35"/>
+  <rect x="180" y="160" width="420" height="380" rx="24" fill="#15151D"/>
+  <path d="M235 440L335 340L410 390L530 260" stroke="#D4D4D8" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="335" cy="340" r="18" fill="#F4F4F5"/>
+  <circle cx="530" cy="260" r="18" fill="#F4F4F5"/>
+  <rect x="650" y="160" width="370" height="380" rx="24" fill="#14141C"/>
+  <circle cx="760" cy="290" r="84" stroke="#E4E4E7" stroke-width="14"/>
+  <line x1="818" y1="346" x2="900" y2="428" stroke="#E4E4E7" stroke-width="14" stroke-linecap="round"/>
+  <rect x="110" y="90" width="980" height="520" rx="30" fill="url(#spot)"/>
+  <text x="185" y="588" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700">ShadowChase</text>
+  <text x="690" y="588" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="28">strategy · deduction · pursuit & evasion</text>
+</svg>

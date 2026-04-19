@@ -18,10 +18,11 @@ interface Leader {
     name: string;
     title: string;
     accent: string;
+    profileSlug?: string;
 }
 
 const LEADERS: Leader[] = [
-    { name: 'Divyom Sharma', title: 'Founder & MD - PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
+    { name: 'Divyom Sharma', profileSlug: 'divyom-sharma', title: 'Founder & MD - PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
     { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO - PlotArmour Store', accent: 'from-violet-500/20 to-purple-500/20' },
     { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO - PlotArmour Studio', accent: 'from-emerald-500/20 to-teal-500/20' },
     { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head - Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
@@ -164,26 +165,39 @@ export function TeamPreviewSection() {
                         <span className="flex-1 h-px bg-grey-800" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {LEADERS.map((leader, i) => (
-                            <motion.div
-                                key={leader.name}
-                                className="group relative bg-white/[0.03] border border-white/[0.08] rounded-xl p-5 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: i * 0.08 }}
-                            >
-                                {/* Accent gradient */}
-                                <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${leader.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
-                                <div className="relative z-10">
-                                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-white/[0.1] to-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-3">
-                                        <span className="text-base font-bold text-white/70">{leader.name.charAt(0)}</span>
+                        {LEADERS.map((leader, i) => {
+                            const CardBody = (
+                                <>
+                                    {/* Accent gradient */}
+                                    <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${leader.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
+                                    <div className="relative z-10">
+                                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-white/[0.1] to-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-3">
+                                            <span className="text-base font-bold text-white/70">{leader.name.charAt(0)}</span>
+                                        </div>
+                                        <h3 className="text-sm font-bold text-white/90 mb-0.5">{leader.name}</h3>
+                                        <p className="text-[11px] text-white/45">{leader.title}</p>
+                                        {leader.profileSlug && <p className="text-[11px] text-blue-300/80 mt-2">Open profile →</p>}
                                     </div>
-                                    <h3 className="text-sm font-bold text-white/90 mb-0.5">{leader.name}</h3>
-                                    <p className="text-[11px] text-white/45">{leader.title}</p>
-                                </div>
-                            </motion.div>
-                        ))}
+                                </>
+                            );
+
+                            return (
+                                <motion.div
+                                    key={leader.name}
+                                    className="group relative bg-white/[0.03] border border-white/[0.08] rounded-xl p-5 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                                >
+                                    {leader.profileSlug ? (
+                                        <Link to={`/team/${leader.profileSlug}`} className="block">
+                                            {CardBody}
+                                        </Link>
+                                    ) : CardBody}
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </motion.div>
 
