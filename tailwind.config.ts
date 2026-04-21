@@ -15,6 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
+        body: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
         chakra: ["Chakra Petch", "sans-serif"],
       },
       colors: {
