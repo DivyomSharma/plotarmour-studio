@@ -73,6 +73,8 @@ export function Footer() {
             <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-grey-400">Quick Links</h4>
             <div className="space-y-3">
               {[
+                ['PlotArmour Main Site', 'https://theplotarmour.xyz'],
+                ['PlotArmour Merch', 'https://merch.theplotarmour.xyz'],
                 ['PlotArmour Store', 'https://theplotarmour.store/'],
                 ['Selected Work', '/#selected-work'],
                 ['Execution Layer', '/#execution-layer'],

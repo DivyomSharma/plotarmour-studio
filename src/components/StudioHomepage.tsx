@@ -1,14 +1,17 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
+import { Footer } from './Footer';
 
-const MAIN_SITE_URL = 'https://theplotarmour.store/';
-const CONTACT_EMAIL = 'mailto:theplotarmour@gmail.com';
+const MAIN_SITE_URL = 'https://theplotarmour.xyz';
+const MERCH_SITE_URL = 'https://merch.theplotarmour.xyz';
+const PROJECT_WHATSAPP_URL = 'https://wa.me/8744069597';
 
 const navLinks = [
   { label: 'Selected Work', href: '#selected-work' },
   { label: 'Active Builds', href: '#active-builds' },
   { label: 'Creative Drops', href: '#creative-drops' },
+  { label: 'Intern', href: '/intern' },
   { label: 'Team', href: '/team' },
 ];
 
@@ -52,8 +55,7 @@ const selectedWork = [
     label: 'AI social product',
     description: 'A social AI product exploring expressive interaction, creation flows, and scalable systems.',
     status: 'In Development',
-    gradient: 'from-[#08212a] via-[#0f141a] to-[#091018]',
-    accent: 'C',
+    image: '/candor.png',
   },
   {
     title: 'CourtwiseAI',
@@ -99,7 +101,8 @@ const activeBuilds = [
   {
     title: 'Brands',
     items: [
-      { name: 'PlotArmour Store', state: 'Live', link: 'https://theplotarmour.store/' },
+      { name: 'PlotArmour Merch', state: 'Live', link: MERCH_SITE_URL },
+      { name: 'PlotArmour Store', state: 'Live', link: MAIN_SITE_URL },
       { name: 'Cavalier', state: 'Live', link: 'https://theplotarmour.store/cavalier' },
     ],
   },
@@ -116,6 +119,19 @@ const activeBuilds = [
 const sectionTransition = { duration: 0.9, ease: [0.19, 1, 0.22, 1] as const };
 
 const heroSignals = ['Selected Work', 'Active Builds', 'Rapid Drops'];
+
+const peopleLinks = [
+  {
+    title: 'Team',
+    copy: 'Meet the operators, designers, engineers, and builders behind the Studio.',
+    href: '/team',
+  },
+  {
+    title: 'Internships',
+    copy: 'Step into active builds through structured internships tied to real output.',
+    href: '/intern',
+  },
+];
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
@@ -237,6 +253,15 @@ export function StudioHomepage() {
                     Visit PlotArmour
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
+                  <a
+                    href={MERCH_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-between rounded-2xl border border-white/10 px-4 py-3 text-sm text-white"
+                  >
+                    PlotArmour Merch
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </div>
               </motion.div>
             ) : null}
@@ -286,6 +311,26 @@ export function StudioHomepage() {
                 PlotArmour Main Site
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+              <a
+                href={MERCH_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-pill
+                className="studio-button studio-button-secondary"
+              >
+                PlotArmour Merch
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="https://theplotarmour.store/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-pill
+                className="studio-button studio-button-ghost"
+              >
+                Visit Store
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
 
             <motion.div
@@ -305,23 +350,6 @@ export function StudioHomepage() {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.6, delay: 0.18, ease: [0.19, 1, 0.22, 1] }}
-            className="pointer-events-none absolute left-[4%] top-[20%] hidden lg:block"
-          >
-            <div className="h-3 w-3 rounded-full bg-white/80 shadow-[0_0_18px_rgba(255,255,255,0.4)]" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.8, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
-            className="pointer-events-none absolute left-[13%] top-[49%] hidden lg:block"
-          >
-            <div className="h-14 w-14 rounded-full border border-white/[0.22] bg-white/[0.02] backdrop-blur-sm" />
-          </motion.div>
         </div>
       </section>
 
@@ -620,6 +648,52 @@ export function StudioHomepage() {
         </div>
       </section>
 
+      <section className="relative py-16 md:py-20">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+            className="grid gap-8 pb-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-end"
+          >
+            <div>
+              <SectionEyebrow>People & Careers</SectionEyebrow>
+              <h2 className="max-w-3xl font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+                Reach the team, or join the build.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-relaxed text-[#bfc6cf]">
+              The Studio is not just work on display. You can move directly into the team page or the internship flow from here.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {peopleLinks.map((item, index) => (
+              <motion.a
+                key={item.title}
+                href={item.href}
+                data-cursor-pill
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...sectionTransition, delay: index * 0.05 }}
+                className="studio-panel group p-6 md:p-7"
+              >
+                <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">Studio Access</p>
+                <div className="mt-6 flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-[2rem] font-normal leading-none text-white">{item.title}</h3>
+                    <p className="mt-4 max-w-lg text-base leading-relaxed text-[#bcc3cc]">{item.copy}</p>
+                  </div>
+                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-white/[0.72] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="relative pb-16 pt-8 md:pb-24">
         <div className="container-studio">
           <motion.div
@@ -644,7 +718,13 @@ export function StudioHomepage() {
               </div>
 
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <a href={CONTACT_EMAIL} className="studio-button studio-button-primary">
+                <a
+                  href={PROJECT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-pill
+                  className="studio-button studio-button-primary"
+                >
                   Start a Project
                   <ArrowRight className="h-4 w-4" />
                 </a>
@@ -652,11 +732,12 @@ export function StudioHomepage() {
                   href={MAIN_SITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor-pill
                   className="studio-button studio-button-secondary"
                 >
                   Visit PlotArmour
                 </a>
-                <a href="#selected-work" className="studio-button studio-button-ghost">
+                <a href="#selected-work" data-cursor-pill className="studio-button studio-button-ghost">
                   View Work
                 </a>
               </div>
@@ -664,45 +745,7 @@ export function StudioHomepage() {
           </motion.div>
         </div>
       </section>
-
-      <footer className="border-t border-white/8 py-10">
-        <div className="container-studio flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-display text-xl font-normal tracking-[0.02em] text-white">
-              PlotArmour Studio
-            </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8c95a1]">
-              A focused execution environment where brands, products, games, and systems are built.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-sm text-[#a7aeb8]">
-            <a href="#selected-work" className="transition-colors duration-200 hover:text-white">
-              Work
-            </a>
-            <a href="#active-builds" className="transition-colors duration-200 hover:text-white">
-              Active Builds
-            </a>
-            <a href="/team" className="transition-colors duration-200 hover:text-white">
-              Team
-            </a>
-            <a
-              href={MAIN_SITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              PlotArmour Main Site
-            </a>
-            <a
-              href={CONTACT_EMAIL}
-              className="transition-colors duration-200 hover:text-white"
-            >
-              Contact
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
