@@ -1,0 +1,667 @@
+import { useState, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
+
+const MAIN_SITE_URL = 'https://theplotarmour.store/';
+const CONTACT_EMAIL = 'mailto:theplotarmour@gmail.com';
+
+const navLinks = [
+  { label: 'Selected Work', href: '#selected-work' },
+  { label: 'Active Builds', href: '#active-builds' },
+  { label: 'Creative Drops', href: '#creative-drops' },
+  { label: 'Team', href: '/team' },
+];
+
+const buildTypes = [
+  {
+    title: 'Brands',
+    description: 'Identity systems, campaigns, and launch-ready assets built to ship cleanly.',
+  },
+  {
+    title: 'Products',
+    description: 'Web platforms, AI tools, and digital experiences taken from concept to release.',
+  },
+  {
+    title: 'Games',
+    description: 'Playable worlds, prototypes, and multiplayer concepts built with production intent.',
+  },
+  {
+    title: 'Systems',
+    description: 'Operational pipelines, internal tooling, and delivery infrastructure behind the work.',
+  },
+];
+
+const selectedWork = [
+  {
+    title: 'Battalion',
+    label: 'Strategic multiplayer',
+    description: 'A tactical game system built for repeatable match depth, sharp interfaces, and live iteration.',
+    status: 'Live',
+    image: '/battalion.png',
+    link: 'https://playbattalion.vercel.app/',
+  },
+  {
+    title: 'The Last Procession',
+    label: 'Multiplayer horror',
+    description: 'A psychological horror build focused on co-op survival, tension loops, and cinematic pacing.',
+    status: 'In Development',
+    image: '/procession.png',
+  },
+  {
+    title: 'CandorAI',
+    label: 'AI social product',
+    description: 'A social AI product exploring expressive interaction, creation flows, and scalable systems.',
+    status: 'In Development',
+    gradient: 'from-[#08212a] via-[#0f141a] to-[#091018]',
+    accent: 'C',
+  },
+  {
+    title: 'CourtwiseAI',
+    label: 'Legal learning AI',
+    description: 'A legal learning platform designed around clarity, practice flow, and product-led guidance.',
+    status: 'In Development',
+    gradient: 'from-[#1d1627] via-[#11131a] to-[#090b11]',
+    accent: 'CW',
+  },
+];
+
+const creativeDrops = [
+  {
+    title: 'Identity Sprint',
+    detail: 'Short-cycle brand experiments with naming, visual tone, and launch-ready direction.',
+  },
+  {
+    title: 'Product Slices',
+    detail: 'Fast interface and feature builds used to test product signal before full production.',
+  },
+  {
+    title: 'Content Systems',
+    detail: 'Visual drops and campaign outputs built in tight loops for speed and consistency.',
+  },
+];
+
+const whyStudio = [
+  'Full-stack execution',
+  'System-driven builds',
+  'Long-term IP focus',
+  'Integrated teams',
+];
+
+const activeBuilds = [
+  {
+    title: 'Products',
+    items: [
+      { name: 'Battalion', state: 'Live', link: 'https://playbattalion.vercel.app/' },
+      { name: 'CandorAI', state: 'In Development' },
+      { name: 'CourtwiseAI', state: 'In Development' },
+    ],
+  },
+  {
+    title: 'Brands',
+    items: [
+      { name: 'PlotArmour Store', state: 'Live', link: 'https://theplotarmour.store/' },
+      { name: 'Cavalier', state: 'Live', link: 'https://theplotarmour.store/cavalier' },
+    ],
+  },
+  {
+    title: 'Systems',
+    items: [
+      { name: 'Suruchi', state: 'Live', link: 'https://suruchi.theplotarmour.store/' },
+      { name: 'Aryn', state: 'Building' },
+      { name: 'Elev8', state: 'Live', link: 'https://elev8media.vercel.app/' },
+    ],
+  },
+];
+
+const sectionTransition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
+
+function SectionEyebrow({ children }: { children: ReactNode }) {
+  return (
+    <div className="mb-5 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-[#8f96a3]">
+      <span className="h-px w-10 bg-white/[0.18]" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+function StatusPill({ value }: { value: string }) {
+  const tone =
+    value === 'Live'
+      ? 'border-[#5dd6c0]/25 bg-[#5dd6c0]/10 text-[#9fe8dc]'
+      : 'border-[#ff9a57]/25 bg-[#ff9a57]/10 text-[#ffbf91]';
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.28em] ${tone}`}
+    >
+      {value}
+    </span>
+  );
+}
+
+export function StudioHomepage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <div className="relative overflow-hidden">
+      <div className="studio-noise" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.13),transparent_34%),radial-gradient(circle_at_78%_12%,rgba(78,194,216,0.14),transparent_30%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
+
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="container-studio pt-5">
+          <div className="flex items-center justify-between rounded-full border border-white/10 bg-black/[0.45] px-4 py-3 backdrop-blur-xl md:px-6">
+            <a
+              href="/"
+              className="text-sm font-semibold uppercase tracking-[0.38em] text-white"
+            >
+              PlotArmour Studio
+            </a>
+
+            <nav className="hidden items-center gap-8 md:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-sm text-[#aab0ba] transition-colors duration-200 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href={MAIN_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] px-4 py-2 text-sm text-white transition-colors duration-200 hover:border-white/[0.25] hover:bg-white/[0.06]"
+              >
+                PlotArmour
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </nav>
+
+            <button
+              type="button"
+              aria-label="Toggle navigation"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] text-white md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+
+          <AnimatePresence>
+            {mobileMenuOpen ? (
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={sectionTransition}
+                className="mt-3 rounded-[1.5rem] border border-white/10 bg-[#080b10]/95 p-4 backdrop-blur-xl md:hidden"
+              >
+                <div className="flex flex-col gap-2">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-2xl px-4 py-3 text-sm text-[#c2c8d0] transition-colors duration-200 hover:bg-white/5 hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                  <a
+                    href={MAIN_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center justify-between rounded-2xl border border-white/10 px-4 py-3 text-sm text-white"
+                  >
+                    Visit PlotArmour
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+      </header>
+
+      <section className="relative flex min-h-[100svh] items-center pt-28 md:pt-32">
+        <div className="container-studio relative z-10 grid gap-16 pb-20 pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...sectionTransition, delay: 0.05 }}
+            className="max-w-4xl"
+          >
+            <p className="mb-6 text-[11px] uppercase tracking-[0.45em] text-[#97a0ad]">
+              Built by PlotArmour
+            </p>
+            <h1 className="max-w-4xl font-chakra text-[3.2rem] font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[4.3rem] lg:text-[5.8rem] xl:text-[6.8rem]">
+              We build brands,
+              <br />
+              products, and games.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#c2c8d0] md:text-xl">
+              From idea to execution. PlotArmour Studio is the focused environment where products,
+              systems, and launches are actually built.
+            </p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href="#execution-layer" className="studio-button studio-button-primary">
+                Enter the Studio
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#selected-work" className="studio-button studio-button-secondary">
+                View Work
+              </a>
+              <a
+                href={MAIN_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="studio-button studio-button-ghost"
+              >
+                PlotArmour Main Site
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...sectionTransition, delay: 0.18 }}
+            className="grid gap-6 lg:pb-2"
+          >
+            {[
+              ['Execution', 'Brand, product, and game work moving through one operating layer.'],
+              ['Outputs', 'Selected work, active builds, and fast drops instead of broad capability copy.'],
+              ['Focus', 'Sharper systems, tighter layouts, and faster motion than the main PlotArmour site.'],
+            ].map(([title, copy]) => (
+              <div key={title} className="border-l border-white/[0.14] pl-5">
+                <p className="mb-2 text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">{title}</p>
+                <p className="max-w-sm text-base leading-relaxed text-[#d6d9de]">{copy}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="execution-layer" className="relative pb-8 pt-6 md:pb-10">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+            className="studio-panel grid gap-10 p-8 md:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14"
+          >
+            <div>
+              <SectionEyebrow>Execution Layer</SectionEyebrow>
+              <h2 className="max-w-lg font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+                Real systems. Clear outputs.
+              </h2>
+            </div>
+
+            <div className="grid gap-8">
+              <p className="max-w-2xl text-lg leading-relaxed text-[#c4cad3]">
+                PlotArmour Studio is where ideas are built into real systems across brand,
+                product, and games. We work across design, technology, and production to ship
+                complete outputs, not partial work.
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                {['Design', 'Develop', 'Ship'].map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-3xl border border-white/10 bg-white/[0.03] px-5 py-4 text-sm uppercase tracking-[0.28em] text-white"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-16 md:py-20">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+          >
+            <SectionEyebrow>What We Build</SectionEyebrow>
+          </motion.div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {buildTypes.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...sectionTransition, delay: index * 0.05 }}
+                className="studio-panel p-6"
+              >
+                <h3 className="font-chakra text-[1.85rem] font-semibold uppercase leading-none text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-[#b7bec8]">{item.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="selected-work" className="relative py-16 md:py-24">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+            className="grid gap-6 pb-10 md:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)] md:items-end"
+          >
+            <div>
+              <SectionEyebrow>Selected Work</SectionEyebrow>
+              <h2 className="max-w-3xl font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
+                Work that proves the system.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-relaxed text-[#bfc6cf]">
+              Products, platforms, and game builds shaped through the same execution layer.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {selectedWork.map((item, index) => {
+              const Component = item.link ? motion.a : motion.div;
+              const linkProps = item.link
+                ? { href: item.link, target: '_blank', rel: 'noopener noreferrer' }
+                : {};
+
+              return (
+                <Component
+                  key={item.title}
+                  {...linkProps}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ ...sectionTransition, delay: index * 0.06 }}
+                  className="group studio-panel relative flex min-h-[28rem] flex-col justify-between overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1 md:min-h-[32rem] md:p-8"
+                >
+                  <div className="absolute inset-0">
+                    {item.image ? (
+                      <>
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover opacity-40 transition-transform duration-500 group-hover:scale-[1.03] group-hover:opacity-60"
+                        />
+                        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,8,11,0.1),rgba(6,8,11,0.65)_45%,rgba(6,8,11,0.95))]" />
+                      </>
+                    ) : (
+                      <div className={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
+                    )}
+                  </div>
+
+                  {!item.image ? (
+                    <div className="pointer-events-none absolute bottom-5 right-6 font-chakra text-7xl font-semibold uppercase text-white/[0.07] md:text-8xl">
+                      {item.accent}
+                    </div>
+                  ) : null}
+
+                  <div className="relative z-10 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.34em] text-[#a8afba]">
+                        {item.label}
+                      </p>
+                    </div>
+                    <StatusPill value={item.status} />
+                  </div>
+
+                  <div className="relative z-10 max-w-xl">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-chakra text-[2.1rem] font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-[2.6rem]">
+                        {item.title}
+                      </h3>
+                      {item.link ? (
+                        <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-white/[0.72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      ) : null}
+                    </div>
+                    <p className="mt-5 max-w-lg text-base leading-relaxed text-[#d6dae0]">
+                      {item.description}
+                    </p>
+                  </div>
+                </Component>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="creative-drops" className="relative py-16 md:py-20">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="flex flex-col gap-5 pb-8 md:flex-row md:items-end md:justify-between"
+          >
+            <div>
+              <SectionEyebrow>Rapid Builds</SectionEyebrow>
+              <h2 className="font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+                Creative Drops
+              </h2>
+            </div>
+            <p className="max-w-xl text-base leading-relaxed text-[#b8bfc9] md:text-lg">
+              Short-cycle experiments across brand, product, and content. Fast outputs. Clean signals.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {creativeDrops.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...sectionTransition, delay: index * 0.05 }}
+                className="studio-panel p-6"
+              >
+                <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">2hr build</p>
+                <h3 className="mt-6 font-chakra text-[1.8rem] font-semibold uppercase leading-none text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">{item.detail}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-16 md:py-20">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+            className="studio-panel grid gap-8 p-8 md:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+          >
+            <div>
+              <SectionEyebrow>Why Studio</SectionEyebrow>
+              <h2 className="font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+                Built for execution.
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {whyStudio.map((item) => (
+                <div key={item} className="rounded-3xl border border-white/10 bg-black/[0.18] px-5 py-5">
+                  <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">Why Studio</p>
+                  <p className="mt-3 font-chakra text-2xl font-medium uppercase leading-tight text-white">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="active-builds" className="relative py-16 md:py-24">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={sectionTransition}
+            className="pb-8"
+          >
+            <SectionEyebrow>Active Builds</SectionEyebrow>
+            <h2 className="max-w-3xl font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
+              Current products, brands, and systems.
+            </h2>
+          </motion.div>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            {activeBuilds.map((group, index) => (
+              <motion.div
+                key={group.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...sectionTransition, delay: index * 0.05 }}
+                className="studio-panel p-6"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-chakra text-[2rem] font-semibold uppercase leading-none text-white">
+                    {group.title}
+                  </h3>
+                  <span className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">
+                    {group.items.length} builds
+                  </span>
+                </div>
+
+                <div className="mt-8 space-y-4">
+                  {group.items.map((item) => {
+                    const ItemComponent = item.link ? 'a' : 'div';
+
+                    return (
+                      <ItemComponent
+                        key={item.name}
+                        {...(item.link
+                          ? {
+                              href: item.link,
+                              target: '_blank',
+                              rel: 'noopener noreferrer',
+                            }
+                          : {})}
+                        className="flex items-center justify-between gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.025] px-4 py-4 transition-colors duration-200 hover:border-white/[0.16] hover:bg-white/[0.04]"
+                      >
+                        <div>
+                          <p className="text-lg text-white">{item.name}</p>
+                          <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-[#88909d]">
+                            {item.state}
+                          </p>
+                        </div>
+                        {item.link ? <ArrowUpRight className="h-4 w-4 shrink-0 text-white/70" /> : null}
+                      </ItemComponent>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative pb-16 pt-8 md:pb-24">
+        <div className="container-studio">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={sectionTransition}
+            className="overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(115deg,rgba(255,122,56,0.18),rgba(7,11,16,0.96)_40%,rgba(44,183,204,0.14))] p-8 md:p-10 lg:p-14"
+          >
+            <SectionEyebrow>Next Move</SectionEyebrow>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+              <div>
+                <h2 className="max-w-4xl font-chakra text-4xl font-semibold uppercase leading-[0.94] tracking-[-0.04em] text-white md:text-6xl">
+                  Start a project.
+                  <br />
+                  Let&apos;s build something real.
+                </h2>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d4d9df]">
+                  Bring the brief into the Studio, or step back through the PlotArmour main site
+                  to see the wider system around it.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+                <a href={CONTACT_EMAIL} className="studio-button studio-button-primary">
+                  Start a Project
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={MAIN_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-button studio-button-secondary"
+                >
+                  Visit PlotArmour
+                </a>
+                <a href="#selected-work" className="studio-button studio-button-ghost">
+                  View Work
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/8 py-10">
+        <div className="container-studio flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-chakra text-xl font-semibold uppercase tracking-[0.22em] text-white">
+              PlotArmour Studio
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8c95a1]">
+              A focused execution environment where brands, products, games, and systems are built.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm text-[#a7aeb8]">
+            <a href="#selected-work" className="transition-colors duration-200 hover:text-white">
+              Work
+            </a>
+            <a href="#active-builds" className="transition-colors duration-200 hover:text-white">
+              Active Builds
+            </a>
+            <a href="/team" className="transition-colors duration-200 hover:text-white">
+              Team
+            </a>
+            <a
+              href={MAIN_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-white"
+            >
+              PlotArmour Main Site
+            </a>
+            <a
+              href={CONTACT_EMAIL}
+              className="transition-colors duration-200 hover:text-white"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
