@@ -15,8 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ["Red Hat Text", "sans-serif"],
-        display: ["Newsreader", "serif"],
+        body: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
         chakra: ["Chakra Petch", "sans-serif"],
       },
       colors: {

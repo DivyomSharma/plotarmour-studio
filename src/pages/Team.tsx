@@ -1,314 +1,423 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, Users, Calendar, Building2, Loader2, AlertCircle, Crown } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
 
 const SHEET_CSV_URL =
-    'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
+  'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
 
 interface TeamMember {
-    name: string;
-    role: string;
-    department: string;
-    startDate: string;
+  name: string;
+  role: string;
+  department: string;
+  startDate: string;
 }
 
-/* ─── Leaders hard-coded ─── */
 interface Leader {
-    name: string;
-    title: string;
-    accent: string;
+  name: string;
+  title: string;
+  team: string;
 }
 
-const LEADERS: Leader[] = [
-    { name: 'Divyom Sharma', title: 'Founder & MD — PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
-    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO — PlotArmour Store', accent: 'from-violet-500/20 to-purple-500/20' },
-    { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO — PlotArmour Studio', accent: 'from-emerald-500/20 to-teal-500/20' },
-    { name: 'Ujjwal Khera', title: 'Co-Founder & COO — Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
-    { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience — Elev8 Media', accent: 'from-amber-500/20 to-orange-500/20' },
-    { name: 'Aryan Samantaray', title: 'Creative Director — Aryn', accent: 'from-rose-500/20 to-pink-500/20' },
+const leaders: Leader[] = [
+  { name: 'Divyom Sharma', title: 'Founder & MD', team: 'PlotArmour' },
+  { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO', team: 'PlotArmour Store' },
+  { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO', team: 'PlotArmour Studio' },
+  { name: 'Ujjwal Khera', title: 'Co-Founder & COO', team: 'Suruchi' },
+  { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', team: 'Elev8 Media' },
+  { name: 'Aryan Samantaray', title: 'Creative Director', team: 'Aryn' },
 ];
 
-/* ─── CSV Parser (handles quoted fields) ─── */
+const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
+
 function parseCSVRow(row: string): string[] {
-    const fields: string[] = [];
-    let current = '';
-    let inQuotes = false;
-    for (let i = 0; i < row.length; i++) {
-        const ch = row[i];
-        if (ch === '"') {
-            if (inQuotes && row[i + 1] === '"') { current += '"'; i++; }
-            else inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-            fields.push(current.trim());
-            current = '';
-        } else {
-            current += ch;
-        }
+  const fields: string[] = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < row.length; i += 1) {
+    const char = row[i];
+
+    if (char === '"') {
+      if (inQuotes && row[i + 1] === '"') {
+        current += '"';
+        i += 1;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (char === ',' && !inQuotes) {
+      fields.push(current.trim());
+      current = '';
+    } else {
+      current += char;
     }
-    fields.push(current.trim());
-    return fields;
+  }
+
+  fields.push(current.trim());
+  return fields;
+}
+
+function extractDepartment(department: string): string {
+  const separator = department.indexOf(' - ');
+  return separator > 0 ? department.slice(0, separator) : department;
 }
 
 function parseSheetData(csv: string): TeamMember[] {
-    const lines = csv.split('\n').filter(l => l.trim());
-    if (lines.length < 2) return [];
+  const lines = csv.split('\n').filter((line) => line.trim());
+  if (lines.length < 2) return [];
 
-    // Skip header row (index 0)
-    return lines.slice(1).map(line => {
-        const cols = parseCSVRow(line);
-        return {
-            name: cols[2] || '',
-            role: cols[5] || '',
-            department: cols[6] || '',
-            startDate: cols[7] || '',
-        };
-    }).filter(m => {
-        const n = m.name.trim();
-        // Filter out empty names and specific leaders who are already in the LEADERS array
-        if (!n) return false;
-        if (n.toLowerCase() === 'divyom sharma' ||
-            n.toLowerCase() === 'rishit sansanwal' ||
-            n.toLowerCase() === 'ujjwal khera') return false;
-        return true;
+  return lines
+    .slice(1)
+    .map((line) => {
+      const columns = parseCSVRow(line);
+      return {
+        name: columns[2] || '',
+        role: columns[5] || '',
+        department: columns[6] || '',
+        startDate: columns[7] || '',
+      };
+    })
+    .filter((member) => {
+      const normalized = member.name.trim().toLowerCase();
+      if (!normalized) return false;
+
+      return !['divyom sharma', 'rishit sansanwal', 'ujjwal khera'].includes(normalized);
     });
 }
 
-function formatDate(dateStr: string): string {
-    if (!dateStr) return '';
-    // Format: DD/MM/YYYY → "Mar 2026"
-    const parts = dateStr.split('/');
-    if (parts.length !== 3) return dateStr;
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const monthIdx = parseInt(parts[1], 10) - 1;
-    return `${months[monthIdx] || parts[1]} ${parts[2]}`;
+function formatDate(dateString: string): string {
+  if (!dateString) return 'Active';
+
+  const [day, month, year] = dateString.split('/');
+  if (!day || !month || !year) return dateString;
+
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  if (Number.isNaN(date.getTime())) return dateString;
+
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
-function extractDeptShort(dept: string): string {
-    // "Elev8 Media - Development and Marketing Department" → "Elev8 Media"
-    const dash = dept.indexOf(' - ');
-    return dash > 0 ? dept.substring(0, dash) : dept;
+function TeamEyebrow({ children }: { children: ReactNode }) {
+  return (
+    <div className="mb-5 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-[#8f96a3]">
+      <span className="h-px w-10 bg-white/[0.18]" />
+      <span>{children}</span>
+    </div>
+  );
 }
 
-/* ─── Member Card ─── */
 function MemberCard({ member, index }: { member: TeamMember; index: number }) {
-    return (
-        <motion.div
-            className="group relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-        >
-            {/* Inner gradient */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.04] via-transparent to-white/[0.01] pointer-events-none" />
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ ...transition, delay: Math.min(index * 0.04, 0.18) }}
+      className="studio-panel p-5"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-display text-[1.4rem] leading-none text-white">{member.name}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#b9c0c9]">{member.role}</p>
+        </div>
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-sm text-white/70">
+          {member.name.charAt(0).toUpperCase()}
+        </div>
+      </div>
 
-            <div className="relative z-10">
-                {/* Avatar placeholder */}
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/[0.1] flex items-center justify-center mb-4">
-                    <span className="text-lg font-bold text-white/60">
-                        {member.name.charAt(0).toUpperCase()}
-                    </span>
-                </div>
-
-                <h3 className="text-base font-bold text-white/90 mb-1">{member.name}</h3>
-                <p className="text-sm text-white/60 mb-3">{member.role}</p>
-
-                <div className="flex items-center gap-4 text-[11px] text-white/40 tracking-wide">
-                    <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="w-3 h-3" />
-                        {extractDeptShort(member.department)}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3 h-3" />
-                        {formatDate(member.startDate)}
-                    </span>
-                </div>
-            </div>
-        </motion.div>
-    );
+      <div className="mt-5 grid gap-3 text-[11px] uppercase tracking-[0.26em] text-[#8c95a1] sm:grid-cols-2">
+        <div className="flex items-center gap-2">
+          <Building2 className="h-3.5 w-3.5" />
+          <span>{extractDepartment(member.department)}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Calendar className="h-3.5 w-3.5" />
+          <span>{formatDate(member.startDate)}</span>
+        </div>
+      </div>
+    </motion.article>
+  );
 }
 
-/* ─── MAIN PAGE ─── */
 const Team = () => {
-    const [members, setMembers] = useState<TeamMember[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-    const headerRef = useRef(null);
-    const isHeaderInView = useInView(headerRef, { once: true, margin: '-80px' });
+  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-    useEffect(() => {
-        fetch(SHEET_CSV_URL)
-            .then(res => {
-                if (!res.ok) throw new Error('Failed to fetch team data');
-                return res.text();
-            })
-            .then(csv => {
-                const parsed = parseSheetData(csv);
-                setMembers(parsed);
-                setLoading(false);
-            })
-            .catch(err => {
-                setError(err.message || 'Something went wrong');
-                setLoading(false);
-            });
-    }, []);
+  useEffect(() => {
+    fetch(SHEET_CSV_URL)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch team data');
+        }
+        return response.text();
+      })
+      .then((csv) => {
+        setMembers(parseSheetData(csv));
+        setLoading(false);
+      })
+      .catch((err: Error) => {
+        setError(err.message || 'Something went wrong');
+        setLoading(false);
+      });
+  }, []);
 
-    // Group by department
-    const grouped = useMemo(() => {
-        const map = new Map<string, TeamMember[]>();
-        members.forEach(m => {
-            const dept = extractDeptShort(m.department);
-            if (!map.has(dept)) map.set(dept, []);
-            map.get(dept)!.push(m);
-        });
+  const groupedMembers = useMemo(() => {
+    const groups = new Map<string, TeamMember[]>();
 
-        return Array.from(map.entries());
-    }, [members]);
+    members.forEach((member) => {
+      const department = extractDepartment(member.department) || 'Studio';
+      const existing = groups.get(department) ?? [];
+      existing.push(member);
+      groups.set(department, existing);
+    });
 
-    return (
-        <main className="relative bg-[#050508] text-white font-chakra min-h-screen">
-            {/* Back nav */}
-            <motion.div
-                className="fixed top-6 left-6 z-50"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-            >
-                <Link
-                    to="/"
-                    className="inline-flex items-center gap-2 text-xs text-white/70 tracking-[0.2em] uppercase hover:text-white transition-colors duration-300 group px-4 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-sm"
+    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b));
+  }, [members]);
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <div className="studio-noise" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_88%_14%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
+
+      <motion.div
+        className="fixed left-6 top-6 z-50"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={transition}
+      >
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Studio
+        </Link>
+      </motion.div>
+
+      <section className="relative pt-32 md:pt-36">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={transition}
+            className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end"
+          >
+            <div className="max-w-4xl">
+              <TeamEyebrow>Team</TeamEyebrow>
+              <h1 className="max-w-3xl font-display text-[3.1rem] leading-[0.9] tracking-[-0.045em] text-white sm:text-[4.3rem] lg:text-[5.8rem]">
+                The builders
+                <br />
+                behind the work.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#c2c8d0]">
+                The Studio team spans product, design, engineering, operations, and brand execution.
+                This page keeps the focus on the people shipping the system.
+              </p>
+            </div>
+
+            <div className="grid gap-4">
+              <div className="studio-panel p-5">
+                <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Leadership</p>
+                <p className="mt-3 font-display text-4xl leading-none text-white">{leaders.length}</p>
+                <p className="mt-2 text-sm text-[#bcc3cc]">Core operators across the active PlotArmour network.</p>
+              </div>
+              <div className="studio-panel p-5">
+                <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Live Roster</p>
+                <p className="mt-3 font-display text-4xl leading-none text-white">
+                  {loading ? '...' : members.length}
+                </p>
+                <p className="mt-2 text-sm text-[#bcc3cc]">Additional team members pulled from the active internal sheet.</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="studio-panel grid gap-5 p-7 md:grid-cols-3 md:p-8"
+          >
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Execution</p>
+              <p className="mt-3 text-base leading-relaxed text-[#d3d9df]">
+                Cross-functional work handled inside one system instead of split across disconnected teams.
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Coverage</p>
+              <p className="mt-3 text-base leading-relaxed text-[#d3d9df]">
+                Leadership, internal operators, and department-level builders visible in one place.
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Growth</p>
+              <p className="mt-3 text-base leading-relaxed text-[#d3d9df]">
+                Team growth connects directly back to products, brands, systems, and internship intake.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="pb-8"
+          >
+            <TeamEyebrow>Leadership</TeamEyebrow>
+            <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+              Core operators driving the Studio.
+            </h2>
+          </motion.div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {leaders.map((leader, index) => (
+              <motion.article
+                key={leader.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ ...transition, delay: Math.min(index * 0.05, 0.2) }}
+                className="studio-panel p-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-display text-[1.6rem] leading-none text-white">{leader.name}</p>
+                    <p className="mt-2 text-sm uppercase tracking-[0.22em] text-[#8f96a3]">{leader.team}</p>
+                  </div>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#ffb16b]/20 bg-[#ffb16b]/10 text-[#ffcf9d]">
+                    <Crown className="h-4 w-4" />
+                  </div>
+                </div>
+                <p className="mt-5 text-base leading-relaxed text-[#bcc3cc]">{leader.title}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="pb-8"
+          >
+            <TeamEyebrow>Active Team</TeamEyebrow>
+            <h2 className="max-w-3xl font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+              Department-level builders across the system.
+            </h2>
+          </motion.div>
+
+          {loading ? (
+            <div className="studio-panel flex items-center justify-center gap-3 p-10 text-[#c2c8d0]">
+              <Loader2 className="h-5 w-5 animate-spin" />
+              <span>Loading team data…</span>
+            </div>
+          ) : null}
+
+          {!loading && error ? (
+            <div className="studio-panel p-8">
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#ffbf91]">Team Data Unavailable</p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#d4dae1]">
+                The live roster could not be loaded right now. You can still use the leadership section
+                above or contact the Studio directly.
+              </p>
+              <p className="mt-3 text-sm text-[#8f96a3]">{error}</p>
+            </div>
+          ) : null}
+
+          {!loading && !error ? (
+            <div className="space-y-10">
+              {groupedMembers.map(([department, departmentMembers], groupIndex) => (
+                <motion.section
+                  key={department}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ ...transition, delay: Math.min(groupIndex * 0.04, 0.16) }}
                 >
-                    <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
-                    Studio
-                </Link>
-            </motion.div>
+                  <div className="mb-5 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Department</p>
+                      <h3 className="mt-2 font-display text-[2rem] leading-none text-white">{department}</h3>
+                    </div>
+                    <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-[#bcc3cc]">
+                      {departmentMembers.length} members
+                    </div>
+                  </div>
 
-            {/* ─── Header ─── */}
-            <section className="pt-32 pb-16 relative" ref={headerRef}>
-                <div className="container-studio relative z-10">
-                    <motion.div
-                        className="max-w-3xl mx-auto text-center"
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        <span className="inline-flex items-center gap-3 text-white/60 text-sm tracking-[0.3em] uppercase mb-6">
-                            <span className="w-8 h-px bg-gradient-to-r from-transparent to-white/20" />
-                            Our Team
-                            <span className="w-8 h-px bg-gradient-to-l from-transparent to-white/20" />
-                        </span>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-                            The People <span className="text-white/60">Behind the Worlds.</span>
-                        </h1>
-                        <p className="text-lg text-white/50 max-w-xl mx-auto">
-                            Meet the team building the next generation of digital experiences, games, and brands at PlotArmour Studio.
-                        </p>
-
-                        {/* Counter */}
-                        {!loading && !error && (
-                            <motion.div
-                                className="mt-8 inline-flex items-center gap-2 text-sm text-white/40 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.06]"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.5 }}
-                            >
-                                <Users className="w-4 h-4" />
-                                {members.length} member{members.length !== 1 ? 's' : ''}
-                            </motion.div>
-                        )}
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* ─── Content ─── */}
-            <section className="pb-32 relative">
-                <div className="container-studio relative z-10">
-
-                    {/* ─── Leaders ─── */}
-                    <motion.div
-                        className="mb-16"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <div className="flex items-center gap-4 mb-8">
-                            <Crown className="w-4 h-4 text-amber-400/60" />
-                            <span className="text-xs text-white/40 tracking-[0.25em] uppercase font-medium">Leadership</span>
-                            <span className="flex-1 h-px bg-white/[0.06]" />
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {LEADERS.map((leader, i) => (
-                                <motion.div
-                                    key={leader.name}
-                                    className="group relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: '-40px' }}
-                                    transition={{ duration: 0.5, delay: i * 0.08 }}
-                                >
-                                    {/* Accent gradient */}
-                                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${leader.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
-                                    <div className="relative z-10">
-                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-white/[0.1] to-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-4">
-                                            <span className="text-lg font-bold text-white/70">{leader.name.charAt(0)}</span>
-                                        </div>
-                                        <h3 className="text-base font-bold text-white/90 mb-1">{leader.name}</h3>
-                                        <p className="text-[12px] text-white/50">{leader.title}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* Loading */}
-                    {loading && (
-                        <div className="flex items-center justify-center py-20">
-                            <Loader2 className="w-6 h-6 text-white/40 animate-spin" />
-                            <span className="ml-3 text-sm text-white/40 tracking-wide">Loading team data...</span>
-                        </div>
-                    )}
-
-                    {/* Error */}
-                    {error && (
-                        <div className="flex flex-col items-center justify-center py-20 text-center">
-                            <AlertCircle className="w-8 h-8 text-red-400/60 mb-4" />
-                            <p className="text-sm text-white/50 mb-2">Could not load team data</p>
-                            <p className="text-xs text-white/30">{error}</p>
-                        </div>
-                    )}
-
-                    {/* Grouped by department */}
-                    {!loading && !error && grouped.map(([dept, deptMembers], gi) => (
-                        <motion.div
-                            key={dept}
-                            className="mb-16 last:mb-0"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: gi * 0.1 }}
-                        >
-                            <div className="flex items-center gap-4 mb-8">
-                                <span className="text-xs text-white/40 tracking-[0.25em] uppercase font-medium">{dept}</span>
-                                <span className="flex-1 h-px bg-white/[0.06]" />
-                                <span className="text-xs text-white/25">{deptMembers.length}</span>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                                {deptMembers.map((member, mi) => (
-                                    <MemberCard key={`${member.name}-${mi}`} member={member} index={mi} />
-                                ))}
-                            </div>
-                        </motion.div>
+                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                    {departmentMembers.map((member, memberIndex) => (
+                      <MemberCard key={`${department}-${member.name}-${memberIndex}`} member={member} index={memberIndex} />
                     ))}
-                </div>
-            </section>
+                  </div>
+                </motion.section>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
 
-            <Footer />
-        </main>
-    );
+      <section className="relative pb-16 pt-8 md:pb-24">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={transition}
+            className="overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(115deg,rgba(255,122,56,0.14),rgba(7,11,16,0.96)_40%,rgba(44,183,204,0.12))] p-8 md:p-10 lg:p-14"
+          >
+            <TeamEyebrow>Next Move</TeamEyebrow>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+              <div>
+                <h2 className="max-w-4xl font-display text-4xl leading-[0.92] tracking-[-0.045em] text-white md:text-6xl">
+                  Meet the team,
+                  <br />
+                  then build with it.
+                </h2>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d4d9df]">
+                  Looking to join the system or work alongside it? Head to internships or contact the Studio directly.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+                <Link to="/intern" className="studio-button studio-button-primary">
+                  Internships
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href="mailto:career.theplotarmour@gmail.com" className="studio-button studio-button-secondary">
+                  <Mail className="h-4 w-4" />
+                  Contact Careers
+                </a>
+                <Link to="/" className="studio-button studio-button-ghost">
+                  Back to Studio
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
 };
 
 export default Team;

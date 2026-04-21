@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Sora";
+
     --background: 220 30% 4%;
     --foreground: 210 22% 96%;
 
@@ -79,6 +82,7 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    font-family: var(--font-body), sans-serif;
     background-image: radial-gradient(circle at top, rgba(255, 118, 58, 0.06), transparent 28%),
       radial-gradient(circle at 82% 14%, rgba(79, 194, 216, 0.08), transparent 20%);
     overflow-x: hidden;
