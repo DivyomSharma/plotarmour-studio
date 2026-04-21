@@ -78,6 +78,8 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   body {
@@ -121,6 +123,9 @@
     backdrop-filter: blur(10px);
     border-radius: 2rem;
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    transition: transform 700ms cubic-bezier(0.19, 1, 0.22, 1),
+      background-color 700ms cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 700ms cubic-bezier(0.19, 1, 0.22, 1);
   }
 
   .studio-button {
@@ -133,8 +138,10 @@
     font-size: 0.875rem;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease,
-      transform 200ms ease;
+    transition: background-color 650ms cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 650ms cubic-bezier(0.19, 1, 0.22, 1),
+      color 650ms cubic-bezier(0.19, 1, 0.22, 1),
+      transform 650ms cubic-bezier(0.19, 1, 0.22, 1);
   }
 
   .studio-button:focus-visible {
@@ -186,19 +193,7 @@
   }
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: hsl(var(--grey-900));
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--grey-700));
-  border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--grey-600));
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }

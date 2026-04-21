@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 
 const MAIN_SITE_URL = 'https://theplotarmour.store/';
@@ -113,7 +113,9 @@ const activeBuilds = [
   },
 ];
 
-const sectionTransition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
+const sectionTransition = { duration: 0.9, ease: [0.19, 1, 0.22, 1] as const };
+
+const heroSignals = ['Selected Work', 'Active Builds', 'Rapid Drops'];
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
@@ -141,28 +143,45 @@ function StatusPill({ value }: { value: string }) {
 
 export function StudioHomepage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroShift = useSpring(useTransform(scrollYProgress, [0, 1], [0, 90]), {
+    stiffness: 70,
+    damping: 22,
+    mass: 0.6,
+  });
+  const heroFade = useTransform(scrollYProgress, [0, 0.75], [1, 0.82]);
+  const heroGlow = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
 
   return (
     <div className="relative overflow-hidden">
       <div className="studio-noise" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.13),transparent_34%),radial-gradient(circle_at_78%_12%,rgba(78,194,216,0.14),transparent_30%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
+      <motion.div
+        style={{ scale: heroGlow }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.16),transparent_32%),radial-gradient(circle_at_78%_12%,rgba(78,194,216,0.14),transparent_28%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]"
+      />
 
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="container-studio pt-5">
-          <div className="flex items-center justify-between rounded-full border border-white/10 bg-black/[0.45] px-4 py-3 backdrop-blur-xl md:px-6">
+          <div className="flex items-center justify-between rounded-full border border-white/[0.08] bg-black/[0.46] px-3 py-3 backdrop-blur-xl md:px-4">
             <a
               href="/"
-              className="text-sm font-semibold uppercase tracking-[0.38em] text-white"
+              data-cursor-pill
+              className="inline-flex items-center rounded-full border border-white/[0.08] bg-[linear-gradient(135deg,rgba(255,136,72,0.18),rgba(255,255,255,0.06)_58%,rgba(45,183,204,0.12))] px-5 py-2.5 text-sm font-medium uppercase tracking-[0.28em] text-white transition-colors duration-500 hover:border-white/[0.14]"
             >
               PlotArmour Studio
             </a>
 
-            <nav className="hidden items-center gap-8 md:flex">
+            <nav className="hidden items-center gap-2 md:flex">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm text-[#aab0ba] transition-colors duration-200 hover:text-white"
+                  data-cursor-pill
+                  className="rounded-full px-5 py-2.5 text-sm font-medium text-[#b5bcc7] transition-all duration-500 hover:bg-white/[0.06] hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -171,7 +190,8 @@ export function StudioHomepage() {
                 href={MAIN_SITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] px-4 py-2 text-sm text-white transition-colors duration-200 hover:border-white/[0.25] hover:bg-white/[0.06]"
+                data-cursor-pill
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] px-5 py-2.5 text-sm font-medium text-white transition-all duration-500 hover:border-white/[0.18] hover:bg-white/[0.06]"
               >
                 PlotArmour
                 <ArrowUpRight className="h-4 w-4" />
@@ -224,62 +244,83 @@ export function StudioHomepage() {
         </div>
       </header>
 
-      <section className="relative flex min-h-[100svh] items-center pt-28 md:pt-32">
-        <div className="container-studio relative z-10 grid gap-16 pb-20 pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:items-end">
+      <section ref={heroRef} className="relative flex min-h-[100svh] items-center pt-28 md:pt-32">
+        <div className="container-studio relative z-10 pb-20 pt-10">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            style={{ y: heroShift, opacity: heroFade }}
+            initial={{ opacity: 0, y: 48 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ ...sectionTransition, delay: 0.05 }}
-            className="max-w-4xl"
+            transition={{ ...sectionTransition, delay: 0.08 }}
+            className="max-w-[980px]"
           >
             <p className="mb-6 text-[11px] uppercase tracking-[0.45em] text-[#97a0ad]">
               Built by PlotArmour
             </p>
-            <h1 className="max-w-4xl font-display text-[3.2rem] font-normal leading-[0.9] tracking-[-0.045em] text-white sm:text-[4.3rem] lg:text-[5.8rem] xl:text-[6.8rem]">
-              We build brands,
+            <h1 className="max-w-[920px] font-display text-[2.85rem] font-medium leading-[0.92] tracking-[-0.055em] text-white sm:text-[4rem] lg:text-[5.3rem] xl:text-[6rem]">
+              Where brands,
               <br />
-              products, and games.
+              products, and games
+              <br />
+              get built.
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#c2c8d0] md:text-xl">
-              From idea to execution. PlotArmour Studio is the focused environment where products,
-              systems, and launches are actually built.
+            <p className="mt-8 max-w-[640px] text-base leading-relaxed text-[#c2c8d0] md:text-xl">
+              PlotArmour Studio is the execution layer. Selected work, active builds, and rapid drops across brand,
+              product, and game systems.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <a href="#execution-layer" className="studio-button studio-button-primary">
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+              <a href="#execution-layer" data-cursor-pill className="studio-button studio-button-primary">
                 Enter the Studio
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#selected-work" className="studio-button studio-button-secondary">
+              <a href="#selected-work" data-cursor-pill className="studio-button studio-button-secondary">
                 View Work
               </a>
               <a
                 href={MAIN_SITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor-pill
                 className="studio-button studio-button-ghost"
               >
                 PlotArmour Main Site
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...sectionTransition, delay: 0.22 }}
+              className="mt-12 flex flex-wrap gap-3"
+            >
+              {heroSignals.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/[0.1] bg-white/[0.035] px-5 py-2.5 text-[11px] uppercase tracking-[0.32em] text-[#d7dde4]"
+                >
+                  {item}
+                </span>
+              ))}
+            </motion.div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...sectionTransition, delay: 0.18 }}
-            className="grid gap-6 lg:pb-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.6, delay: 0.18, ease: [0.19, 1, 0.22, 1] }}
+            className="pointer-events-none absolute left-[4%] top-[20%] hidden lg:block"
           >
-            {[
-              ['Execution', 'Brand, product, and game work moving through one operating layer.'],
-              ['Outputs', 'Selected work, active builds, and fast drops instead of broad capability copy.'],
-              ['Focus', 'Sharper systems, tighter layouts, and faster motion than the main PlotArmour site.'],
-            ].map(([title, copy]) => (
-              <div key={title} className="border-l border-white/[0.14] pl-5">
-                <p className="mb-2 text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">{title}</p>
-                <p className="max-w-sm text-base leading-relaxed text-[#d6d9de]">{copy}</p>
-              </div>
-            ))}
+            <div className="h-3 w-3 rounded-full bg-white/80 shadow-[0_0_18px_rgba(255,255,255,0.4)]" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.8, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
+            className="pointer-events-none absolute left-[13%] top-[49%] hidden lg:block"
+          >
+            <div className="h-14 w-14 rounded-full border border-white/[0.22] bg-white/[0.02] backdrop-blur-sm" />
           </motion.div>
         </div>
       </section>

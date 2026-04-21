@@ -1,80 +1,103 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 
+const canUseCustomCursor = () => {
+  if (typeof window === 'undefined') return false;
+
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const hoverCapable = window.matchMedia('(hover: hover)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  return finePointer && hoverCapable && !reducedMotion;
+};
+
 export function CustomCursor() {
-    const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-    const [isHovering, setIsHovering] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: -120, y: -120 });
+  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
-    useEffect(() => {
-        const updateMousePosition = (e: MouseEvent) => {
-            setMousePosition({ x: e.clientX, y: e.clientY });
-        };
+  const cursorTransition = useMemo(
+    () => ({ type: 'spring' as const, stiffness: 120, damping: 22, mass: 0.55 }),
+    [],
+  );
 
-        const handleMouseOver = (e: MouseEvent) => {
-            const target = e.target as HTMLElement;
-            // Check if hovered element is clickable
-            if (
-                target.tagName === 'A' ||
-                target.tagName === 'BUTTON' ||
-                target.closest('a') ||
-                target.closest('button') ||
-                target.hasAttribute('role') && target.getAttribute('role') === 'button'
-            ) {
-                setIsHovering(true);
-            } else {
-                setIsHovering(false);
-            }
-        };
+  useEffect(() => {
+    const updateCapability = () => setEnabled(canUseCustomCursor());
 
-        window.addEventListener('mousemove', updateMousePosition);
-        window.addEventListener('mouseover', handleMouseOver);
+    updateCapability();
+    window.addEventListener('resize', updateCapability);
 
-        return () => {
-            window.removeEventListener('mousemove', updateMousePosition);
-            window.removeEventListener('mouseover', handleMouseOver);
-        };
-    }, []);
+    return () => window.removeEventListener('resize', updateCapability);
+  }, []);
 
-    // Also hide default cursor when this component is active
-    useEffect(() => {
-        document.body.style.cursor = 'none';
+  useEffect(() => {
+    if (!enabled) return undefined;
 
-        // Add a style tag to apply cursor: none to all elements
-        const style = document.createElement('style');
-        style.innerHTML = '* { cursor: none !important; }';
-        document.head.appendChild(style);
+    const updateMousePosition = (event: MouseEvent) => {
+      setMousePosition({ x: event.clientX, y: event.clientY });
+    };
 
-        return () => {
-            document.body.style.cursor = 'auto';
-            if (document.head.contains(style)) {
-                document.head.removeChild(style);
-            }
-        };
-    }, []);
+    const handleMouseOver = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const interactive = target?.closest('a, button, [role="button"], [data-cursor-pill]');
+      setIsHoveringInteractive(Boolean(interactive));
+    };
 
-    return (
-        <>
-            {/* The main dot */}
-            <motion.div
-                className="fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none mix-blend-difference z-[9999]"
-                animate={{
-                    x: mousePosition.x - 4,
-                    y: mousePosition.y - 4,
-                    scale: isHovering ? 0 : 1
-                }}
-                transition={{ type: "tween", ease: "backOut", duration: 0.1 }}
-            />
-            {/* The outer ring */}
-            <motion.div
-                className="fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full pointer-events-none mix-blend-difference z-[9998]"
-                animate={{
-                    x: mousePosition.x - 16,
-                    y: mousePosition.y - 16,
-                    scale: isHovering ? 1.5 : 1,
-                    backgroundColor: isHovering ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0)"
-                }}
-                transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.5 }}
-            />
-        </>
-    );
+    window.addEventListener('mousemove', updateMousePosition);
+    window.addEventListener('mouseover', handleMouseOver);
+
+    return () => {
+      window.removeEventListener('mousemove', updateMousePosition);
+      window.removeEventListener('mouseover', handleMouseOver);
+    };
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled) {
+      document.body.style.cursor = 'auto';
+      return undefined;
+    }
+
+    document.body.style.cursor = 'none';
+    const style = document.createElement('style');
+    style.innerHTML = '@media (pointer: fine) and (hover: hover) { * { cursor: none !important; } }';
+    document.head.appendChild(style);
+
+    return () => {
+      document.body.style.cursor = 'auto';
+      if (document.head.contains(style)) {
+        document.head.removeChild(style);
+      }
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
+
+  return (
+    <>
+      <motion.div
+        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/[0.16] bg-[linear-gradient(135deg,rgba(24,42,56,0.9),rgba(18,20,24,0.92)_55%,rgba(81,67,56,0.78))] shadow-[0_14px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+        animate={{
+          x: mousePosition.x - (isHoveringInteractive ? 54 : 18),
+          y: mousePosition.y - (isHoveringInteractive ? 26 : 18),
+          width: isHoveringInteractive ? 108 : 36,
+          height: isHoveringInteractive ? 52 : 36,
+          opacity: 1,
+        }}
+        transition={cursorTransition}
+      />
+
+      <motion.div
+        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.65)]"
+        animate={{
+          x: mousePosition.x - 4,
+          y: mousePosition.y - 4,
+          width: 8,
+          height: 8,
+          opacity: 1,
+        }}
+        transition={{ type: 'spring', stiffness: 280, damping: 28, mass: 0.35 }}
+      />
+    </>
+  );
 }
