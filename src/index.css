@@ -78,7 +78,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-chakra antialiased;
+    @apply bg-background text-foreground font-body antialiased;
     background-image: radial-gradient(circle at top, rgba(255, 118, 58, 0.06), transparent 28%),
       radial-gradient(circle at 82% 14%, rgba(79, 194, 216, 0.08), transparent 20%);
     overflow-x: hidden;

@@ -235,7 +235,7 @@ export function StudioHomepage() {
             <p className="mb-6 text-[11px] uppercase tracking-[0.45em] text-[#97a0ad]">
               Built by PlotArmour
             </p>
-            <h1 className="max-w-4xl font-chakra text-[3.2rem] font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[4.3rem] lg:text-[5.8rem] xl:text-[6.8rem]">
+            <h1 className="max-w-4xl font-display text-[3.2rem] font-normal leading-[0.9] tracking-[-0.045em] text-white sm:text-[4.3rem] lg:text-[5.8rem] xl:text-[6.8rem]">
               We build brands,
               <br />
               products, and games.
@@ -295,7 +295,7 @@ export function StudioHomepage() {
           >
             <div>
               <SectionEyebrow>Execution Layer</SectionEyebrow>
-              <h2 className="max-w-lg font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+              <h2 className="max-w-lg font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
                 Real systems. Clear outputs.
               </h2>
             </div>
@@ -343,7 +343,7 @@ export function StudioHomepage() {
                 transition={{ ...sectionTransition, delay: index * 0.05 }}
                 className="studio-panel p-6"
               >
-                <h3 className="font-chakra text-[1.85rem] font-semibold uppercase leading-none text-white">
+                <h3 className="font-display text-[1.85rem] font-normal leading-none text-white">
                   {item.title}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-[#b7bec8]">{item.description}</p>
@@ -364,7 +364,7 @@ export function StudioHomepage() {
           >
             <div>
               <SectionEyebrow>Selected Work</SectionEyebrow>
-              <h2 className="max-w-3xl font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
+              <h2 className="max-w-3xl font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
                 Work that proves the system.
               </h2>
             </div>
@@ -407,7 +407,7 @@ export function StudioHomepage() {
                   </div>
 
                   {!item.image ? (
-                    <div className="pointer-events-none absolute bottom-5 right-6 font-chakra text-7xl font-semibold uppercase text-white/[0.07] md:text-8xl">
+                    <div className="pointer-events-none absolute bottom-5 right-6 font-display text-7xl font-normal text-white/[0.07] md:text-8xl">
                       {item.accent}
                     </div>
                   ) : null}
@@ -423,7 +423,7 @@ export function StudioHomepage() {
 
                   <div className="relative z-10 max-w-xl">
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="font-chakra text-[2.1rem] font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-[2.6rem]">
+                      <h3 className="font-display text-[2.1rem] font-normal leading-[0.92] tracking-[-0.04em] text-white md:text-[2.6rem]">
                         {item.title}
                       </h3>
                       {item.link ? (
@@ -452,7 +452,7 @@ export function StudioHomepage() {
           >
             <div>
               <SectionEyebrow>Rapid Builds</SectionEyebrow>
-              <h2 className="font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+              <h2 className="font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
                 Creative Drops
               </h2>
             </div>
@@ -472,7 +472,7 @@ export function StudioHomepage() {
                 className="studio-panel p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">2hr build</p>
-                <h3 className="mt-6 font-chakra text-[1.8rem] font-semibold uppercase leading-none text-white">
+                <h3 className="mt-6 font-display text-[1.8rem] font-normal leading-none text-white">
                   {item.title}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">{item.detail}</p>
@@ -493,7 +493,7 @@ export function StudioHomepage() {
           >
             <div>
               <SectionEyebrow>Why Studio</SectionEyebrow>
-              <h2 className="font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl">
+              <h2 className="font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
                 Built for execution.
               </h2>
             </div>
@@ -502,7 +502,7 @@ export function StudioHomepage() {
               {whyStudio.map((item) => (
                 <div key={item} className="rounded-3xl border border-white/10 bg-black/[0.18] px-5 py-5">
                   <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">Why Studio</p>
-                  <p className="mt-3 font-chakra text-2xl font-medium uppercase leading-tight text-white">
+                  <p className="mt-3 font-display text-2xl font-normal leading-tight text-white">
                     {item}
                   </p>
                 </div>
@@ -522,7 +522,7 @@ export function StudioHomepage() {
             className="pb-8"
           >
             <SectionEyebrow>Active Builds</SectionEyebrow>
-            <h2 className="max-w-3xl font-chakra text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
+            <h2 className="max-w-3xl font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
               Current products, brands, and systems.
             </h2>
           </motion.div>
@@ -538,7 +538,7 @@ export function StudioHomepage() {
                 className="studio-panel p-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-chakra text-[2rem] font-semibold uppercase leading-none text-white">
+                  <h3 className="font-display text-[2rem] font-normal leading-none text-white">
                     {group.title}
                   </h3>
                   <span className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">
@@ -591,7 +591,7 @@ export function StudioHomepage() {
             <SectionEyebrow>Next Move</SectionEyebrow>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div>
-                <h2 className="max-w-4xl font-chakra text-4xl font-semibold uppercase leading-[0.94] tracking-[-0.04em] text-white md:text-6xl">
+                <h2 className="max-w-4xl font-display text-4xl font-normal leading-[0.92] tracking-[-0.045em] text-white md:text-6xl">
                   Start a project.
                   <br />
                   Let&apos;s build something real.
@@ -627,7 +627,7 @@ export function StudioHomepage() {
       <footer className="border-t border-white/8 py-10">
         <div className="container-studio flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-chakra text-xl font-semibold uppercase tracking-[0.22em] text-white">
+            <p className="font-display text-xl font-normal tracking-[0.02em] text-white">
               PlotArmour Studio
             </p>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8c95a1]">
