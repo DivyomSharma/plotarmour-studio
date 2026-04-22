@@ -110,7 +110,7 @@ const activeBuilds = [
     title: 'Systems',
     items: [
       { name: 'Suruchi', state: 'Live' },
-      { name: 'Aryn', state: 'Building' },
+      { name: 'Aryn', state: 'Live' },
       { name: 'Elev8', state: 'Live' },
     ],
   },
@@ -624,10 +624,10 @@ export function StudioHomepage() {
                         key={item.name}
                         {...(item.link
                           ? {
-                              href: item.link,
-                              target: '_blank',
-                              rel: 'noopener noreferrer',
-                            }
+                            href: item.link,
+                            target: '_blank',
+                            rel: 'noopener noreferrer',
+                          }
                           : {})}
                         className="flex items-center justify-between gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.025] px-4 py-4 transition-colors duration-200 hover:border-white/[0.16] hover:bg-white/[0.04]"
                       >
