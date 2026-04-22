@@ -109,9 +109,9 @@ const activeBuilds = [
   {
     title: 'Systems',
     items: [
-      { name: 'Suruchi', state: 'Live', link: 'https://suruchi.theplotarmour.store/' },
+      { name: 'Suruchi', state: 'Live' },
       { name: 'Aryn', state: 'Building' },
-      { name: 'Elev8', state: 'Live', link: 'https://elev8media.vercel.app/' },
+      { name: 'Elev8', state: 'Live' },
     ],
   },
 ];

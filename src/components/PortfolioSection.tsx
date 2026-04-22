@@ -61,8 +61,7 @@ const projects = [
     type: 'Growth Agency',
     status: 'Active',
     description: 'Marketing and Media Development',
-    image: '/elev8.png',
-    link: 'https://elev8media.vercel.app/'
+    image: '/elev8.png'
   },
   {
     id: 8,
@@ -78,8 +77,7 @@ const projects = [
     type: 'Creative Production',
     status: 'Active',
     description: 'Dedicated creative production and manufacturing wing',
-    image: '/suruchi.png',
-    link: 'https://suruchi.theplotarmour.store/'
+    image: '/suruchi.png'
   },
 ];
 
