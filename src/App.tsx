@@ -10,6 +10,7 @@ import NotFound from "./pages/NotFound";
 const Intern = lazy(() => import("./pages/Intern"));
 const Team = lazy(() => import("./pages/Team"));
 import { CustomCursor } from "@/components/CustomCursor";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <SmoothScroll />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
