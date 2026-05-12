@@ -22,8 +22,8 @@ export default async function handler(request: Request) {
     const title = 'Intern at PlotArmour Studio | Apply Now';
     const description =
         'Work on real projects in AI, design, development, and digital strategy. Structured internships with real-world project contribution, mentorship, and performance-based growth.';
-    const image = 'https://studio.theplotarmour.store/intern-banner.png';
-    const pageUrl = 'https://studio.theplotarmour.store/intern';
+    const image = 'https://studio.theplotarmour.xyz/intern-banner.png';
+    const pageUrl = 'https://studio.theplotarmour.xyz/intern';
 
     const html = `<!DOCTYPE html>
 <html lang="en">
