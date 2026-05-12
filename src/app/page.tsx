@@ -1,8 +1,14 @@
-import { StudioHomepage } from '@/components/StudioHomepage';
-import { Seo } from '@/components/Seo';
+import type { Metadata } from 'next';
+import Index from '@/views/Index';
 import { DEFAULT_SITE_URL } from '@/lib/site';
 
-const Index = () => {
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
+
+export default function Page() {
   const schema = [
     {
       '@context': 'https://schema.org',
@@ -30,17 +36,12 @@ const Index = () => {
   ];
 
   return (
-    <main className="relative bg-background">
-      <Seo
-        title="PlotArmour Studio | Build Brands, Products, and Games"
-        description="PlotArmour Studio is the execution layer of PlotArmour, where brands, products, games, and systems are designed, built, and shipped."
-        path="/"
-        image="/banner.png"
-        schema={schema}
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <StudioHomepage />
-    </main>
+      <Index />
+    </>
   );
-};
-
-export default Index;
+}

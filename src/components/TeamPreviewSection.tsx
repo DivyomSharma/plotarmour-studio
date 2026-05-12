@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { Users, Calendar, Building2, Loader2, AlertCircle, ArrowRight, Crown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const SHEET_CSV_URL =
     'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -220,7 +220,7 @@ export function TeamPreviewSection() {
                     transition={{ duration: 0.5, delay: 0.6 }}
                 >
                     <Link
-                        to="/team"
+                        href="/team"
                         className="group inline-flex items-center gap-2 text-sm text-grey-400 tracking-wide hover:text-white transition-colors duration-300 px-6 py-3 rounded-xl border border-grey-800 hover:border-grey-600"
                     >
                         View Full Team

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect } from 'react';
 import { DEFAULT_SITE_URL } from '@/lib/site';
 
@@ -16,7 +18,7 @@ interface SeoProps {
 }
 
 function getSiteUrl() {
-  const envUrl = import.meta.env.VITE_SITE_URL?.trim();
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   return (envUrl || DEFAULT_SITE_URL).replace(/\/+$/, '');
 }
 

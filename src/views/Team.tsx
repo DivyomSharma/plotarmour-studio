@@ -1,10 +1,10 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Footer } from '@/components/Footer';
-import { Seo } from '@/components/Seo';
-import { DEFAULT_SITE_URL } from '@/lib/site';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -149,24 +149,6 @@ const Team = () => {
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const teamSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    name: 'PlotArmour Studio Team',
-    url: `${DEFAULT_SITE_URL}/team`,
-    description:
-      'Meet the leadership and active operators behind PlotArmour Studio across product, design, engineering, operations, and brand execution.',
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'PlotArmour Studio',
-      url: DEFAULT_SITE_URL,
-    },
-    about: {
-      '@type': 'Organization',
-      name: 'PlotArmour Studio',
-      url: DEFAULT_SITE_URL,
-    },
-  };
 
   useEffect(() => {
     fetch(SHEET_CSV_URL)
@@ -201,13 +183,6 @@ const Team = () => {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <Seo
-        title="PlotArmour Studio Team | Builders Behind the Work"
-        description="Meet the PlotArmour Studio team across leadership, design, engineering, operations, and product execution."
-        path="/team"
-        image="/banner.png"
-        schema={teamSchema}
-      />
       <div className="studio-noise" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_88%_14%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
 
@@ -218,7 +193,7 @@ const Team = () => {
         transition={transition}
       >
         <Link
-          to="/"
+          href="/"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -425,7 +400,7 @@ const Team = () => {
               </div>
 
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <Link to="/intern" className="studio-button studio-button-primary">
+                <Link href="/intern" className="studio-button studio-button-primary">
                   Internships
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -433,7 +408,7 @@ const Team = () => {
                   <Mail className="h-4 w-4" />
                   Contact Careers
                 </a>
-                <Link to="/" className="studio-button studio-button-ghost">
+                <Link href="/" className="studio-button studio-button-ghost">
                   Back to Studio
                 </Link>
               </div>

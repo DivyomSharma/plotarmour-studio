@@ -1,24 +1,16 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Footer } from '@/components/Footer';
-import { Seo } from '@/components/Seo';
-import { DEFAULT_SITE_URL } from '@/lib/site';
+import { roleTracks } from '@/lib/intern';
 
 const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog';
 
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
-
-const roleTracks = [
-  'AI Content Creation',
-  'Web Development',
-  'UI/UX & Graphic Design',
-  'Digital Brand & Experience',
-  'Research & Development',
-  'Business Marketing Operations',
-];
 
 const internshipSignals = [
   {
@@ -64,38 +56,8 @@ function PageEyebrow({ children }: { children: ReactNode }) {
 }
 
 const Intern = () => {
-  const internshipSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'PlotArmour Studio Internships',
-    url: `${DEFAULT_SITE_URL}/intern`,
-    description:
-      'Apply for PlotArmour Studio internships across AI, web development, design, research, and digital brand work.',
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'PlotArmour Studio',
-      url: DEFAULT_SITE_URL,
-    },
-    mainEntity: {
-      '@type': 'ItemList',
-      name: 'Internship Tracks',
-      itemListElement: roleTracks.map((role, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: role,
-      })),
-    },
-  };
-
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <Seo
-        title="Intern at PlotArmour Studio | Apply for Active Build Roles"
-        description="Apply for PlotArmour Studio internships across AI, design, development, research, and digital systems with real project contribution."
-        path="/intern"
-        image="/intern-banner.png"
-        schema={internshipSchema}
-      />
       <div className="studio-noise" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_86%_12%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
 
@@ -106,7 +68,7 @@ const Intern = () => {
         transition={transition}
       >
         <Link
-          to="/"
+          href="/"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -138,7 +100,7 @@ const Intern = () => {
                 Apply Now
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link to="/team" className="studio-button studio-button-secondary">
+              <Link href="/team" className="studio-button studio-button-secondary">
                 Meet the Team
               </Link>
               <a href="mailto:career.theplotarmour@gmail.com" className="studio-button studio-button-ghost">
@@ -381,10 +343,10 @@ const Intern = () => {
                   <ExternalLink className="h-4 w-4" />
                   Apply Now
                 </a>
-                <Link to="/team" className="studio-button studio-button-secondary">
+                <Link href="/team" className="studio-button studio-button-secondary">
                   Meet the Team
                 </Link>
-                <Link to="/" className="studio-button studio-button-ghost">
+                <Link href="/" className="studio-button studio-button-ghost">
                   Back to Studio
                 </Link>
               </div>

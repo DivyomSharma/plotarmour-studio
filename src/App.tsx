@@ -4,11 +4,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import Index from "./views/Index";
+import NotFound from "./views/NotFound";
 
-const Intern = lazy(() => import("./pages/Intern"));
-const Team = lazy(() => import("./pages/Team"));
+const Intern = lazy(() => import("./views/Intern"));
+const Team = lazy(() => import("./views/Team"));
 import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
