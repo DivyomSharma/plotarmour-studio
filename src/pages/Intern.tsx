@@ -3,6 +3,8 @@ import { type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { DEFAULT_SITE_URL } from '@/lib/site';
 
 const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog';
@@ -62,8 +64,38 @@ function PageEyebrow({ children }: { children: ReactNode }) {
 }
 
 const Intern = () => {
+  const internshipSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'PlotArmour Studio Internships',
+    url: `${DEFAULT_SITE_URL}/intern`,
+    description:
+      'Apply for PlotArmour Studio internships across AI, web development, design, research, and digital brand work.',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'PlotArmour Studio',
+      url: DEFAULT_SITE_URL,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Internship Tracks',
+      itemListElement: roleTracks.map((role, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: role,
+      })),
+    },
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <Seo
+        title="Intern at PlotArmour Studio | Apply for Active Build Roles"
+        description="Apply for PlotArmour Studio internships across AI, design, development, research, and digital systems with real project contribution."
+        path="/intern"
+        image="/intern-banner.png"
+        schema={internshipSchema}
+      />
       <div className="studio-noise" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_86%_12%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
 

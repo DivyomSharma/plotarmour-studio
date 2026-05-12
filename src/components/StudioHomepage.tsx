@@ -5,6 +5,7 @@ import { Footer } from './Footer';
 
 const MAIN_SITE_URL = 'https://theplotarmour.xyz';
 const MERCH_SITE_URL = 'https://merch.theplotarmour.xyz';
+const STORE_SITE_URL = 'https://store.theplotarmour.xyz';
 const PROJECT_WHATSAPP_URL = 'https://wa.me/8744069597';
 
 const navLinks = [
@@ -98,14 +99,14 @@ const activeBuilds = [
       { name: 'CourtwiseAI', state: 'In Development' },
     ],
   },
-  {
-    title: 'Brands',
-    items: [
-      { name: 'PlotArmour Merch', state: 'Live', link: MERCH_SITE_URL },
-      { name: 'PlotArmour Store', state: 'Live', link: MAIN_SITE_URL },
-      { name: 'Cavalier', state: 'Live', link: 'https://theplotarmour.store/cavalier' },
-    ],
-  },
+      {
+        title: 'Brands',
+        items: [
+          { name: 'PlotArmour Merch', state: 'Live', link: MERCH_SITE_URL },
+          { name: 'PlotArmour Store', state: 'Live', link: STORE_SITE_URL },
+          { name: 'Cavalier', state: 'Live', link: `${STORE_SITE_URL}/cavalier` },
+        ],
+      },
   {
     title: 'Systems',
     items: [
@@ -322,7 +323,7 @@ export function StudioHomepage() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="https://theplotarmour.store/"
+                href={STORE_SITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-pill

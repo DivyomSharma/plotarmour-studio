@@ -20,7 +20,7 @@ const projects = [
     status: 'Active',
     description: 'Premium Streetwear Store',
     image: '/plotarmr.png',
-    link: 'https://theplotarmour.store/'
+    link: 'https://store.theplotarmour.xyz'
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ const projects = [
     status: 'Active',
     description: 'Premium Clothing Brand',
     image: '/cavalier.png',
-    link: 'https://theplotarmour.store/cavalier'
+    link: 'https://store.theplotarmour.xyz/cavalier'
   },
   {
     id: 4,

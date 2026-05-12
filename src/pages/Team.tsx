@@ -3,6 +3,8 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { DEFAULT_SITE_URL } from '@/lib/site';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -147,6 +149,24 @@ const Team = () => {
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const teamSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'PlotArmour Studio Team',
+    url: `${DEFAULT_SITE_URL}/team`,
+    description:
+      'Meet the leadership and active operators behind PlotArmour Studio across product, design, engineering, operations, and brand execution.',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'PlotArmour Studio',
+      url: DEFAULT_SITE_URL,
+    },
+    about: {
+      '@type': 'Organization',
+      name: 'PlotArmour Studio',
+      url: DEFAULT_SITE_URL,
+    },
+  };
 
   useEffect(() => {
     fetch(SHEET_CSV_URL)
@@ -181,6 +201,13 @@ const Team = () => {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <Seo
+        title="PlotArmour Studio Team | Builders Behind the Work"
+        description="Meet the PlotArmour Studio team across leadership, design, engineering, operations, and product execution."
+        path="/team"
+        image="/banner.png"
+        schema={teamSchema}
+      />
       <div className="studio-noise" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_88%_14%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
 

@@ -75,7 +75,7 @@ export function Footer() {
               {[
                 ['PlotArmour Main Site', 'https://theplotarmour.xyz'],
                 ['PlotArmour Merch', 'https://merch.theplotarmour.xyz'],
-                ['PlotArmour Store', 'https://theplotarmour.store/'],
+                ['PlotArmour Store', 'https://store.theplotarmour.xyz'],
                 ['Selected Work', '/#selected-work'],
                 ['Execution Layer', '/#execution-layer'],
                 ['Internships', '/intern'],

@@ -1,14 +1,6 @@
 {
     "rewrites": [
         {
-            "source": "/intern",
-            "destination": "/api/og"
-        },
-        {
-            "source": "/team",
-            "destination": "/api/team-og"
-        },
-        {
             "source": "/(.*)",
             "destination": "/index.html"
         }
