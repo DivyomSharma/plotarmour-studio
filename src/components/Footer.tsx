@@ -8,7 +8,8 @@ export function Footer() {
         <div className="mb-12 grid gap-12 md:grid-cols-3">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <div className="mb-4 flex items-center gap-3">
@@ -22,7 +23,8 @@ export function Footer() {
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-[#86868b]">Ecosystem</h4>
@@ -48,7 +50,8 @@ export function Footer() {
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-[#86868b]">Contact</h4>

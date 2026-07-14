@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
 
 const SHEET_CSV_URL =
@@ -193,7 +193,7 @@ const Team = () => {
         transition={transition}
       >
         <Link
-          href="/"
+          to="/"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -400,15 +400,15 @@ const Team = () => {
               </div>
 
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <Link href="/intern" className="studio-button studio-button-primary">
+                <Link to="/intern" className="studio-button studio-button-primary">
                   Internships
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a href="mailto:career.theplotarmour@gmail.com" className="studio-button studio-button-secondary">
+                <a href="mailto:careers@theplotarmour.xyz" className="studio-button studio-button-secondary">
                   <Mail className="h-4 w-4" />
                   Contact Careers
                 </a>
-                <Link href="/" className="studio-button studio-button-ghost">
+                <Link to="/" className="studio-button studio-button-ghost">
                   Back to Studio
                 </Link>
               </div>

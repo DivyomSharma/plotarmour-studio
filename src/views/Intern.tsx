@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
 import { roleTracks } from '@/lib/intern';
 
@@ -68,7 +68,7 @@ const Intern = () => {
         transition={transition}
       >
         <Link
-          href="/"
+          to="/"
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -100,10 +100,10 @@ const Intern = () => {
                 Apply Now
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link href="/team" className="studio-button studio-button-secondary">
+              <Link to="/team" className="studio-button studio-button-secondary">
                 Meet the Team
               </Link>
-              <a href="mailto:career.theplotarmour@gmail.com" className="studio-button studio-button-ghost">
+              <a href="mailto:careers@theplotarmour.xyz" className="studio-button studio-button-ghost">
                 Contact Careers
               </a>
             </div>

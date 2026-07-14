@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X, Cpu, Code2, Layers, BookOpen, ChevronRight } from 'lucide-react';
 import { Footer } from './Footer';
 
+import { StudioHeader } from './StudioHeader';
+
 const MAIN_SITE_URL = 'https://theplotarmour.xyz';
 
 const navLinks = [
@@ -94,53 +96,11 @@ const experiments = [
 ];
 
 export function StudioHomepage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePipelineStep, setActivePipelineStep] = useState(0);
 
   return (
     <div className="min-h-screen bg-black text-[#f5f5f7] selection:bg-white/20 selection:text-white transition-colors">
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="container-studio pt-5">
-          <div className="flex items-center justify-between rounded-full border border-white/[0.08] bg-black/60 px-3 py-3 backdrop-blur-xl md:px-4">
-            <a
-              href="/"
-              className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-5 py-2.5 text-sm font-semibold tracking-tight text-white transition-colors duration-300 hover:border-white/[0.14]"
-            >
-              PlotArmour Studio
-            </a>
-
-            <nav className="hidden items-center gap-1 md:flex">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="rounded-full px-4 py-2 text-xs uppercase tracking-wider font-semibold text-[#86868b] transition-all duration-300 hover:bg-white/[0.06] hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href={MAIN_SITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] px-4 py-2 text-xs uppercase tracking-wider font-semibold text-white transition-all duration-300 hover:border-white/[0.2] hover:bg-white/[0.06]"
-              >
-                Ecosystem
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
-            </nav>
-
-            <button
-              type="button"
-              aria-label="Toggle navigation"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] text-white md:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
-      </header>
+      <StudioHeader />
 
       {/* ── Hero Section (120-160px spacing, full viewport presence) ── */}
       <section className="relative flex min-h-screen flex-col justify-center pb-20 pt-40">

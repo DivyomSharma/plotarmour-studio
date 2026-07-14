@@ -51,7 +51,7 @@ export function CTASection() {
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
             <a
-              href="mailto:theplotarmour@gmail.com"
+              href="mailto:hello@theplotarmour.xyz"
               className="group inline-flex items-center justify-center gap-3 px-10 py-5 border border-foreground bg-foreground text-background font-medium text-sm tracking-wide uppercase transition-all duration-300 hover:bg-transparent hover:text-foreground"
             >
               <Mail className="w-4 h-4" />

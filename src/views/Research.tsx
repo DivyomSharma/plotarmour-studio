@@ -6,9 +6,12 @@ const research = [
   { id: 'R-092', title: 'Venture Architectures: Enabling small cores to run scale holdings.' },
 ];
 
+import { StudioHeader } from '@/components/StudioHeader';
+
 export default function Research() {
   return (
     <main className="min-h-screen bg-black text-[#f5f5f7] flex flex-col justify-between">
+      <StudioHeader />
       <div className="container-studio pt-32 pb-20">
         <div className="max-w-4xl space-y-6">
           <span className="font-mono text-xs uppercase tracking-widest text-[#86868b]">Research Library</span>
