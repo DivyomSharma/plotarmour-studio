@@ -25,10 +25,10 @@ interface Leader {
 const leaders: Leader[] = [
   { name: 'Divyom Sharma', title: 'Founder & MD', team: 'PlotArmour' },
   { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO', team: 'PlotArmour Store' },
-  { name: 'Rishit Sansanwal', title: 'Co-Founder & CTO', team: 'PlotArmour Studio' },
-  { name: 'Ujjwal Khera', title: 'Co-Founder & COO', team: 'Suruchi' },
+  { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head', team: 'Suruchi' },
   { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', team: 'Elev8 Media' },
   { name: 'Aryan Samantaray', title: 'Creative Director', team: 'Aryn' },
+  { name: 'Rishit Sansanwal', title: 'CTO', team: 'PlotArmour Studio' },
 ];
 
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
