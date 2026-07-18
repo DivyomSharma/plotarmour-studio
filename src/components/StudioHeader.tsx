@@ -5,15 +5,13 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 const MAIN_SITE_URL = 'https://theplotarmour.xyz';
 
 const navLinks = [
-  { label: 'Pipeline', href: '/#pipeline' },
-  { label: 'Capabilities', href: '/#capabilities' },
-  { label: 'Ventures', href: '/#ventures' },
-  { label: 'Blueprints', href: '/#blueprints' },
-  { label: 'Experiments', href: '/#experiments' },
-  { label: 'Research', href: '/research' },
-  { label: 'Blueprints Spec', href: '/blueprints' },
+  { label: 'Fellowship', href: '/#fellowship' },
+  { label: 'Academy', href: '/#academy' },
+  { label: 'Build', href: '/#build' },
+  { label: 'Platform', href: '/#platform' },
+  { label: 'Admin', href: '/#admin' },
   { label: 'Team', href: '/team' },
-  { label: 'Interns', href: '/intern' },
+  { label: 'Apply', href: '/#apply' },
 ];
 
 export function StudioHeader() {

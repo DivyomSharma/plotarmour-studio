@@ -1,365 +1,366 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X, Cpu, Code2, Layers, BookOpen, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Github, MessageSquare, Trophy } from 'lucide-react';
 import { Footer } from './Footer';
-
 import { StudioHeader } from './StudioHeader';
 
 const MAIN_SITE_URL = 'https://theplotarmour.xyz';
 
-const navLinks = [
-  { label: 'Pipeline', href: '#pipeline' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Ventures', href: '#ventures' },
-  { label: 'Blueprints', href: '#blueprints' },
-  { label: 'Experiments', href: '#experiments' },
-  { label: 'Research', href: '/research' },
-  { label: 'Blueprints Spec', href: '/blueprints' },
-  { label: 'Team', href: '/team' },
-  { label: 'Interns', href: '/intern' },
+const ecosystem = [
+  'Builder Fellowship',
+  'Academy',
+  'Build',
+  'Talent',
+  'Community',
+  'Open Source',
+  'Research Labs',
+  'Studio Services',
 ];
 
-const pipelineStages = [
-  { step: '01', title: 'Idea & Mapping', desc: 'Identify core operational bottlenecks in legacy industries. Map physical workflow data.' },
-  { step: '02', title: 'Deep Research', desc: 'Synthesise regulatory boundaries, compliance matrices, and competitive gaps.' },
-  { step: '03', title: 'Validation', desc: 'Construct mock layout schemas and obtain validation from industry operators.' },
-  { step: '04', title: 'Product & Brand', desc: 'Design systems-level UX and construct high-control brand identities.' },
-  { step: '05', title: 'Systems Engineering', desc: 'Ship production-ready code blocks and deploy on edge networks.' },
-  { step: '06', title: 'Operational Launch', desc: 'Deploy with initial client groups and iterate based on live telemetry.' },
-  { step: '07', title: 'Scale & Spinout', desc: 'Transition management to independent leadership and establish capitalization models.' },
+const fellowshipTracks = [
+  'Engineering',
+  'Design',
+  'AI',
+  'Product',
+  'Marketing',
+  'Operations',
+  'HR',
+  'Founder Office',
 ];
 
-const capabilities = [
-  { icon: BookOpen, title: 'Research & Strategy', desc: 'Mapping market friction, identifying legacy bottlenecks, and validating opportunities.' },
-  { icon: Layers, title: 'Brand Systems', desc: 'Identity, storytelling, positioning, and visual guidelines engineered to survive market noise.' },
-  { icon: Cpu, title: 'Applied AI & Automation', desc: 'Integrating production-grade agent frameworks and automating manual operations.' },
-  { icon: Code2, title: 'Systems Engineering', desc: 'Building high-performance APIs, reliable data structures, and highly responsive interfaces.' },
+const academyTracks = [
+  { title: 'Engineering', desc: 'Frontend systems, APIs, testing, deployment, code review, and GitHub workflows.' },
+  { title: 'Design', desc: 'Research, interface systems, brand direction, prototypes, and critique rituals.' },
+  { title: 'AI', desc: 'Prompt systems, agent workflows, automation, evaluation, and productized AI patterns.' },
+  { title: 'Product', desc: 'Discovery, specifications, roadmap writing, analytics, and user feedback loops.' },
+  { title: 'Marketing', desc: 'Positioning, launch campaigns, content systems, community growth, and GTM assets.' },
+  { title: 'Operations', desc: 'SOPs, reporting, sprint hygiene, tooling, documentation, and cohort operations.' },
 ];
 
-const ventures = [
-  {
-    slug: 'keystone',
-    name: 'Keystone',
-    category: 'Workforce Infrastructure',
-    accentColor: '#1d4ed8',
-    status: 'Active',
-    description: 'Enterprise workforce infrastructure platform helping organizations manage staffing, payroll, and compliance at scale.',
-    roadmap: 'Phase 2 Scaleout',
-  },
-  {
-    slug: 'verity',
-    name: 'Verity',
-    category: 'Operations Software',
-    accentColor: '#059669',
-    status: 'Active',
-    description: 'The operational operating system for service businesses, linking orders, workforce, and proof of work in real-time.',
-    roadmap: 'Beta Trial',
-  },
-  {
-    slug: 'veda',
-    name: 'VEDA',
-    category: 'Manufacturing Software',
-    accentColor: '#c2410c',
-    status: 'Active',
-    description: 'Purpose-built factory operating system connecting production, inventory, dispatch, and shop-floor intelligence.',
-    roadmap: 'Alpha Testing',
-  },
-  {
-    slug: 'convoke',
-    name: 'Convoke',
-    category: 'Talent Infrastructure',
-    accentColor: '#ea580c',
-    status: 'Active',
-    description: 'Community and talent infrastructure helping students and professionals discover opportunities and collaborate.',
-    roadmap: 'Platform Build',
-  },
+const buildProjects = [
+  { name: 'VERITY', tasks: 12, status: 'Open', desc: 'Proof of work, trust layers, verification flows, and operator dashboards.' },
+  { name: 'VEDA', tasks: 8, status: 'Open', desc: 'Learning intelligence, knowledge workflows, and factory-grade operating views.' },
+  { name: 'KEYSTONE', tasks: 15, status: 'Open', desc: 'Workforce infrastructure, compliance surfaces, and internal admin systems.' },
+  { name: 'CONVOKE', tasks: 0, status: 'Coming Soon', desc: 'Events, community coordination, fellowship networking, and demo day tooling.' },
 ];
 
-const blueprints = [
-  { code: 'BP-WRK', title: 'Workforce Blueprint', type: 'Keystone', sectors: 'Staffing, Compliance, Gig-Economy' },
-  { code: 'BP-MFG', title: 'Manufacturing Blueprint', type: 'VEDA', sectors: 'Assembly Lines, Inventory, Dispatch' },
-  { code: 'BP-OPS', title: 'Operations Blueprint', type: 'Verity', sectors: 'Consulting, Real Estate, Logistics' },
-  { code: 'BP-TLN', title: 'Community Blueprint', type: 'Convoke', sectors: 'Networking, Talent Discovery, Events' },
+const applicantStages = ['Applicants', 'Shortlisted', 'Interview', 'Accepted', 'Active', 'Graduated', 'Core Team'];
+
+const applicants = [
+  { name: 'Riya Sharma', track: 'Engineering', stage: 'Applicants' },
+  { name: 'Kabir Rao', track: 'Design', stage: 'Shortlisted' },
+  { name: 'Meera Iyer', track: 'AI', stage: 'Interview' },
+  { name: 'Dev Nair', track: 'Product', stage: 'Accepted' },
+  { name: 'Anika Sen', track: 'Marketing', stage: 'Active' },
+  { name: 'Arjun Bose', track: 'Operations', stage: 'Graduated' },
+  { name: 'Tara Menon', track: 'Founder Office', stage: 'Core Team' },
 ];
 
-const internalPlatforms = [
-  { name: 'Core Design System', status: 'v2.4.0', type: 'Design & Code' },
-  { name: 'AI Agent Orchestrator', status: 'Beta v0.8', type: 'Framework' },
-  { name: 'Infrastructure Template Stack', status: 'Stable', type: 'DevOps' },
-  { name: 'Blueprint Library', status: 'Internal', type: 'Research' },
+const dashboardStats = [
+  ['XP', '1,240', 'Level 4 Builder'],
+  ['Current Sprint', 'Studio V1', '3 tasks active'],
+  ['Courses', '04 / 08', 'Resource paths'],
+  ['Certificate', 'Ready', 'QR verification'],
 ];
 
-const experiments = [
-  { title: 'Project Sentinel', type: 'Robotics Integration', desc: 'Real-time telemetry feeds translated to factory management dashboards.' },
-  { title: 'Vera AI', type: 'Agent Framework', desc: 'Automating multi-party contract validation and regulatory compliance matching.' },
-  { title: 'PlotPack', type: 'Asset Pack', desc: 'Next-gen design patterns and shader blueprints for spatial experiences.' },
+const v1Scope = [
+  'Landing page',
+  'Fellowship page',
+  'Apply form',
+  'Applicant dashboard',
+  'Admin applicant management',
+  'Discord integration',
+  'GitHub links',
+  'Academy resource links',
+  'Project board',
+  'Task assignment',
+  'Profile page',
+  'Certificate generation',
 ];
+
+const SectionRule = () => (
+  <div className="container-studio my-32 md:my-40">
+    <div className="h-px bg-white/[0.08]" />
+  </div>
+);
 
 export function StudioHomepage() {
-  const [activePipelineStep, setActivePipelineStep] = useState(0);
+  const [activeTrack, setActiveTrack] = useState(0);
 
   return (
-    <div className="min-h-screen bg-black text-[#f5f5f7] selection:bg-white/20 selection:text-white transition-colors">
+    <div className="min-h-screen bg-black text-[#f5f5f7] selection:bg-white/20 selection:text-white">
       <StudioHeader />
 
-      {/* ── Hero Section (120-160px spacing, full viewport presence) ── */}
       <section className="relative flex min-h-screen flex-col justify-center pb-20 pt-40">
-        <div className="container-studio space-y-12">
-          <div className="max-w-5xl space-y-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#86868b]">
-              VENTURE BUILDING CORE · GROUP R&D
-            </span>
-            <h1 className="text-balance font-serif text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[1.05] tracking-tight text-white">
-              We build companies before they become companies.
-            </h1>
-            <p className="mt-8 max-w-2xl font-serif text-xl md:text-2xl italic leading-relaxed text-[#86868b]">
-              The internal innovation lab and venture building core of PlotArmour Group. We research, design, and prototype industrial software applications.
-            </p>
+        <div className="container-studio">
+          <div className="border-y border-white/[0.08] py-6">
+            <div className="grid gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-[#86868b] md:grid-cols-3">
+              <span>ISSUE NO. STUDIO-01</span>
+              <span className="md:text-center">STATUS: BUILDER ECOSYSTEM</span>
+              <span className="md:text-right">PLOTARMOUR GROUP</span>
+            </div>
           </div>
 
-          {/* Large Architectural Hero Image */}
-          <div className="w-full overflow-hidden rounded-2xl border border-white/[0.08] aspect-[21/9] bg-neutral-900">
-            <img
-              src="/hero_editorial.png"
-              alt="PlotArmour Studio Headquarters"
-              className="w-full h-full object-cover grayscale brightness-90"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Spacing Scale: 140-200px between major sections */}
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
-
-      {/* ── Manifesto Section ────────────────────────────────────────── */}
-      <section className="container-studio">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-6">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Manifesto</span>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-white">
-              Rethinking startup creation from the content layer upward.
-            </h2>
-          </div>
-          <div className="space-y-6 text-[#86868b] leading-relaxed text-sm">
-            <p>
-              We do not act as an agency or a consulting firm. We invest our own engineering talent, research resources, and design frameworks to validate products from first principles.
-            </p>
-            <p>
-              Once validated and operational, we form independent corporate holdings with dedicated leadership, funding access, and market directives.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
-
-      {/* ── Interactive Venture Pipeline (GSAP/Framer Motion style) ───── */}
-      <section id="pipeline" className="container-studio space-y-12">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Workflow</span>
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Venture Pipeline
-          </h2>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_2.5fr] items-start">
-          <div className="flex flex-col gap-2">
-            {pipelineStages.map((stage, idx) => (
-              <button
-                key={stage.step}
-                onClick={() => setActivePipelineStep(idx)}
-                className={`flex items-start gap-4 rounded-xl border p-4 text-left transition-all duration-300 ${
-                  activePipelineStep === idx
-                    ? 'border-white/10 bg-white/[0.04]'
-                    : 'border-transparent opacity-50 hover:opacity-80'
-                }`}
-              >
-                <span className="font-mono text-xs font-semibold text-[#86868b]">{stage.step}</span>
-                <div>
-                  <h3 className="font-semibold text-white">{stage.title}</h3>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          <div className="rounded-2xl border border-white/[0.08] bg-neutral-950 p-8 lg:p-10 min-h-[300px] flex flex-col justify-between">
-            <div className="space-y-4">
-              <span className="font-mono text-[10px] uppercase text-[#86868b]">Stage Details</span>
-              <h4 className="font-serif text-3xl font-bold text-white">
-                {pipelineStages[activePipelineStep].title}
-              </h4>
-              <p className="leading-relaxed text-[#86868b] text-sm">
-                {pipelineStages[activePipelineStep].desc}
+          <div className="grid gap-12 py-16 lg:grid-cols-[1.55fr_0.85fr] lg:items-end">
+            <div className="space-y-8">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#86868b]">
+                Group Entry Point / Fellowship Infrastructure
+              </span>
+              <h1 className="text-balance font-serif text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.92] tracking-tight text-white">
+                PlotArmour Studio is the builder ecosystem.
+              </h1>
+              <p className="max-w-3xl font-serif text-xl italic leading-relaxed text-[#86868b] md:text-2xl">
+                A platform where people learn, contribute to live products, earn verified proof, and become the talent layer behind Keystone, Verity, VEDA, and Convoke.
               </p>
-            </div>
-            <div className="mt-8 flex items-center justify-between border-t border-white/[0.08] pt-6 text-[10px] font-mono text-[#86868b]">
-              <span>VALIDATION SCHEMA ACTIVE</span>
-              <span>VERIFIED blue print</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
-
-      {/* ── Active Ventures with Cover Images ───────────────────────── */}
-      <section id="ventures" className="container-studio space-y-12">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Holdings</span>
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Active Ventures
-          </h2>
-        </div>
-
-        <div className="grid gap-8 sm:grid-cols-2">
-          {ventures.map((v) => (
-            <div
-              key={v.name}
-              className="editorial-card rounded-2xl border border-white/[0.08] bg-neutral-950 overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                <div className="aspect-[16/9] w-full bg-neutral-900 overflow-hidden border-b border-white/[0.08]">
-                  <img
-                    src={`/companies/${v.slug}.png`}
-                    alt={v.name}
-                    className="w-full h-full object-cover grayscale brightness-90"
-                  />
-                </div>
-
-                <div className="p-8 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#86868b]">
-                      {v.category}
-                    </span>
-                    <span className="rounded-full bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] text-white">
-                      {v.roadmap}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold text-white">{v.name}</h3>
-                  <p className="text-xs leading-relaxed text-[#86868b]">{v.description}</p>
-                </div>
-              </div>
-
-              <div className="px-8 pb-8 pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#86868b]">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: v.accentColor }} />
-                  {v.status}
-                </span>
-                <a
-                  href={MAIN_SITE_URL}
-                  className="text-xs font-semibold text-white hover:underline"
-                >
-                  View Group Info →
+              <div className="flex flex-wrap gap-3">
+                <a href="#apply" className="studio-button studio-button-primary rounded-md uppercase tracking-wider">
+                  Apply to Fellowship
+                </a>
+                <a href="#build" className="studio-button studio-button-secondary rounded-md uppercase tracking-wider">
+                  View Open Work
                 </a>
               </div>
             </div>
-          ))}
+
+            <div className="border border-white/[0.08] bg-neutral-950">
+              <div className="border-b border-white/[0.08] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.25em] text-[#86868b]">
+                Studio Operating Map
+              </div>
+              <div className="divide-y divide-white/[0.08]">
+                {ecosystem.map((item, index) => (
+                  <div key={item} className="grid grid-cols-[44px_1fr] px-6 py-4 text-sm">
+                    <span className="font-mono text-xs text-[#86868b]">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="font-semibold text-white">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="aspect-[21/9] overflow-hidden border border-white/[0.08] bg-neutral-900">
+            <img src="/intern-banner.png" alt="PlotArmour Studio builders" className="h-full w-full object-cover grayscale brightness-75" />
+          </div>
         </div>
       </section>
 
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
+      <SectionRule />
 
-      {/* ── Internal Platforms & Tooling ────────────────────────────── */}
-      <section className="container-studio space-y-12">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr] items-start">
-          <div className="space-y-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Toolbox</span>
-            <h2 className="font-serif text-3xl font-bold leading-tight text-white">
-              Internal Reusable Platforms
+      <section id="mission" className="container-studio">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Mission</span>
+            <h2 className="mt-4 font-serif text-4xl font-bold leading-tight text-white md:text-5xl">
+              Studio is no longer positioned as an agency first.
             </h2>
-            <p className="text-xs leading-relaxed text-[#86868b]">
-              Every holding spins up on top of verified components, Edge templates, and local agent orchestrators, reducing production latency by months.
+          </div>
+          <div className="space-y-6 text-sm leading-relaxed text-[#86868b]">
+            <p>
+              The agency, design, development, brand, and AI services remain important, but they now sit inside a larger builder operating system. Studio becomes the entry point for fellows, contributors, mentors, open-source builders, and future core team members.
+            </p>
+            <p className="font-serif text-3xl italic leading-tight text-white md:text-5xl">
+              "Learn by building the real company."
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {internalPlatforms.map((p) => (
-              <div key={p.name} className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.01] px-5 py-4">
-                <div>
-                  <h3 className="text-xs font-mono font-semibold text-white">{p.name}</h3>
-                  <p className="text-[10px] text-[#86868b]">{p.type}</p>
-                </div>
-                <span className="rounded-full bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-mono text-white/60">
-                  {p.status}
-                </span>
+      <SectionRule />
+
+      <section id="fellowship" className="container-studio space-y-12">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.4fr]">
+          <div className="space-y-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Builder Fellowship</span>
+            <h2 className="font-serif text-4xl font-bold text-white md:text-5xl">Tracks, timeline, benefits, projects, FAQ, application.</h2>
+            <p className="text-sm leading-relaxed text-[#86868b]">
+              Fellows enter through a structured cohort, pick a track, complete starter assignments, and ship reviewed work into live PlotArmour products.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {fellowshipTracks.map((track) => (
+              <div key={track} className="border border-white/[0.08] bg-white/[0.02] p-5">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">Track</span>
+                <h3 className="mt-2 font-serif text-2xl font-bold text-white">{track}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
+      <SectionRule />
 
-      {/* ── Blueprint Explorer ────────────────────────────────────── */}
-      <section id="blueprints" className="container-studio space-y-12">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Architecture</span>
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Blueprint Explorer
-          </h2>
+      <section id="academy" className="container-studio space-y-12">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Academy</span>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">Learning paths as operating manuals.</h2>
+          </div>
+          <div className="space-y-2">
+            {academyTracks.map((track, index) => (
+              <button
+                key={track.title}
+                type="button"
+                onClick={() => setActiveTrack(index)}
+                className={`grid w-full gap-4 border px-5 py-4 text-left transition-colors md:grid-cols-[180px_1fr] ${
+                  activeTrack === index ? 'border-white/[0.18] bg-white/[0.05]' : 'border-white/[0.08] bg-transparent hover:bg-white/[0.03]'
+                }`}
+              >
+                <span className="font-mono text-xs uppercase tracking-wider text-white">{track.title}</span>
+                <span className="text-sm leading-relaxed text-[#86868b]">{track.desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionRule />
+
+      <section id="build" className="container-studio space-y-12">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Build</span>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">Live products with visible contribution points.</h2>
+          </div>
+          <a href="https://github.com/" target="_blank" rel="noreferrer" className="studio-button studio-button-secondary rounded-md uppercase tracking-wider">
+            <Github className="h-4 w-4" />
+            GitHub Index
+          </a>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {blueprints.map((bp) => (
-            <div
-              key={bp.code}
-              className="editorial-card rounded-2xl border border-white/[0.08] bg-neutral-950 p-8 flex flex-col justify-between min-h-[200px]"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#86868b]">{bp.code}</span>
-                  <span className="rounded bg-white/[0.04] px-2 py-0.5 text-[9px] uppercase tracking-wider text-white/50">
-                    {bp.type}
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl font-bold text-white">{bp.title}</h3>
-                <p className="text-[10px] leading-relaxed text-[#86868b]">Focus sectors: {bp.sectors}</p>
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {buildProjects.map((project) => (
+            <div key={project.name} className="grid gap-6 py-8 md:grid-cols-[220px_1fr_140px] md:items-center">
+              <div>
+                <h3 className="font-serif text-3xl font-bold text-white">{project.name}</h3>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">
+                  {project.tasks ? `${project.tasks} open tasks` : 'Roadmap pending'}
+                </p>
               </div>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#86868b]">{project.desc}</p>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-white">{project.status}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <div className="container-studio my-36">
-        <div className="h-px bg-white/[0.08]" />
-      </div>
+      <SectionRule />
 
-      {/* ── Experimental Lab ──────────────────────────────────────── */}
-      <section id="experiments" className="container-studio space-y-12">
+      <section id="platform" className="container-studio space-y-12">
         <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Experimental Lab</span>
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Active R&D Sprints
+          <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Authenticated Platform / Phase 2</span>
+          <h2 className="mt-3 max-w-4xl font-serif text-4xl font-bold text-white md:text-5xl">
+            Dashboard, learning, tasks, applications, profiles, and certificate verification.
           </h2>
         </div>
-
-        <div className="grid gap-6 sm:grid-cols-3">
-          {experiments.map((exp) => (
-            <div
-              key={exp.title}
-              className="editorial-card rounded-2xl border border-white/[0.08] bg-neutral-950 p-8 space-y-4"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">
-                {exp.type}
-              </span>
-              <h3 className="font-serif text-xl font-bold text-white">{exp.title}</h3>
-              <p className="text-xs leading-relaxed text-[#86868b]">{exp.desc}</p>
+        <div className="grid gap-4 md:grid-cols-4">
+          {dashboardStats.map(([label, value, detail]) => (
+            <div key={label} className="border border-white/[0.08] bg-neutral-950 p-6">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">{label}</span>
+              <strong className="mt-4 block font-serif text-3xl text-white">{value}</strong>
+              <span className="mt-2 block text-xs text-[#86868b]">{detail}</span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── Footer ────────────────────────────────────────────────── */}
+      <SectionRule />
+
+      <section id="community" className="container-studio">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Community / Open Source / Talent</span>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">The social layer becomes proof of work.</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              [MessageSquare, 'Community', 'Discord, events, office hours, demo days, AMAs, and meetups.'],
+              [Github, 'Open Source', 'Contribution guide, good first issues, project boards, and leaderboard.'],
+              [Trophy, 'Talent', 'Builder profiles, certificates, portfolios, recommendations, and hall of fame.'],
+            ].map(([Icon, title, desc]) => {
+              const TypedIcon = Icon as typeof MessageSquare;
+              return (
+                <div key={title as string} className="border border-white/[0.08] bg-white/[0.02] p-6">
+                  <TypedIcon className="mb-8 h-5 w-5 text-white" />
+                  <h3 className="font-serif text-2xl font-bold text-white">{title as string}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#86868b]">{desc as string}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <SectionRule />
+
+      <section id="admin" className="container-studio space-y-12">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.8fr]">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Admin Panel</span>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">Operate the cohort from one command surface.</h2>
+            <p className="mt-5 text-sm leading-relaxed text-[#86868b]">
+              Applicant CRM, learning CMS, task management, mentor dashboards, certificate generator, and analytics.
+            </p>
+          </div>
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {applicantStages.map((stage) => (
+              <div key={stage} className="min-h-44 border border-white/[0.08] bg-neutral-950 p-4">
+                <h3 className="mb-4 font-mono text-[10px] uppercase tracking-wider text-[#86868b]">{stage}</h3>
+                <div className="space-y-3">
+                  {applicants.filter((applicant) => applicant.stage === stage).map((applicant) => (
+                    <div key={applicant.name} className="border border-white/[0.08] bg-white/[0.03] p-3">
+                      <strong className="block text-sm text-white">{applicant.name}</strong>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">{applicant.track}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionRule />
+
+      <section id="services" className="container-studio">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">V1 MVP / 2-3 Weeks</span>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">Enough to run the first cohort.</h2>
+          </div>
+          <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {v1Scope.map((item) => (
+              <div key={item} className="flex items-center gap-3 border-b border-white/[0.08] pb-4 text-sm text-[#86868b]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionRule />
+
+      <section id="apply" className="container-studio pb-32">
+        <div className="grid gap-10 border-y border-white/[0.08] py-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#86868b]">Application Index</span>
+            <h2 className="mt-3 font-serif text-5xl font-bold leading-tight text-white md:text-7xl">Build with PlotArmour.</h2>
+          </div>
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#86868b]">
+              The first implementation should capture applications, route fellows into tracks, expose open product tasks, and issue verified proof as the cohort progresses.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="/intern" className="studio-button studio-button-primary rounded-md uppercase tracking-wider">
+                Open Application
+              </a>
+              <a href={MAIN_SITE_URL} target="_blank" rel="noreferrer" className="studio-button studio-button-secondary rounded-md uppercase tracking-wider">
+                Group Ecosystem
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

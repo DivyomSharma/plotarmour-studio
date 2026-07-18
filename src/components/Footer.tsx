@@ -17,7 +17,7 @@ export function Footer() {
               <span className="text-[#86868b]">Studio</span>
             </div>
             <p className="mb-6 text-sm leading-relaxed text-[#86868b]">
-              The venture building and innovation engine of PlotArmour Group.
+              The builder ecosystem of PlotArmour Group.
             </p>
           </motion.div>
 
@@ -31,10 +31,10 @@ export function Footer() {
             <div className="space-y-3">
               {[
                 ['PlotArmour Main Site', 'https://theplotarmour.xyz'],
-                ['Active Ventures', '#ventures'],
-                ['Pipeline', '#pipeline'],
-                ['Blueprint Library', '#blueprints'],
-                ['Experimental Lab', '#experiments'],
+                ['Builder Fellowship', '#fellowship'],
+                ['Academy', '#academy'],
+                ['Build Board', '#build'],
+                ['Admin Platform', '#admin'],
               ].map(([label, href]) => (
                 <a
                   key={label}
