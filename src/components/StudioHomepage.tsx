@@ -9,8 +9,8 @@ const STORE_SITE_URL = 'https://store.theplotarmour.xyz';
 const PROJECT_WHATSAPP_URL = 'https://wa.me/8744069597';
 
 const navLinks = [
-  { label: 'Selected Work', href: '#selected-work' },
-  { label: 'Active Builds', href: '#active-builds' },
+  { label: 'Ventures', href: '#ventures' },
+  { label: 'Ecosystem', href: '#ecosystem' },
   { label: 'Creative Drops', href: '#creative-drops' },
   { label: 'Intern', href: '/intern' },
   { label: 'Team', href: '/team' },
@@ -18,53 +18,59 @@ const navLinks = [
 
 const buildTypes = [
   {
-    title: 'Brands',
-    description: 'Identity systems, campaigns, and launch-ready assets built to ship cleanly.',
+    title: 'Workforce',
+    description: 'Infrastructure for hiring, deployment, payroll, compliance, and managed workforce operations.',
   },
   {
-    title: 'Products',
-    description: 'Web platforms, AI tools, and digital experiences taken from concept to release.',
+    title: 'Manufacturing',
+    description: 'Production-first systems for factories, MSMEs, inventory, quality, dispatch, and operations.',
   },
   {
-    title: 'Games',
-    description: 'Playable worlds, prototypes, and multiplayer concepts built with production intent.',
+    title: 'Enterprise',
+    description: 'Configurable operating systems for service businesses, field teams, client operations, and reporting.',
   },
   {
-    title: 'Systems',
-    description: 'Operational pipelines, internal tooling, and delivery infrastructure behind the work.',
+    title: 'Talent',
+    description: 'Networks for students, communities, internships, fellowships, events, and career pathways.',
   },
 ];
 
-const selectedWork = [
+const ventures = [
   {
-    title: 'Battalion',
-    label: 'Strategic multiplayer',
-    description: 'A tactical game system built for repeatable match depth, sharp interfaces, and live iteration.',
-    status: 'Live',
-    image: '/battalion.png',
-    link: 'https://playbattalion.vercel.app/',
+    title: 'Keystone',
+    label: 'Enterprise Workforce Infrastructure',
+    description: 'Workforce infrastructure for organizations that need reliable people, compliant operations, and scalable execution across recruitment, payroll, compliance, deployment, vendor workforce, and long-term support.',
+    status: 'Venture',
+    gradient: 'from-[#18243a] via-[#11131a] to-[#07090d]',
+    accent: 'KS',
+    focus: ['Contract Staffing', 'Managed Workforce', 'Payroll & Compliance', 'EOR', 'Facility Management'],
   },
   {
-    title: 'The Last Procession',
-    label: 'Multiplayer horror',
-    description: 'A psychological horror build focused on co-op survival, tension loops, and cinematic pacing.',
-    status: 'In Development',
-    image: '/procession.png',
+    title: 'VEDA',
+    label: 'Manufacturing Operations Platform',
+    description: 'A production-first platform for manufacturers moving beyond spreadsheets, WhatsApp, paper registers, and disconnected workflows into one simple operating system.',
+    status: 'Venture',
+    gradient: 'from-[#243022] via-[#11161a] to-[#07090d]',
+    accent: 'VD',
+    focus: ['Production Planning', 'Quality Control', 'Inventory', 'Attendance', 'Dispatch'],
   },
   {
-    title: 'CandorAI',
-    label: 'AI social product',
-    description: 'A social AI product exploring expressive interaction, creation flows, and scalable systems.',
-    status: 'In Development',
-    image: '/candor.png',
+    title: 'Verity',
+    label: 'Enterprise Operations Platform',
+    description: 'An operating system for service-driven organizations, centralizing field operations, CRM, documentation, inspections, dashboards, automation, and reporting.',
+    status: 'Venture',
+    gradient: 'from-[#231e34] via-[#11131a] to-[#07090d]',
+    accent: 'VR',
+    focus: ['Client Operations', 'Field Operations', 'CRM', 'Workflow Builder', 'Dashboards'],
   },
   {
-    title: 'CourtwiseAI',
-    label: 'Legal learning AI',
-    description: 'A legal learning platform designed around clarity, practice flow, and product-led guidance.',
-    status: 'In Development',
-    gradient: 'from-[#1d1627] via-[#11131a] to-[#090b11]',
-    accent: 'CW',
+    title: 'Convoke',
+    label: 'Talent & Community Infrastructure',
+    description: 'Talent infrastructure connecting students, professionals, communities, startups, and organizations through opportunities, events, fellowships, internships, sponsorships, and living portfolios.',
+    status: 'Venture',
+    gradient: 'from-[#30251b] via-[#141414] to-[#07090d]',
+    accent: 'CV',
+    focus: ['Events', 'Communities', 'Fellowships', 'Internships', 'Talent Discovery'],
   },
 ];
 
@@ -75,7 +81,7 @@ const creativeDrops = [
   },
   {
     title: 'Product Slices',
-    detail: 'Fast interface and feature builds used to test product signal before full production.',
+    detail: 'Fast interface and system slices used to test product signal before full production.',
   },
   {
     title: 'Content Systems',
@@ -84,42 +90,40 @@ const creativeDrops = [
 ];
 
 const whyStudio = [
-  'Full-stack execution',
-  'System-driven builds',
-  'Long-term IP focus',
-  'Integrated teams',
+  'Company-building focus',
+  'Operational depth',
+  'Long-term infrastructure',
+  'Integrated execution',
 ];
 
-const activeBuilds = [
+const ecosystemGroups = [
   {
-    title: 'Products',
+    title: 'Infrastructure',
     items: [
-      { name: 'Battalion', state: 'Live', link: 'https://playbattalion.vercel.app/' },
-      { name: 'CandorAI', state: 'In Development' },
-      { name: 'CourtwiseAI', state: 'In Development' },
+      { name: 'Keystone', state: 'Enterprise Workforce' },
+      { name: 'Convoke', state: 'Talent & Community' },
     ],
   },
-      {
-        title: 'Brands',
-        items: [
-          { name: 'PlotArmour Merch', state: 'Live', link: MERCH_SITE_URL },
-          { name: 'PlotArmour Store', state: 'Live', link: STORE_SITE_URL },
-          { name: 'Cavalier', state: 'Live', link: `${STORE_SITE_URL}/cavalier` },
-        ],
-      },
   {
-    title: 'Systems',
+    title: 'Operations',
     items: [
-      { name: 'Suruchi', state: 'Live' },
-      { name: 'Aryn', state: 'Live' },
-      { name: 'Elev8', state: 'Live' },
+      { name: 'VEDA', state: 'Manufacturing Operations' },
+      { name: 'Verity', state: 'Enterprise Operations' },
+    ],
+  },
+  {
+    title: 'Commerce & Brands',
+    items: [
+      { name: 'PlotArmour Merch', state: 'Live', link: MERCH_SITE_URL },
+      { name: 'PlotArmour Store', state: 'Live', link: STORE_SITE_URL },
+      { name: 'Cavalier', state: 'Live', link: `${STORE_SITE_URL}/cavalier` },
     ],
   },
 ];
 
 const sectionTransition = { duration: 0.9, ease: [0.19, 1, 0.22, 1] as const };
 
-const heroSignals = ['Selected Work', 'Active Builds', 'Rapid Drops'];
+const heroSignals = ['Company Building', 'Operational Systems', 'Venture Studio'];
 
 const peopleLinks = [
   {
@@ -129,7 +133,7 @@ const peopleLinks = [
   },
   {
     title: 'Internships',
-    copy: 'Step into active builds through structured internships tied to real output.',
+    copy: 'Step into active ventures through structured internships tied to real output.',
     href: '/intern',
   },
 ];
@@ -280,18 +284,19 @@ export function StudioHomepage() {
             className="max-w-[980px]"
           >
             <p className="mb-6 text-[11px] uppercase tracking-[0.45em] text-[#97a0ad]">
-              Built by PlotArmour
+              PlotArmour Ecosystem
             </p>
             <h1 className="max-w-[920px] font-display text-[2.85rem] font-medium leading-[0.92] tracking-[-0.055em] text-white sm:text-[4rem] lg:text-[5.3rem] xl:text-[6rem]">
-              Where brands,
+              Building companies.
               <br />
-              products, and games
+              Not just
               <br />
-              get built.
+              software.
             </h1>
             <p className="mt-8 max-w-[640px] text-base leading-relaxed text-[#c2c8d0] md:text-xl">
-              PlotArmour Studio is the execution layer. Selected work, active builds, and rapid drops across brand,
-              product, and game systems.
+              PlotArmour Studio builds ventures inside the PlotArmour ecosystem. Every product starts by
+              solving a real operational problem, then grows into internal systems, client products, or
+              independent companies.
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -299,8 +304,8 @@ export function StudioHomepage() {
                 Enter the Studio
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#selected-work" data-cursor-pill className="studio-button studio-button-secondary">
-                View Work
+              <a href="#ventures" data-cursor-pill className="studio-button studio-button-secondary">
+                View Ventures
               </a>
               <a
                 href={MAIN_SITE_URL}
@@ -364,21 +369,21 @@ export function StudioHomepage() {
             className="studio-panel grid gap-10 p-8 md:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14"
           >
             <div>
-              <SectionEyebrow>Execution Layer</SectionEyebrow>
+              <SectionEyebrow>Venture Layer</SectionEyebrow>
               <h2 className="max-w-lg font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
-                Real systems. Clear outputs.
+                Operational problems become companies.
               </h2>
             </div>
 
             <div className="grid gap-8">
               <p className="max-w-2xl text-lg leading-relaxed text-[#c4cad3]">
-                PlotArmour Studio is where ideas are built into real systems across brand,
-                product, and games. We work across design, technology, and production to ship
-                complete outputs, not partial work.
+                We work closely with businesses, communities, manufacturers, and enterprises to
+                design software that removes friction from how people work. The best systems become
+                durable ventures with focused teams and long-term operating intent.
               </p>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                {['Design', 'Develop', 'Ship'].map((item) => (
+                {['Solve', 'Systemize', 'Scale'].map((item) => (
                   <div
                     key={item}
                     className="rounded-3xl border border-white/10 bg-white/[0.03] px-5 py-4 text-sm uppercase tracking-[0.28em] text-white"
@@ -400,7 +405,7 @@ export function StudioHomepage() {
             viewport={{ once: true, amount: 0.25 }}
             transition={sectionTransition}
           >
-            <SectionEyebrow>What We Build</SectionEyebrow>
+            <SectionEyebrow>Infrastructure Layers</SectionEyebrow>
           </motion.div>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -423,7 +428,7 @@ export function StudioHomepage() {
         </div>
       </section>
 
-      <section id="selected-work" className="relative py-16 md:py-24">
+      <section id="ventures" className="relative py-16 md:py-24">
         <div className="container-studio">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -433,27 +438,21 @@ export function StudioHomepage() {
             className="grid gap-6 pb-10 md:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)] md:items-end"
           >
             <div>
-              <SectionEyebrow>Selected Work</SectionEyebrow>
+              <SectionEyebrow>Ventures</SectionEyebrow>
               <h2 className="max-w-3xl font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
-                Work that proves the system.
+                Companies inside the PlotArmour ecosystem.
               </h2>
             </div>
             <p className="max-w-xl text-lg leading-relaxed text-[#bfc6cf]">
-              Products, platforms, and game builds shaped through the same execution layer.
+              Workforce infrastructure, manufacturing operations, enterprise software, and talent ecosystems,
+              all built from practical operational problems.
             </p>
           </motion.div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {selectedWork.map((item, index) => {
-              const Component = item.link ? motion.a : motion.div;
-              const linkProps = item.link
-                ? { href: item.link, target: '_blank', rel: 'noopener noreferrer' }
-                : {};
-
-              return (
-                <Component
+            {ventures.map((item, index) => (
+                <motion.div
                   key={item.title}
-                  {...linkProps}
                   initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
@@ -461,26 +460,12 @@ export function StudioHomepage() {
                   className="group studio-panel relative flex min-h-[28rem] flex-col justify-between overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1 md:min-h-[32rem] md:p-8"
                 >
                   <div className="absolute inset-0">
-                    {item.image ? (
-                      <>
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover opacity-40 transition-transform duration-500 group-hover:scale-[1.03] group-hover:opacity-60"
-                        />
-                        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,8,11,0.1),rgba(6,8,11,0.65)_45%,rgba(6,8,11,0.95))]" />
-                      </>
-                    ) : (
-                      <div className={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
-                    )}
+                    <div className={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
                   </div>
 
-                  {!item.image ? (
-                    <div className="pointer-events-none absolute bottom-5 right-6 font-display text-7xl font-normal text-white/[0.07] md:text-8xl">
-                      {item.accent}
-                    </div>
-                  ) : null}
+                  <div className="pointer-events-none absolute bottom-5 right-6 font-display text-7xl font-normal text-white/[0.07] md:text-8xl">
+                    {item.accent}
+                  </div>
 
                   <div className="relative z-10 flex items-start justify-between gap-4">
                     <div>
@@ -496,17 +481,23 @@ export function StudioHomepage() {
                       <h3 className="font-display text-[2.1rem] font-normal leading-[0.92] tracking-[-0.04em] text-white md:text-[2.6rem]">
                         {item.title}
                       </h3>
-                      {item.link ? (
-                        <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-white/[0.72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      ) : null}
                     </div>
                     <p className="mt-5 max-w-lg text-base leading-relaxed text-[#d6dae0]">
                       {item.description}
                     </p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {item.focus.map((focus) => (
+                        <span
+                          key={focus}
+                          className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#b8c0ca]"
+                        >
+                          {focus}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </Component>
-              );
-            })}
+                </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -521,13 +512,13 @@ export function StudioHomepage() {
             className="flex flex-col gap-5 pb-8 md:flex-row md:items-end md:justify-between"
           >
             <div>
-              <SectionEyebrow>Rapid Builds</SectionEyebrow>
+              <SectionEyebrow>Rapid Systems</SectionEyebrow>
               <h2 className="font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
                 Creative Drops
               </h2>
             </div>
             <p className="max-w-xl text-base leading-relaxed text-[#b8bfc9] md:text-lg">
-              Short-cycle experiments across brand, product, and content. Fast outputs. Clean signals.
+              Short-cycle experiments across product, operations, and content. Fast outputs. Clean signals.
             </p>
           </motion.div>
 
@@ -582,7 +573,7 @@ export function StudioHomepage() {
         </div>
       </section>
 
-      <section id="active-builds" className="relative py-16 md:py-24">
+      <section id="ecosystem" className="relative py-16 md:py-24">
         <div className="container-studio">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -591,14 +582,14 @@ export function StudioHomepage() {
             transition={sectionTransition}
             className="pb-8"
           >
-            <SectionEyebrow>Active Builds</SectionEyebrow>
+            <SectionEyebrow>Ecosystem Map</SectionEyebrow>
             <h2 className="max-w-3xl font-display text-4xl font-normal leading-[0.94] tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
-              Current products, brands, and systems.
+              Different layers of organizational infrastructure.
             </h2>
           </motion.div>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            {activeBuilds.map((group, index) => (
+            {ecosystemGroups.map((group, index) => (
               <motion.div
                 key={group.title}
                 initial={{ opacity: 0, y: 24 }}
@@ -612,7 +603,7 @@ export function StudioHomepage() {
                     {group.title}
                   </h3>
                   <span className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">
-                    {group.items.length} builds
+                    {group.items.length} ventures
                   </span>
                 </div>
 
@@ -708,13 +699,13 @@ export function StudioHomepage() {
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div>
                 <h2 className="max-w-4xl font-display text-4xl font-normal leading-[0.92] tracking-[-0.045em] text-white md:text-6xl">
-                  Start a project.
+                  Build with the Studio.
                   <br />
-                  Let&apos;s build something real.
+                  Turn operations into infrastructure.
                 </h2>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d4d9df]">
-                  Bring the brief into the Studio, or step back through the PlotArmour main site
-                  to see the wider system around it.
+                  Bring the operational problem into the Studio, or step back through the PlotArmour
+                  main site to see the wider ecosystem around it.
                 </p>
               </div>
 
@@ -726,7 +717,7 @@ export function StudioHomepage() {
                   data-cursor-pill
                   className="studio-button studio-button-primary"
                 >
-                  Start a Project
+                  Start a Venture Brief
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
@@ -738,8 +729,8 @@ export function StudioHomepage() {
                 >
                   Visit PlotArmour
                 </a>
-                <a href="#selected-work" data-cursor-pill className="studio-button studio-button-ghost">
-                  View Work
+                <a href="#ventures" data-cursor-pill className="studio-button studio-button-ghost">
+                  View Ventures
                 </a>
               </div>
             </div>

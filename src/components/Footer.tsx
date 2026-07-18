@@ -25,7 +25,7 @@ export function Footer() {
               <span className="text-grey-500">Studio</span>
             </div>
             <p className="mb-6 text-sm leading-relaxed text-grey-500">
-              Brands, products, games, and systems built inside the PlotArmour execution layer.
+              Ventures, products, and operating systems built inside the PlotArmour ecosystem.
             </p>
 
             <div className="flex items-center gap-4">
@@ -76,8 +76,8 @@ export function Footer() {
                 ['PlotArmour Main Site', 'https://theplotarmour.xyz'],
                 ['PlotArmour Merch', 'https://merch.theplotarmour.xyz'],
                 ['PlotArmour Store', 'https://store.theplotarmour.xyz'],
-                ['Selected Work', '/#selected-work'],
-                ['Execution Layer', '/#execution-layer'],
+                ['Ventures', '/#ventures'],
+                ['Venture Layer', '/#execution-layer'],
                 ['Internships', '/intern'],
                 ['Our Team', '/team'],
               ].map(([label, href]) => (
