@@ -399,7 +399,7 @@ const Team = () => {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+              <div className="studio-hero-actions lg:flex-col lg:items-stretch">
                 <Link href="/intern" className="studio-button studio-button-primary">
                   Internships
                   <ArrowRight className="h-4 w-4" />

@@ -146,9 +146,12 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.75rem 1.25rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.375rem;
     font-size: 0.875rem;
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     transition: all 200ms ease;
   }
 
@@ -173,14 +176,15 @@
 
   .studio-button-secondary {
     border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.045);
     color: #ffffff;
-    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
   }
 
   .studio-button-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.22);
   }
 
   .studio-button-secondary:active {
@@ -196,6 +200,48 @@
   .studio-button-ghost:hover {
     background: rgba(255, 255, 255, 0.05);
     color: #ffffff;
+  }
+
+  .studio-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .studio-signal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .studio-signal-pill {
+    display: inline-flex;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.035);
+    padding: 0.75rem 1.35rem;
+    color: #d7dde4;
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+  }
+
+  @media (max-width: 640px) {
+    .studio-button,
+    .studio-signal-pill {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
   }
 }
 

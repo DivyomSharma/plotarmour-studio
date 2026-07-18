@@ -95,7 +95,7 @@ const Intern = () => {
               internship is structured around contribution, not observation.
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="studio-hero-actions mt-10">
               <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
                 Apply Now
                 <ArrowRight className="h-4 w-4" />
@@ -338,7 +338,7 @@ const Intern = () => {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+              <div className="studio-hero-actions lg:flex-col lg:items-stretch">
                 <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
                   <ExternalLink className="h-4 w-4" />
                   Apply Now

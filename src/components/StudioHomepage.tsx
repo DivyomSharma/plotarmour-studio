@@ -76,15 +76,24 @@ const ventures = [
 
 const creativeDrops = [
   {
+    title: 'Battalion',
+    label: 'Live game drop',
+    detail: 'A tactical multiplayer game system built for repeatable match depth, sharp interfaces, and live iteration.',
+    link: 'https://playbattalion.vercel.app/',
+  },
+  {
     title: 'Identity Sprint',
+    label: 'Brand sprint',
     detail: 'Short-cycle brand experiments with naming, visual tone, and launch-ready direction.',
   },
   {
     title: 'Product Slices',
+    label: 'Product sprint',
     detail: 'Fast interface and system slices used to test product signal before full production.',
   },
   {
     title: 'Content Systems',
+    label: 'Content sprint',
     detail: 'Visual drops and campaign outputs built in tight loops for speed and consistency.',
   },
 ];
@@ -299,7 +308,7 @@ export function StudioHomepage() {
               independent companies.
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <div className="studio-hero-actions mt-10">
               <a href="#execution-layer" data-cursor-pill className="studio-button studio-button-primary">
                 Enter the Studio
                 <ArrowRight className="h-4 w-4" />
@@ -343,12 +352,12 @@ export function StudioHomepage() {
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...sectionTransition, delay: 0.22 }}
-              className="mt-12 flex flex-wrap gap-3"
+              className="studio-signal-row mt-12"
             >
               {heroSignals.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/[0.1] bg-white/[0.035] px-5 py-2.5 text-[11px] uppercase tracking-[0.32em] text-[#d7dde4]"
+                  className="studio-signal-pill"
                 >
                   {item}
                 </span>
@@ -522,23 +531,37 @@ export function StudioHomepage() {
             </p>
           </motion.div>
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {creativeDrops.map((item, index) => (
-              <motion.div
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {creativeDrops.map((item, index) => {
+              const Component = item.link ? motion.a : motion.div;
+
+              return (
+              <Component
                 key={item.title}
+                {...(item.link
+                  ? {
+                    href: item.link,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  }
+                  : {})}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ ...sectionTransition, delay: index * 0.05 }}
-                className="studio-panel p-6"
+                className="studio-panel group p-6"
               >
-                <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">2hr build</p>
-                <h3 className="mt-6 font-display text-[1.8rem] font-normal leading-none text-white">
-                  {item.title}
-                </h3>
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-[11px] uppercase tracking-[0.34em] text-[#88909d]">{item.label}</p>
+                  {item.link ? (
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                  ) : null}
+                </div>
+                <h3 className="mt-6 font-display text-[1.8rem] font-normal leading-none text-white">{item.title}</h3>
                 <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">{item.detail}</p>
-              </motion.div>
-            ))}
+              </Component>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -709,7 +732,7 @@ export function StudioHomepage() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+              <div className="studio-hero-actions lg:flex-col lg:items-stretch">
                 <a
                   href={PROJECT_WHATSAPP_URL}
                   target="_blank"
