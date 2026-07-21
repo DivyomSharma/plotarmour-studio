@@ -424,6 +424,8 @@ Build companies.
 
 ---
 
+The Fellowship is designed as a workflow platform. Every interface should guide users toward completing meaningful work rather than simply presenting information.
+
 # Version History
 
 | Version | Status | Notes |
