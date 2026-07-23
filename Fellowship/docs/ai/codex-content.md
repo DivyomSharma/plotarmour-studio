@@ -149,19 +149,88 @@ The authentication page supports both Sign In and Create Account.
 
 This application belongs to PlotArmour Studio.
 
-It is not a separate brand.
+It is not a separate product brand.
 
-The PlotArmour Studio website is the canonical visual reference.
+The visual language must match the PlotArmour Studio website.
 
-Before implementing a screen, ask:
+The website is the canonical design reference.
 
-Would this screen feel at home inside PlotArmour Studio?
-
-If not,
-
-redesign it.
+Do not create a new visual identity.
 
 ---
+
+# Design Characteristics
+
+The interface should feel:
+
+- premium
+- minimal
+- modern
+- editorial
+- intentional
+- spacious
+
+Avoid generic startup dashboard aesthetics.
+
+Avoid hackathon or SaaS templates.
+
+Avoid Discord-like community interfaces.
+
+Avoid Notion-style layouts.
+
+Avoid card-heavy UIs unless they improve readability.
+
+---
+
+# Layout Principles
+
+Prefer:
+
+- large typography
+- generous whitespace
+- strong visual hierarchy
+- clean grid systems
+- subtle borders
+- restrained color usage
+- consistent spacing
+
+Avoid:
+
+- excessive gradients
+- glassmorphism
+- neon colors
+- oversized illustrations
+- decorative icons
+- unnecessary cards
+- crowded dashboards
+
+---
+
+# Branding
+
+Reuse the PlotArmour Studio:
+
+- typography
+- spacing
+- border radius
+- color palette
+- component language
+
+Do not invent new branding.
+
+The Fellowship should feel like another section of PlotArmour Studio rather than a separate application.
+
+# UI Consistency Rule
+
+When implementing a page:
+
+Prioritize matching PlotArmour Studio over generic SaaS design.
+
+If a design decision is unclear:
+
+Choose the solution that is visually closer to PlotArmour Studio.
+
+Consistency is more important than novelty.
 
 # Design Philosophy
 
