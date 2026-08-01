@@ -9,16 +9,17 @@ The approved direction is a dark, technical operating-manual system: near-black 
 | Role | Token/value | Rule |
 | --- | --- | --- |
 | Canvas | `#050505` | Default page surface |
-| Raised surface | `#080808` | Use only for hierarchy, not every section |
-| Divider | `#111111` | Fine boundaries and selected states |
+| Raised surface | `#0D0D0D` | Use only for hierarchy, not every section |
+| Divider | `#1A1A1A` | Fine boundaries and selected states |
 | Primary ink | `#FAFAFA` | Primary copy and vital controls |
 | Muted ink | `#A1A1A1` | Secondary copy only after contrast check |
 | Research | `#2563EB` | Research/validation meaning |
 | Engineering | `#22C55E` | Engineering/infrastructure meaning |
 | AI | `#A855F7` | AI system meaning |
-| Experiments | `#FF7A36` | Provisional work |
+| Experiments | `#F97316` | Provisional work |
 | Journal | `#E11D48` | Editorial update meaning |
 | Operations | `#FACC15` | Operational-scale meaning |
+
 
 Use Inter Tight for display headings, Inter for body/UI, JetBrains Mono for identifiers, timestamps, version/status data, and code. Headlines use balanced wrapping and tracking no tighter than `-0.04em`; prose stays within 65–75ch.
 

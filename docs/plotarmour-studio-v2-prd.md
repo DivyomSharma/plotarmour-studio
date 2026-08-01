@@ -97,16 +97,17 @@ Body copy must remain at or below 75ch. Metadata can be uppercase and tracked, b
 | Token | Value | Role |
 | --- | --- | --- |
 | `--surface-0` | `#050505` | Primary background |
-| `--surface-1` | `#080808` | Elevated background |
-| `--surface-2` | `#111111` | Dividers and selected controls |
+| `--surface-1` | `#0D0D0D` | Elevated background |
+| `--surface-2` | `#1A1A1A` | Dividers and selected controls |
 | `--ink` | `#FAFAFA` | Primary text |
 | `--muted` | `#A1A1A1` | Secondary text; verify contrast in context |
 | `--research` | `#2563EB` | Research and validation |
 | `--engineering` | `#22C55E` | Engineering and infrastructure |
 | `--ai` | `#A855F7` | AI systems |
-| `--experiments` | `#FF7A36` | Experiments and early-stage work |
+| `--experiments` | `#F97316` | Experiments and early-stage work |
 | `--journal` | `#E11D48` | Editorial updates |
 | `--operations` | `#FACC15` | Operating systems and scale |
+
 
 Accent color is semantic, not decorative. Text contrast must meet WCAG AA: 4.5:1 for normal text and 3:1 for large text or UI boundaries.
 
@@ -170,14 +171,27 @@ All routes must have an owner, purpose, primary action, and published-state beha
 
 ### Home
 
-The home page must establish the mission in the first viewport, then show a live ecosystem map with six system nodes: Research Lab, Design Lab, Engineering Lab, Ventures, Blueprint Library, and Knowledge Base. It must include venture pipeline status, selected artefacts, a venture-building explanation, programs, and a high-intent contact CTA.
+The home page operates as a high-density **PlotArmour OS Control Room**. It locks scroll on mount and presents a full-screen dark intro loader that counts `000 → 100` before sliding up to reveal the cockpit page. The hero features a full-bleed before/after visual frame with a cursor-driven "liquid" reveal trail, a giant background watermark, line-by-line staggered text reveals, a floating header with a live local clock chip, and modular navigation triggers.
 
-Required interactions:
+#### Required Interactions & Motion Physics:
 
-- Map nodes open their relevant route or filter the surrounding content.
-- Venture pipeline supports keyboard focus and communicates stage in text, not color alone.
-- The mobile navigation exposes all top-level areas and closes on route selection.
-- External properties clearly show that they open in a new context.
+1.  **Page Loader**:
+    *   Counts `000 → 100` over `1300ms` using `easeInOutCubic` mapping.
+    *   Counter must be zero-padded to three digits (`000`...`100`) in tabular-nums monospace.
+    *   On completion, the loader slides up (`translateY(0% → -100%)`) with spring tension/friction (`{tension:220, friction:30}`).
+2.  **Hero Canvas Reveal (Liquid Reveal)**:
+    *   Paints a technical wireframe schematic layout (the "after" layer) as a soft brush trail over the base architectural render (the "before" layer) tracking pointer movements.
+    *   Parameters: `brushRadius = 143px`, `decay = 0.016` per frame.
+    *   Respects `prefers-reduced-motion` by bypassing the canvas rendering and leaving the static background.
+3.  **Header Local Clock Chip**:
+    *   Displays a live running local clock (`H:MMam/pm` without leading hour zero) and date updated every 1s.
+    *   Overlayed in a frosted graphite chip container (`bg-black/60 backdrop-blur-xl border border-[#1A1A1A]`).
+4.  **Text Reveals**:
+    *   Headlines use line-by-line staggered clip reveals (`overflow: hidden` spans translating `Y: 100% → 0%`, staggered by `120ms` with `easeOutCubic` 900ms).
+    *   Manifesto statements use word-by-word staggered reveals (staggered by `35ms` with `easeOutQuart` 700ms).
+5.  **Interactive Venture Modal**:
+    *   All "Start a project" or "Let's build" CTAs open a modular modal overlay with a stubbed submit pipeline and spring entrance/exit transitions (`{tension:260, friction:30}`).
+
 
 ### Venture pages
 
