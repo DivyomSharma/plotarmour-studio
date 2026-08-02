@@ -121,6 +121,7 @@ export function Footer() {
             <span className="font-mono">© {year} PlotArmour Studio</span>
             <Link to="/about" className="hover:text-ink">Privacy</Link>
             <Link to="/about" className="hover:text-ink">Terms</Link>
+            <Link to="/auth" className="hover:text-ink">Workspace</Link>
             <a
               href={STUDIO.mainSite}
               target="_blank"

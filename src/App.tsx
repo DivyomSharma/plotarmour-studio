@@ -10,6 +10,8 @@ import Placeholder from "./views/Placeholder";
 import { SCAFFOLD_ROUTES } from "./content/routes";
 import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { AuthProvider } from "@/auth/AuthContext";
+import { RequireAuth } from "@/components/auth/RequireAuth";
 
 const Intern = lazy(() => import("./views/Intern"));
 const Team = lazy(() => import("./views/Team"));
@@ -32,6 +34,20 @@ const Academy = lazy(() => import("./views/Academy"));
 const Community = lazy(() => import("./views/Community"));
 const Journal = lazy(() => import("./views/Journal"));
 const Experiments = lazy(() => import("./views/Experiments"));
+
+// Authenticated (demo) surfaces
+const Auth = lazy(() => import("./views/Auth"));
+const DashboardHome = lazy(() => import("./views/dashboard/DashboardHome"));
+const DashboardProjects = lazy(() => import("./views/dashboard/DashboardProjects"));
+const DashboardTasks = lazy(() => import("./views/dashboard/DashboardTasks"));
+const DashboardLearning = lazy(() => import("./views/dashboard/DashboardLearning"));
+const DashboardCertificates = lazy(() => import("./views/dashboard/DashboardCertificates"));
+const DashboardSettings = lazy(() => import("./views/dashboard/DashboardSettings"));
+const AdminHome = lazy(() => import("./views/admin/AdminHome"));
+const AdminApplications = lazy(() => import("./views/admin/AdminApplications"));
+const AdminProjects = lazy(() => import("./views/admin/AdminProjects"));
+const AdminCertificates = lazy(() => import("./views/admin/AdminCertificates"));
+const AdminAnnouncements = lazy(() => import("./views/admin/AdminAnnouncements"));
 
 // Routes built for real are served explicitly; the rest fall back to scaffolds.
 // Detail (:slug) routes stay scaffolded until their content type publishes.
@@ -66,6 +82,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <SmoothScroll />
+      <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -124,6 +141,20 @@ const App = () => (
           <Route path="/journal" element={<Suspense fallback={routeFallback}><Journal /></Suspense>} />
           <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
 
+          {/* Authenticated (demo) surfaces */}
+          <Route path="/auth" element={<Suspense fallback={routeFallback}><Auth /></Suspense>} />
+          <Route path="/dashboard" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardHome /></RequireAuth></Suspense>} />
+          <Route path="/dashboard/projects" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardProjects /></RequireAuth></Suspense>} />
+          <Route path="/dashboard/tasks" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardTasks /></RequireAuth></Suspense>} />
+          <Route path="/dashboard/learning" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardLearning /></RequireAuth></Suspense>} />
+          <Route path="/dashboard/certificates" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardCertificates /></RequireAuth></Suspense>} />
+          <Route path="/dashboard/settings" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardSettings /></RequireAuth></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminHome /></RequireAuth></Suspense>} />
+          <Route path="/admin/applications" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminApplications /></RequireAuth></Suspense>} />
+          <Route path="/admin/projects" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminProjects /></RequireAuth></Suspense>} />
+          <Route path="/admin/certificates" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminCertificates /></RequireAuth></Suspense>} />
+          <Route path="/admin/announcements" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminAnnouncements /></RequireAuth></Suspense>} />
+
           {/* Scaffolded IA — owned placeholders, never blank/404 */}
           {SCAFFOLD_ROUTES.filter((route) => !REAL_PATHS.has(route.path)).map((route) => (
             <Route key={route.path} path={route.path} element={<Placeholder route={route} />} />
@@ -134,6 +165,7 @@ const App = () => (
         </Routes>
         <CustomCursor />
       </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
