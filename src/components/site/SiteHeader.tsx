@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Menu, X, ChevronDown, Search } from "lucide-react";
 import { NAV_GROUPS } from "@/content/navigation";
 import { STUDIO } from "@/content/studio";
+import { SearchDialog } from "@/components/search/SearchDialog";
 
 /** Live local clock chip — H:MMam/pm + short date, updates every second (PRD §15). */
 function ClockChip() {
@@ -37,12 +38,25 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Global ⌘/Ctrl+K opens search.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   // Close mega-menu on Escape.
@@ -153,7 +167,19 @@ export function SiteHeader() {
             </nav>
 
             {/* Right cluster */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => setSearchOpen(true)}
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--hairline-strong)] px-2.5 text-subtle transition-colors duration-fast hover:text-ink lg:pl-3 lg:pr-2"
+              >
+                <Search className="h-4 w-4" />
+                <span className="hidden text-sm lg:inline">Search</span>
+                <kbd className="hidden rounded-sm border border-[var(--hairline)] bg-surface-1 px-1.5 py-0.5 font-mono text-[10px] text-subtle lg:inline">
+                  ⌘K
+                </kbd>
+              </button>
               <ClockChip />
               <Link
                 to="/ventures"
@@ -175,13 +201,14 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {mobileOpen && <MobileNav onClose={() => setMobileOpen(false)} />}
+      {mobileOpen && <MobileNav onClose={() => setMobileOpen(false)} onSearch={() => setSearchOpen(true)} />}
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }
 
 /** Full-height focus-trapped mobile dialog with accordion groups (PRD §14.1). */
-function MobileNav({ onClose }: { onClose: () => void }) {
+function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const [expanded, setExpanded] = useState<string | null>(NAV_GROUPS[0].id);
@@ -242,6 +269,17 @@ function MobileNav({ onClose }: { onClose: () => void }) {
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-4">
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onSearch();
+          }}
+          className="mb-4 flex w-full items-center gap-2.5 rounded-md border border-[var(--hairline-strong)] px-4 py-3 text-left text-sm text-subtle"
+        >
+          <Search className="h-4 w-4" />
+          Search the Studio
+        </button>
         {NAV_GROUPS.map((group) => {
           const open = expanded === group.id;
           return (
