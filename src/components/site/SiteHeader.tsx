@@ -90,9 +90,7 @@ export function SiteHeader() {
               className="flex shrink-0 items-center gap-2.5"
               aria-label="PlotArmour Studio home"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-[11px] font-semibold text-ink">
-                PA
-              </span>
+              <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
               <span className="hidden font-display text-[15px] font-semibold tracking-[-0.01em] text-ink sm:inline">
                 PlotArmour Studio
               </span>
@@ -257,7 +255,10 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
       className="fixed inset-0 z-50 flex flex-col bg-surface-0 lg:hidden"
     >
       <div className="flex h-[76px] items-center justify-between border-b border-[var(--hairline)] px-5">
-        <span className="font-display text-[15px] font-semibold text-ink">PlotArmour Studio</span>
+        <span className="flex items-center gap-2.5">
+          <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
+          <span className="font-display text-[15px] font-semibold text-ink">PlotArmour Studio</span>
+        </span>
         <button
           type="button"
           aria-label="Close menu"

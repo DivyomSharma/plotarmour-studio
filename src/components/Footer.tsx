@@ -24,9 +24,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
           <div>
             <Link to="/" className="flex items-center gap-2.5" aria-label="PlotArmour Studio home">
-              <span className="grid h-8 w-8 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-[11px] font-semibold text-ink">
-                PA
-              </span>
+              <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-7 w-auto" />
               <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-ink">
                 PlotArmour Studio
               </span>

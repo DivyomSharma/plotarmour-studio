@@ -32,7 +32,7 @@ export function AppLayout({
         <div className="flex h-14 items-center justify-between px-5">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2" aria-label="PlotArmour Studio home">
-              <span className="grid h-7 w-7 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-[10px] font-semibold text-ink">PA</span>
+              <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-5 w-auto" />
             </Link>
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">{section}</span>
           </div>

@@ -1,41 +1,51 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Control-room intro loader — counts 000 → 100 over ~1300ms (easeInOutCubic),
- * then slides up to reveal the page (PRD §15). Fully bypassed under
- * prefers-reduced-motion; content is never gated on the animation.
+ * Intro page loader (hero-animation-spec §1). Counts 000 → 100 over ~1300ms
+ * with easeInOutCubic, then springs up to reveal the page. On completion it
+ * signals `pa:loaded` so the hero's staggered reveals begin only after the
+ * loader unmounts. Fully bypassed under prefers-reduced-motion or ?noloader —
+ * the signal fires immediately so content is never gated on the animation.
  */
 const DURATION = 1300;
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+function signalLoaded() {
+  (window as unknown as { __paLoaded?: boolean }).__paLoaded = true;
+  window.dispatchEvent(new Event("pa:loaded"));
+}
+
 export function StudioLoader() {
-  const prefersReduced =
+  const bypass =
     typeof window !== "undefined" &&
     (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       window.location.search.includes("noloader"));
 
   const [count, setCount] = useState(0);
   const [leaving, setLeaving] = useState(false);
-  const [done, setDone] = useState(prefersReduced);
+  const [done, setDone] = useState(bypass);
   const startRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (bypass) {
+      signalLoaded();
+      return;
+    }
     document.body.style.overflow = "hidden";
     let raf = 0;
     const tick = (now: number) => {
       if (startRef.current === null) startRef.current = now;
-      const elapsed = now - startRef.current;
-      const t = Math.min(elapsed / DURATION, 1);
+      const t = Math.min((now - startRef.current) / DURATION, 1);
       setCount(Math.round(easeInOutCubic(t) * 100));
       if (t < 1) {
         raf = requestAnimationFrame(tick);
       } else {
         setLeaving(true);
+        signalLoaded();
         window.setTimeout(() => {
           document.body.style.overflow = "";
           setDone(true);
-        }, 620);
+        }, 700);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -43,33 +53,48 @@ export function StudioLoader() {
       cancelAnimationFrame(raf);
       document.body.style.overflow = "";
     };
-  }, [prefersReduced]);
+  }, [bypass]);
 
   if (done) return null;
 
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-surface-0"
+      className="fixed inset-0 z-[120] flex flex-col justify-between rounded-b-[2rem] bg-[#050505] px-6 py-10 md:px-12 md:py-14"
       style={{
         transform: leaving ? "translateY(-100%)" : "translateY(0)",
-        transition: "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transition: "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
     >
-      <div className="flex items-baseline gap-4">
-        <span className="font-mono text-[13px] uppercase tracking-[0.2em] text-subtle">
-          PlotArmour OS
-        </span>
+      {/* Center block */}
+      <div
+        className="flex flex-1 flex-col items-center justify-center text-center"
+        style={{
+          opacity: leaving ? 0 : 1,
+          transform: leaving ? "translateY(-12px)" : "translateY(0)",
+          transition: "opacity 500ms ease, transform 500ms ease",
+        }}
+      >
+        <img src="/logo-mark.png" alt="" className="h-12 w-auto" />
+        <p className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.32em] text-ink">
+          PlotArmour
+        </p>
+        <p className="mt-2 text-sm text-subtle">Bold ideas, shipped with precision.</p>
       </div>
-      <div className="mt-4 font-mono text-[22vw] font-medium leading-none tabular-nums text-ink sm:text-[160px]">
-        {count.toString().padStart(3, "0")}
+
+      {/* Progress row */}
+      <div
+        className="mx-auto w-full max-w-[520px]"
+        style={{ opacity: leaving ? 0 : 1, transition: "opacity 400ms ease" }}
+      >
+        <div className="h-px w-full overflow-hidden bg-surface-2">
+          <div className="h-full bg-ink transition-[width] duration-100" style={{ width: `${count}%` }} />
+        </div>
+        <div className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+          <span>Loading</span>
+          <span className="tabular-nums text-ink">{count.toString().padStart(3, "0")}</span>
+        </div>
       </div>
-      <div className="mt-6 h-px w-56 overflow-hidden bg-surface-2">
-        <div className="h-full bg-ink transition-[width] duration-100" style={{ width: `${count}%` }} />
-      </div>
-      <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-        Initializing control room
-      </span>
     </div>
   );
 }
