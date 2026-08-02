@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PROGRAMS, PROGRAM_CYCLE_LABEL, STUDIO } from "@/content/studio";
+import { ArrowRight } from "lucide-react";
+import { PROGRAMS, PROGRAM_CYCLE_LABEL } from "@/content/studio";
 
 export function ProgramsContact() {
   return (
@@ -56,15 +56,10 @@ export function ProgramsContact() {
               For founders, operating partners, and enterprise leaders exploring a collaboration or a new
               venture.
             </p>
-            <a
-              href={STUDIO.ventureEnquiry}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="studio-button studio-button-primary mt-6 self-start"
-            >
+            <Link to="/contact" className="studio-button studio-button-primary mt-6 self-start">
               Start a conversation
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="flex flex-col rounded-lg border border-[var(--hairline)] bg-surface-1 p-7 md:p-9">

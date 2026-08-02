@@ -9,6 +9,7 @@ import {
   isPublic,
   type AnyEntity,
   type Blueprint,
+  type Capability,
   type KnowledgeEntry,
   type Person,
   type Program,
@@ -17,9 +18,18 @@ import {
   type Venture,
 } from "./types";
 import { VENTURES } from "./data/ventures";
+import { CAPABILITIES } from "./data/capabilities";
 import { RESEARCH, BLUEPRINTS, KNOWLEDGE, PEOPLE, PROGRAMS, UPDATES } from "./data/fixtures";
 
-const ALL: AnyEntity[] = [...VENTURES, ...RESEARCH, ...BLUEPRINTS, ...KNOWLEDGE, ...PEOPLE, ...PROGRAMS];
+const ALL: AnyEntity[] = [
+  ...VENTURES,
+  ...RESEARCH,
+  ...BLUEPRINTS,
+  ...KNOWLEDGE,
+  ...PEOPLE,
+  ...PROGRAMS,
+  ...CAPABILITIES,
+];
 
 // Fail fast on a bad fixture during development.
 if (import.meta.env?.DEV) {
@@ -59,6 +69,11 @@ export const getKnowledge = (slug: string): Promise<KnowledgeEntry | null> =>
 export const listPeople = () => resolve(publicOnly(PEOPLE));
 export const getPerson = (slug: string): Promise<Person | null> =>
   resolve(PEOPLE.find((p) => p.slug === slug) ?? null);
+
+/* Capabilities */
+export const listCapabilities = () => resolve(publicOnly(CAPABILITIES));
+export const getCapability = (slug: string): Promise<Capability | null> =>
+  resolve(CAPABILITIES.find((c) => c.slug === slug) ?? null);
 
 /* Programs — return all (cards show honest non-open cycles too). */
 export const listPrograms = () => resolve(PROGRAMS);

@@ -98,6 +98,23 @@ export const SOURCE_CLASSES = [
 ] as const;
 export type SourceClass = (typeof SOURCE_CLASSES)[number];
 
+/** Capability disciplines (PRD §6). */
+export const DISCIPLINES = [
+  "Research",
+  "Strategy",
+  "Brand",
+  "Design",
+  "Engineering",
+  "AI & automation",
+  "Operations",
+  "Growth & media",
+  "Infrastructure",
+] as const;
+export type Discipline = (typeof DISCIPLINES)[number];
+
+export const CAPABILITY_MATURITIES = ["emerging", "developing", "established"] as const;
+export type CapabilityMaturity = (typeof CAPABILITY_MATURITIES)[number];
+
 /** Semantic accent tokens — meaning, never decoration (PRD §3). */
 export const SEMANTIC_ACCENTS = [
   "research",
@@ -248,13 +265,25 @@ export interface Update {
   authorId: string;
 }
 
+export interface Capability extends Entity {
+  kind: "capability";
+  name: string;
+  discipline: Discipline;
+  definition: string;
+  industries: string[];
+  outcomes: string[];
+  maturity: CapabilityMaturity;
+  accent: SemanticAccent;
+}
+
 export type AnyEntity =
   | Venture
   | ResearchItem
   | Blueprint
   | KnowledgeEntry
   | Person
-  | Program;
+  | Program
+  | Capability;
 
 /* ------------------------------------------------------------------ */
 /* Runtime guards / validation                                         */
@@ -308,6 +337,12 @@ export function assertEntityIntegrity(e: AnyEntity): void {
     case "research":
       if (!inVocabulary(RESEARCH_TYPES, e.type))
         throw new Error(`[content] ${e.id}: invalid research type "${e.type}"`);
+      break;
+    case "capability":
+      if (!inVocabulary(DISCIPLINES, e.discipline))
+        throw new Error(`[content] ${e.id}: invalid discipline "${e.discipline}"`);
+      if (!inVocabulary(CAPABILITY_MATURITIES, e.maturity))
+        throw new Error(`[content] ${e.id}: invalid capability maturity "${e.maturity}"`);
       break;
   }
 }
