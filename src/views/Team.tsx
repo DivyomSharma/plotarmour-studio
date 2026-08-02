@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
-import Link from 'next/link';
+import { ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
+import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
+import { SiteHeader } from '@/components/site/SiteHeader';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -183,23 +184,7 @@ const Team = () => {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <div className="studio-noise" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_88%_14%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
-
-      <motion.div
-        className="fixed left-6 top-6 z-50"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={transition}
-      >
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Studio
-        </Link>
-      </motion.div>
+      <SiteHeader />
 
       <section className="relative pt-32 md:pt-36">
         <div className="container-studio relative z-10">
