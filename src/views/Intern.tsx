@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 import { roleTracks } from '@/lib/intern';
 
