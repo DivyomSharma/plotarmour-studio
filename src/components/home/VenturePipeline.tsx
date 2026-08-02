@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { VENTURES, VENTURE_PIPELINE, STAGE_LABEL } from "@/content/studio";
+import { VENTURE_PIPELINE, STAGE_LABEL, AVAILABILITY_LABEL } from "@/content/studio";
+import { useVentures } from "@/hooks/useContent";
+import { StateLoading, StateError } from "@/components/states/States";
 
 const accentVar: Record<string, string> = {
   research: "var(--research)",
@@ -12,6 +14,8 @@ const accentVar: Record<string, string> = {
 };
 
 export function VenturePipeline() {
+  const { data: ventures, isLoading, isError, refetch } = useVentures();
+
   return (
     <section id="ventures" className="border-t border-[var(--hairline)] py-20 md:py-28" aria-labelledby="pipeline-heading">
       <div className="container-wide">
@@ -43,12 +47,15 @@ export function VenturePipeline() {
 
         {/* Venture rows */}
         <div className="mt-8 grid gap-3">
-          {VENTURES.map((v) => {
+          {isLoading && <StateLoading rows={4} label="Loading ventures" />}
+          {isError && <StateError onRetry={() => refetch()} body="Couldn't load the venture pipeline. Your place is kept — try again." />}
+          {ventures?.map((v) => {
             const stageIndex = VENTURE_PIPELINE.findIndex((s) => s.id === v.stage);
+            const statusLabel = AVAILABILITY_LABEL[v.availability] ?? v.status;
             return (
               <Link
                 key={v.slug}
-                to={`/ventures/${v.slug}`}
+                to={v.canonicalPath}
                 className="group grid items-center gap-5 rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 transition-colors duration-standard hover:border-[var(--hairline-strong)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] md:p-6"
               >
                 {/* Identity */}
@@ -72,10 +79,7 @@ export function VenturePipeline() {
                       <span
                         key={s.id}
                         className="h-1.5 flex-1 rounded-full"
-                        style={{
-                          backgroundColor: i <= stageIndex ? accentVar[v.accent] : "var(--surface-2)",
-                          opacity: i <= stageIndex ? 1 : 1,
-                        }}
+                        style={{ backgroundColor: i <= stageIndex ? accentVar[v.accent] : "var(--surface-2)" }}
                       />
                     ))}
                   </div>
@@ -84,7 +88,7 @@ export function VenturePipeline() {
                       Stage {stageIndex + 1}/6 · {STAGE_LABEL[v.stage]}
                     </span>
                     <span className="text-subtle">—</span>
-                    <span className="text-ink">{v.status}</span>
+                    <span className="text-ink">{statusLabel}</span>
                   </p>
                 </div>
 
