@@ -48,8 +48,9 @@ The background of the Hero section features a cursor-trail reveal that paints th
 ```
 
 ### A. Asset Mapping (Do not swap)
-*   **Base Under-Layer Image**: `public/hero/after.jpg` (Physical obsidian monolith of the PlotArmour triangle logo on the right side of the image, resting in a dark concrete R&D workspace with subtle glowing neon purple contours).
-*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Matching minimal technical wireframe blueprint outline of the monolith in glowing purple/white lines).
+*   **Base Under-Layer Image**: `public/hero/after.jpg` (Physical 3D geodesic sphere made of glowing glass nodes and dark titanium struts, reflecting a soft purple ambient lighting, resting on a technical perspective dark grid floor).
+*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Matching 3D LiDAR point-cloud coordinate map of the sphere, showing purple data particles, circular orbits, and minimal telemetry brackets/labels).
+
 
 
 ### B. Execution Parameters
