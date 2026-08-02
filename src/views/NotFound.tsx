@@ -1,30 +1,59 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Seo } from "@/components/Seo";
+import { StudioPage } from "@/components/site/StudioPage";
+
+const suggestions = [
+  { label: "Ventures", href: "/ventures" },
+  { label: "Research", href: "/research" },
+  { label: "Capabilities", href: "/capabilities" },
+  { label: "Internship", href: "/intern" },
+];
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    console.error("404 Error: non-existent route:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <Seo
-        title="404 | PlotArmour Studio"
-        description="The page you requested could not be found on PlotArmour Studio."
-        path={location.pathname}
-        robots="noindex, nofollow"
-      />
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <StudioPage
+      title="404 · PlotArmour Studio"
+      description="The page you requested could not be found on PlotArmour Studio."
+      path={location.pathname}
+    >
+      <section className="container-wide py-20 md:py-28">
+        <p className="mono-label flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-journal" />
+          404 · Not found
+        </p>
+        <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
+          This page doesn't exist.
+        </h1>
+        <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-subtle">
+          The route <span className="font-mono text-ink">{location.pathname}</span> isn't part of the
+          Studio. It may have moved, or never existed. Here's where you might be headed:
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {suggestions.map((s) => (
+            <Link
+              key={s.href}
+              to={s.href}
+              className="rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-4 py-2 text-sm text-ink transition-colors duration-fast hover:border-ink"
+            >
+              {s.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-8">
+          <Link to="/" className="studio-button studio-button-primary">
+            Back to home
+          </Link>
+        </div>
+      </section>
+    </StudioPage>
   );
 };
 

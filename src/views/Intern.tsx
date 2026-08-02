@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
+import { SiteHeader } from '@/components/site/SiteHeader';
 import { roleTracks } from '@/lib/intern';
 
 const FORM_URL =
@@ -59,22 +60,7 @@ const Intern = () => {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="studio-noise" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,120,64,0.1),transparent_30%),radial-gradient(circle_at_86%_12%,rgba(78,194,216,0.08),transparent_24%),linear-gradient(180deg,#06080c_0%,#05070a_100%)]" />
-
-      <motion.div
-        className="fixed left-6 top-6 z-50"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={transition}
-      >
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/[0.4] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-xl transition-colors duration-200 hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Studio
-        </Link>
-      </motion.div>
+      <SiteHeader />
 
       <section className="relative flex min-h-[100svh] items-center pt-28 md:pt-32">
         <div className="container-studio relative z-10 grid gap-14 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_340px] lg:items-end">
