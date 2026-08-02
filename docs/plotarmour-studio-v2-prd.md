@@ -180,7 +180,8 @@ The home page operates as a high-density **PlotArmour OS Control Room**. It lock
     *   Counter must be zero-padded to three digits (`000`...`100`) in tabular-nums monospace.
     *   On completion, the loader slides up (`translateY(0% → -100%)`) with spring tension/friction (`{tension:220, friction:30}`).
 2.  **Hero Canvas Reveal (Liquid Reveal)**:
-    *   Paints a 3D LiDAR point-cloud coordinate map of a geodesic sphere in glowing purple/white data points, orbit tracks, and minimal telemetry brackets (the "before" layer) as a soft brush trail over the base physical geodesic sphere made of glowing glass nodes and dark titanium struts reflecting soft purple ambient light on a perspective grid floor (the "after" layer), tracking pointer movements.
+    *   Paints a physical geodesic sphere made of glowing glass nodes and dark titanium struts reflecting soft purple ambient light on a perspective grid floor (the "before" layer) as a soft brush trail over the base 3D LiDAR point-cloud coordinate map of the sphere in glowing purple/white data points, orbit tracks, and minimal telemetry brackets (the "after" layer), tracking pointer movements.
+
 
 
     *   Parameters: `brushRadius = 143px`, `decay = 0.016` per frame.
