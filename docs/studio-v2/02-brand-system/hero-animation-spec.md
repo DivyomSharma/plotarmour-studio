@@ -48,8 +48,9 @@ The background of the Hero section features a cursor-trail reveal that paints th
 ```
 
 ### A. Asset Mapping (Do not swap)
-*   **Base Under-Layer Image**: `public/hero/after.jpg` (3D LiDAR point-cloud coordinate map of the sphere, showing purple data particles, circular orbits, and minimal telemetry brackets/labels).
-*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Physical 3D geodesic sphere made of glowing glass nodes and dark titanium struts, reflecting a soft purple ambient lighting, resting on a technical perspective dark grid floor).
+*   **Base Under-Layer Image**: `public/hero/after.jpg` (Earth at Night: dark continents with glowing golden/purple city lights matching the dark mode UI, surrounded by a soft purple atmospheric limb glow and perspective grid floor).
+*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Earth at Day: high-contrast grayscale physical satellite projection of the continents and clouds, wrapped in a thin telemetry HUD circular ring and vector coordinate labels).
+
 
 
 
