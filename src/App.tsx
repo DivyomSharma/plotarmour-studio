@@ -20,6 +20,18 @@ const Blueprints = lazy(() => import("./views/Blueprints"));
 const Knowledge = lazy(() => import("./views/Knowledge"));
 const Contact = lazy(() => import("./views/Contact"));
 const Capabilities = lazy(() => import("./views/Capabilities"));
+const About = lazy(() => import("./views/About"));
+const VentureBuilding = lazy(() => import("./views/VentureBuilding"));
+const Engineering = lazy(() => import("./views/Engineering"));
+const DesignSystem = lazy(() => import("./views/DesignSystem"));
+const Solutions = lazy(() => import("./views/Solutions"));
+const Services = lazy(() => import("./views/Services"));
+const Fellowship = lazy(() => import("./views/Fellowship"));
+const FellowshipTracks = lazy(() => import("./views/FellowshipTracks"));
+const Academy = lazy(() => import("./views/Academy"));
+const Community = lazy(() => import("./views/Community"));
+const Journal = lazy(() => import("./views/Journal"));
+const Experiments = lazy(() => import("./views/Experiments"));
 
 // Routes built for real are served explicitly; the rest fall back to scaffolds.
 // Detail (:slug) routes stay scaffolded until their content type publishes.
@@ -30,6 +42,18 @@ const REAL_PATHS = new Set([
   "/blueprints",
   "/knowledge",
   "/capabilities",
+  "/about",
+  "/venture-building",
+  "/engineering",
+  "/design-system",
+  "/solutions",
+  "/services",
+  "/fellowship",
+  "/fellowship/tracks",
+  "/academy",
+  "/community",
+  "/journal",
+  "/experiments",
 ]);
 
 const queryClient = new QueryClient();
@@ -87,6 +111,18 @@ const App = () => (
           <Route path="/knowledge" element={<Suspense fallback={routeFallback}><Knowledge /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={routeFallback}><Contact /></Suspense>} />
           <Route path="/capabilities" element={<Suspense fallback={routeFallback}><Capabilities /></Suspense>} />
+          <Route path="/about" element={<Suspense fallback={routeFallback}><About /></Suspense>} />
+          <Route path="/venture-building" element={<Suspense fallback={routeFallback}><VentureBuilding /></Suspense>} />
+          <Route path="/engineering" element={<Suspense fallback={routeFallback}><Engineering /></Suspense>} />
+          <Route path="/design-system" element={<Suspense fallback={routeFallback}><DesignSystem /></Suspense>} />
+          <Route path="/solutions" element={<Suspense fallback={routeFallback}><Solutions /></Suspense>} />
+          <Route path="/services" element={<Suspense fallback={routeFallback}><Services /></Suspense>} />
+          <Route path="/fellowship" element={<Suspense fallback={routeFallback}><Fellowship /></Suspense>} />
+          <Route path="/fellowship/tracks" element={<Suspense fallback={routeFallback}><FellowshipTracks /></Suspense>} />
+          <Route path="/academy" element={<Suspense fallback={routeFallback}><Academy /></Suspense>} />
+          <Route path="/community" element={<Suspense fallback={routeFallback}><Community /></Suspense>} />
+          <Route path="/journal" element={<Suspense fallback={routeFallback}><Journal /></Suspense>} />
+          <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
 
           {/* Scaffolded IA — owned placeholders, never blank/404 */}
           {SCAFFOLD_ROUTES.filter((route) => !REAL_PATHS.has(route.path)).map((route) => (
