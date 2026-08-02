@@ -15,9 +15,19 @@ const Intern = lazy(() => import("./views/Intern"));
 const Team = lazy(() => import("./views/Team"));
 const Ventures = lazy(() => import("./views/Ventures"));
 const VentureDetail = lazy(() => import("./views/VentureDetail"));
+const Research = lazy(() => import("./views/Research"));
+const Blueprints = lazy(() => import("./views/Blueprints"));
+const Knowledge = lazy(() => import("./views/Knowledge"));
 
 // Routes built for real are served explicitly; the rest fall back to scaffolds.
-const REAL_PREFIXES = ["/ventures"];
+// Detail (:slug) routes stay scaffolded until their content type publishes.
+const REAL_PATHS = new Set([
+  "/ventures",
+  "/ventures/:slug",
+  "/research",
+  "/blueprints",
+  "/knowledge",
+]);
 
 const queryClient = new QueryClient();
 
@@ -69,11 +79,12 @@ const App = () => (
               </Suspense>
             }
           />
+          <Route path="/research" element={<Suspense fallback={routeFallback}><Research /></Suspense>} />
+          <Route path="/blueprints" element={<Suspense fallback={routeFallback}><Blueprints /></Suspense>} />
+          <Route path="/knowledge" element={<Suspense fallback={routeFallback}><Knowledge /></Suspense>} />
 
           {/* Scaffolded IA — owned placeholders, never blank/404 */}
-          {SCAFFOLD_ROUTES.filter(
-            (route) => !REAL_PREFIXES.some((p) => route.path.startsWith(p))
-          ).map((route) => (
+          {SCAFFOLD_ROUTES.filter((route) => !REAL_PATHS.has(route.path)).map((route) => (
             <Route key={route.path} path={route.path} element={<Placeholder route={route} />} />
           ))}
 
