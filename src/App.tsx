@@ -13,6 +13,11 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 
 const Intern = lazy(() => import("./views/Intern"));
 const Team = lazy(() => import("./views/Team"));
+const Ventures = lazy(() => import("./views/Ventures"));
+const VentureDetail = lazy(() => import("./views/VentureDetail"));
+
+// Routes built for real are served explicitly; the rest fall back to scaffolds.
+const REAL_PREFIXES = ["/ventures"];
 
 const queryClient = new QueryClient();
 
@@ -47,8 +52,28 @@ const App = () => (
             }
           />
 
+          {/* Ventures — built for real from the content model */}
+          <Route
+            path="/ventures"
+            element={
+              <Suspense fallback={routeFallback}>
+                <Ventures />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/ventures/:slug"
+            element={
+              <Suspense fallback={routeFallback}>
+                <VentureDetail />
+              </Suspense>
+            }
+          />
+
           {/* Scaffolded IA — owned placeholders, never blank/404 */}
-          {SCAFFOLD_ROUTES.map((route) => (
+          {SCAFFOLD_ROUTES.filter(
+            (route) => !REAL_PREFIXES.some((p) => route.path.startsWith(p))
+          ).map((route) => (
             <Route key={route.path} path={route.path} element={<Placeholder route={route} />} />
           ))}
 
