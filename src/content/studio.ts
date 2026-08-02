@@ -6,22 +6,14 @@
  * maturity — truthfulness outranks brand expression (decision hierarchy #2).
  */
 
-export type VentureStage =
-  | "idea"
-  | "research"
-  | "validation"
-  | "build"
-  | "launch"
-  | "scale";
+import type { VentureStage, SemanticAccent } from "./types";
+export type { VentureStage, SemanticAccent } from "./types";
+// Ventures are sourced from the canonical content model (see ./data/ventures).
+import { VENTURES } from "./data/ventures";
+export { VENTURES };
+export type { Venture } from "./types";
 
-export type SemanticAccent =
-  | "research"
-  | "engineering"
-  | "ai"
-  | "experiments"
-  | "journal"
-  | "operations";
-
+/** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
 export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "idea", label: "Idea" },
   { id: "research", label: "Research" },
@@ -29,76 +21,6 @@ export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "build", label: "Build" },
   { id: "launch", label: "Launch" },
   { id: "scale", label: "Scale" },
-];
-
-export interface Venture {
-  slug: string;
-  name: string;
-  mark: string;
-  domain: string;
-  thesis: string;
-  /** Current honest stage. All four are in active development. */
-  stage: VentureStage;
-  /** Plain-language status, independent of color (PRD §15.2). */
-  status: string;
-  systemRole: string;
-  focus: string[];
-  accent: SemanticAccent;
-}
-
-export const VENTURES: Venture[] = [
-  {
-    slug: "keystone",
-    name: "Keystone",
-    mark: "KS",
-    domain: "Enterprise workforce infrastructure",
-    thesis:
-      "Reliable people, compliant operations, and scalable execution across recruitment, payroll, compliance, deployment, and long-term workforce support.",
-    stage: "build",
-    status: "In development",
-    systemRole: "Infrastructure layer — supplies the operating workforce other ventures deploy against.",
-    focus: ["Contract staffing", "Managed workforce", "Payroll & compliance", "EOR", "Facility management"],
-    accent: "operations",
-  },
-  {
-    slug: "veda",
-    name: "VEDA",
-    mark: "VD",
-    domain: "Manufacturing operations",
-    thesis:
-      "A production-first operating system for manufacturers moving beyond spreadsheets, paper registers, and disconnected workflows.",
-    stage: "build",
-    status: "In development",
-    systemRole: "Operations layer — production planning, quality, inventory, and dispatch for physical work.",
-    focus: ["Production planning", "Quality control", "Inventory", "Attendance", "Dispatch"],
-    accent: "engineering",
-  },
-  {
-    slug: "verity",
-    name: "Verity",
-    mark: "VR",
-    domain: "Enterprise operations",
-    thesis:
-      "An operating system for service-driven organizations: field operations, CRM, inspections, dashboards, automation, and reporting in one place.",
-    stage: "build",
-    status: "In development",
-    systemRole: "Operations layer — configurable workflow and field execution for service businesses.",
-    focus: ["Client operations", "Field operations", "CRM", "Workflow builder", "Dashboards"],
-    accent: "research",
-  },
-  {
-    slug: "convoke",
-    name: "Convoke",
-    mark: "CV",
-    domain: "Talent & community infrastructure",
-    thesis:
-      "Talent infrastructure connecting students, professionals, and organizations through opportunities, events, fellowships, internships, and living portfolios.",
-    stage: "validation",
-    status: "In validation",
-    systemRole: "Infrastructure layer — the talent and community network that feeds the ecosystem.",
-    focus: ["Events", "Communities", "Fellowships", "Internships", "Talent discovery"],
-    accent: "ai",
-  },
 ];
 
 /** Ecosystem diagram: Studio at center + six capability nodes (PRD §15.1). */
@@ -363,4 +285,14 @@ export const STAGE_LABEL: Record<VentureStage, string> = {
   build: "Build",
   launch: "Launch",
   scale: "Scale",
+  paused: "Paused",
+  archived: "Archived",
+};
+
+/** Plain-language availability shown as the venture's current status. */
+export const AVAILABILITY_LABEL: Record<string, string> = {
+  available: "Available",
+  "in-development": "In development",
+  researching: "Researching",
+  "invite-only": "Invite-only",
 };
