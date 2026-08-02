@@ -20,6 +20,7 @@ export const contentKeys = {
   person: (slug: string) => ["person", slug] as const,
   programs: ["programs"] as const,
   program: (slug: string) => ["program", slug] as const,
+  capabilities: ["capabilities"] as const,
   updates: (targetId: string) => ["updates", targetId] as const,
   related: (ids: string[]) => ["related", ...ids] as const,
   search: (q: string) => ["search", q] as const,
@@ -54,6 +55,9 @@ export const usePrograms = () =>
   useQuery({ queryKey: contentKeys.programs, queryFn: () => repo.listPrograms() });
 export const useProgram = (slug: string) =>
   useQuery({ queryKey: contentKeys.program(slug), queryFn: () => repo.getProgram(slug), enabled: !!slug });
+
+export const useCapabilities = () =>
+  useQuery({ queryKey: contentKeys.capabilities, queryFn: () => repo.listCapabilities() });
 
 export const useUpdatesFor = (targetId: string) =>
   useQuery({ queryKey: contentKeys.updates(targetId), queryFn: () => repo.listUpdatesFor(targetId), enabled: !!targetId });
