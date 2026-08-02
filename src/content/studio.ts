@@ -14,6 +14,7 @@ export { VENTURES };
 export type { Venture } from "./types";
 
 /** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
+export const HEADLINE_LINES = ["Systems thinking.", "Category design."];
 export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "idea", label: "Idea" },
   { id: "research", label: "Research" },
@@ -260,7 +261,7 @@ export const INTERNSHIP_TRACKS = [
 export const STUDIO = {
   name: "PlotArmour Studio",
   mission:
-    "Design, engineer, and launch category-defining companies through research, systems thinking, and world-class execution.",
+    "We build, validate, and launch physical-digital venture infrastructure.",
   status: "Actively building",
   ventureCount: VENTURES.length,
   mainSite: "https://theplotarmour.xyz",

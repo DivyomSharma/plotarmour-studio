@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { ECOSYSTEM_NODES, STUDIO } from "@/content/studio";
+import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES } from "@/content/studio";
 import { HeroLiquidReveal } from "./HeroLiquidReveal";
+
 
 const accentVar: Record<string, string> = {
   research: "var(--research)",
@@ -17,7 +18,7 @@ const accentVar: Record<string, string> = {
 const EASE_OUT_CUBIC = [0.215, 0.61, 0.355, 1] as const;
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
 
-const HEADLINE_LINES = ["Every company", "begins as research."];
+
 
 /** Reveals play once the intro loader has finished (hero-animation-spec §4). */
 function useAfterLoader() {
@@ -50,16 +51,16 @@ export function HomeHero() {
       >
         <HeroLiquidReveal />
 
-        <div className="container-wide relative z-10 pb-16 pt-32 md:pt-36">
-          <div className="max-w-[46rem]">
+        <div className="container-wide relative z-10 pb-16 pt-32 md:pt-36 flex flex-col items-center text-center">
+          <div className="max-w-[46rem] flex flex-col items-center">
             <p className="mono-label mb-6 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-              PlotArmour Studio · Operating record
+              <span className="h-1.5 w-1.5 rounded-full bg-engineering animate-pulse" />
+              PlotArmour OS · Core cockpit
             </p>
-
+ 
             <h1
               id="hero-heading"
-              className="font-display text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink"
+              className="font-display text-[clamp(2.75rem,8vw,5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink text-center"
             >
               {HEADLINE_LINES.map((line, i) => (
                 <span key={line} className="block overflow-hidden py-[0.02em]">
@@ -74,8 +75,8 @@ export function HomeHero() {
                 </span>
               ))}
             </h1>
-
-            <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl">
+ 
+            <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl text-center">
               {STUDIO.mission.split(" ").map((word, i) => (
                 <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
                   <motion.span
@@ -86,13 +87,13 @@ export function HomeHero() {
                   >
                     {word}
                   </motion.span>
-                  {" "}
+                  {" "}
                 </span>
               ))}
             </p>
-
+ 
             <motion.div
-              className="mt-9 flex flex-wrap items-center gap-3"
+              className="mt-9 flex flex-wrap items-center justify-center gap-3"
               initial={{ opacity: 0, y: 16 }}
               animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, ease: EASE_OUT_QUART, delay: 0.9 }}
@@ -106,28 +107,29 @@ export function HomeHero() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
-
+ 
             <motion.dl
-              className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-[var(--hairline)] pt-6"
+              className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-4 border-t border-[var(--hairline)] pt-6 w-full"
               initial={{ opacity: 0 }}
               animate={revealed ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.6, delay: 1.05 }}
             >
-              <div>
+              <div className="text-center">
                 <dt className="mono-label">Status</dt>
                 <dd className="mt-1 text-sm text-ink">{STUDIO.status}</dd>
               </div>
-              <div>
+              <div className="text-center">
                 <dt className="mono-label">Operating ventures</dt>
                 <dd className="mt-1 font-mono-nums text-sm text-ink">{STUDIO.ventureCount}</dd>
               </div>
-              <div>
+              <div className="text-center">
                 <dt className="mono-label">Model</dt>
                 <dd className="mt-1 text-sm text-ink">Long-horizon venture building</dd>
               </div>
             </motion.dl>
           </div>
         </div>
+
 
         {/* Hint the reveal interaction */}
         <p className="pointer-events-none absolute bottom-6 right-6 z-10 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-subtle lg:block">
