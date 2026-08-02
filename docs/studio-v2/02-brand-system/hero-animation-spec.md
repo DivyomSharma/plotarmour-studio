@@ -48,8 +48,9 @@ The background of the Hero section features a cursor-trail reveal that paints th
 ```
 
 ### A. Asset Mapping (Do not swap)
-*   **Base Under-Layer Image**: `public/hero/after.jpg` (Always-shown architectural render).
-*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Matching wireframe CAD blueprint schematic painted along the pointer coordinates).
+*   **Base Under-Layer Image**: `public/hero/after.jpg` (Physical obsidian monolith of the PlotArmour triangle logo on the right side of the image, resting in a dark concrete R&D workspace with subtle glowing neon purple contours).
+*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Matching minimal technical wireframe blueprint outline of the monolith in glowing purple/white lines).
+
 
 ### B. Execution Parameters
 *   **Brush Radius**: `143px` (multiplied by `devicePixelRatio` to prevent blur on Retina displays).
