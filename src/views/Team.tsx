@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 
 const SHEET_CSV_URL =

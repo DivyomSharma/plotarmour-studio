@@ -18,7 +18,9 @@ interface SeoProps {
 }
 
 function getSiteUrl() {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const envUrl =
+    (import.meta.env?.VITE_SITE_URL as string | undefined)?.trim() ||
+    (typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_SITE_URL?.trim() : undefined);
   return (envUrl || DEFAULT_SITE_URL).replace(/\/+$/, '');
 }
 

@@ -17,7 +17,7 @@ export default {
       fontFamily: {
         body: ["var(--font-body)", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],
-        chakra: ["Chakra Petch", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -25,6 +25,21 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        /* PRD §3 surfaces + ink — channel form so opacity modifiers work */
+        surface: {
+          0: "rgb(var(--surface-0-rgb) / <alpha-value>)",
+          1: "rgb(var(--surface-1-rgb) / <alpha-value>)",
+          2: "rgb(var(--surface-2-rgb) / <alpha-value>)",
+        },
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        subtle: "rgb(var(--muted-rgb) / <alpha-value>)",
+        /* Semantic accents — meaning, never decoration */
+        research: "rgb(var(--research-rgb) / <alpha-value>)",
+        engineering: "rgb(var(--engineering-rgb) / <alpha-value>)",
+        ai: "rgb(var(--ai-rgb) / <alpha-value>)",
+        experiments: "rgb(var(--experiments-rgb) / <alpha-value>)",
+        journal: "rgb(var(--journal-rgb) / <alpha-value>)",
+        operations: "rgb(var(--operations-rgb) / <alpha-value>)",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -38,7 +53,7 @@ export default {
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
+          DEFAULT: "hsl(var(--muted-hsl))",
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
@@ -66,9 +81,18 @@ export default {
         },
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        /* PRD §3: small radii only, 16px ceiling */
+        lg: "1rem", /* 16px cap */
+        md: "var(--radius)", /* 12px */
+        sm: "0.5rem",
+      },
+      transitionDuration: {
+        fast: "160ms",
+        standard: "240ms",
+        slow: "420ms",
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
         "accordion-down": {

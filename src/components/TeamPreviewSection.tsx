@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { Users, Calendar, Building2, Loader2, AlertCircle, ArrowRight, Crown } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/components/RouterLink';
 
 const SHEET_CSV_URL =
     'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
