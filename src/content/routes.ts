@@ -25,7 +25,7 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     title: "Venture building · PlotArmour Studio",
     purpose: "The end-to-end venture method and how to build with the Studio.",
     description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to.",
-    cta: { label: "Start a conversation", href: "https://wa.me/8744069597", external: true },
+    cta: { label: "Start a conversation", href: "/contact" },
   },
   {
     path: "/ventures",
@@ -102,14 +102,14 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     title: "Solutions · PlotArmour Studio",
     purpose: "Problem-led paths for buyers and partners.",
     description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases.",
-    cta: { label: "Start a conversation", href: "https://wa.me/8744069597", external: true },
+    cta: { label: "Start a conversation", href: "/contact" },
   },
   {
     path: "/services",
     title: "Services · PlotArmour Studio",
     purpose: "Scoped engagement offerings, where intentionally offered.",
     description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries.",
-    cta: { label: "Start a conversation", href: "https://wa.me/8744069597", external: true },
+    cta: { label: "Start a conversation", href: "/contact" },
   },
   {
     path: "/experiments",

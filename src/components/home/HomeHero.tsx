@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ECOSYSTEM_NODES, STUDIO } from "@/content/studio";
 
 const accentVar: Record<string, string> = {
@@ -59,15 +59,10 @@ export function HomeHero() {
               Explore the ecosystem
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href={STUDIO.ventureEnquiry}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="studio-button studio-button-secondary is-block"
-            >
+            <Link to="/contact" className="studio-button studio-button-secondary is-block">
               Build with PlotArmour
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* Compact verified metadata — information, not decorative metrics */}
