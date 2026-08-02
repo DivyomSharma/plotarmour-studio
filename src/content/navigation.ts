@@ -29,6 +29,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Venture building", href: "/venture-building", blurb: "The end-to-end method and how to build with us." },
       { label: "Team", href: "/team", blurb: "The operators, designers, and engineers behind the work." },
       { label: "Journal", href: "/journal", blurb: "Studio notes, venture updates, and essays." },
+      { label: "Contact", href: "/contact", blurb: "Start a venture or partnership conversation." },
     ],
   },
   {
@@ -76,6 +77,7 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
       { label: "Venture building", href: "/venture-building" },
       { label: "Team", href: "/team" },
       { label: "Journal", href: "/journal" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
