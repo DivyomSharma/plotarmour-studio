@@ -14,7 +14,8 @@ export { VENTURES };
 export type { Venture } from "./types";
 
 /** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
-export const HEADLINE_LINES = ["Systems thinking.", "Category design."];
+export const HEADLINE_LINES = ["The operating system", "for venture creation."];
+
 export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "idea", label: "Idea" },
   { id: "research", label: "Research" },
