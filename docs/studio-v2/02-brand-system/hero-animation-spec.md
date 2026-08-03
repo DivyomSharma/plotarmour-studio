@@ -48,8 +48,9 @@ The background of the Hero section features a cursor-trail reveal that paints th
 ```
 
 ### A. Asset Mapping (Do not swap)
-*   **Base Under-Layer Image**: `public/hero/after.jpg` (Technical wireframe schematic of the multi-story server atrium, showing server rack bays, cable routes, and coordinates in clean glowing purple lines on a black background).
-*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Physical glass-encased server atrium at night, showing sleek black server cabinets, dark steel structural pillars, glass reflections, and glowing purple fiber-optic cables running along the structural frames).
+*   **Base Under-Layer Image**: `public/hero/after.jpg` (Physical glass-encased server atrium at night, showing sleek black server cabinets, dark steel structural pillars, glass reflections, and glowing purple fiber-optic cables running along the structural frames).
+*   **Reveal Brush-Layer Image**: `public/hero/before.jpg` (Technical wireframe schematic of the multi-story server atrium, showing server rack bays, cable routes, and coordinates in clean glowing purple lines on a black background).
+
 
 
 

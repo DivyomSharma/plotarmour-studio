@@ -180,7 +180,8 @@ The home page operates as a high-density **PlotArmour OS Control Room**. It lock
     *   Counter must be zero-padded to three digits (`000`...`100`) in tabular-nums monospace.
     *   On completion, the loader slides up (`translateY(0% → -100%)`) with spring tension/friction (`{tension:220, friction:30}`).
 2.  **Hero Canvas Reveal (Liquid Reveal)**:
-    *   Paints a physical glass-encased server atrium at night with black cabinets, steel columns, and glowing purple fiber-optic cables (the "before" layer) as a soft brush trail over the base technical wireframe schematic of the server atrium in clean glowing purple lines (the "after" layer), tracking pointer movements.
+    *   Paints a technical wireframe schematic of the server atrium in clean glowing purple lines (the "before" layer) as a soft brush trail over the base physical glass-encased server atrium at night with black cabinets, steel columns, and glowing purple fiber-optic cables (the "after" layer), tracking pointer movements.
+
 
 
 
