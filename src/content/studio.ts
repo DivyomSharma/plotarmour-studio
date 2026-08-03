@@ -262,6 +262,7 @@ export const STUDIO = {
   name: "PlotArmour Studio",
   mission:
     "We build, validate, and launch physical-digital venture infrastructure.",
+
   status: "Actively building",
   ventureCount: VENTURES.length,
   mainSite: "https://theplotarmour.xyz",

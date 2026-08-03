@@ -139,8 +139,9 @@ export function HeroLiquidReveal() {
       />
       {/* Reveal trail */}
       {!reduce && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}
-      {/* Legibility scrim — dark over the text column, lighter where the reveal reads */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.94)_0%,rgba(5,5,5,0.82)_34%,rgba(5,5,5,0.45)_66%,rgba(5,5,5,0.6)_100%)]" />
+      {/* Legibility scrim — centered radial vignette to support centered typography */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(5,5,5,0.85)_0%,rgba(5,5,5,0.60)_55%,rgba(5,5,5,0.92)_100%)]" />
+
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.7)_0%,transparent_28%,transparent_62%,rgba(5,5,5,0.85)_100%)]" />
     </div>
   );
