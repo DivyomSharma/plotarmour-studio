@@ -201,7 +201,13 @@
     white-space: nowrap;
     transition: background-color var(--motion-standard) var(--ease-out),
       border-color var(--motion-standard) var(--ease-out),
-      color var(--motion-standard) var(--ease-out);
+      color var(--motion-standard) var(--ease-out),
+      transform var(--motion-fast) var(--ease-out);
+  }
+
+  /* Press feedback — the control acknowledges the input before anything loads. */
+  .studio-button:active {
+    transform: scale(0.97);
   }
 
   .studio-button-primary {

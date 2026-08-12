@@ -1,0 +1,35 @@
+{
+  "skills": [
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\emil-design-eng",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\animate",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\improve-animations",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\apple-design",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\prototype",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\pick-ui-library",
+    "D:\\Code\\myskills\\emilkowalski-skills\\skills\\review-animations",
+    "D:\\Code\\myskills\\ui-ux-pro-max"
+  ],
+  "permissions": {
+    "allow": [
+      "Skill(emil-design-eng)",
+      "Skill(emil-design-eng:*)",
+      "Skill(animate)",
+      "Skill(animate:*)",
+      "Skill(improve-animations)",
+      "Skill(improve-animations:*)",
+      "Skill(apple-design)",
+      "Skill(apple-design:*)",
+      "Skill(prototype)",
+      "Skill(prototype:*)",
+      "Skill(pick-ui-library)",
+      "Skill(pick-ui-library:*)",
+      "Skill(review-animations)",
+      "Skill(review-animations:*)",
+      "Skill(ui-ux-pro-max)",
+      "Skill(ui-ux-pro-max:*)",
+      "Bash(npm run *)",
+      "Bash(bun run *)",
+      "Bash(git stash *)"
+    ]
+  }
+}

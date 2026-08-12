@@ -4,7 +4,6 @@ import { StudioLoader } from "./home/StudioLoader";
 import { HomeHero } from "./home/HomeHero";
 import { VenturePipeline } from "./home/VenturePipeline";
 import { MethodSequence } from "./home/MethodSequence";
-import { DocumentationSystem } from "./home/DocumentationSystem";
 import { ProgramsContact } from "./home/ProgramsContact";
 
 export function StudioHomepage() {
@@ -16,7 +15,6 @@ export function StudioHomepage() {
         <HomeHero />
         <VenturePipeline />
         <MethodSequence />
-        <DocumentationSystem />
         <ProgramsContact />
       </main>
       <Footer />

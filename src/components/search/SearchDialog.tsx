@@ -13,9 +13,6 @@ import { useSearch } from "@/hooks/useContent";
 
 const KIND_LABEL: Record<string, string> = {
   venture: "Venture",
-  research: "Research",
-  blueprint: "Blueprint",
-  knowledge: "Knowledge",
   person: "Person",
   program: "Program",
 };
@@ -58,7 +55,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <CommandInput
             value={query}
             onValueChange={setQuery}
-            placeholder="Search ventures, research, programs…"
+            placeholder="Search ventures, capabilities, programs…"
           />
           <CommandList>
             {debounced.trim().length < 2 ? (

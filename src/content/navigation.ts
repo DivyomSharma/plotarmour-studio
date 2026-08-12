@@ -35,13 +35,11 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     id: "ecosystem",
     label: "Ecosystem",
-    intro: "The connected system of ventures and shared capability layers.",
+    intro: "The connected system of ventures and the layers they are built on.",
     items: [
       { label: "Ventures", href: "/ventures", blurb: "Keystone, VEDA, Verity, Convoke — and how they connect.", status: "4 ventures" },
-      { label: "Research", href: "/research", blurb: "Evidence, field notes, and validation reports." },
-      { label: "Blueprints", href: "/blueprints", blurb: "Reusable, implementation-grade systems." },
-      { label: "Knowledge", href: "/knowledge", blurb: "Playbooks, SOPs, standards, and manuals." },
       { label: "Engineering", href: "/engineering", blurb: "Architecture, platform, standards, and AI stack." },
+      { label: "Design system", href: "/design-system", blurb: "Tokens, components, and usage rules." },
     ],
   },
   {
@@ -50,9 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
     intro: "Pathways into real company-building work.",
     items: [
       { label: "Internship", href: "/intern", blurb: "Structured tracks into active builds.", status: "Applications open" },
-      { label: "Fellowship", href: "/fellowship", blurb: "A deeper work-first builder pathway." },
-      { label: "Academy", href: "/academy", blurb: "Learning pathways and assignments." },
-      { label: "Community", href: "/community", blurb: "Events, office hours, and the builder network." },
+      { label: "Fellowship", href: "/fellowship", blurb: "A deeper work-first builder pathway.", status: "Waitlist" },
     ],
   },
   {
@@ -62,8 +58,8 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Capabilities", href: "/capabilities", blurb: "Browsable catalogue by discipline and outcome." },
       { label: "Solutions", href: "/solutions", blurb: "Problem-led paths for buyers and partners." },
+      { label: "Services", href: "/services", blurb: "Scoped engagements, where intentionally offered." },
       { label: "Experiments", href: "/experiments", blurb: "Time-boxed product, brand, and technical tests." },
-      { label: "Design system", href: "/design-system", blurb: "Tokens, components, and usage rules." },
     ],
   },
 ];
@@ -84,10 +80,8 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     title: "Ecosystem",
     items: [
       { label: "Ventures", href: "/ventures" },
-      { label: "Research", href: "/research" },
-      { label: "Blueprints", href: "/blueprints" },
-      { label: "Knowledge", href: "/knowledge" },
       { label: "Engineering", href: "/engineering" },
+      { label: "Design system", href: "/design-system" },
     ],
   },
   {
@@ -95,8 +89,7 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     items: [
       { label: "Internship", href: "/intern" },
       { label: "Fellowship", href: "/fellowship" },
-      { label: "Academy", href: "/academy" },
-      { label: "Community", href: "/community" },
+      { label: "Fellowship tracks", href: "/fellowship/tracks" },
     ],
   },
   {
@@ -104,8 +97,8 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     items: [
       { label: "Capabilities", href: "/capabilities" },
       { label: "Solutions", href: "/solutions" },
+      { label: "Services", href: "/services" },
       { label: "Experiments", href: "/experiments" },
-      { label: "Design system", href: "/design-system" },
     ],
   },
 ];

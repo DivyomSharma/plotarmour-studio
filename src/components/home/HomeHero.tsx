@@ -137,22 +137,22 @@ export function HomeHero() {
         </p>
       </section>
 
-      {/* Ecosystem — Studio core + six capability nodes */}
+      {/* Ecosystem — Studio core + its capability nodes (ring spacing derives from the count) */}
       <section className="border-t border-[var(--hairline)] py-20 md:py-28" aria-labelledby="ecosystem-heading">
         <div className="container-wide grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <div>
             <p className="mono-label">The ecosystem</p>
             <h2 id="ecosystem-heading" className="mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-              One Studio core, six capability layers.
+              One Studio core, five capability layers.
             </h2>
             <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-subtle">
-              Research, design, and engineering labs feed ventures, a blueprint library, and a
-              knowledge base — a connected system, not a set of unrelated cards.
+              Research, design, and engineering labs feed the ventures and the capability
+              catalogue — a connected system, not a set of unrelated cards.
             </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[480px]">
-            <p className="mono-label mb-3 lg:hidden">Studio core + 6 layers</p>
+            <p className="mono-label mb-3 lg:hidden">Studio core + {ECOSYSTEM_NODES.length} layers</p>
             <svg
               aria-hidden="true"
               viewBox="0 0 400 400"
@@ -161,7 +161,7 @@ export function HomeHero() {
               <circle cx="200" cy="200" r="150" fill="none" stroke="var(--hairline)" strokeWidth="1" strokeDasharray="2 6" />
               <circle cx="200" cy="200" r="88" fill="none" stroke="var(--hairline)" strokeWidth="1" />
               {ECOSYSTEM_NODES.map((_, i) => {
-                const a = (-90 + i * 60) * (Math.PI / 180);
+                const a = (-90 + (i * 360) / ECOSYSTEM_NODES.length) * (Math.PI / 180);
                 return (
                   <line
                     key={i}
@@ -184,7 +184,7 @@ export function HomeHero() {
 
               <ol className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:mt-0 lg:block">
                 {ECOSYSTEM_NODES.map((node, i) => {
-                  const a = (-90 + i * 60) * (Math.PI / 180);
+                  const a = (-90 + (i * 360) / ECOSYSTEM_NODES.length) * (Math.PI / 180);
                   const left = 50 + 46 * Math.cos(a);
                   const top = 50 + 46 * Math.sin(a);
                   return (

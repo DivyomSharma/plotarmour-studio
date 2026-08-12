@@ -8,24 +8,18 @@ import {
   assertEntityIntegrity,
   isPublic,
   type AnyEntity,
-  type Blueprint,
   type Capability,
-  type KnowledgeEntry,
   type Person,
   type Program,
-  type ResearchItem,
   type Update,
   type Venture,
 } from "./types";
 import { VENTURES } from "./data/ventures";
 import { CAPABILITIES } from "./data/capabilities";
-import { RESEARCH, BLUEPRINTS, KNOWLEDGE, PEOPLE, PROGRAMS, UPDATES } from "./data/fixtures";
+import { PEOPLE, PROGRAMS, UPDATES } from "./data/fixtures";
 
 const ALL: AnyEntity[] = [
   ...VENTURES,
-  ...RESEARCH,
-  ...BLUEPRINTS,
-  ...KNOWLEDGE,
   ...PEOPLE,
   ...PROGRAMS,
   ...CAPABILITIES,
@@ -49,21 +43,6 @@ export const listVentures = (opts?: { includeNonPublic?: boolean }) =>
   resolve(opts?.includeNonPublic ? VENTURES : publicOnly(VENTURES));
 export const getVenture = (slug: string): Promise<Venture | null> =>
   resolve(VENTURES.find((v) => v.slug === slug) ?? null);
-
-/* Research */
-export const listResearch = () => resolve(publicOnly(RESEARCH));
-export const getResearch = (slug: string): Promise<ResearchItem | null> =>
-  resolve(RESEARCH.find((r) => r.slug === slug) ?? null);
-
-/* Blueprints */
-export const listBlueprints = () => resolve(publicOnly(BLUEPRINTS));
-export const getBlueprint = (slug: string): Promise<Blueprint | null> =>
-  resolve(BLUEPRINTS.find((b) => b.slug === slug) ?? null);
-
-/* Knowledge */
-export const listKnowledge = () => resolve(publicOnly(KNOWLEDGE));
-export const getKnowledge = (slug: string): Promise<KnowledgeEntry | null> =>
-  resolve(KNOWLEDGE.find((k) => k.slug === slug) ?? null);
 
 /* People */
 export const listPeople = () => resolve(publicOnly(PEOPLE));

@@ -30,9 +30,6 @@ const ROUTES = [
   { path: "/ventures/veda", title: "VEDA · PlotArmour Studio", description: "VEDA is PlotArmour Studio's production-first manufacturing operating system: planning, quality, inventory, attendance, and dispatch." },
   { path: "/ventures/verity", title: "Verity · PlotArmour Studio", description: "Verity is PlotArmour Studio's operating system for service businesses: field operations, CRM, inspections, dashboards, and reporting." },
   { path: "/ventures/convoke", title: "Convoke · PlotArmour Studio", description: "Convoke is PlotArmour Studio's talent and community infrastructure: events, fellowships, internships, and living portfolios." },
-  { path: "/research", title: "Research · PlotArmour Studio", description: "PlotArmour Studio research — evidence-backed papers, field notes, and validation reports with named owners and sources." },
-  { path: "/blueprints", title: "Blueprints · PlotArmour Studio", description: "The PlotArmour Studio blueprint library — reusable, implementation-grade systems with architecture, flows, and downloads." },
-  { path: "/knowledge", title: "Knowledge · PlotArmour Studio", description: "The PlotArmour Studio knowledge base — playbooks, SOPs, standards, and operating manuals organized by task." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "A curated doorway into PlotArmour Studio engineering — architecture, platform, standards, and AI systems." },
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
@@ -42,10 +39,8 @@ const ROUTES = [
   { path: "/journal", title: "Journal · PlotArmour Studio", description: "The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies." },
   { path: "/team", title: "Team · PlotArmour Studio", description: "The operators, designers, and engineers building PlotArmour Studio's operating companies." },
   { path: "/intern", title: "Internship · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — structured tracks into active builds across AI, product, design, and brand." },
-  { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures." },
+  { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open.", priority: "0.9" },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour Studio", description: "PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements." },
-  { path: "/academy", title: "Academy · PlotArmour Studio", description: "The PlotArmour Studio Academy — structured learning pathways, assignments, and progression toward builder work." },
-  { path: "/community", title: "Community · PlotArmour Studio", description: "The PlotArmour Studio community — events, office hours, and the wider builder network." },
   { path: "/contact", title: "Contact · PlotArmour Studio", description: "Start a venture or partnership conversation with PlotArmour Studio, or find the talent and program path." },
 ];
 

@@ -25,7 +25,7 @@ export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "scale", label: "Scale" },
 ];
 
-/** Ecosystem diagram: Studio at center + six capability nodes (PRD §15.1). */
+/** Ecosystem diagram: Studio at center + its capability nodes (PRD §15.1). */
 export interface EcosystemNode {
   id: string;
   label: string;
@@ -39,7 +39,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     id: "research-lab",
     label: "Research Lab",
     description: "Evidence, problem framing, and market validation before any material bet.",
-    href: "/research",
+    href: "/venture-building",
     accent: "research",
   },
   {
@@ -64,18 +64,11 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     accent: "operations",
   },
   {
-    id: "blueprint-library",
-    label: "Blueprint Library",
-    description: "Reusable, implementation-grade systems and templates.",
-    href: "/blueprints",
+    id: "capability-catalogue",
+    label: "Capabilities",
+    description: "The catalogue of what the Studio can execute, by discipline and outcome.",
+    href: "/capabilities",
     accent: "ai",
-  },
-  {
-    id: "knowledge-base",
-    label: "Knowledge Base",
-    description: "Playbooks, SOPs, standards, and operating manuals.",
-    href: "/knowledge",
-    accent: "experiments",
   },
 ];
 
@@ -164,43 +157,6 @@ export const METHOD_STAGES: MethodStage[] = [
   },
 ];
 
-/**
- * Documentation system entry points. The research / blueprint / knowledge
- * libraries publish as ventures reach validation — shown honestly as the
- * system that exists, not fabricated artefacts (PRD §15.4 availability rule).
- */
-export interface DocSystemEntry {
-  label: string;
-  description: string;
-  href: string;
-  accent: SemanticAccent;
-  state: string;
-}
-
-export const DOC_SYSTEM: DocSystemEntry[] = [
-  {
-    label: "Research",
-    description: "Papers, field notes, market maps, and validation reports with named owners and sources.",
-    href: "/research",
-    accent: "research",
-    state: "Publishing with each venture",
-  },
-  {
-    label: "Blueprints",
-    description: "Reusable, implementation-grade systems — architecture, flows, and downloads.",
-    href: "/blueprints",
-    accent: "ai",
-    state: "Library in progress",
-  },
-  {
-    label: "Knowledge",
-    description: "Playbooks, SOPs, standards, and operating manuals organized by task.",
-    href: "/knowledge",
-    accent: "experiments",
-    state: "Library in progress",
-  },
-];
-
 /** Program cycle vocabulary (PRD §20.1). */
 export type ProgramCycle =
   | "not announced"
@@ -230,24 +186,23 @@ export const PROGRAMS: Program[] = [
   {
     name: "Fellowship",
     purpose: "A deeper, work-first builder pathway contributing to real ventures.",
-    commitment: "Cohort-based, mentor-guided.",
-    cycle: "not announced",
+    commitment: "Cohort-based, mentor-guided. Register for the first cohort.",
+    cycle: "waitlist",
     href: "/fellowship",
   },
-  {
-    name: "Academy",
-    purpose: "Learning pathways, assignments, and progression toward builder work.",
-    commitment: "Self-paced tracks.",
-    cycle: "not announced",
-    href: "/academy",
-  },
-  {
-    name: "Community",
-    purpose: "Events, office hours, and the wider builder network.",
-    commitment: "Open participation.",
-    cycle: "not announced",
-    href: "/community",
-  },
+];
+
+/**
+ * Planned Fellowship track areas. Single source for the tracks page and the
+ * waitlist form — no cohort dates are implied until one is announced.
+ */
+export const FELLOWSHIP_TRACKS: { name: string; body: string }[] = [
+  { name: "Product & interface", body: "Design and ship interface systems on a live venture." },
+  { name: "Platform engineering", body: "Build and operate reliable product platforms and integrations." },
+  { name: "AI & automation", body: "Apply agent workflows and evaluation to real operational problems." },
+  { name: "Research & validation", body: "Frame problems, run validation, and produce evidence." },
+  { name: "Brand & experience", body: "Shape naming, identity, and brand systems for a venture." },
+  { name: "Operations", body: "Design operating systems for workforce, manufacturing, or field work." },
 ];
 
 export const INTERNSHIP_TRACKS = [

@@ -1,7 +1,14 @@
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
+import {
+  ErrorSummary,
+  FieldError,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from "@/components/forms/Fields";
 import { useVentures } from "@/hooks/useContent";
 import { STUDIO } from "@/content/studio";
 
@@ -33,7 +40,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState("");
-  const summaryRef = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const set = (key: keyof typeof values, value: string | boolean) =>
     setValues((v) => ({ ...v, [key]: value }));
@@ -58,10 +65,8 @@ export default function Contact() {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
-    if (Object.keys(e).length > 0) {
-      summaryRef.current?.focus();
-      return;
-    }
+    setAttempt((n) => n + 1);
+    if (Object.keys(e).length > 0) return;
     // Stubbed submit — no backend wired. Generate a confirmation reference.
     setReference(`PA-${Date.now().toString(36).toUpperCase().slice(-6)}`);
     setSubmitted(true);
@@ -111,26 +116,7 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="mt-8 max-w-xl">
-                {/* Accessible error summary */}
-                {errorList.length > 0 && (
-                  <div
-                    ref={summaryRef}
-                    tabIndex={-1}
-                    role="alert"
-                    className="mb-6 rounded-md border border-journal/40 bg-journal/10 p-4 text-sm"
-                  >
-                    <p className="font-medium text-ink">Please fix the following:</p>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-subtle">
-                      {errorList.map(([field, msg]) => (
-                        <li key={field}>
-                          <a href={`#f-${field}`} className="underline underline-offset-2 hover:text-ink">
-                            {msg}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <ErrorSummary entries={errorList} attempt={attempt} />
 
                 <div className="grid gap-5">
                   <TextField id="f-name" label="Name" required value={values.name} onChange={(v) => set("name", v)} onBlur={() => validateField("name")} error={errors.name} />
@@ -160,22 +146,16 @@ export default function Contact() {
                     placeholder="Not specific"
                   />
 
-                  <div>
-                    <FieldLabel htmlFor="f-problem" label="Problem summary" required />
-                    <textarea
-                      id="f-problem"
-                      required
-                      rows={4}
-                      value={values.problem}
-                      onChange={(e) => set("problem", e.target.value)}
-                      onBlur={() => validateField("problem")}
-                      aria-invalid={!!errors.problem}
-                      aria-describedby={errors.problem ? "f-problem-err" : undefined}
-                      className="mt-1.5 w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-ink"
-                      placeholder="What operational problem are you trying to solve?"
-                    />
-                    {errors.problem && <FieldError id="f-problem-err">{errors.problem}</FieldError>}
-                  </div>
+                  <TextAreaField
+                    id="f-problem"
+                    label="Problem summary"
+                    required
+                    value={values.problem}
+                    onChange={(v) => set("problem", v)}
+                    onBlur={() => validateField("problem")}
+                    error={errors.problem}
+                    placeholder="What operational problem are you trying to solve?"
+                  />
 
                   <TextField id="f-timeline" label="Desired timeline" hint="Optional" value={values.timeline} onChange={(v) => set("timeline", v)} />
 
@@ -232,81 +212,5 @@ export default function Contact() {
         </div>
       </section>
     </StudioPage>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Field primitives                                                     */
-/* ------------------------------------------------------------------ */
-
-function FieldLabel({ htmlFor, label, required, hint }: { htmlFor: string; label: string; required?: boolean; hint?: string }) {
-  return (
-    <label htmlFor={htmlFor} className="flex items-center gap-2 text-[13px] font-medium text-ink">
-      {label}
-      {required && <span className="text-journal">*</span>}
-      {hint && <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">{hint}</span>}
-    </label>
-  );
-}
-
-function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <p id={id} className="mt-1.5 text-[13px] text-journal">
-      {children}
-    </p>
-  );
-}
-
-function TextField({
-  id, label, value, onChange, onBlur, error, required, type = "text", hint,
-}: {
-  id: string; label: string; value: string; onChange: (v: string) => void; onBlur?: () => void;
-  error?: string; required?: boolean; type?: string; hint?: string;
-}) {
-  return (
-    <div>
-      <FieldLabel htmlFor={id} label={label} required={required} hint={hint} />
-      <input
-        id={id}
-        type={type}
-        required={required}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={onBlur}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${id}-err` : undefined}
-        className="mt-1.5 w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-ink"
-      />
-      {error && <FieldError id={`${id}-err`}>{error}</FieldError>}
-    </div>
-  );
-}
-
-function SelectField({
-  id, label, value, onChange, onBlur, error, required, options, placeholder, hint,
-}: {
-  id: string; label: string; value: string; onChange: (v: string) => void; onBlur?: () => void;
-  error?: string; required?: boolean; options: string[]; placeholder: string; hint?: string;
-}) {
-  return (
-    <div>
-      <FieldLabel htmlFor={id} label={label} required={required} hint={hint} />
-      <select
-        id={id}
-        required={required}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={onBlur}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${id}-err` : undefined}
-        className="mt-1.5 w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3.5 py-2.5 text-sm text-ink focus:border-ink"
-      >
-        <option value="">{placeholder}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
-        ))}
-      </select>
-      {error && <FieldError id={`${id}-err`}>{error}</FieldError>}
-    </div>
   );
 }

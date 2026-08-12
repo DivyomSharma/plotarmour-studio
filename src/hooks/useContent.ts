@@ -10,12 +10,6 @@ import * as repo from "@/content/repository";
 export const contentKeys = {
   ventures: ["ventures"] as const,
   venture: (slug: string) => ["venture", slug] as const,
-  research: ["research"] as const,
-  researchItem: (slug: string) => ["research", slug] as const,
-  blueprints: ["blueprints"] as const,
-  blueprint: (slug: string) => ["blueprint", slug] as const,
-  knowledge: ["knowledge"] as const,
-  knowledgeItem: (slug: string) => ["knowledge", slug] as const,
   people: ["people"] as const,
   person: (slug: string) => ["person", slug] as const,
   programs: ["programs"] as const,
@@ -30,21 +24,6 @@ export const useVentures = () =>
   useQuery({ queryKey: contentKeys.ventures, queryFn: () => repo.listVentures() });
 export const useVenture = (slug: string) =>
   useQuery({ queryKey: contentKeys.venture(slug), queryFn: () => repo.getVenture(slug), enabled: !!slug });
-
-export const useResearch = () =>
-  useQuery({ queryKey: contentKeys.research, queryFn: () => repo.listResearch() });
-export const useResearchItem = (slug: string) =>
-  useQuery({ queryKey: contentKeys.researchItem(slug), queryFn: () => repo.getResearch(slug), enabled: !!slug });
-
-export const useBlueprints = () =>
-  useQuery({ queryKey: contentKeys.blueprints, queryFn: () => repo.listBlueprints() });
-export const useBlueprint = (slug: string) =>
-  useQuery({ queryKey: contentKeys.blueprint(slug), queryFn: () => repo.getBlueprint(slug), enabled: !!slug });
-
-export const useKnowledge = () =>
-  useQuery({ queryKey: contentKeys.knowledge, queryFn: () => repo.listKnowledge() });
-export const useKnowledgeItem = (slug: string) =>
-  useQuery({ queryKey: contentKeys.knowledgeItem(slug), queryFn: () => repo.getKnowledge(slug), enabled: !!slug });
 
 export const usePeople = () =>
   useQuery({ queryKey: contentKeys.people, queryFn: () => repo.listPeople() });

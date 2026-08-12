@@ -4,8 +4,8 @@ import { StudioPage } from "@/components/site/StudioPage";
 
 const suggestions = [
   { label: "Ventures", href: "/ventures" },
-  { label: "Research", href: "/research" },
   { label: "Capabilities", href: "/capabilities" },
+  { label: "Fellowship", href: "/fellowship" },
   { label: "Internship", href: "/intern" },
 ];
 

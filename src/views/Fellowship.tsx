@@ -1,17 +1,20 @@
 import { EditorialPage } from "@/components/content/EditorialPage";
+import { BuilderPath } from "@/components/fellowship/BuilderPath";
+import { FellowshipWaitlist } from "@/components/fellowship/FellowshipWaitlist";
+import { FELLOWSHIP_TRACKS } from "@/content/studio";
 
 export default function Fellowship() {
   return (
     <EditorialPage
       title="Fellowship · PlotArmour Studio"
-      description="The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures."
+      description="The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open."
       path="/fellowship"
       breadcrumbLabel="Fellowship"
       kicker="Learn. Build. Launch."
       heading="A work-first builder pathway."
-      intro="The Fellowship helps aspiring builders gain real experience by contributing to live products inside the Studio. Unlike a course, it emphasizes contribution before instruction — you learn through meaningful work, guided by mentors."
-      status="Not announced"
-      cta={{ label: "See open programs", href: "/intern" }}
+      intro="The Fellowship helps aspiring builders gain real experience by contributing to live products inside the Studio. Unlike a course, it emphasizes contribution before instruction — you learn through meaningful work, guided by the operators accountable for it."
+      status="Waitlist open"
+      cta={{ label: "Join the waitlist", href: "#waitlist" }}
       sections={[
         {
           title: "How it works",
@@ -25,6 +28,12 @@ export default function Fellowship() {
           ],
         },
         {
+          title: "Track areas",
+          body: "Each track pairs a live venture workstream with a mentor and clear completion requirements. Track detail publishes when the first cohort is dated.",
+          columns: 3,
+          items: FELLOWSHIP_TRACKS.map((t) => ({ title: t.name, body: t.body })),
+        },
+        {
           title: "Principles",
           columns: 2,
           items: [
@@ -36,9 +45,12 @@ export default function Fellowship() {
         },
         {
           title: "Current status",
-          body: "The Fellowship is in product definition. Cohorts are not yet announced. The internship program is open now and is the current path into real work — see open programs above.",
+          body: "The Fellowship is in product definition and the first cohort is not dated yet. The waitlist below is the honest version of a deadline: register once, and you hear from us when applications open. Nothing else is required, and no fee is ever charged.",
         },
       ]}
-    />
+    >
+      <BuilderPath />
+      <FellowshipWaitlist />
+    </EditorialPage>
   );
 }

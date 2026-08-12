@@ -21,11 +21,12 @@ export interface EditorialPageProps {
   status?: string; // honest status chip (e.g. "Not announced")
   cta?: { label: string; href: string; external?: boolean };
   sections: EditorialSection[];
+  children?: React.ReactNode;
 }
 
 /** Consistent editorial page shell for content-driven marketing/doc surfaces. */
 export function EditorialPage({
-  title, description, path, breadcrumbLabel, kicker, heading, intro, status, cta, sections,
+  title, description, path, breadcrumbLabel, kicker, heading, intro, status, cta, sections, children,
 }: EditorialPageProps) {
   return (
     <StudioPage
@@ -56,6 +57,11 @@ export function EditorialPage({
               <a href={cta.href} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
                 {cta.label} <ArrowUpRight className="h-4 w-4" />
               </a>
+            ) : cta.href.startsWith("#") ? (
+              /* In-page target — a router Link would treat the hash as a path. */
+              <a href={cta.href} className="studio-button studio-button-primary">
+                {cta.label} <ArrowRight className="h-4 w-4" />
+              </a>
             ) : (
               <Link to={cta.href} className="studio-button studio-button-primary">
                 {cta.label} <ArrowRight className="h-4 w-4" />
@@ -81,6 +87,8 @@ export function EditorialPage({
             )}
           </div>
         ))}
+
+        {children}
       </section>
     </StudioPage>
   );

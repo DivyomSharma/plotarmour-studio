@@ -17,9 +17,6 @@ const Intern = lazy(() => import("./views/Intern"));
 const Team = lazy(() => import("./views/Team"));
 const Ventures = lazy(() => import("./views/Ventures"));
 const VentureDetail = lazy(() => import("./views/VentureDetail"));
-const Research = lazy(() => import("./views/Research"));
-const Blueprints = lazy(() => import("./views/Blueprints"));
-const Knowledge = lazy(() => import("./views/Knowledge"));
 const Contact = lazy(() => import("./views/Contact"));
 const Capabilities = lazy(() => import("./views/Capabilities"));
 const About = lazy(() => import("./views/About"));
@@ -30,8 +27,6 @@ const Solutions = lazy(() => import("./views/Solutions"));
 const Services = lazy(() => import("./views/Services"));
 const Fellowship = lazy(() => import("./views/Fellowship"));
 const FellowshipTracks = lazy(() => import("./views/FellowshipTracks"));
-const Academy = lazy(() => import("./views/Academy"));
-const Community = lazy(() => import("./views/Community"));
 const Journal = lazy(() => import("./views/Journal"));
 const Experiments = lazy(() => import("./views/Experiments"));
 
@@ -54,9 +49,6 @@ const AdminAnnouncements = lazy(() => import("./views/admin/AdminAnnouncements")
 const REAL_PATHS = new Set([
   "/ventures",
   "/ventures/:slug",
-  "/research",
-  "/blueprints",
-  "/knowledge",
   "/capabilities",
   "/about",
   "/venture-building",
@@ -66,8 +58,6 @@ const REAL_PATHS = new Set([
   "/services",
   "/fellowship",
   "/fellowship/tracks",
-  "/academy",
-  "/community",
   "/journal",
   "/experiments",
 ]);
@@ -123,9 +113,6 @@ const App = () => (
               </Suspense>
             }
           />
-          <Route path="/research" element={<Suspense fallback={routeFallback}><Research /></Suspense>} />
-          <Route path="/blueprints" element={<Suspense fallback={routeFallback}><Blueprints /></Suspense>} />
-          <Route path="/knowledge" element={<Suspense fallback={routeFallback}><Knowledge /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={routeFallback}><Contact /></Suspense>} />
           <Route path="/capabilities" element={<Suspense fallback={routeFallback}><Capabilities /></Suspense>} />
           <Route path="/about" element={<Suspense fallback={routeFallback}><About /></Suspense>} />
@@ -136,8 +123,6 @@ const App = () => (
           <Route path="/services" element={<Suspense fallback={routeFallback}><Services /></Suspense>} />
           <Route path="/fellowship" element={<Suspense fallback={routeFallback}><Fellowship /></Suspense>} />
           <Route path="/fellowship/tracks" element={<Suspense fallback={routeFallback}><FellowshipTracks /></Suspense>} />
-          <Route path="/academy" element={<Suspense fallback={routeFallback}><Academy /></Suspense>} />
-          <Route path="/community" element={<Suspense fallback={routeFallback}><Community /></Suspense>} />
           <Route path="/journal" element={<Suspense fallback={routeFallback}><Journal /></Suspense>} />
           <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
 

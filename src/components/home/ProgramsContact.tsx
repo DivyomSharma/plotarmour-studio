@@ -14,7 +14,7 @@ export function ProgramsContact() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
           {PROGRAMS.map((program) => {
             const isOpen = program.cycle === "applications open";
             return (
