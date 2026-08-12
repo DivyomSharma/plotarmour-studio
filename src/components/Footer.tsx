@@ -3,17 +3,31 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FOOTER_GROUPS } from "@/content/navigation";
 import { STUDIO, VENTURES } from "@/content/studio";
+import { supabase } from "@/lib/supabase";
 
 export function Footer() {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false); // unchecked by default (PRD §27.3)
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const year = new Date().getFullYear();
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!consent || !email) return;
-    // Stubbed pipeline — no backend wired yet.
+    setLoading(true);
+    setSubmitError("");
+    // Upsert — re-subscribing a lapsed address restores 'active' status cleanly.
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .upsert({ email: email.trim() }, { onConflict: "email" })
+      .select();
+    setLoading(false);
+    if (error) {
+      setSubmitError("Something went wrong — try again.");
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -55,6 +69,8 @@ export function Footer() {
               <p className="mt-3 rounded-md border border-engineering/25 bg-engineering/10 px-4 py-3 text-sm text-ink">
                 Thanks — you're on the list. We'll only send Studio updates.
               </p>
+            ) : submitError ? (
+              <p className="mt-3 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{submitError}</p>
             ) : (
               <form onSubmit={onSubmit} className="mt-3 space-y-3" noValidate>
                 <label htmlFor="footer-email" className="sr-only">
@@ -82,10 +98,10 @@ export function Footer() {
                 </label>
                 <button
                   type="submit"
-                  disabled={!consent || !email}
+                  disabled={!consent || !email || loading}
                   className="studio-button studio-button-secondary w-full disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Subscribe
+                  {loading ? "Subscribing…" : "Subscribe"}
                 </button>
               </form>
             )}

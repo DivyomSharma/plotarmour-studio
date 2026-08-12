@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, AlertCircle } from "lucide-react";
 import {
   ErrorSummary,
   FieldError,
@@ -8,46 +8,19 @@ import {
   TextAreaField,
   TextField,
 } from "@/components/forms/Fields";
-import { FELLOWSHIP_TRACKS, STUDIO } from "@/content/studio";
+import { FELLOWSHIP_TRACKS } from "@/content/studio";
+import { insertWaitlist } from "@/lib/supabase";
 
 /**
  * Fellowship interest register. Its own form and its own consent — it must not
  * share either with the venture enquiry (PRD §15.5). Kept deliberately short:
  * every additional required field costs registrations.
- *
- * Submitting hands off to `STUDIO.fellowshipWaitlistForm` when that Google Form
- * URL is set; until it is, it opens a prefilled mail draft to the careers inbox
- * so a registration reaches a person either way.
  */
 
 type Field = "name" | "email" | "track" | "consent";
 type Errors = Partial<Record<Field, string>>;
 
 const STAGES = ["First year", "Second year", "Pre-final year", "Final year", "Graduated", "Working"];
-
-interface WaitlistValues {
-  name: string;
-  email: string;
-  track: string;
-  stage: string;
-  work: string;
-}
-
-/** Prefilled mail draft used until the Google Form URL is configured. */
-function mailHandoff(v: WaitlistValues): string {
-  const body = [
-    `Name: ${v.name}`,
-    `Email: ${v.email}`,
-    `Track: ${v.track}`,
-    `Where they are: ${v.stage || "Not given"}`,
-    "",
-    "Something they've built:",
-    v.work.trim() || "Not given",
-  ].join("\n");
-  return `mailto:${STUDIO.careerEmail}?subject=${encodeURIComponent(
-    `Fellowship waitlist — ${v.name}`,
-  )}&body=${encodeURIComponent(body)}`;
-}
 
 export function FellowshipWaitlist() {
   const [values, setValues] = useState({
@@ -60,6 +33,8 @@ export function FellowshipWaitlist() {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   const set = (key: keyof typeof values, value: string | boolean) =>
@@ -79,16 +54,30 @@ export function FellowshipWaitlist() {
     setErrors((prev) => ({ ...prev, [field]: e[field] }));
   };
 
-  const onSubmit = (ev: FormEvent) => {
+  const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
     setAttempt((n) => n + 1);
     if (Object.keys(e).length > 0) return;
-    if (STUDIO.fellowshipWaitlistForm) {
-      window.open(STUDIO.fellowshipWaitlistForm, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = mailHandoff(values);
+    setLoading(true);
+    setSubmitError("");
+    const { error } = await insertWaitlist({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      track: values.track,
+      stage: values.stage || undefined,
+      work: values.work.trim() || undefined,
+    });
+    setLoading(false);
+    if (error) {
+      // Duplicate registration — treat as success so UX is clean
+      if (error.code === "23505") {
+        setSubmitted(true);
+        return;
+      }
+      setSubmitError("Something went wrong — please try again or email career.theplotarmour@gmail.com.");
+      return;
     }
     setSubmitted(true);
   };
@@ -112,45 +101,13 @@ export function FellowshipWaitlist() {
               <span className="grid h-10 w-10 place-items-center rounded-md border border-engineering/30 text-engineering">
                 <Check className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-ink">
-                {STUDIO.fellowshipWaitlistForm ? "One step left" : "Almost there"}
-              </h3>
+              <h3 className="mt-4 font-display text-xl font-semibold text-ink">You're on the list.</h3>
               <p className="mt-2 text-sm leading-relaxed text-subtle">
-                {STUDIO.fellowshipWaitlistForm ? (
-                  <>
-                    We've opened the registration form in a new tab — finish there and you're on the
-                    list. If it didn't open,{" "}
-                    <a
-                      href={STUDIO.fellowshipWaitlistForm}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink underline underline-offset-4"
-                    >
-                      open it here
-                    </a>
-                    .
-                  </>
-                ) : (
-                  <>
-                    We've opened a prefilled email to our careers inbox — send it and you're on the
-                    list. If nothing opened, mail your details to{" "}
-                    <a
-                      href={`mailto:${STUDIO.careerEmail}`}
-                      className="text-ink underline underline-offset-4"
-                    >
-                      {STUDIO.careerEmail}
-                    </a>
-                    .
-                  </>
-                )}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-subtle">
-                We use your details only for Fellowship updates, and you can ask us to remove them at
-                any time.
+                We'll write to you when the first cohort is dated — with the track detail, the
+                commitment, and the deadline. We use your details only for Fellowship updates.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-subtle">
-                The internship is open now and is the fastest route in — most fellows will come from
-                it.
+                The internship is open now and is the fastest route in — most fellows will come from it.
               </p>
               <Link to="/intern" className="studio-button studio-button-secondary mt-6">
                 See open internship tracks <ArrowRight className="h-4 w-4" />
@@ -159,6 +116,12 @@ export function FellowshipWaitlist() {
           ) : (
             <form onSubmit={onSubmit} noValidate className="mt-8 max-w-xl">
               <ErrorSummary entries={errorList} attempt={attempt} />
+              {submitError && (
+                <div role="alert" className="mb-4 flex items-start gap-2.5 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  {submitError}
+                </div>
+              )}
 
               <div className="grid gap-5">
                 <TextField
@@ -230,8 +193,8 @@ export function FellowshipWaitlist() {
                   {errors.consent && <FieldError id="f-consent-err">{errors.consent}</FieldError>}
                 </div>
 
-                <button type="submit" className="studio-button studio-button-primary self-start">
-                  Register interest <ArrowRight className="h-4 w-4" />
+                <button type="submit" disabled={loading} className="studio-button studio-button-primary self-start disabled:opacity-60">
+                  {loading ? "Registering…" : <>Register interest <ArrowRight className="h-4 w-4" /></>}
                 </button>
               </div>
             </form>

@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, AlertCircle } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import {
   ErrorSummary,
@@ -11,6 +11,7 @@ import {
 } from "@/components/forms/Fields";
 import { useVentures } from "@/hooks/useContent";
 import { STUDIO } from "@/content/studio";
+import { insertContact } from "@/lib/supabase";
 
 /**
  * Venture & partnership enquiry (PRD §27.1). Talent/program enquiries have a
@@ -40,6 +41,8 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   const set = (key: keyof typeof values, value: string | boolean) =>
@@ -61,14 +64,33 @@ export default function Contact() {
     setErrors((prev) => ({ ...prev, [field]: e[field] }));
   };
 
-  const onSubmit = (ev: FormEvent) => {
+  const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
     setAttempt((n) => n + 1);
     if (Object.keys(e).length > 0) return;
-    // Stubbed submit — no backend wired. Generate a confirmation reference.
-    setReference(`PA-${Date.now().toString(36).toUpperCase().slice(-6)}`);
+    const ref = `PA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    setLoading(true);
+    setSubmitError("");
+    const { error } = await insertContact({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      organization: values.organization.trim(),
+      role: values.role.trim() || undefined,
+      enquiry_type: values.enquiryType,
+      related_venture: values.relatedVenture || undefined,
+      problem: values.problem.trim(),
+      timeline: values.timeline.trim() || undefined,
+      heard_via: values.heardVia.trim() || undefined,
+      reference: ref,
+    });
+    setLoading(false);
+    if (error) {
+      setSubmitError("Something went wrong — please try again or reach us on WhatsApp.");
+      return;
+    }
+    setReference(ref);
     setSubmitted(true);
   };
 
@@ -117,6 +139,12 @@ export default function Contact() {
             ) : (
               <form onSubmit={onSubmit} noValidate className="mt-8 max-w-xl">
                 <ErrorSummary entries={errorList} attempt={attempt} />
+                {submitError && (
+                  <div role="alert" className="mb-4 flex items-start gap-2.5 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    {submitError}
+                  </div>
+                )}
 
                 <div className="grid gap-5">
                   <TextField id="f-name" label="Name" required value={values.name} onChange={(v) => set("name", v)} onBlur={() => validateField("name")} error={errors.name} />
@@ -180,8 +208,8 @@ export default function Contact() {
                     {errors.consent && <FieldError id="f-consent-err">{errors.consent}</FieldError>}
                   </div>
 
-                  <button type="submit" className="studio-button studio-button-primary self-start">
-                    Send enquiry <ArrowRight className="h-4 w-4" />
+                  <button type="submit" disabled={loading} className="studio-button studio-button-primary self-start disabled:opacity-60">
+                    {loading ? "Sending…" : <>Send enquiry <ArrowRight className="h-4 w-4" /></>}
                   </button>
                 </div>
               </form>

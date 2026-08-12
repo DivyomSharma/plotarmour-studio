@@ -241,13 +241,6 @@ export const STUDIO = {
   careerEmail: "career.theplotarmour@gmail.com",
   internshipForm:
     "https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog",
-  /**
-   * Fellowship waitlist destination. Set this to the Google Form URL — the same
-   * shape as `internshipForm` — and the waitlist hands off to it on submit.
-   * While it is empty the form falls back to a prefilled mail hand-off so a
-   * registration still reaches a real inbox instead of vanishing.
-   */
-  fellowshipWaitlistForm: "",
 };
 
 export const PROGRAM_CYCLE_LABEL: Record<ProgramCycle, string> = {
