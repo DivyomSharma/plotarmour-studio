@@ -37,6 +37,7 @@ const ROUTES = [
   { path: "/services", title: "Services · PlotArmour Studio", description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries." },
   { path: "/experiments", title: "Experiments · PlotArmour Studio", description: "Time-boxed PlotArmour Studio experiments — hypothesis, intended learning, status, and outcomes." },
   { path: "/journal", title: "Journal · PlotArmour Studio", description: "The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies." },
+  { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour Studio", description: "The seven-stage method behind every PlotArmour Studio venture — the question each stage answers, its output, and the gate that decides whether it continues." },
   { path: "/team", title: "Team · PlotArmour Studio", description: "The operators, designers, and engineers building PlotArmour Studio's operating companies." },
   { path: "/intern", title: "Internship · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — structured tracks into active builds across AI, product, design, and brand." },
   { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open.", priority: "0.9" },

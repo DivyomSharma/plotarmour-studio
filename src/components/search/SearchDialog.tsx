@@ -13,6 +13,7 @@ import { useSearch } from "@/hooks/useContent";
 
 const KIND_LABEL: Record<string, string> = {
   venture: "Venture",
+  journal: "Journal",
   person: "Person",
   program: "Program",
 };

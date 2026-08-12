@@ -168,10 +168,44 @@ export interface Venture extends Entity {
   problemStatement: string;
   systemRole: string;
   focus: string[];
+  /**
+   * The method stage this venture is actively working, by index (1–7). Distinct
+   * from `stage`, which is the coarse public lifecycle label: a venture can sit
+   * in `build` while its current phase is Engineering or Validation.
+   */
+  currentPhase: number;
+  /**
+   * Venture-specific technology, once it is public. Left empty until then — the
+   * detail page falls back to the Studio platform standard rather than claiming
+   * a stack a venture has not published.
+   */
+  stack?: string[];
   accent: SemanticAccent;
   /** HTTPS, labelled external. Present only when a product property exists. */
   externalUrl?: string;
   availability: "available" | "in-development" | "researching" | "invite-only";
+}
+
+export const JOURNAL_TYPES = [
+  "studio-note",
+  "venture-update",
+  "perspective",
+  "release-note",
+] as const;
+export type JournalType = (typeof JOURNAL_TYPES)[number];
+
+export interface JournalPost extends Entity {
+  kind: "journal";
+  title: string;
+  type: JournalType;
+  /** Public byline. Accountability still sits with `ownerId`. */
+  byline: string;
+  /** Required here — an undated journal entry is not publishable. */
+  publishedAt: string;
+  readingMinutes: number;
+  /** Markdown subset — see components/content/Markdown.tsx. */
+  body: string;
+  accent: SemanticAccent;
 }
 
 export interface Author {
@@ -283,7 +317,8 @@ export type AnyEntity =
   | KnowledgeEntry
   | Person
   | Program
-  | Capability;
+  | Capability
+  | JournalPost;
 
 /* ------------------------------------------------------------------ */
 /* Runtime guards / validation                                         */
@@ -321,6 +356,8 @@ export function assertEntityIntegrity(e: AnyEntity): void {
         throw new Error(`[content] ${e.id}: invalid venture stage "${e.stage}"`);
       if ((e.stage === "paused" || e.stage === "archived") && !e.statusNote)
         throw new Error(`[content] ${e.id}: statusNote required for ${e.stage}`);
+      if (!Number.isInteger(e.currentPhase) || e.currentPhase < 1 || e.currentPhase > 7)
+        throw new Error(`[content] ${e.id}: currentPhase must be an integer 1–7`);
       break;
     case "blueprint":
       if (!inVocabulary(BLUEPRINT_MATURITIES, e.maturity))
@@ -337,6 +374,12 @@ export function assertEntityIntegrity(e: AnyEntity): void {
     case "research":
       if (!inVocabulary(RESEARCH_TYPES, e.type))
         throw new Error(`[content] ${e.id}: invalid research type "${e.type}"`);
+      break;
+    case "journal":
+      if (!inVocabulary(JOURNAL_TYPES, e.type))
+        throw new Error(`[content] ${e.id}: invalid journal type "${e.type}"`);
+      if (!e.publishedAt)
+        throw new Error(`[content] ${e.id}: journal posts require a publishedAt date`);
       break;
     case "capability":
       if (!inVocabulary(DISCIPLINES, e.discipline))

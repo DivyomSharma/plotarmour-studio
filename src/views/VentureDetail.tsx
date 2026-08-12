@@ -4,7 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { StateLoading, StateError, StateEmpty } from "@/components/states/States";
 import { useVenture, useRelated, useUpdatesFor } from "@/hooks/useContent";
-import { STAGE_LABEL, AVAILABILITY_LABEL } from "@/content/studio";
+import {
+  STAGE_LABEL,
+  AVAILABILITY_LABEL,
+  METHOD_STAGES,
+  STUDIO_PLATFORM_STACK,
+} from "@/content/studio";
 import type { Venture } from "@/content/types";
 
 const accentVar: Record<string, string> = {
@@ -63,6 +68,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
   // Only sections with public material appear in the anchor nav (PRD §16.2).
   const sections = [
     { id: "overview", label: "Overview" },
+    { id: "build", label: "Build" },
     { id: "problem", label: "Problem" },
     ...(updates && updates.length ? [{ id: "updates", label: "Updates" }] : []),
     ...(related && related.length ? [{ id: "documentation", label: "Related" }] : []),
@@ -144,6 +150,33 @@ function VentureBody({ venture: v }: { venture: Venture }) {
           </ul>
         </Block>
 
+        {/* Build — where the venture actually is, and what it is built on */}
+        <Block id="build" title="Build">
+          <PhaseRail current={v.currentPhase} />
+
+          <div className="mt-10">
+            <p className="mono-label">
+              {v.stack?.length ? "Built with" : "Studio platform standard"}
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {(v.stack?.length ? v.stack : STUDIO_PLATFORM_STACK).map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-[var(--hairline)] bg-surface-1 px-3 py-1.5 font-mono text-[12px] text-subtle"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            {!v.stack?.length && (
+              <p className="mt-3 max-w-[68ch] text-[13px] leading-relaxed text-subtle">
+                What the Studio's own platform is built on. {v.name}'s venture-specific stack
+                publishes when the product opens — we don't list technology a venture hasn't shipped.
+              </p>
+            )}
+          </div>
+        </Block>
+
         {/* Problem */}
         <Block id="problem" title="Problem">
           <p className="max-w-[68ch] text-base leading-relaxed text-ink">{v.problemStatement}</p>
@@ -190,6 +223,55 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         )}
       </div>
     </>
+  );
+}
+
+/**
+ * The seven-stage method with the venture's current phase marked. Every stage
+ * stays visible — the point is that a venture is somewhere specific on a known
+ * path, including the stages it has not reached.
+ */
+function PhaseRail({ current }: { current: number }) {
+  const stage = METHOD_STAGES.find((s) => s.index === current);
+
+  return (
+    <div>
+      <p className="mono-label">Current phase</p>
+      <p className="mt-2 text-base text-ink">
+        {current} of {METHOD_STAGES.length} · {stage?.name}
+        {stage && <span className="text-subtle"> — gate: {stage.gate} ({stage.owner})</span>}
+      </p>
+
+      <ol className="mt-5 grid grid-cols-7 gap-1.5">
+        {METHOD_STAGES.map((s) => {
+          const done = s.index < current;
+          const active = s.index === current;
+          return (
+            <li key={s.index} className="min-w-0">
+              <div
+                aria-hidden="true"
+                className={`h-1 rounded-full ${
+                  active ? "bg-ink" : done ? "bg-[var(--hairline-strong)]" : "bg-surface-2"
+                }`}
+              />
+              <p
+                className={`mt-2 truncate font-mono text-[10px] uppercase tracking-[0.06em] ${
+                  active ? "text-ink" : "text-subtle"
+                }`}
+                title={s.name}
+              >
+                {s.name}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+      {stage && (
+        <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-subtle">
+          <span className="text-ink">{stage.question}</span> Working toward: {stage.outputs}
+        </p>
+      )}
+    </div>
   );
 }
 

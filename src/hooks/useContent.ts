@@ -10,6 +10,8 @@ import * as repo from "@/content/repository";
 export const contentKeys = {
   ventures: ["ventures"] as const,
   venture: (slug: string) => ["venture", slug] as const,
+  journal: ["journal"] as const,
+  journalPost: (slug: string) => ["journal", slug] as const,
   people: ["people"] as const,
   person: (slug: string) => ["person", slug] as const,
   programs: ["programs"] as const,
@@ -24,6 +26,11 @@ export const useVentures = () =>
   useQuery({ queryKey: contentKeys.ventures, queryFn: () => repo.listVentures() });
 export const useVenture = (slug: string) =>
   useQuery({ queryKey: contentKeys.venture(slug), queryFn: () => repo.getVenture(slug), enabled: !!slug });
+
+export const useJournal = () =>
+  useQuery({ queryKey: contentKeys.journal, queryFn: () => repo.listJournal() });
+export const useJournalPost = (slug: string) =>
+  useQuery({ queryKey: contentKeys.journalPost(slug), queryFn: () => repo.getJournalPost(slug), enabled: !!slug });
 
 export const usePeople = () =>
   useQuery({ queryKey: contentKeys.people, queryFn: () => repo.listPeople() });

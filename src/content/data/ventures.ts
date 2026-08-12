@@ -24,6 +24,7 @@ export const VENTURES: Venture[] = [
       "Organizations that depend on deployed people juggle recruitment, compliance, payroll, and facility operations across disconnected vendors and spreadsheets, with no single accountable system.",
     systemRole: "Infrastructure layer — supplies the operating workforce other ventures deploy against.",
     focus: ["Contract staffing", "Managed workforce", "Payroll & compliance", "EOR", "Facility management"],
+    currentPhase: 4,
     accent: "operations",
     summary:
       "Enterprise workforce infrastructure for recruitment, deployment, payroll, compliance, EOR, and facility management.",
@@ -54,6 +55,7 @@ export const VENTURES: Venture[] = [
       "Manufacturers and MSMEs run production, quality, inventory, and dispatch across paper, WhatsApp, and spreadsheets, losing visibility and control on the shop floor.",
     systemRole: "Operations layer — production planning, quality, inventory, and dispatch for physical work.",
     focus: ["Production planning", "Quality control", "Inventory", "Attendance", "Dispatch"],
+    currentPhase: 4,
     accent: "engineering",
     summary:
       "A production-first operating system for manufacturers: planning, quality, inventory, attendance, and dispatch in one place.",
@@ -84,6 +86,7 @@ export const VENTURES: Venture[] = [
       "Service businesses coordinate field teams, clients, inspections, and reporting across tools that do not talk to each other, so work and evidence fall through the gaps.",
     systemRole: "Operations layer — configurable workflow and field execution for service businesses.",
     focus: ["Client operations", "Field operations", "CRM", "Workflow builder", "Dashboards"],
+    currentPhase: 4,
     accent: "research",
     summary:
       "An operating system for service-driven organizations: field operations, CRM, inspections, dashboards, automation, and reporting.",
@@ -114,6 +117,7 @@ export const VENTURES: Venture[] = [
       "Students and early professionals lack a credible path from learning to real work, while organizations lack a trusted pipeline of demonstrated builders.",
     systemRole: "Infrastructure layer — the talent and community network that feeds the ecosystem.",
     focus: ["Events", "Communities", "Fellowships", "Internships", "Talent discovery"],
+    currentPhase: 5,
     accent: "ai",
     summary:
       "Talent and community infrastructure connecting students, professionals, and organizations through opportunities and living portfolios.",

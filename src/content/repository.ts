@@ -9,6 +9,7 @@ import {
   isPublic,
   type AnyEntity,
   type Capability,
+  type JournalPost,
   type Person,
   type Program,
   type Update,
@@ -16,10 +17,12 @@ import {
 } from "./types";
 import { VENTURES } from "./data/ventures";
 import { CAPABILITIES } from "./data/capabilities";
+import { JOURNAL } from "./data/journal";
 import { PEOPLE, PROGRAMS, UPDATES } from "./data/fixtures";
 
 const ALL: AnyEntity[] = [
   ...VENTURES,
+  ...JOURNAL,
   ...PEOPLE,
   ...PROGRAMS,
   ...CAPABILITIES,
@@ -43,6 +46,16 @@ export const listVentures = (opts?: { includeNonPublic?: boolean }) =>
   resolve(opts?.includeNonPublic ? VENTURES : publicOnly(VENTURES));
 export const getVenture = (slug: string): Promise<Venture | null> =>
   resolve(VENTURES.find((v) => v.slug === slug) ?? null);
+
+/* Journal — newest first, so no caller has to remember to sort. */
+export const listJournal = () =>
+  resolve(
+    publicOnly(JOURNAL)
+      .slice()
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+  );
+export const getJournalPost = (slug: string): Promise<JournalPost | null> =>
+  resolve(publicOnly(JOURNAL).find((p) => p.slug === slug) ?? null);
 
 /* People */
 export const listPeople = () => resolve(publicOnly(PEOPLE));

@@ -28,6 +28,7 @@ const Services = lazy(() => import("./views/Services"));
 const Fellowship = lazy(() => import("./views/Fellowship"));
 const FellowshipTracks = lazy(() => import("./views/FellowshipTracks"));
 const Journal = lazy(() => import("./views/Journal"));
+const JournalPost = lazy(() => import("./views/JournalPost"));
 const Experiments = lazy(() => import("./views/Experiments"));
 
 // Authenticated (demo) surfaces
@@ -59,6 +60,7 @@ const REAL_PATHS = new Set([
   "/fellowship",
   "/fellowship/tracks",
   "/journal",
+  "/journal/:slug",
   "/experiments",
 ]);
 
@@ -124,6 +126,7 @@ const App = () => (
           <Route path="/fellowship" element={<Suspense fallback={routeFallback}><Fellowship /></Suspense>} />
           <Route path="/fellowship/tracks" element={<Suspense fallback={routeFallback}><FellowshipTracks /></Suspense>} />
           <Route path="/journal" element={<Suspense fallback={routeFallback}><Journal /></Suspense>} />
+          <Route path="/journal/:slug" element={<Suspense fallback={routeFallback}><JournalPost /></Suspense>} />
           <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
 
           {/* Authenticated (demo) surfaces */}

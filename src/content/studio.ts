@@ -157,6 +157,21 @@ export const METHOD_STAGES: MethodStage[] = [
   },
 ];
 
+/**
+ * The Studio's public platform standard — what this site itself is built on, and
+ * the default a venture front-end starts from. Shown on a venture page only when
+ * that venture has not published its own `stack`, and labelled as the Studio
+ * standard so it never reads as a claim about the venture's internals.
+ */
+export const STUDIO_PLATFORM_STACK = [
+  "TypeScript",
+  "React",
+  "Vite",
+  "Tailwind CSS",
+  "TanStack Query",
+  "Radix UI",
+];
+
 /** Program cycle vocabulary (PRD §20.1). */
 export type ProgramCycle =
   | "not announced"
@@ -223,8 +238,16 @@ export const STUDIO = {
   ventureCount: VENTURES.length,
   mainSite: "https://theplotarmour.xyz",
   ventureEnquiry: "https://wa.me/8744069597",
+  careerEmail: "career.theplotarmour@gmail.com",
   internshipForm:
     "https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog",
+  /**
+   * Fellowship waitlist destination. Set this to the Google Form URL — the same
+   * shape as `internshipForm` — and the waitlist hands off to it on submit.
+   * While it is empty the form falls back to a prefilled mail hand-off so a
+   * registration still reaches a real inbox instead of vanishing.
+   */
+  fellowshipWaitlistForm: "",
 };
 
 export const PROGRAM_CYCLE_LABEL: Record<ProgramCycle, string> = {

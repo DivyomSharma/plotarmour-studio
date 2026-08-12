@@ -8,22 +8,46 @@ import {
   TextAreaField,
   TextField,
 } from "@/components/forms/Fields";
-import { FELLOWSHIP_TRACKS } from "@/content/studio";
+import { FELLOWSHIP_TRACKS, STUDIO } from "@/content/studio";
 
 /**
  * Fellowship interest register. Its own form and its own consent — it must not
  * share either with the venture enquiry (PRD §15.5). Kept deliberately short:
  * every additional required field costs registrations.
  *
- * NOTE: the submit is stubbed (same as the venture enquiry and the footer
- * newsletter) — no backend or form endpoint is wired yet. Point `onSubmit` at
- * the real endpoint before promoting this page.
+ * Submitting hands off to `STUDIO.fellowshipWaitlistForm` when that Google Form
+ * URL is set; until it is, it opens a prefilled mail draft to the careers inbox
+ * so a registration reaches a person either way.
  */
 
 type Field = "name" | "email" | "track" | "consent";
 type Errors = Partial<Record<Field, string>>;
 
 const STAGES = ["First year", "Second year", "Pre-final year", "Final year", "Graduated", "Working"];
+
+interface WaitlistValues {
+  name: string;
+  email: string;
+  track: string;
+  stage: string;
+  work: string;
+}
+
+/** Prefilled mail draft used until the Google Form URL is configured. */
+function mailHandoff(v: WaitlistValues): string {
+  const body = [
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Track: ${v.track}`,
+    `Where they are: ${v.stage || "Not given"}`,
+    "",
+    "Something they've built:",
+    v.work.trim() || "Not given",
+  ].join("\n");
+  return `mailto:${STUDIO.careerEmail}?subject=${encodeURIComponent(
+    `Fellowship waitlist — ${v.name}`,
+  )}&body=${encodeURIComponent(body)}`;
+}
 
 export function FellowshipWaitlist() {
   const [values, setValues] = useState({
@@ -61,7 +85,11 @@ export function FellowshipWaitlist() {
     setErrors(e);
     setAttempt((n) => n + 1);
     if (Object.keys(e).length > 0) return;
-    // Stubbed submit — no backend wired.
+    if (STUDIO.fellowshipWaitlistForm) {
+      window.open(STUDIO.fellowshipWaitlistForm, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = mailHandoff(values);
+    }
     setSubmitted(true);
   };
 
@@ -84,10 +112,41 @@ export function FellowshipWaitlist() {
               <span className="grid h-10 w-10 place-items-center rounded-md border border-engineering/30 text-engineering">
                 <Check className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-ink">You're on the list</h3>
+              <h3 className="mt-4 font-display text-xl font-semibold text-ink">
+                {STUDIO.fellowshipWaitlistForm ? "One step left" : "Almost there"}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-subtle">
-                We'll email {values.email || "you"} when the first cohort is announced. We use your
-                details only for Fellowship updates, and you can ask us to remove them at any time.
+                {STUDIO.fellowshipWaitlistForm ? (
+                  <>
+                    We've opened the registration form in a new tab — finish there and you're on the
+                    list. If it didn't open,{" "}
+                    <a
+                      href={STUDIO.fellowshipWaitlistForm}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink underline underline-offset-4"
+                    >
+                      open it here
+                    </a>
+                    .
+                  </>
+                ) : (
+                  <>
+                    We've opened a prefilled email to our careers inbox — send it and you're on the
+                    list. If nothing opened, mail your details to{" "}
+                    <a
+                      href={`mailto:${STUDIO.careerEmail}`}
+                      className="text-ink underline underline-offset-4"
+                    >
+                      {STUDIO.careerEmail}
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-subtle">
+                We use your details only for Fellowship updates, and you can ask us to remove them at
+                any time.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-subtle">
                 The internship is open now and is the fastest route in — most fellows will come from
