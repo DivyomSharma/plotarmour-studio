@@ -25,6 +25,15 @@ export const VENTURES: Venture[] = [
     systemRole: "Infrastructure layer — supplies the operating workforce other ventures deploy against.",
     focus: ["Contract staffing", "Managed workforce", "Payroll & compliance", "EOR", "Facility management"],
     currentPhase: 4,
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "Redis",
+      "Temporal",
+      "S3-Compatible Object Storage"
+    ],
     accent: "operations",
     summary:
       "Enterprise workforce infrastructure for recruitment, deployment, payroll, compliance, EOR, and facility management.",
@@ -56,6 +65,15 @@ export const VENTURES: Venture[] = [
     systemRole: "Operations layer — production planning, quality, inventory, and dispatch for physical work.",
     focus: ["Production planning", "Quality control", "Inventory", "Attendance", "Dispatch"],
     currentPhase: 4,
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "PWA + Service Workers",
+      "IndexedDB",
+      "Supabase Realtime"
+    ],
     accent: "engineering",
     summary:
       "A production-first operating system for manufacturers: planning, quality, inventory, attendance, and dispatch in one place.",
@@ -87,6 +105,15 @@ export const VENTURES: Venture[] = [
     systemRole: "Operations layer — configurable workflow and field execution for service businesses.",
     focus: ["Client operations", "Field operations", "CRM", "Workflow builder", "Dashboards"],
     currentPhase: 4,
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "React Flow",
+      "PostGIS",
+      "Supabase Realtime"
+    ],
     accent: "research",
     summary:
       "An operating system for service-driven organizations: field operations, CRM, inspections, dashboards, automation, and reporting.",
@@ -118,6 +145,15 @@ export const VENTURES: Venture[] = [
     systemRole: "Infrastructure layer — the talent and community network that feeds the ecosystem.",
     focus: ["Events", "Communities", "Fellowships", "Internships", "Talent discovery"],
     currentPhase: 5,
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "Meilisearch",
+      "Supabase Auth",
+      "Supabase Realtime"
+    ],
     accent: "ai",
     summary:
       "Talent and community infrastructure connecting students, professionals, and organizations through opportunities and living portfolios.",
