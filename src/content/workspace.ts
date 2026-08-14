@@ -79,7 +79,7 @@ export const APPLICATIONS: AdminApplication[] = [
 
 export const ADMIN_PROJECTS = [
   { id: "pj1", name: "Verity — field operations console", venture: "Verity", members: 4, milestone: "Inspections module", risk: "On track" },
-  { id: "pj2", name: "VEDA — production planning", venture: "VEDA", members: 3, milestone: "Quality control MVP", risk: "Watch" },
+  { id: "pj2", name: "Verity — production module", venture: "Verity", members: 3, milestone: "Quality control MVP", risk: "Watch" },
 ];
 
 export const ADMIN_QUEUE = [

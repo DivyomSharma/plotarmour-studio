@@ -53,7 +53,7 @@ export default function Ventures() {
   return (
     <StudioPage
       title="Ventures · PlotArmour Studio"
-      description="The connected index of PlotArmour Studio operating ventures — Keystone, VEDA, Verity, Convoke — with domain and stage."
+      description="The connected index of PlotArmour Studio operating ventures — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage."
       path="/ventures"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -66,8 +66,9 @@ export default function Ventures() {
           Operating ventures, connected as one system.
         </h1>
         <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-subtle">
-          Four ventures moving through the Studio's venture-building pipeline. Each connects to the
-          others as infrastructure or operations — not a static portfolio.
+          Five ventures moving through the Studio's venture-building pipeline, spanning talent,
+          workforce, enterprise operations, consumer AI, and gaming. Each connects to the others as
+          infrastructure, operations, or audience — not a static portfolio.
         </p>
 
         {/* Filter bar — URL-synced, clearable */}

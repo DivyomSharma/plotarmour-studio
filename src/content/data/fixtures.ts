@@ -18,7 +18,7 @@ export const PEOPLE: Person[] = [
     role: "Studio lead",
     responsibilities: ["Product direction", "Venture prioritization"],
     timeline: [{ date: NOW, label: "Leading Studio v2 foundation" }],
-    workIds: ["venture-keystone", "venture-veda", "venture-verity", "venture-convoke"],
+    workIds: ["venture-convoke", "venture-keystone", "venture-verity", "venture-candor", "venture-battalion"],
     links: [],
     summary:
       "Accountable for Studio product direction and venture prioritization across the operating ecosystem. Placeholder profile pending consent.",

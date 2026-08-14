@@ -37,7 +37,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Ecosystem",
     intro: "The connected system of ventures and the layers they are built on.",
     items: [
-      { label: "Ventures", href: "/ventures", blurb: "Keystone, VEDA, Verity, Convoke — and how they connect.", status: "4 ventures" },
+      { label: "Ventures", href: "/ventures", blurb: "Convoke, Keystone, Verity, Candor, Battalion — and how they connect.", status: "5 ventures" },
       { label: "Engineering", href: "/engineering", blurb: "Architecture, platform, standards, and AI stack." },
       { label: "Design system", href: "/design-system", blurb: "Tokens, components, and usage rules." },
     ],

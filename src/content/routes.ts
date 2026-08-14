@@ -30,7 +30,7 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
   {
     path: "/ventures",
     title: "Ventures · PlotArmour Studio",
-    purpose: "The venture index — Keystone, VEDA, Verity, Convoke — with domain and stage.",
+    purpose: "The venture index — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage.",
     description: "The connected index of PlotArmour Studio operating ventures with domain, stage, and status filters.",
     cta: { label: "Back to home", href: "/" },
   },

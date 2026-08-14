@@ -9,9 +9,21 @@ export default function About() {
       breadcrumbLabel="About"
       kicker="The Studio"
       heading="A venture-building engine, made legible."
-      intro="PlotArmour Studio designs, engineers, and launches category-defining companies through research, systems thinking, and world-class execution. This is the public record of how that work happens."
+      intro="PlotArmour Studio is the product, technology, design, growth, and venture-building arm of PlotArmour Group. It designs, engineers, and launches category-defining companies through research, systems thinking, and world-class execution. This is the public record of how that work happens."
       cta={{ label: "Explore venture building", href: "/venture-building" }}
       sections={[
+        {
+          title: "What the Studio does",
+          columns: 3,
+          items: [
+            { title: "Build", body: "Software, apps, SaaS, websites, platforms, and games." },
+            { title: "Design", body: "Brands, UI/UX, identities, packaging, and creative." },
+            { title: "Grow", body: "Marketing, content, SEO, campaigns, and community." },
+            { title: "Operate", body: "Automation, business, workforce, and enterprise systems." },
+            { title: "Make", body: "Physical products, merchandise, and manufacturing." },
+            { title: "Launch", body: "Go-to-market, deployment, and commercialization." },
+          ],
+        },
         {
           title: "Operating principles",
           columns: 3,
@@ -26,7 +38,7 @@ export default function About() {
         },
         {
           title: "The ecosystem",
-          body: "The core ecosystem starts with four operating ventures — Keystone, VEDA, Verity, and Convoke — supported by shared capability layers: Research, Design, and Engineering Labs, a Blueprint Library, and a Knowledge Base. Each venture connects to the others as infrastructure or operations, not as unrelated logos.",
+          body: "The portfolio spans five operating ventures — Convoke (talent & community), Keystone (workforce infrastructure), Verity (enterprise operations), Candor (conversation-first consumer AI), and Battalion (gaming & interactive IP) — covering talent, workforce, enterprise operations, consumer technology, and entertainment. Each venture connects to the others as infrastructure, operations, or audience, not as unrelated logos.",
         },
         {
           title: "How to engage",
