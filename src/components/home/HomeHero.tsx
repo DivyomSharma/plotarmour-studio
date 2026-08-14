@@ -166,7 +166,7 @@ export function HomeHero() {
         {showScene && (
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 z-0 h-[80svh] w-full overflow-hidden lg:h-[90svh] lg:w-[48%]"
+            className="pointer-events-auto absolute bottom-0 right-0 z-0 h-[80svh] w-full overflow-hidden lg:h-[90svh] lg:w-[48%]"
             initial={{ opacity: 0 }}
             animate={revealed ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT_QUART, delay: 0.5 }}
