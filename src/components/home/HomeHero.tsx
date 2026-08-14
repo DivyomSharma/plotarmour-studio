@@ -94,7 +94,7 @@ export function HomeHero() {
               className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink"
             >
               {HEADLINE_LINES.map((line, i) => (
-                <span key={line} className="block overflow-hidden py-[0.02em]">
+                <span key={line} className="block overflow-hidden pb-[0.22em] -mb-[0.22em] pt-[0.02em]">
                   <motion.span
                     className="block"
                     initial={{ y: "100%", opacity: 0 }}
