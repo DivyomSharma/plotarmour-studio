@@ -187,6 +187,20 @@
   }
 
   /* Buttons */
+  /* Black-and-white by default, colour on hover. Used on venture and program
+     imagery. Colorizes when the enclosing `.group` is hovered, or on direct
+     hover for standalone images. Reduced-motion users still get the colour,
+     just without the fade (capped by the global reduced-motion block). */
+  .img-bw {
+    filter: grayscale(1);
+    transition: filter var(--motion-slow) var(--ease-out),
+      transform var(--motion-slow) var(--ease-out);
+  }
+  .group:hover .img-bw,
+  .img-bw:hover {
+    filter: grayscale(0);
+  }
+
   /* Suspense fallback for the Spline scene. Reduced-motion users get the ring
      without the spin (the global reduced-motion block caps the animation). */
   .loader {

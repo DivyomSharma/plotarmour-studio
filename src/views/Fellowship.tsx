@@ -14,6 +14,7 @@ export default function Fellowship() {
       heading="A work-first builder pathway."
       intro="The Fellowship helps aspiring builders gain real experience by contributing to live products inside the Studio. Unlike a course, it emphasizes contribution before instruction — you learn through meaningful work, guided by the operators accountable for it."
       status="Waitlist open"
+      heroImage={{ src: "/assets/programs/fellowship.jpg", alt: "PlotArmour Studio Fellowship" }}
       cta={{ label: "Join the waitlist", href: "#waitlist" }}
       sections={[
         {

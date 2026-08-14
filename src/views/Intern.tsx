@@ -312,8 +312,17 @@ const Intern = () => {
             initial={{ opacity: 0, y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...transition, delay: 0.12 }}
-            className="grid gap-4"
+            className="group grid gap-4"
           >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+              <img
+                src="/assets/programs/internship.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="img-bw h-full w-full object-cover"
+              />
+            </div>
             <div className="studio-panel p-5">
               <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Format</p>
               <p className="mt-3 font-display text-4xl leading-none text-white">Remote</p>

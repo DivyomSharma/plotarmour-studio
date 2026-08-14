@@ -76,6 +76,18 @@ function VentureBody({ venture: v }: { venture: Venture }) {
 
   return (
     <>
+      {/* Venture image — grayscale, colorizes on hover */}
+      <div className="group border-b border-[var(--hairline)]">
+        <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5]">
+          <img
+            src={`/assets/ventures/${v.slug}.jpg`}
+            alt={`${v.name} — ${v.domain}`}
+            loading="eager"
+            className="img-bw h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
       {/* Identity hero */}
       <section className="container-wide border-b border-[var(--hairline)] py-12 md:py-16">
         <div className="flex flex-wrap items-start justify-between gap-6">

@@ -160,8 +160,19 @@ function VentureCard({ venture: v }: { venture: Venture }) {
   return (
     <Link
       to={v.canonicalPath}
-      className="group grid gap-5 rounded-lg border border-[var(--hairline)] bg-surface-1 p-6 transition-colors duration-standard hover:border-[var(--hairline-strong)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
+      className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
     >
+      <div className="relative aspect-[16/6] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
+        <img
+          src={`/assets/ventures/${v.slug}.jpg`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
+        />
+      </div>
+
+      <div className="grid gap-5 p-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div>
         <div className="flex items-center gap-3">
           <span
@@ -191,6 +202,7 @@ function VentureCard({ venture: v }: { venture: Venture }) {
           Open venture
           <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
         </span>
+      </div>
       </div>
     </Link>
   );

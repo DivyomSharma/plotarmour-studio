@@ -20,13 +20,15 @@ export interface EditorialPageProps {
   intro: string;
   status?: string; // honest status chip (e.g. "Not announced")
   cta?: { label: string; href: string; external?: boolean };
+  /** Optional banner image — grayscale, colorizes on hover. */
+  heroImage?: { src: string; alt?: string };
   sections: EditorialSection[];
   children?: React.ReactNode;
 }
 
 /** Consistent editorial page shell for content-driven marketing/doc surfaces. */
 export function EditorialPage({
-  title, description, path, breadcrumbLabel, kicker, heading, intro, status, cta, sections, children,
+  title, description, path, breadcrumbLabel, kicker, heading, intro, status, cta, heroImage, sections, children,
 }: EditorialPageProps) {
   return (
     <StudioPage
@@ -51,6 +53,18 @@ export function EditorialPage({
           {heading}
         </h1>
         <p className="mt-4 max-w-[64ch] text-lg leading-relaxed text-subtle">{intro}</p>
+        {heroImage && (
+          <div className="group mt-8 overflow-hidden rounded-lg border border-[var(--hairline)]">
+            <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5]">
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt ?? ""}
+                loading="lazy"
+                className="img-bw h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        )}
         {cta && (
           <div className="mt-7">
             {cta.external ? (
