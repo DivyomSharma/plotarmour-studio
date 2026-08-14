@@ -1,0 +1,357 @@
+import { useMemo, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, AlertCircle, FileText } from "lucide-react";
+import { StudioPage } from "@/components/site/StudioPage";
+import {
+  ErrorSummary,
+  FieldError,
+  SelectField,
+  TextField,
+} from "@/components/forms/Fields";
+import { insertAgreement } from "@/lib/supabase";
+
+const POSITIONS = [
+  "AI Content Creation Intern",
+  "Social Media & Brand Marketing Intern",
+  "UI/UX & Graphic Design Intern",
+  "Web Development Intern (Frontend)",
+  "Web Development Intern (Backend)",
+  "Web Development Intern (Full Stack)",
+  "Research & Development Intern",
+  "Business Marketing Operations Intern",
+];
+
+const DEPARTMENTS = [
+  "R&D",
+  "Dev",
+  "Design",
+  "Market",
+  "BizOps",
+  "AI",
+];
+
+type Field =
+  | "fullName"
+  | "email"
+  | "phoneNumber"
+  | "position"
+  | "department"
+  | "startDate"
+  | "endDate"
+  | "workMode"
+  | "signedName"
+  | "termsConfirmed"
+  | "ipConfirmed";
+
+type Errors = Partial<Record<Field, string>>;
+
+export default function InternshipAgreement() {
+  const [values, setValues] = useState({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
+    position: "",
+    department: "",
+    startDate: "",
+    endDate: "",
+    workMode: "",
+    signedName: "",
+    termsConfirmed: false,
+    ipConfirmed: false,
+  });
+
+  const [errors, setErrors] = useState<Errors>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [reference, setReference] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  const set = (key: keyof typeof values, value: string | boolean) =>
+    setValues((v) => ({ ...v, [key]: value }));
+
+  const validate = (): Errors => {
+    const e: Errors = {};
+    if (!values.fullName.trim()) e.fullName = "Enter your full name.";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = "Enter a valid email address.";
+    if (!values.phoneNumber.trim()) e.phoneNumber = "Enter your phone number.";
+    if (!values.position) e.position = "Select your offered position.";
+    if (!values.department) e.department = "Select your department.";
+    if (!values.startDate) e.startDate = "Select your start date.";
+    if (!values.endDate) e.endDate = "Select your end date.";
+    if (!values.workMode) e.workMode = "Select your work mode.";
+    if (!values.signedName.trim()) e.signedName = "Enter your full legal name as digital signature.";
+    if (values.signedName.trim().toLowerCase() !== values.fullName.trim().toLowerCase() && values.signedName.trim().length > 0) {
+      e.signedName = "Digital signature must match your full name exactly.";
+    }
+    if (!values.termsConfirmed) e.termsConfirmed = "Confirm acceptance of the internship terms.";
+    if (!values.ipConfirmed) e.ipConfirmed = "Confirm acceptance of the IP and confidentiality terms.";
+    return e;
+  };
+
+  const validateField = (field: Field) => {
+    const e = validate();
+    setErrors((prev) => ({ ...prev, [field]: e[field] }));
+  };
+
+  const onSubmit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    setAttempt((n) => n + 1);
+    if (Object.keys(e).length > 0) return;
+
+    const ref = `PA-OFFER-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    setLoading(true);
+    setSubmitError("");
+
+    const { error } = await insertAgreement({
+      full_name: values.fullName.trim(),
+      email: values.email.trim(),
+      phone_number: values.phoneNumber.trim(),
+      position: values.position,
+      department: values.department,
+      start_date: values.startDate,
+      end_date: values.endDate,
+      work_mode: values.workMode,
+      signed_name: values.signedName.trim(),
+      reference_no: ref,
+    });
+
+    setLoading(false);
+    if (error) {
+      setSubmitError("Something went wrong — please try again or reach the careers team directly.");
+      return;
+    }
+
+    setReference(ref);
+    setSubmitted(true);
+  };
+
+  const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
+
+  return (
+    <StudioPage
+      title="Internship Agreement · PlotArmour Studio"
+      description="Formally accept and sign your PlotArmour Studio internship terms."
+      path="/intern/agreement"
+      breadcrumb={[
+        { label: "Home", href: "/" },
+        { label: "Internships", href: "/intern" },
+        { label: "Agreement", href: "/intern/agreement" },
+      ]}
+    >
+      <section className="container-wide py-14 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+          <div>
+            <p className="mono-label">Agreement Form</p>
+            <h1 className="mt-4 max-w-2xl font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
+              Internship Agreement
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-subtle">
+              Please complete this form to formally accept and confirm your understanding of the internship details and terms with PlotArmour Studio.
+            </p>
+
+            {submitted ? (
+              <div className="mt-8 max-w-xl rounded-lg border border-engineering/25 bg-engineering/10 p-7">
+                <span className="grid h-10 w-10 place-items-center rounded-md border border-engineering/30 text-engineering">
+                  <Check className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 font-display text-xl font-semibold text-ink">Agreement Signed</h2>
+                <p className="mt-2 text-sm leading-relaxed text-subtle">
+                  Your signed agreement has been successfully recorded under reference ID{" "}
+                  <span className="font-mono text-ink">{reference}</span>. 
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-subtle">
+                  A copy of your signed **Internship Offer Letter** is compiling and will arrive in your inbox shortly. Please check your spam folder if it doesn't arrive in the next few minutes.
+                </p>
+                <Link to="/intern" className="studio-button studio-button-secondary mt-6">
+                  Back to Internship Overview
+                </Link>
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} noValidate className="mt-8 max-w-xl">
+                <ErrorSummary entries={errorList} attempt={attempt} />
+                {submitError && (
+                  <div role="alert" className="mb-4 flex items-start gap-2.5 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    {submitError}
+                  </div>
+                )}
+
+                <div className="grid gap-6">
+                  {/* Section 1: Intern Details */}
+                  <div className="border-b border-[var(--hairline)] pb-6">
+                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 1: Intern Details</h2>
+                    <div className="grid gap-5">
+                      <TextField id="f-fullName" label="Full Name" required value={values.fullName} onChange={(v) => set("fullName", v)} onBlur={() => validateField("fullName")} error={errors.fullName} />
+                      <TextField id="f-email" label="Email Address" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={errors.email} />
+                      <TextField id="f-phoneNumber" label="Phone Number" required value={values.phoneNumber} onChange={(v) => set("phoneNumber", v)} onBlur={() => validateField("phoneNumber")} error={errors.phoneNumber} />
+                      
+                      <SelectField
+                        id="f-position"
+                        label="Internship Position Offered"
+                        required
+                        value={values.position}
+                        onChange={(v) => set("position", v)}
+                        onBlur={() => validateField("position")}
+                        error={errors.position}
+                        options={POSITIONS}
+                        placeholder="Choose one"
+                      />
+
+                      <SelectField
+                        id="f-department"
+                        label="Department"
+                        required
+                        value={values.department}
+                        onChange={(v) => set("department", v)}
+                        onBlur={() => validateField("department")}
+                        error={errors.department}
+                        options={DEPARTMENTS}
+                        placeholder="Choose one"
+                      />
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="f-startDate" className="block text-[13px] font-medium text-ink mb-1.5">
+                            Start Date <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            id="f-startDate"
+                            type="date"
+                            required
+                            value={values.startDate}
+                            onChange={(e) => set("startDate", e.target.value)}
+                            onBlur={() => validateField("startDate")}
+                            className="w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3 py-2 text-sm text-ink focus:border-ink outline-none"
+                          />
+                          {errors.startDate && <FieldError id="f-startDate-err">{errors.startDate}</FieldError>}
+                        </div>
+                        <div>
+                          <label htmlFor="f-endDate" className="block text-[13px] font-medium text-ink mb-1.5">
+                            End Date <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            id="f-endDate"
+                            type="date"
+                            required
+                            value={values.endDate}
+                            onChange={(e) => set("endDate", e.target.value)}
+                            onBlur={() => validateField("endDate")}
+                            className="w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3 py-2 text-sm text-ink focus:border-ink outline-none"
+                          />
+                          {errors.endDate && <FieldError id="f-endDate-err">{errors.endDate}</FieldError>}
+                        </div>
+                      </div>
+
+                      <SelectField
+                        id="f-workMode"
+                        label="Work Mode"
+                        required
+                        value={values.workMode}
+                        onChange={(v) => set("workMode", v)}
+                        onBlur={() => validateField("workMode")}
+                        error={errors.workMode}
+                        options={["Remote", "Hybrid"]}
+                        placeholder="Choose one"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section 2: Terms */}
+                  <div className="border-b border-[var(--hairline)] pb-6">
+                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 2: Internship Terms</h2>
+                    <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 space-y-4 text-[13px] leading-relaxed text-subtle">
+                      <div>
+                        <strong className="text-ink block mb-1">Internship Nature:</strong>
+                        <ul className="list-disc list-inside pl-1 space-y-1">
+                          <li>This internship is for training and skill development purposes only.</li>
+                          <li>It does not constitute employment and does not guarantee a job offer.</li>
+                          <li>This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <strong className="text-ink block mb-1">Confidentiality & Intellectual Property:</strong>
+                        <p>All work, designs, code, strategies, and materials created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your term.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 3: Confirmation */}
+                  <div>
+                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 3: Confirmation</h2>
+                    <div className="grid gap-5">
+                      <div>
+                        <label className="flex items-start gap-2.5 text-[13px] leading-snug text-subtle">
+                          <input
+                            id="f-termsConfirmed"
+                            type="checkbox"
+                            checked={values.termsConfirmed}
+                            onChange={(e) => set("termsConfirmed", e.target.checked)}
+                            onBlur={() => validateField("termsConfirmed")}
+                            aria-invalid={!!errors.termsConfirmed}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+                          />
+                          <span>
+                            I confirm that I have read and understood the internship terms and agree to comply with all conditions stated above. <span className="text-red-500">*</span>
+                          </span>
+                        </label>
+                        {errors.termsConfirmed && <FieldError id="f-termsConfirmed-err">{errors.termsConfirmed}</FieldError>}
+                      </div>
+
+                      <div>
+                        <label className="flex items-start gap-2.5 text-[13px] leading-snug text-subtle">
+                          <input
+                            id="f-ipConfirmed"
+                            type="checkbox"
+                            checked={values.ipConfirmed}
+                            onChange={(e) => set("ipConfirmed", e.target.checked)}
+                            onBlur={() => validateField("ipConfirmed")}
+                            aria-invalid={!!errors.ipConfirmed}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+                          />
+                          <span>
+                            I agree that all work created during the internship belongs exclusively to PlotArmour Studio and will remain confidential. <span className="text-red-500">*</span>
+                          </span>
+                        </label>
+                        {errors.ipConfirmed && <FieldError id="f-ipConfirmed-err">{errors.ipConfirmed}</FieldError>}
+                      </div>
+
+                      <TextField
+                        id="f-signedName"
+                        label="Digital Signature"
+                        hint="Type your full legal name as digital signature"
+                        required
+                        value={values.signedName}
+                        onChange={(v) => set("signedName", v)}
+                        onBlur={() => validateField("signedName")}
+                        error={errors.signedName}
+                      />
+                    </div>
+                  </div>
+
+                  <button type="submit" disabled={loading} className="studio-button studio-button-primary self-start disabled:opacity-60 mt-4">
+                    {loading ? "Signing Agreement…" : <>Sign Internship Agreement <ArrowRight className="h-4 w-4" /></>}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+
+          <aside className="lg:pt-20">
+            <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] mb-4">
+                <FileText className="h-5 w-5 text-ink" />
+              </div>
+              <h3 className="font-display text-base font-semibold text-ink">Acceptance Protocol</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-subtle">
+                By signing this agreement, you trigger the automated compilation of your official Internship Offer Letter. The finalized document will be emailed to your inbox as record.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </StudioPage>
+  );
+}

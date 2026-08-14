@@ -69,3 +69,23 @@ export async function insertNewsletter(row: NewsletterRow) {
 export async function insertInternshipApplication(row: InternshipApplicationRow) {
   return supabase.from("internship_applications").insert(row);
 }
+
+// ── Internship Agreement ───────────────────────────────────────────────────
+
+export interface InternshipAgreementRow {
+  full_name: string;
+  email: string;
+  phone_number: string;
+  position: string;
+  department: string;
+  start_date: string;
+  end_date: string;
+  work_mode: string;
+  signed_name: string;
+  reference_no: string;
+}
+
+export async function insertAgreement(row: InternshipAgreementRow) {
+  return supabase.from("internship_agreements").insert(row);
+}
+
