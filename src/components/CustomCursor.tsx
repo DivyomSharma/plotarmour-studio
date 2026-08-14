@@ -78,13 +78,13 @@ export function CustomCursor() {
   return (
     <>
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/[0.12] bg-white/[0.055] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-[22px]"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/20"
         animate={{
-          x: mousePosition.x - (isHoveringInteractive ? 54 : 18),
-          y: mousePosition.y - (isHoveringInteractive ? 26 : 18),
-          width: isHoveringInteractive ? 108 : 36,
-          height: isHoveringInteractive ? 52 : 36,
-          opacity: isHoveringInteractive ? 0.82 : 0,
+          x: mousePosition.x - (isHoveringInteractive ? 24 : 18),
+          y: mousePosition.y - (isHoveringInteractive ? 24 : 18),
+          width: isHoveringInteractive ? 48 : 36,
+          height: isHoveringInteractive ? 48 : 36,
+          opacity: isHoveringInteractive ? 1 : 0,
         }}
         transition={cursorTransition}
       />
