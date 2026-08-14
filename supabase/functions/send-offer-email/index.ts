@@ -14,23 +14,36 @@ serve(async (req) => {
 
     // Compile the official letterhead HTML matching your design
     const htmlContent = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+      <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <head>
+          <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        </head>
+        
         <!-- Letterhead Header -->
         <table style="width: 100%; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px;">
           <tr>
-            <td>
-              <div style="font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #000000; font-family: sans-serif;">PLOTARMOUR</div>
+            <td style="vertical-align: middle;">
+              <table border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="vertical-align: middle; padding-right: 8px;">
+                    <img src="https://studio.theplotarmour.xyz/logo-mark.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
+                  </td>
+                  <td style="vertical-align: middle;">
+                    <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
+                  </td>
+                </tr>
+              </table>
             </td>
-            <td style="text-align: right; font-size: 12px; line-height: 1.4; color: #64748b;">
-              <strong>PlotArmour</strong><br />
-              studio.theplotarmour.store<br />
+            <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
+              <strong>PlotArmour Studio</strong><br />
+              studio.theplotarmour.xyz<br />
               theplotarmour@gmail.com
             </td>
           </tr>
         </table>
 
         <!-- Title -->
-        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 1px; color: #0f172a;">INTERNSHIP OFFER LETTER</h2>
+        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 1px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">INTERNSHIP OFFER LETTER</h2>
 
         <!-- Details -->
         <p style="font-size: 13px; color: #334155;"><strong>Reference No:</strong> ${record.reference_no}</p>
@@ -52,7 +65,7 @@ serve(async (req) => {
 
         <p style="line-height: 1.6; color: #334155;">However, interns who demonstrate exceptional performance, ownership, consistency, and measurable contribution may be considered for stipends, paid extensions, or contractual roles.</p>
 
-        <h4 style="margin-top: 25px; color: #0f172a;">Confidentiality & Intellectual Property:</h4>
+        <h4 style="margin-top: 25px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Confidentiality & Intellectual Property:</h4>
         <p style="font-size: 13px; color: #475569; line-height: 1.5;">All work, code, designs, strategies, and systems created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your internship period.</p>
 
         <!-- Signatures -->
@@ -60,7 +73,7 @@ serve(async (req) => {
           <tr>
             <td style="width: 50%; vertical-align: top;">
               <p style="font-size: 12px; color: #64748b; margin: 0;">For PlotArmour</p>
-              <img src="https://studio.theplotarmour.store/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
+              <img src="https://studio.theplotarmour.xyz/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
               <p style="font-size: 13px; font-weight: bold; margin: 0; color: #0f172a;">Divyom Sharma</p>
               <p style="font-size: 11px; color: #64748b; margin: 0;">Founder & Managing Director</p>
             </td>

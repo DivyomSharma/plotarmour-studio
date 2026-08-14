@@ -49,14 +49,26 @@ export function AppLayout({
         </div>
       </header>
 
-      {/* Demo notice */}
-      <div className="flex items-center gap-2 border-b border-experiments/25 bg-experiments/10 px-5 py-2 text-[12px] text-ink">
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-experiments" />
-        <span>
-          Demonstration shell. Access control here is client-side only — production requires
-          server-side authorization for every protected action.
-        </span>
-      </div>
+      {/* Role-based securing banner */}
+      {section === "Studio administration" ? (
+        <div className="flex items-center gap-2.5 border-b border-operations/30 bg-operations/10 px-5 py-2 text-[12px] font-medium tracking-wide text-ink">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-operations opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-operations"></span>
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-operations font-semibold">Admin Panel</span>
+          <span className="text-white/40">|</span>
+          <span className="text-subtle">Authorized session for Divyom Sharma (Owner)</span>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2 border-b border-experiments/25 bg-experiments/10 px-5 py-2 text-[12px] text-ink">
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-experiments" />
+          <span>
+            Demonstration shell. Access control here is client-side only — production requires
+            server-side authorization for every protected action.
+          </span>
+        </div>
+      )}
 
       <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-8 lg:grid-cols-[200px_minmax(0,1fr)]">
         {/* Sidebar */}

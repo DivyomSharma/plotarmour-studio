@@ -35,7 +35,11 @@ export default function DashboardSettings() {
                 prefs[r.key] ? "bg-engineering" : "bg-surface-2"
               }`}
             >
-              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-ink transition-transform duration-fast ${prefs[r.key] ? "translate-x-5" : "translate-x-0.5"}`} />
+              <span
+                className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-ink transition-transform duration-fast ${
+                  prefs[r.key] ? "translate-x-5" : "translate-x-0"
+                }`}
+              />
             </button>
           </div>
         ))}
