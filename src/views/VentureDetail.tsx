@@ -80,7 +80,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
       <div className="group border-b border-[var(--hairline)]">
         <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5]">
           <img
-            src={`/assets/ventures/${v.slug}.jpg`}
+            src={`/assets/ventures/${v.slug}.${v.slug === "keystone" || v.slug === "battalion" ? "png" : "jpg"}`}
             alt={`${v.name} — ${v.domain}`}
             loading="eager"
             className="img-bw h-full w-full object-cover"
@@ -93,10 +93,18 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="flex items-start gap-4">
             <span
-              className="grid h-14 w-14 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-sm font-semibold text-ink"
+              className="grid h-14 w-14 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-sm font-semibold text-ink overflow-hidden"
               style={{ boxShadow: `inset 0 0 0 1px ${accentVar[v.accent]}33` }}
             >
-              {v.mark}
+              {["convoke", "keystone", "candor"].includes(v.slug) ? (
+                <img
+                  src={`/assets/logos/${v.slug}.png`}
+                  alt={`${v.name} logo`}
+                  className="h-full w-full object-contain p-2"
+                />
+              ) : (
+                v.mark
+              )}
             </span>
             <div>
               <p className="mono-label">{v.domain}</p>
