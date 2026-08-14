@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES } from "@/content/studio";
-import { HeroLiquidReveal } from "./HeroLiquidReveal";
+import { SplineScene } from "@/components/ui/splite";
+import { Spotlight } from "@/components/ui/spotlight";
+
+const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 
 const accentVar: Record<string, string> = {
@@ -39,8 +42,33 @@ function useAfterLoader() {
   return revealed;
 }
 
+/**
+ * The 3D scene mounts only where it is actually shown. A `hidden lg:block`
+ * wrapper still mounts the component, so phones would download the scene and
+ * its WASM runtime for something they never see.
+ */
+function useSplineEligible() {
+  const reduce = useReducedMotion();
+  const [wide, setWide] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches,
+  );
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => setWide(mql.matches);
+    onChange(); // resolve once mounted, in case the first paint measured narrow
+    mql.addEventListener("change", onChange);
+    window.addEventListener("resize", onChange);
+    return () => {
+      mql.removeEventListener("change", onChange);
+      window.removeEventListener("resize", onChange);
+    };
+  }, []);
+  return wide && !reduce;
+}
+
 export function HomeHero() {
   const revealed = useAfterLoader();
+  const showScene = useSplineEligible();
 
   return (
     <>
@@ -49,10 +77,13 @@ export function HomeHero() {
         className="relative flex min-h-[100svh] items-center overflow-hidden"
         aria-labelledby="hero-heading"
       >
-        <HeroLiquidReveal />
+        {/* This Spotlight takes no `fill` — the ibelick build is gradient-driven
+            (from-/via-/to- classes), unlike the aceternity SVG one. */}
+        <Spotlight className="from-white/25 via-white/10 to-transparent" size={420} />
 
-        <div className="container-wide relative z-10 pb-16 pt-32 md:pt-36 flex flex-col items-center text-center">
-          <div className="max-w-[46rem] flex flex-col items-center">
+        <div className="container-wide relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+          {/* Left — thesis */}
+          <div className="max-w-[46rem]">
             <p className="mono-label mb-6 flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-engineering animate-pulse" />
               PlotArmour OS · Core cockpit
@@ -60,7 +91,7 @@ export function HomeHero() {
  
             <h1
               id="hero-heading"
-              className="font-display text-[clamp(2.75rem,8vw,5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink text-center"
+              className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink"
             >
               {HEADLINE_LINES.map((line, i) => (
                 <span key={line} className="block overflow-hidden py-[0.02em]">
@@ -76,7 +107,7 @@ export function HomeHero() {
               ))}
             </h1>
  
-            <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl text-center">
+            <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl">
               {STUDIO.mission.split(" ").map((word, i) => (
                 <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
                   <motion.span
@@ -93,7 +124,7 @@ export function HomeHero() {
             </p>
  
             <motion.div
-              className="mt-9 flex flex-wrap items-center justify-center gap-3"
+              className="mt-9 flex flex-wrap items-center gap-3"
               initial={{ opacity: 0, y: 16 }}
               animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, ease: EASE_OUT_QUART, delay: 0.9 }}
@@ -109,32 +140,40 @@ export function HomeHero() {
             </motion.div>
  
             <motion.dl
-              className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-4 border-t border-[var(--hairline)] pt-6 w-full"
+              className="mt-10 flex w-full flex-wrap gap-x-12 gap-y-4 border-t border-[var(--hairline)] pt-6"
               initial={{ opacity: 0 }}
               animate={revealed ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.6, delay: 1.05 }}
             >
-              <div className="text-center">
+              <div>
                 <dt className="mono-label">Status</dt>
                 <dd className="mt-1 text-sm text-ink">{STUDIO.status}</dd>
               </div>
-              <div className="text-center">
+              <div>
                 <dt className="mono-label">Operating ventures</dt>
                 <dd className="mt-1 font-mono-nums text-sm text-ink">{STUDIO.ventureCount}</dd>
               </div>
-              <div className="text-center">
+              <div>
                 <dt className="mono-label">Model</dt>
                 <dd className="mt-1 text-sm text-ink">Long-horizon venture building</dd>
               </div>
             </motion.dl>
           </div>
+
+          {/* Right — interactive 3D. Decorative: every claim above stands
+              without it, and it is lazy-loaded so it never blocks first paint. */}
+          {showScene && (
+            <motion.div
+              aria-hidden="true"
+              className="relative h-[420px] w-full xl:h-[520px]"
+              initial={{ opacity: 0 }}
+              animate={revealed ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.8, ease: EASE_OUT_QUART, delay: 0.5 }}
+            >
+              <SplineScene scene={HERO_SCENE} className="h-full w-full" />
+            </motion.div>
+          )}
         </div>
-
-
-        {/* Hint the reveal interaction */}
-        <p className="pointer-events-none absolute bottom-6 right-6 z-10 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-subtle lg:block">
-          Move to reveal the blueprint
-        </p>
       </section>
 
       {/* Ecosystem — Studio core + its capability nodes (ring spacing derives from the count) */}

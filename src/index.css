@@ -187,6 +187,23 @@
   }
 
   /* Buttons */
+  /* Suspense fallback for the Spline scene. Reduced-motion users get the ring
+     without the spin (the global reduced-motion block caps the animation). */
+  .loader {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    border: 2px solid var(--hairline-strong);
+    border-top-color: var(--ink);
+    animation: pa-spin 700ms linear infinite;
+  }
+
+  @keyframes pa-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   /* Button group: wraps on narrow viewports, keeps a consistent gap. Pages add
      `lg:flex-col lg:items-stretch` to stack it in a sidebar. */
   .studio-hero-actions {
