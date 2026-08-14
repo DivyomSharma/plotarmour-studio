@@ -89,3 +89,43 @@ export async function insertAgreement(row: InternshipAgreementRow) {
   return supabase.from("internship_agreements").insert(row);
 }
 
+// ── Internship Completion ──────────────────────────────────────────────────
+
+export interface InternshipCompletionRow {
+  id?: string;
+  full_name: string;
+  email: string;
+  position: string;
+  department: string;
+  start_date: string;
+  end_date: string;
+  work_done: string;
+  contributions: string;
+  skills_learned: string;
+  external_cert_url: string;
+  curriculum_complete: boolean;
+  approved_by_admin?: boolean;
+  certificate_issued?: boolean;
+  reference_no: string;
+}
+
+export async function insertCompletion(row: InternshipCompletionRow) {
+  return supabase.from("internship_completions").insert(row);
+}
+
+export async function getCompletionsByEmail(email: string) {
+  return supabase.from("internship_completions").select("*").eq("email", email);
+}
+
+export async function getAllCompletions() {
+  return supabase.from("internship_completions").select("*").order("created_at", { ascending: false });
+}
+
+export async function updateCompletionApproval(id: string, approved: boolean) {
+  return supabase
+    .from("internship_completions")
+    .update({ approved_by_admin: approved, certificate_issued: approved })
+    .eq("id", id);
+}
+
+
