@@ -1,15 +1,22 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { type ReactNode } from 'react';
-import { ArrowRight, ExternalLink, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { AlertCircle, ArrowRight, Check, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { roleTracks } from '@/lib/intern';
+import { insertInternshipApplication } from '@/lib/supabase';
+import {
+  ErrorSummary,
+  FieldError,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '@/components/forms/Fields';
 
-const FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog';
+const CAREERS_EMAIL = 'career.theplotarmour@gmail.com';
 
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -33,7 +40,7 @@ const internshipSignals = [
 ];
 
 const journey = [
-  { step: 'Apply', detail: 'Submit the form with your role interest and relevant work.' },
+  { step: 'Apply', detail: 'Send the application with your track interest and relevant work.' },
   { step: 'Review', detail: 'We review fit, execution quality, and alignment with current builds.' },
   { step: 'Offer', detail: 'Selected candidates receive a structured internship offer and onboarding context.' },
   { step: 'Build', detail: 'You work on active assignments with feedback, timelines, and measurable output.' },
@@ -53,6 +60,212 @@ function PageEyebrow({ children }: { children: ReactNode }) {
       <span className="h-px w-10 bg-white/[0.18]" />
       <span>{children}</span>
     </div>
+  );
+}
+
+type Field = 'name' | 'email' | 'track' | 'experience' | 'timeline' | 'consent';
+type Errors = Partial<Record<Field, string>>;
+
+/**
+ * Native internship application. Writes straight to Supabase — the anon role
+ * may insert and nothing else, so nothing here can read another applicant back.
+ */
+function InternshipApplicationForm() {
+  const [values, setValues] = useState({
+    name: '',
+    email: '',
+    track: '',
+    portfolio: '',
+    experience: '',
+    timeline: '',
+    consent: false,
+  });
+  const [errors, setErrors] = useState<Errors>({});
+  const [attempt, setAttempt] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [reference, setReference] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const set = (key: keyof typeof values, value: string | boolean) =>
+    setValues((v) => ({ ...v, [key]: value }));
+
+  const validate = (): Errors => {
+    const e: Errors = {};
+    if (!values.name.trim()) e.name = 'Enter your name.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = 'Enter a valid email.';
+    if (!values.track) e.track = 'Choose the track you want.';
+    if (values.experience.trim().length < 20)
+      e.experience = 'Tell us a little more about what you have built (at least 20 characters).';
+    if (!values.timeline.trim()) e.timeline = 'Tell us when you can start and for how long.';
+    if (!values.consent) e.consent = 'Please agree to be contacted about your application.';
+    return e;
+  };
+
+  const validateField = (field: Field) => {
+    const e = validate();
+    setErrors((prev) => ({ ...prev, [field]: e[field] }));
+  };
+
+  const onSubmit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    setAttempt((n) => n + 1);
+    if (Object.keys(e).length > 0) return;
+
+    setLoading(true);
+    setSubmitError('');
+    const { error } = await insertInternshipApplication({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      track: values.track,
+      portfolio: values.portfolio.trim() || undefined,
+      experience: values.experience.trim(),
+      timeline: values.timeline.trim(),
+      consent: values.consent,
+    });
+    setLoading(false);
+
+    if (error) {
+      setSubmitError(
+        `We couldn't submit that — please try again, or email your application to ${CAREERS_EMAIL}.`,
+      );
+      return;
+    }
+
+    setReference(`PA-INT-${Date.now().toString(36).toUpperCase().slice(-6)}`);
+    setSubmitted(true);
+  };
+
+  const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
+
+  if (submitted) {
+    return (
+      <div className="rounded-2xl border border-engineering/25 bg-engineering/10 p-7 md:p-8">
+        <span className="grid h-10 w-10 place-items-center rounded-md border border-engineering/30 text-engineering">
+          <Check className="h-5 w-5" />
+        </span>
+        <h3 className="mt-4 font-display text-2xl leading-none text-white">Application received</h3>
+        <p className="mt-4 text-sm leading-relaxed text-[#bcc3cc]">
+          Your reference is <span className="font-mono text-white">{reference}</span>. Quote it if you
+          write to us. We review every application against the builds that are actually running, and
+          reply to the ones that fit.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-[#bcc3cc]">
+          We use your details only to assess this application.
+        </p>
+        <Link href="/team" className="studio-button studio-button-secondary mt-6">
+          Meet the team <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+      <ErrorSummary entries={errorList} attempt={attempt} />
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start gap-2.5 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          {submitError}
+        </div>
+      )}
+
+      <div className="grid gap-5">
+        <TextField
+          id="f-name"
+          label="Name"
+          required
+          value={values.name}
+          onChange={(v) => set('name', v)}
+          onBlur={() => validateField('name')}
+          error={errors.name}
+        />
+        <TextField
+          id="f-email"
+          label="Email"
+          type="email"
+          required
+          value={values.email}
+          onChange={(v) => set('email', v)}
+          onBlur={() => validateField('email')}
+          error={errors.email}
+        />
+        <SelectField
+          id="f-track"
+          label="Track"
+          required
+          value={values.track}
+          onChange={(v) => set('track', v)}
+          onBlur={() => validateField('track')}
+          error={errors.track}
+          options={roleTracks}
+          placeholder="Choose a track"
+        />
+        <TextField
+          id="f-portfolio"
+          label="Portfolio, LinkedIn, or GitHub"
+          hint="Optional"
+          value={values.portfolio}
+          onChange={(v) => set('portfolio', v)}
+          placeholder="https://"
+        />
+        <TextAreaField
+          id="f-experience"
+          label="What have you built?"
+          required
+          rows={4}
+          value={values.experience}
+          onChange={(v) => set('experience', v)}
+          onBlur={() => validateField('experience')}
+          error={errors.experience}
+          placeholder="A project, a repo, a design file, a campaign — shipped work counts for more than credentials here."
+        />
+        <TextField
+          id="f-timeline"
+          label="Availability"
+          required
+          value={values.timeline}
+          onChange={(v) => set('timeline', v)}
+          onBlur={() => validateField('timeline')}
+          error={errors.timeline}
+          placeholder="e.g. from March, 3 months, ~20 hrs/week"
+        />
+
+        <div>
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-[#bcc3cc]">
+            <input
+              id="f-consent"
+              type="checkbox"
+              checked={values.consent}
+              onChange={(e) => set('consent', e.target.checked)}
+              onBlur={() => validateField('consent')}
+              aria-invalid={!!errors.consent}
+              aria-describedby={errors.consent ? 'f-consent-err' : undefined}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-white"
+            />
+            <span>
+              I agree that PlotArmour Studio may use these details to assess my internship
+              application. We don't share them onward.
+            </span>
+          </label>
+          {errors.consent && <FieldError id="f-consent-err">{errors.consent}</FieldError>}
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="studio-button studio-button-primary self-start disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? 'Submitting…' : 'Submit application'}
+          {!loading && <ArrowRight className="h-4 w-4" />}
+        </button>
+      </div>
+    </form>
   );
 }
 
@@ -82,7 +295,7 @@ const Intern = () => {
             </p>
 
             <div className="studio-hero-actions mt-10">
-              <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
+              <a href="#apply" className="studio-button studio-button-primary">
                 Apply Now
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -302,7 +515,7 @@ const Intern = () => {
         </div>
       </section>
 
-      <section className="relative pb-16 pt-8 md:pb-24">
+      <section id="apply" className="relative scroll-mt-24 pb-16 pt-8 md:pb-24">
         <div className="container-studio relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -312,7 +525,7 @@ const Intern = () => {
             className="overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(115deg,rgba(255,122,56,0.16),rgba(7,11,16,0.96)_40%,rgba(44,183,204,0.12))] p-8 md:p-10 lg:p-14"
           >
             <PageEyebrow>Apply</PageEyebrow>
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
               <div>
                 <h2 className="max-w-4xl font-display text-4xl leading-[0.92] tracking-[-0.045em] text-white md:text-6xl">
                   Ready to work
@@ -320,22 +533,21 @@ const Intern = () => {
                   inside the Studio?
                 </h2>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d4d9df]">
-                  Apply through the form, review the team, and step into builds where the work is active and visible.
+                  Applications are read by the team building the work, not a recruiter queue. Tell us
+                  the track you want and what you have already built.
                 </p>
+
+                <div className="studio-hero-actions mt-8">
+                  <Link href="/team" className="studio-button studio-button-secondary">
+                    Meet the Team
+                  </Link>
+                  <Link href="/" className="studio-button studio-button-ghost">
+                    Back to Studio
+                  </Link>
+                </div>
               </div>
 
-              <div className="studio-hero-actions lg:flex-col lg:items-stretch">
-                <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
-                  <ExternalLink className="h-4 w-4" />
-                  Apply Now
-                </a>
-                <Link href="/team" className="studio-button studio-button-secondary">
-                  Meet the Team
-                </Link>
-                <Link href="/" className="studio-button studio-button-ghost">
-                  Back to Studio
-                </Link>
-              </div>
+              <InternshipApplicationForm />
             </div>
           </motion.div>
         </div>
