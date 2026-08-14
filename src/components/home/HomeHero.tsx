@@ -140,22 +140,22 @@ export function HomeHero() {
             </motion.div>
  
             <motion.dl
-              className="mt-10 flex w-full flex-wrap gap-x-12 gap-y-4 border-t border-[var(--hairline)] pt-6"
+              className="mt-10 flex w-full flex-wrap gap-x-12 gap-y-4 border-t border-white/15 bg-transparent pt-6 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]"
               initial={{ opacity: 0 }}
               animate={revealed ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.6, delay: 1.05 }}
             >
               <div>
-                <dt className="mono-label">Status</dt>
-                <dd className="mt-1 text-sm text-ink">{STUDIO.status}</dd>
+                <dt className="mono-label !text-white/70">Status</dt>
+                <dd className="mt-1 text-sm text-white">{STUDIO.status}</dd>
               </div>
               <div>
-                <dt className="mono-label">Operating ventures</dt>
-                <dd className="mt-1 font-mono-nums text-sm text-ink">{STUDIO.ventureCount}</dd>
+                <dt className="mono-label !text-white/70">Operating ventures</dt>
+                <dd className="mt-1 font-mono-nums text-sm text-white">{STUDIO.ventureCount}</dd>
               </div>
               <div>
-                <dt className="mono-label">Model</dt>
-                <dd className="mt-1 text-sm text-ink">Long-horizon venture building</dd>
+                <dt className="mono-label !text-white/70">Model</dt>
+                <dd className="mt-1 text-sm text-white">Long-horizon venture building</dd>
               </div>
             </motion.dl>
           </div>
