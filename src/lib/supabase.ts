@@ -42,6 +42,16 @@ export interface NewsletterRow {
   email: string;
 }
 
+export interface InternshipApplicationRow {
+  name: string;
+  email: string;
+  track: string;
+  portfolio?: string;
+  experience: string;
+  timeline: string;
+  consent: boolean;
+}
+
 // ── Typed insert helpers ─────────────────────────────────────────────────────
 
 export async function insertWaitlist(row: WaitlistRow) {
@@ -54,4 +64,8 @@ export async function insertContact(row: ContactRow) {
 
 export async function insertNewsletter(row: NewsletterRow) {
   return supabase.from("newsletter_subscribers").insert(row);
+}
+
+export async function insertInternshipApplication(row: InternshipApplicationRow) {
+  return supabase.from("internship_applications").insert(row);
 }
