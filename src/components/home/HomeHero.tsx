@@ -81,9 +81,9 @@ export function HomeHero() {
             (from-/via-/to- classes), unlike the aceternity SVG one. */}
         <Spotlight className="from-white/25 via-white/10 to-transparent" size={420} />
 
-        <div className="container-wide relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="container-wide pointer-events-none relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
           {/* Left — thesis */}
-          <div className="max-w-[46rem]">
+          <div className="pointer-events-auto max-w-[46rem]">
             <p className="mono-label mb-6 flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-engineering animate-pulse" />
               PlotArmour OS · Core cockpit
@@ -118,7 +118,7 @@ export function HomeHero() {
                   >
                     {word}
                   </motion.span>
-                  {" "}
+                  {"\u00a0"}
                 </span>
               ))}
             </p>
@@ -159,21 +159,21 @@ export function HomeHero() {
               </div>
             </motion.dl>
           </div>
-
-          {/* Right — interactive 3D. Decorative: every claim above stands
-              without it, and it is lazy-loaded so it never blocks first paint. */}
-          {showScene && (
-            <motion.div
-              aria-hidden="true"
-              className="relative h-[420px] w-full xl:h-[520px]"
-              initial={{ opacity: 0 }}
-              animate={revealed ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT_QUART, delay: 0.5 }}
-            >
-              <SplineScene scene={HERO_SCENE} className="h-full w-full" />
-            </motion.div>
-          )}
         </div>
+
+        {/* Right — interactive 3D, grounded bottom-right. Decorative: every claim
+            stands without it, and it is lazy-loaded so it never blocks first paint. */}
+        {showScene && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 right-0 z-0 h-[80svh] w-full overflow-hidden lg:h-[90svh] lg:w-[48%]"
+            initial={{ opacity: 0 }}
+            animate={revealed ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.8, ease: EASE_OUT_QUART, delay: 0.5 }}
+          >
+            <SplineScene scene={HERO_SCENE} className="h-full w-full" />
+          </motion.div>
+        )}
       </section>
 
       {/* Ecosystem — Studio core + its capability nodes (ring spacing derives from the count) */}
