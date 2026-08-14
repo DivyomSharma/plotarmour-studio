@@ -88,12 +88,21 @@ export function FellowshipWaitlist() {
     <div id="waitlist" className="mt-12 scroll-mt-24 border-t border-[var(--hairline)] pt-10">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-12">
         <div>
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
-            Register for the first cohort
+          <div className="mb-8 rounded-lg border border-engineering/20 bg-engineering/5 p-6 max-w-xl">
+            <h3 className="font-display text-lg font-semibold text-ink">Start Learning Directly</h3>
+            <p className="mt-2 text-sm leading-relaxed text-subtle">
+              You no longer need to wait on the waitlist. You can create a free builder account immediately to enter the workspace dashboard, select your track, and start working on the curriculum today.
+            </p>
+            <Link to="/auth" className="studio-button studio-button-primary mt-4 inline-flex">
+              Create Account & Start Fellowship <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+            Or Register for Cohort Updates
           </h2>
-          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-subtle">
-            The Fellowship opens when the first cohort is dated. Register once and we'll write to you
-            when applications open — with the track detail, the commitment, and the deadline.
+          <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-subtle">
+            Prefer to wait for official cohort dates? Register your email once and we'll write to you with the track details, the commitments, and registration deadlines.
           </p>
 
           {submitted ? (
