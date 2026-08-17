@@ -162,14 +162,24 @@ function VentureCard({ venture: v }: { venture: Venture }) {
       to={v.canonicalPath}
       className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
     >
-      <div className="relative aspect-[16/6] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
-        <img
-          src={`/assets/ventures/${v.slug}.jpg`}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
-        />
+      <div className="relative aspect-[16/6] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0 flex items-center justify-center">
+        {v.slug === "candor" ? (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-surface-1 to-surface-0">
+            <img
+              src={`/assets/logos/candor.png`}
+              alt="Candor logo"
+              className="h-8 w-auto opacity-75 group-hover:scale-[1.02] transition-transform duration-standard"
+            />
+          </div>
+        ) : (
+          <img
+            src={`/assets/ventures/${v.slug}.png`}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
+          />
+        )}
       </div>
 
       <div className="grid gap-5 p-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">

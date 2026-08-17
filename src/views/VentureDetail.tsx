@@ -78,13 +78,23 @@ function VentureBody({ venture: v }: { venture: Venture }) {
     <>
       {/* Venture image — grayscale, colorizes on hover */}
       <div className="group border-b border-[var(--hairline)]">
-        <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5]">
-          <img
-            src={`/assets/ventures/${v.slug}.${v.slug === "keystone" || v.slug === "battalion" ? "png" : "jpg"}`}
-            alt={`${v.name} — ${v.domain}`}
-            loading="eager"
-            className="img-bw h-full w-full object-cover"
-          />
+        <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5] flex items-center justify-center">
+          {v.slug === "candor" ? (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-surface-1 to-surface-0 py-16">
+              <img
+                src={`/assets/logos/candor.png`}
+                alt="Candor logo"
+                className="h-16 w-auto opacity-75"
+              />
+            </div>
+          ) : (
+            <img
+              src={`/assets/ventures/${v.slug}.png`}
+              alt={`${v.name} — ${v.domain}`}
+              loading="eager"
+              className="img-bw h-full w-full object-cover"
+            />
+          )}
         </div>
       </div>
 
