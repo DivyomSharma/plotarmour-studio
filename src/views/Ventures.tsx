@@ -189,7 +189,7 @@ function VentureCard({ venture: v }: { venture: Venture }) {
             className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-0 font-mono text-xs font-semibold text-ink overflow-hidden"
             style={{ boxShadow: `inset 0 0 0 1px ${accentVar[v.accent]}22` }}
           >
-            {["convoke", "keystone", "candor"].includes(v.slug) ? (
+            {["convoke", "keystone", "candor", "battalion"].includes(v.slug) ? (
               <img
                 src={`/assets/logos/${v.slug}.png`}
                 alt={`${v.name} logo`}

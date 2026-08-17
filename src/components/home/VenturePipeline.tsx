@@ -61,10 +61,18 @@ export function VenturePipeline() {
                 {/* Identity */}
                 <div className="flex items-start gap-3.5">
                   <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-0 font-mono text-xs font-semibold text-ink"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-0 font-mono text-xs font-semibold text-ink overflow-hidden"
                     style={{ boxShadow: `inset 0 0 0 1px ${accentVar[v.accent]}22` }}
                   >
-                    {v.mark}
+                    {["convoke", "keystone", "candor", "battalion"].includes(v.slug) ? (
+                      <img
+                        src={`/assets/logos/${v.slug}.png`}
+                        alt={`${v.name} logo`}
+                        className="h-full w-full object-contain p-1.5"
+                      />
+                    ) : (
+                      v.mark
+                    )}
                   </span>
                   <div className="min-w-0">
                     <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-ink">{v.name}</h3>
