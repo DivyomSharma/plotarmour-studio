@@ -22,12 +22,11 @@ const POSITIONS = [
 ];
 
 const DEPARTMENTS = [
-  "R&D",
-  "Dev",
-  "Design",
-  "Market",
-  "BizOps",
-  "AI",
+  "Elev8 Media",
+  "R&D Department",
+  "Business Operations",
+  "Aryn (Design)",
+  "InfluencedAI (Content)",
 ];
 
 type Field =
@@ -163,7 +162,7 @@ export default function InternshipAgreement() {
                   <span className="font-mono text-ink">{reference}</span>. 
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-subtle">
-                  A copy of your signed **Internship Offer Letter** is compiling and will arrive in your inbox shortly. Please check your spam folder if it doesn't arrive in the next few minutes.
+                  A copy of your signed <strong className="font-semibold text-ink">Internship Offer Letter</strong> is compiling and will arrive in your inbox shortly. Please check your spam folder if it doesn't arrive in the next few minutes.
                 </p>
                 <Link to="/intern" className="studio-button studio-button-secondary mt-6">
                   Back to Internship Overview

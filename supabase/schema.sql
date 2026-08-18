@@ -26,3 +26,67 @@ create policy "anon insert internship"
   on internship_applications for insert
   to anon
   with check (true);
+
+-- ── Internship agreements ────────────────────────────────────────────────────
+-- A signed agreement. INSERT fires the `send-offer-email` edge function (via a
+-- Database Webhook) which emails the compiled offer letter.
+
+create table if not exists internship_agreements (
+  id              uuid primary key default gen_random_uuid(),
+  created_at      timestamptz not null default now(),
+  full_name       text not null,
+  email           text not null,
+  phone_number    text not null,
+  position        text not null,
+  department      text not null,
+  start_date      date not null,
+  end_date        date not null,
+  work_mode       text not null,
+  signed_name     text not null,                       -- typed digital signature
+  signed_date     date not null default current_date,
+  reference_no    text not null unique                 -- PA-OFFER-XXXXXX
+);
+
+create index if not exists internship_agreements_email on internship_agreements (email);
+
+alter table internship_agreements enable row level security;
+
+drop policy if exists "anon insert agreements" on internship_agreements;
+create policy "anon insert agreements"
+  on internship_agreements for insert
+  to anon
+  with check (true);
+
+-- ── Internship completions ───────────────────────────────────────────────────
+-- Submitted at the end of an internship; admin approval issues the certificate.
+-- Anon may insert only. Reads and the approval update run with the service role
+-- (never the anon key), so no select/update policy is granted to anon.
+
+create table if not exists internship_completions (
+  id                  uuid primary key default gen_random_uuid(),
+  created_at          timestamptz not null default now(),
+  full_name           text not null,
+  email               text not null,
+  position            text not null,
+  department          text not null,
+  start_date          date not null,
+  end_date            date not null,
+  work_done           text not null,
+  contributions       text not null,
+  skills_learned      text not null,
+  external_cert_url   text not null,
+  curriculum_complete boolean not null default false,
+  approved_by_admin   boolean not null default false,
+  certificate_issued  boolean not null default false,
+  reference_no        text not null unique                 -- PA-CERT-XXXXXX
+);
+
+create index if not exists internship_completions_email on internship_completions (email);
+
+alter table internship_completions enable row level security;
+
+drop policy if exists "anon insert completions" on internship_completions;
+create policy "anon insert completions"
+  on internship_completions for insert
+  to anon
+  with check (true);

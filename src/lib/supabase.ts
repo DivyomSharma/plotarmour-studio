@@ -71,6 +71,9 @@ export async function insertInternshipApplication(row: InternshipApplicationRow)
 }
 
 // ── Internship Agreement ───────────────────────────────────────────────────
+// Inserting a signed agreement triggers the `send-offer-email` edge function
+// (Database Webhook on INSERT), which compiles the letterhead and emails the
+// intern their signed offer. See supabase/functions/send-offer-email.
 
 export interface InternshipAgreementRow {
   full_name: string;
