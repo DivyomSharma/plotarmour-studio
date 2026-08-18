@@ -13,6 +13,8 @@ create table if not exists internship_applications (
   timeline    text not null,     -- desired duration / start date
   consent     boolean not null default false,
   status      text not null default 'new'
+              -- 'offered' is the approval state: setting it fires send-approval-email,
+              -- which mails the candidate their /intern/agreement link.
               check (status in ('new', 'reviewing', 'offered', 'rejected'))
 );
 
