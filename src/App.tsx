@@ -12,6 +12,8 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { AuthProvider } from "@/auth/AuthContext";
 import { RequireAuth } from "@/components/auth/RequireAuth";
+import { AdminAuthProvider } from "@/auth/AdminAuthContext";
+import { RequireAdmin } from "@/components/admin/RequireAdmin";
 
 const Intern = lazy(() => import("./views/Intern"));
 const Team = lazy(() => import("./views/Team"));
@@ -40,11 +42,15 @@ const DashboardTasks = lazy(() => import("./views/dashboard/DashboardTasks"));
 const DashboardLearning = lazy(() => import("./views/dashboard/DashboardLearning"));
 const DashboardCertificates = lazy(() => import("./views/dashboard/DashboardCertificates"));
 const DashboardSettings = lazy(() => import("./views/dashboard/DashboardSettings"));
+// Real admin console — live Supabase data behind real auth.
+const AdminLogin = lazy(() => import("./views/admin/AdminLogin"));
 const AdminHome = lazy(() => import("./views/admin/AdminHome"));
 const AdminApplications = lazy(() => import("./views/admin/AdminApplications"));
-const AdminProjects = lazy(() => import("./views/admin/AdminProjects"));
-const AdminCertificates = lazy(() => import("./views/admin/AdminCertificates"));
-const AdminAnnouncements = lazy(() => import("./views/admin/AdminAnnouncements"));
+const AdminAgreements = lazy(() => import("./views/admin/AdminAgreements"));
+const AdminCompletions = lazy(() => import("./views/admin/AdminCompletions"));
+const AdminWaitlist = lazy(() => import("./views/admin/AdminWaitlist"));
+const AdminContact = lazy(() => import("./views/admin/AdminContact"));
+const AdminSubscribers = lazy(() => import("./views/admin/AdminSubscribers"));
 
 // Routes built for real are served explicitly; the rest fall back to scaffolds.
 // Detail (:slug) routes stay scaffolded until their content type publishes.
@@ -140,11 +146,15 @@ const App = () => (
           <Route path="/dashboard/learning" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardLearning /></RequireAuth></Suspense>} />
           <Route path="/dashboard/certificates" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardCertificates /></RequireAuth></Suspense>} />
           <Route path="/dashboard/settings" element={<Suspense fallback={routeFallback}><RequireAuth><DashboardSettings /></RequireAuth></Suspense>} />
-          <Route path="/admin" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminHome /></RequireAuth></Suspense>} />
-          <Route path="/admin/applications" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminApplications /></RequireAuth></Suspense>} />
-          <Route path="/admin/projects" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminProjects /></RequireAuth></Suspense>} />
-          <Route path="/admin/certificates" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminCertificates /></RequireAuth></Suspense>} />
-          <Route path="/admin/announcements" element={<Suspense fallback={routeFallback}><RequireAuth role="admin"><AdminAnnouncements /></RequireAuth></Suspense>} />
+          {/* Admin console — real Supabase auth (AdminAuthProvider) + RequireAdmin guard */}
+          <Route path="/admin/login" element={<Suspense fallback={routeFallback}><AdminAuthProvider><AdminLogin /></AdminAuthProvider></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminHome /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/applications" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminApplications /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/agreements" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminAgreements /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/completions" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminCompletions /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/waitlist" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminWaitlist /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/contact" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminContact /></RequireAdmin></AdminAuthProvider></Suspense>} />
+          <Route path="/admin/subscribers" element={<Suspense fallback={routeFallback}><AdminAuthProvider><RequireAdmin><AdminSubscribers /></RequireAdmin></AdminAuthProvider></Suspense>} />
 
           {/* Scaffolded IA — owned placeholders, never blank/404 */}
           {SCAFFOLD_ROUTES.filter((route) => !REAL_PATHS.has(route.path)).map((route) => (

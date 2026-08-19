@@ -1,73 +1,147 @@
 import { useState } from "react";
-import { AppLayout } from "@/components/app/AppLayout";
-import { ADMIN_NAV } from "@/content/appNav";
-import { APPLICATIONS, type ApplicationState } from "@/content/workspace";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { AdminTable, fmtDate, type Column } from "@/components/admin/AdminTable";
+import { useAdminData } from "@/hooks/useAdminData";
+import {
+  listApplications,
+  setApplicationStatus,
+  downloadCsv,
+  type ApplicationRecord,
+  type ApplicationStatus,
+} from "@/lib/admin";
 
-const STATE_TONE: Record<ApplicationState, string> = {
-  submitted: "text-subtle",
-  "under review": "text-operations",
-  interview: "text-research",
-  accepted: "text-engineering",
+const STATES: (ApplicationStatus | "all")[] = ["all", "new", "reviewing", "offered", "rejected"];
+
+const STATE_TONE: Record<ApplicationStatus, string> = {
+  new: "text-subtle",
+  reviewing: "text-operations",
+  offered: "text-engineering",
   rejected: "text-journal",
 };
 
-const STATES: (ApplicationState | "all")[] = ["all", "submitted", "under review", "interview", "accepted", "rejected"];
-
 export default function AdminApplications() {
-  const [filter, setFilter] = useState<ApplicationState | "all">("all");
-  const rows = APPLICATIONS.filter((a) => filter === "all" || a.state === filter);
+  const { data, loading, error, refetch } = useAdminData<ApplicationRecord>(listApplications);
+  const [filter, setFilter] = useState<ApplicationStatus | "all">("all");
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const rows = data.filter((a) => filter === "all" || a.status === filter);
+
+  const act = async (id: string, status: ApplicationStatus) => {
+    setBusy(id);
+    await setApplicationStatus(id, status);
+    setBusy(null);
+    refetch();
+  };
+
+  const columns: Column<ApplicationRecord>[] = [
+    {
+      key: "applicant",
+      header: "Applicant",
+      render: (a) => (
+        <div>
+          <p className="font-medium text-ink">{a.name}</p>
+          <p className="text-[12px] text-subtle">{a.email}</p>
+          {a.portfolio && (
+            <a href={a.portfolio} target="_blank" rel="noopener noreferrer" className="text-[12px] text-research underline underline-offset-2">
+              portfolio
+            </a>
+          )}
+        </div>
+      ),
+    },
+    { key: "track", header: "Track", render: (a) => <span className="text-subtle">{a.track}</span> },
+    {
+      key: "detail",
+      header: "Experience · Availability",
+      className: "max-w-[280px]",
+      render: (a) => (
+        <div className="text-[12px] leading-relaxed text-subtle">
+          <p className="line-clamp-3 text-ink/80">{a.experience}</p>
+          <p className="mt-1">{a.timeline}</p>
+        </div>
+      ),
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (a) => (
+        <span className={`font-mono text-[11px] uppercase tracking-[0.08em] ${STATE_TONE[a.status]}`}>{a.status}</span>
+      ),
+    },
+    { key: "submitted", header: "Submitted", render: (a) => <span className="font-mono text-[12px] text-subtle">{fmtDate(a.created_at)}</span> },
+    {
+      key: "actions",
+      header: "Actions",
+      render: (a) => (
+        <div className="flex flex-wrap gap-1.5">
+          {a.status !== "reviewing" && a.status !== "offered" && (
+            <ActionButton disabled={busy === a.id} onClick={() => act(a.id, "reviewing")}>Review</ActionButton>
+          )}
+          {a.status !== "offered" && (
+            <ActionButton primary disabled={busy === a.id} onClick={() => act(a.id, "offered")}>Approve</ActionButton>
+          )}
+          {a.status !== "rejected" && (
+            <ActionButton danger disabled={busy === a.id} onClick={() => act(a.id, "rejected")}>Reject</ActionButton>
+          )}
+        </div>
+      ),
+    },
+  ];
 
   return (
-    <AppLayout title="Applications · PlotArmour Studio" section="Studio admin" nav={ADMIN_NAV}>
-      <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Applications</h1>
-      <p className="mt-1 text-sm text-subtle">
-        Every decision records the decision-maker, date, rationale category, and applicant message.
-      </p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {STATES.map((s) => (
-          <button
-            key={s}
-            type="button"
-            aria-pressed={filter === s}
-            onClick={() => setFilter(s)}
-            className={`rounded-md border px-3 py-1.5 text-[13px] capitalize transition-colors duration-fast ${
-              filter === s ? "border-ink bg-ink text-surface-0" : "border-[var(--hairline)] bg-surface-1 text-subtle hover:text-ink"
-            }`}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6 overflow-x-auto rounded-lg border border-[var(--hairline)]">
-        <table className="w-full min-w-[560px] text-sm">
-          <thead>
-            <tr className="border-b border-[var(--hairline)] text-left font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
-              <th className="px-4 py-3 font-normal">Applicant</th>
-              <th className="px-4 py-3 font-normal">Track</th>
-              <th className="px-4 py-3 font-normal">State</th>
-              <th className="px-4 py-3 font-normal">Submitted</th>
-              <th className="px-4 py-3 font-normal">Consent</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((a) => (
-              <tr key={a.id} className="border-b border-[var(--hairline)] last:border-0">
-                <td className="px-4 py-3 text-ink">{a.name}</td>
-                <td className="px-4 py-3 text-subtle">{a.track}</td>
-                <td className="px-4 py-3">
-                  <span className={`font-mono text-[11px] uppercase tracking-[0.08em] ${STATE_TONE[a.state]}`}>{a.state}</span>
-                </td>
-                <td className="px-4 py-3 font-mono text-[12px] text-subtle">{new Date(a.submitted).toLocaleDateString()}</td>
-                <td className="px-4 py-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-engineering">{a.consent ? "yes" : "no"}</span>
-                </td>
-              </tr>
+    <AdminShell title="Applications">
+      <AdminTable
+        title="Applications"
+        subtitle="Approving sets status to offered, which emails the candidate their agreement link."
+        columns={columns}
+        rows={rows}
+        loading={loading}
+        error={error}
+        empty="No applications yet."
+        getKey={(a) => a.id}
+        onExport={() =>
+          downloadCsv("applications.csv", rows, ["created_at", "name", "email", "track", "timeline", "status", "consent"])
+        }
+        toolbar={
+          <div className="flex flex-wrap gap-1.5">
+            {STATES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={filter === s}
+                onClick={() => setFilter(s)}
+                className={`rounded-md border px-2.5 py-1 text-[12px] capitalize transition-colors duration-fast ${
+                  filter === s ? "border-ink bg-ink text-surface-0" : "border-[var(--hairline)] bg-surface-1 text-subtle hover:text-ink"
+                }`}
+              >
+                {s}
+              </button>
             ))}
-          </tbody>
-        </table>
-      </div>
-    </AppLayout>
+          </div>
+        }
+      />
+    </AdminShell>
+  );
+}
+
+function ActionButton({
+  children, onClick, disabled, primary, danger,
+}: {
+  children: React.ReactNode; onClick: () => void; disabled?: boolean; primary?: boolean; danger?: boolean;
+}) {
+  const tone = primary
+    ? "border-engineering/40 text-engineering hover:bg-engineering/10"
+    : danger
+      ? "border-journal/40 text-journal hover:bg-journal/10"
+      : "border-[var(--hairline-strong)] text-subtle hover:text-ink";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={`rounded-md border px-2 py-1 text-[12px] transition-colors duration-fast disabled:opacity-50 ${tone}`}
+    >
+      {children}
+    </button>
   );
 }
