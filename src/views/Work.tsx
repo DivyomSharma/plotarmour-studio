@@ -26,6 +26,16 @@ const CLIENT_PROJECTS: Project[] = [
     banner: "/plotarmr.png",
     link: "/work/pro1st",
   },
+  {
+    slug: "veda",
+    name: "VEDA",
+    type: "Product & Manufacturing Design",
+    kind: "client",
+    tags: ["Product Design", "Manufacturing", "Automations"],
+    description: "Industrial design, custom hardware engineering, and manufacturing workflow automations. Transitioning physical designs into scalable, automated production pipelines.",
+    banner: "/assets/ventures/veda.jpg",
+    link: "/work/veda",
+  },
 ];
 
 export default function Work() {

@@ -23,15 +23,16 @@ PlotArmour Studio acts simultaneously under two commercial identities:
       │      │      │                    │       │        │
    Convoke Keystone Verity              Brand   Product  Engineering
       │      │      │                    │       │        │
-     VEDA   ...    ...                  Growth  AI       Marketing
+     ...    ...    ...                  Growth  AI       Marketing
                                              │
                                              │
                                      SELECTED CLIENT WORK
                                              │
                                      ┌───────┼───────┐
                                      │       │       │
-                                   PRO1ST  Client B  Client C
+                                   PRO1ST  VEDA   Client C
 ```
+ 
 
 ---
 
@@ -47,17 +48,21 @@ To clearly present "What We Do" for visiting enterprises, five core capability p
 
 ---
 
-## 3. Selected Work & Case Studies (PRO1ST)
+## 3. Selected Work & Case Studies (PRO1ST, VEDA)
 
 Client work acts as proof of capability and a primary revenue bridge. 
-* **Ventures** are labeled as companies PlotArmour is building.
-* **Selected Work** are labeled as businesses PlotArmour Studio has built for.
+* **Ventures** are labeled as companies PlotArmour is building (e.g. Convoke, Keystone, Verity).
+* **Selected Work** are labeled as businesses PlotArmour Studio has built for (e.g. PRO1ST, VEDA).
 
 ### PRO1ST Case Study Details (`/work/pro1st`)
 * **Brand & Visuals**: Identity redesign, typographic standards, and art direction rules.
 * **Storefront Engine**: High-performance headless e-commerce interface.
 * **Item Authenticity (QR Tag)**: Woven neck tags featuring custom secure QR codes linking to digital verification workspace to verify provenance.
 * **Transformation Matrix**: Direct comparison mapping before and after PlotArmour Studio's design and code intervention.
+
+### VEDA Project Details (`/work/veda`)
+* **Physical Hardware**: Custom industrial design and hardware engineering.
+* **Automation Workflow**: Deploying automated inventory and manufacturing pipelines.
 
 ---
 
