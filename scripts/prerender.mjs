@@ -31,6 +31,8 @@ const ROUTES = [
   { path: "/ventures/verity", title: "Verity · PlotArmour Studio", description: "Verity is PlotArmour Studio's enterprise operations platform: CRM, workforce, workflows, inventory, quality, and analytics, configured per industry." },
   { path: "/ventures/candor", title: "Candor · PlotArmour Studio", description: "Candor is PlotArmour Studio's conversation-first AI product — natural interaction and personalization over traditional productivity interfaces." },
   { path: "/ventures/battalion", title: "Battalion · PlotArmour Studio", description: "Battalion is PlotArmour Studio's gaming venture — original interactive IP across multiplayer, competitive, and story-driven experiences." },
+  { path: "/work", title: "Work · PlotArmour Studio", description: "Selected client work and built ventures of PlotArmour Studio — brand, design, engineering, growth, and AI automation.", priority: "0.9" },
+  { path: "/work/pro1st", title: "PRO1ST · PlotArmour Studio", description: "PRO1ST case study — a physical-digital streetwear experience with custom brand identity, e-commerce, QR verification tags, and marketing systems by PlotArmour Studio." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "A curated doorway into PlotArmour Studio engineering — architecture, platform, standards, and AI systems." },
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
