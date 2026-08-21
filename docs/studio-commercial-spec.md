@@ -1,0 +1,74 @@
+# PlotArmour Studio — Commercial & Venture Hybrid Specification
+
+This document details the architectural, positioning, and navigation changes implemented to transition PlotArmour Studio into a hybrid **Venture Studio** and **Commercial Execution Arm**.
+
+---
+
+## 1. Core Positioning & Architecture
+
+PlotArmour Studio acts simultaneously under two commercial identities:
+1. **Venture Studio**: Incubating and building PlotArmour-owned companies (Convoke, Keystone, Verity) from the ground up.
+2. **Commercial Studio**: Working with selected external brands on Brand Identity, UI/UX, Product Engineering, Growth, and AI/Automation.
+
+### System Diagram
+
+```
+                        PLOTARMOUR GROUP
+                               │
+             ┌─────────────────┴─────────────────┐
+             │                                   │
+       OWNED COMPANIES                     STUDIO
+             │                                   │
+      ┌──────┼──────┐                    ┌───────┼────────┐
+      │      │      │                    │       │        │
+   Convoke Keystone Verity              Brand   Product  Engineering
+      │      │      │                    │       │        │
+     VEDA   ...    ...                  Growth  AI       Marketing
+                                             │
+                                             │
+                                     SELECTED CLIENT WORK
+                                             │
+                                     ┌───────┼───────┐
+                                     │       │       │
+                                   PRO1ST  Client B  Client C
+```
+
+---
+
+## 2. Structured Capabilities Model
+
+To clearly present "What We Do" for visiting enterprises, five core capability pillars are defined and displayed immediately after the home hero section:
+
+* **Brand**: Brand Strategy, Visual Identity, Art Direction, Brand Systems
+* **Design**: UI/UX, Product Design, Web Design, Design Systems
+* **Engineering**: Websites, Web Apps, SaaS, Internal Tools, E-commerce, PWAs
+* **Growth**: Digital Marketing, Social Media, Content, SEO, Campaigns, Performance
+* **Intelligence**: AI Agents, Automations, AI Integration, Data Systems
+
+---
+
+## 3. Selected Work & Case Studies (PRO1ST)
+
+Client work acts as proof of capability and a primary revenue bridge. 
+* **Ventures** are labeled as companies PlotArmour is building.
+* **Selected Work** are labeled as businesses PlotArmour Studio has built for.
+
+### PRO1ST Case Study Details (`/work/pro1st`)
+* **Brand & Visuals**: Identity redesign, typographic standards, and art direction rules.
+* **Storefront Engine**: High-performance headless e-commerce interface.
+* **Item Authenticity (QR Tag)**: Woven neck tags featuring custom secure QR codes linking to digital verification workspace to verify provenance.
+* **Transformation Matrix**: Direct comparison mapping before and after PlotArmour Studio's design and code intervention.
+
+---
+
+## 4. Navigation & Funnel Alignment
+
+### Primary Navigation Flow
+* **Studio**: About, Process (Venture building), Team, Contact
+* **Execution**: Capabilities, Work, Ventures
+* **Programs**: Internship, Fellowship
+* **Research**: Engineering, Design system, Experiments, Journal
+
+### Conversion Funnel
+* Desktop and Mobile header primary actions are wired with a persistent CTA: **`Start a project →`** routing to `/contact`.
+* The contact form is enriched with scope categories for Brand, Design, Engineering, Growth, and AI Automation projects to track incoming leads directly in Supabase.

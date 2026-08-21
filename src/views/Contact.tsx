@@ -22,7 +22,13 @@ import { insertContact } from "@/lib/supabase";
 type Field = "name" | "email" | "organization" | "enquiryType" | "problem" | "consent";
 type Errors = Partial<Record<Field, string>>;
 
-const ENQUIRY_TYPES = ["New venture", "Partnership", "Enterprise engagement", "Other"];
+const ENQUIRY_TYPES = [
+  "Brand & Digital Product Development",
+  "Growth & Marketing Campaign",
+  "AI & Workflow Automation System",
+  "New Venture / Ecosystem Partnership",
+  "Other Inquiry"
+];
 
 export default function Contact() {
   const { data: ventures } = useVentures();

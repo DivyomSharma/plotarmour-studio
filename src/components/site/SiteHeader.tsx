@@ -180,10 +180,10 @@ export function SiteHeader() {
               </button>
               <ClockChip />
               <Link
-                to="/ventures"
+                to="/contact"
                 className="hidden studio-button studio-button-primary sm:inline-flex"
               >
-                Explore the Studio
+                Start a project
               </Link>
               <button
                 type="button"
@@ -320,8 +320,8 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
       </div>
 
       <div className="border-t border-[var(--hairline)] p-5">
-        <Link to="/ventures" onClick={onClose} className="studio-button studio-button-primary is-block w-full">
-          Explore the Studio
+        <Link to="/contact" onClick={onClose} className="studio-button studio-button-primary is-block w-full">
+          Start a project
         </Link>
         <a
           href={STUDIO.mainSite}

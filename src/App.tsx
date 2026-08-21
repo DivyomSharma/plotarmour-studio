@@ -33,6 +33,8 @@ const Journal = lazy(() => import("./views/Journal"));
 const JournalPost = lazy(() => import("./views/JournalPost"));
 const Experiments = lazy(() => import("./views/Experiments"));
 const InternshipAgreement = lazy(() => import("./views/InternshipAgreement"));
+const Work = lazy(() => import("./views/Work"));
+const WorkPro1st = lazy(() => import("./views/WorkPro1st"));
 
 // Authenticated (demo) surfaces
 const Auth = lazy(() => import("./views/Auth"));
@@ -70,6 +72,8 @@ const REAL_PATHS = new Set([
   "/journal/:slug",
   "/experiments",
   "/intern/agreement",
+  "/work",
+  "/work/:slug",
 ]);
 
 const queryClient = new QueryClient();
@@ -137,6 +141,9 @@ const App = () => (
           <Route path="/journal/:slug" element={<Suspense fallback={routeFallback}><JournalPost /></Suspense>} />
           <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
           <Route path="/intern/agreement" element={<Suspense fallback={routeFallback}><InternshipAgreement /></Suspense>} />
+          <Route path="/work" element={<Suspense fallback={routeFallback}><Work /></Suspense>} />
+          <Route path="/work/pro1st" element={<Suspense fallback={routeFallback}><WorkPro1st /></Suspense>} />
+          <Route path="/work/:slug" element={<Placeholder route={{ path: "/work/:slug", title: "Project · PlotArmour Studio", purpose: "Case study placeholder.", description: "Case study." }} />} />
 
           {/* Authenticated (demo) surfaces */}
           <Route path="/auth" element={<Suspense fallback={routeFallback}><Auth /></Suspense>} />

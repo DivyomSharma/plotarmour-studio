@@ -7,7 +7,11 @@
     "D:\\Code\\myskills\\emilkowalski-skills\\skills\\prototype",
     "D:\\Code\\myskills\\emilkowalski-skills\\skills\\pick-ui-library",
     "D:\\Code\\myskills\\emilkowalski-skills\\skills\\review-animations",
-    "D:\\Code\\myskills\\ui-ux-pro-max"
+    "D:\\Code\\myskills\\ui-ux-pro-max",
+    "D:\\Code\\myskills\\caveman\\skills\\caveman",
+    "D:\\Code\\myskills\\caveman\\skills\\surgical-patch",
+    "D:\\Code\\myskills\\caveman\\skills\\investigate-first",
+    "D:\\Code\\myskills\\caveman\\skills\\verify-and-stop"
   ],
   "permissions": {
     "allow": [
@@ -27,9 +31,39 @@
       "Skill(review-animations:*)",
       "Skill(ui-ux-pro-max)",
       "Skill(ui-ux-pro-max:*)",
+      "Skill(caveman)",
+      "Skill(caveman:*)",
+      "Skill(surgical-patch)",
+      "Skill(surgical-patch:*)",
+      "Skill(investigate-first)",
+      "Skill(investigate-first:*)",
+      "Skill(verify-and-stop)",
+      "Skill(verify-and-stop:*)",
       "Bash(npm run *)",
       "Bash(bun run *)",
       "Bash(git stash *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/divyo/AppData/Local/Programs/Python/Python311/Scripts/graphify.EXE hook-guard search"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/divyo/AppData/Local/Programs/Python/Python311/Scripts/graphify.EXE hook-guard read"
+          }
+        ]
+      }
     ]
   }
 }

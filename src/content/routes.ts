@@ -111,4 +111,18 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     description: "PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements.",
     parent: { label: "Fellowship", href: "/fellowship" },
   },
+  {
+    path: "/work",
+    title: "Work · PlotArmour Studio",
+    purpose: "Explore selected client builds and built ventures.",
+    description: "Selected portfolio work and built ventures of PlotArmour Studio — design, engineering, growth, and AI automation.",
+    cta: { label: "Start a project", href: "/contact" },
+  },
+  {
+    path: "/work/pro1st",
+    title: "PRO1ST Case Study · PlotArmour Studio",
+    purpose: "Physical-digital brand design, custom E-commerce, and Web3 verification.",
+    description: "PlotArmour Studio's case study for PRO1ST: brand redesign, custom headless Shopify engine, and physical verification tag scanner.",
+    parent: { label: "Work", href: "/work" },
+  },
 ];
