@@ -45,7 +45,7 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     path: "/engineering",
     title: "Engineering · PlotArmour Studio",
     purpose: "Architecture, platform decisions, standards, and AI stack.",
-    description: "A curated doorway into PlotArmour Studio engineering — architecture, platform, standards, and AI systems.",
+    description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to.",
     cta: { label: "View the design system", href: "/design-system" },
   },
   {

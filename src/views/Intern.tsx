@@ -275,8 +275,8 @@ const Intern = () => {
       <div className="studio-noise" />
       <SiteHeader />
 
-      <section className="relative flex min-h-[100svh] items-center pt-28 md:pt-32">
-        <div className="container-studio relative z-10 grid gap-14 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_340px] lg:items-end">
+      <section className="relative flex items-start pt-[76px]">
+        <div className="container-studio relative z-10 grid gap-14 pb-20 pt-12 md:pt-16 lg:grid-cols-[minmax(0,1.05fr)_340px] lg:items-start">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
@@ -302,9 +302,6 @@ const Intern = () => {
               <Link href="/team" className="studio-button studio-button-secondary">
                 Meet the Team
               </Link>
-              <a href="mailto:career.theplotarmour@gmail.com" className="studio-button studio-button-ghost">
-                Contact Careers
-              </a>
             </div>
           </motion.div>
 

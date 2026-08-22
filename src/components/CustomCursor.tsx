@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 const canUseCustomCursor = () => {
   if (typeof window === 'undefined') return false;
@@ -13,15 +12,25 @@ const canUseCustomCursor = () => {
   return finePointer && hoverCapable && !reducedMotion;
 };
 
+const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, textarea, select, [data-cursor-pill]';
+
+/** How far the ring closes on the dot each frame. 1 = locked, lower = softer trail. */
+const RING_LERP = 0.35;
+
+const DOT_SIZE = 8;
+const RING_SIZE = 36;
+const RING_SIZE_ACTIVE = 48;
+
+/**
+ * The dot is written straight from the pointer event, so it is 1:1 with the
+ * physical mouse — no state, no spring, no frame of interpolation. Only the
+ * ring is eased, and only enough to read as a separate object.
+ */
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: -120, y: -120 });
-  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
-  const cursorTransition = useMemo(
-    () => ({ type: 'spring' as const, stiffness: 120, damping: 22, mass: 0.55 }),
-    [],
-  );
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const ringRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const updateCapability = () => setEnabled(canUseCustomCursor());
@@ -31,28 +40,6 @@ export function CustomCursor() {
 
     return () => window.removeEventListener('resize', updateCapability);
   }, []);
-
-  useEffect(() => {
-    if (!enabled) return undefined;
-
-    const updateMousePosition = (event: MouseEvent) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
-    };
-
-    const handleMouseOver = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
-      const interactive = target?.closest('a, button, [role="button"], [data-cursor-pill]');
-      setIsHoveringInteractive(Boolean(interactive));
-    };
-
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
-
-    return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
-    };
-  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) {
@@ -73,32 +60,97 @@ export function CustomCursor() {
     };
   }, [enabled]);
 
+  useEffect(() => {
+    if (!enabled) return undefined;
+
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return undefined;
+
+    let pointerX = -200;
+    let pointerY = -200;
+    let ringX = -200;
+    let ringY = -200;
+    let ringSize = RING_SIZE;
+    let interactive = false;
+    let seen = false;
+    let frameId = 0;
+
+    const onPointerMove = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+
+      // Written in the event itself: the dot never trails the physical pointer.
+      dot.style.transform = `translate3d(${pointerX - DOT_SIZE / 2}px, ${pointerY - DOT_SIZE / 2}px, 0)`;
+
+      if (!seen) {
+        seen = true;
+        ringX = pointerX;
+        ringY = pointerY;
+        dot.style.opacity = '1';
+      }
+    };
+
+    const onPointerOver = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const next = Boolean(target?.closest(INTERACTIVE_SELECTOR));
+      if (next === interactive) return;
+      interactive = next;
+      ring.style.opacity = next ? '1' : '0';
+    };
+
+    const onPointerLeave = () => {
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+    };
+
+    const onPointerEnter = () => {
+      if (seen) dot.style.opacity = '1';
+    };
+
+    const onFrame = () => {
+      const targetSize = interactive ? RING_SIZE_ACTIVE : RING_SIZE;
+      ringX += (pointerX - ringX) * RING_LERP;
+      ringY += (pointerY - ringY) * RING_LERP;
+      ringSize += (targetSize - ringSize) * RING_LERP;
+
+      ring.style.width = `${ringSize}px`;
+      ring.style.height = `${ringSize}px`;
+      ring.style.transform = `translate3d(${ringX - ringSize / 2}px, ${ringY - ringSize / 2}px, 0)`;
+
+      frameId = window.requestAnimationFrame(onFrame);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('pointerenter', onPointerEnter);
+    frameId = window.requestAnimationFrame(onFrame);
+
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('pointerenter', onPointerEnter);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
     <>
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/20"
-        animate={{
-          x: mousePosition.x - (isHoveringInteractive ? 24 : 18),
-          y: mousePosition.y - (isHoveringInteractive ? 24 : 18),
-          width: isHoveringInteractive ? 48 : 36,
-          height: isHoveringInteractive ? 48 : 36,
-          opacity: isHoveringInteractive ? 1 : 0,
-        }}
-        transition={cursorTransition}
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/20 opacity-0 will-change-transform"
+        style={{ width: RING_SIZE, height: RING_SIZE }}
       />
-
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full bg-white/90 shadow-[0_0_16px_rgba(255,255,255,0.48)]"
-        animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
-          width: 8,
-          height: 8,
-          opacity: 1,
-        }}
-        transition={{ type: 'spring', stiffness: 280, damping: 28, mass: 0.35 }}
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full bg-white/90 opacity-0 shadow-[0_0_16px_rgba(255,255,255,0.48)] will-change-transform"
+        style={{ width: DOT_SIZE, height: DOT_SIZE }}
       />
     </>
   );

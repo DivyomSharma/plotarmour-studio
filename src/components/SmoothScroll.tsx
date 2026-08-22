@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import { setLenis } from '@/lib/lenis';
 
 export function SmoothScroll() {
   useEffect(() => {
@@ -19,6 +20,8 @@ export function SmoothScroll() {
       syncTouch: false,
     });
 
+    setLenis(lenis);
+
     let frameId = 0;
 
     const onFrame = (time: number) => {
@@ -31,6 +34,7 @@ export function SmoothScroll() {
     return () => {
       window.cancelAnimationFrame(frameId);
       lenis.destroy();
+      setLenis(null);
     };
   }, []);
 

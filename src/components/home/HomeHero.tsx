@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES } from "@/content/studio";
+import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES, HERO_SUPPORT, DISCIPLINES } from "@/content/studio";
 import { SplineScene } from "@/components/ui/splite";
 import { Spotlight } from "@/components/ui/spotlight";
 
@@ -108,13 +108,13 @@ export function HomeHero() {
             </h1>
  
             <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl">
-              {STUDIO.mission.split(" ").map((word, i) => (
+              {HERO_SUPPORT.split(" ").map((word, i) => (
                 <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
                   <motion.span
                     className="inline-block"
                     initial={{ y: "100%", opacity: 0 }}
                     animate={revealed ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 }}
-                    transition={{ duration: 0.7, ease: EASE_OUT_QUART, delay: 0.4 + i * 0.035 }}
+                    transition={{ duration: 0.7, ease: EASE_OUT_QUART, delay: 0.4 + i * 0.022 }}
                   >
                     {word}
                   </motion.span>
@@ -156,6 +156,12 @@ export function HomeHero() {
               <div>
                 <dt className="mono-label !text-white/70">Model</dt>
                 <dd className="mt-1 text-sm text-white">Long-horizon venture building</dd>
+              </div>
+              <div>
+                <dt className="mono-label !text-white/70">Disciplines</dt>
+                <dd className="mt-1 text-sm text-white">
+                  {DISCIPLINES.map((d) => d.name).join(" · ")}
+                </dd>
               </div>
             </motion.dl>
           </div>

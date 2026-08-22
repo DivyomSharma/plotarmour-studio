@@ -10,7 +10,7 @@ export default function Experiments() {
       kicker="Time-boxed & provisional"
       heading="Short experiments that test a signal."
       intro="Experiments are explicitly time-boxed and provisional. Each states a hypothesis, intended learning, and an end condition. They are how the Studio tests product, brand, and technical signals before committing."
-      cta={{ label: "Play Battalion", href: "https://playbattalion.vercel.app/", external: true }}
+      cta={{ label: "Play Battalion", href: "https://thebattalion.xyz/", external: true }}
       sections={[
         {
           title: "Live experiment",

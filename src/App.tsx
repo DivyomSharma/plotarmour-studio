@@ -10,6 +10,7 @@ import Placeholder from "./views/Placeholder";
 import { SCAFFOLD_ROUTES } from "./content/routes";
 import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { AuthProvider } from "@/auth/AuthContext";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { AdminAuthProvider } from "@/auth/AdminAuthContext";
@@ -88,6 +89,7 @@ const App = () => (
       <SmoothScroll />
       <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
 

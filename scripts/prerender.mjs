@@ -33,7 +33,7 @@ const ROUTES = [
   { path: "/ventures/battalion", title: "Battalion · PlotArmour Studio", description: "Battalion is PlotArmour Studio's gaming venture — original interactive IP across multiplayer, competitive, and story-driven experiences." },
   { path: "/work", title: "Work · PlotArmour Studio", description: "Selected client work and built ventures of PlotArmour Studio — brand, design, engineering, growth, and AI automation.", priority: "0.9" },
   { path: "/work/pro1st", title: "PRO1ST · PlotArmour Studio", description: "PRO1ST case study — a physical-digital streetwear experience with custom brand identity, e-commerce, QR verification tags, and marketing systems by PlotArmour Studio." },
-  { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "A curated doorway into PlotArmour Studio engineering — architecture, platform, standards, and AI systems." },
+  { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to." },
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
   { path: "/solutions", title: "Solutions · PlotArmour Studio", description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases." },

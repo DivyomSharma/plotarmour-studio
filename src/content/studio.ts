@@ -14,7 +14,70 @@ export { VENTURES };
 export type { Venture } from "./types";
 
 /** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
-export const HEADLINE_LINES = ["The operating system", "for venture creation."];
+export const HEADLINE_LINES = ["The operating system", "for building and growing."];
+
+/** Supporting line under the hero headline — names the four disciplines up front. */
+export const HERO_SUPPORT =
+  "Brand, design engineering, growth, and intelligence — four disciplines run as one execution layer, for our own ventures and for the companies we build with.";
+
+/**
+ * The four disciplines the Studio sells and staffs against. This is the
+ * capability model the homepage, capability catalogue, and Engineering page all
+ * read from, so the four stay identical wherever they are named.
+ */
+export interface Discipline {
+  id: string;
+  index: string;
+  name: string;
+  line: string;
+  body: string;
+  practices: string[];
+  href: string;
+  accent: SemanticAccent;
+}
+
+export const DISCIPLINES: Discipline[] = [
+  {
+    id: "brand",
+    index: "01",
+    name: "Brand",
+    line: "Build brands people recognise, remember, and trust.",
+    body: "Positioning and identity that hold up under scrutiny — not a logo, a system a company can operate with for years.",
+    practices: ["Strategy & positioning", "Visual identity", "Art direction", "Brand systems"],
+    href: "/capabilities",
+    accent: "research",
+  },
+  {
+    id: "design-engineering",
+    index: "02",
+    name: "Design Engineering",
+    line: "Turn intent into products, platforms, and interfaces that ship.",
+    body: "One discipline, not a handoff: interface design and the engineering that makes it real move together, from component system to production deploy.",
+    practices: ["Product & UI/UX design", "Web apps & SaaS", "Design systems", "Platform engineering"],
+    href: "/engineering",
+    accent: "engineering",
+  },
+  {
+    id: "growth",
+    index: "03",
+    name: "Growth",
+    line: "Build the systems that acquire, convert, and compound.",
+    body: "Distribution treated as engineering — instrumented funnels, repeatable campaigns, and conversion work that survives past a launch week.",
+    practices: ["Acquisition & campaigns", "Content & SEO", "Conversion systems", "Lifecycle & retention"],
+    href: "/capabilities",
+    accent: "experiments",
+  },
+  {
+    id: "intelligence",
+    index: "04",
+    name: "Intelligence",
+    line: "Use research, data, and AI to make the next decision better.",
+    body: "Agents, automations, and instrumentation applied where they remove real friction — with evaluation and human ownership, not novelty.",
+    practices: ["AI agents & automation", "Data & instrumentation", "Research & experiments", "Systems integration"],
+    href: "/experiments",
+    accent: "ai",
+  },
+];
 
 export const VENTURE_PIPELINE: { id: VentureStage; label: string }[] = [
   { id: "idea", label: "Idea" },
