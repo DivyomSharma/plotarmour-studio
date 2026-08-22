@@ -31,7 +31,7 @@ export function SelectedWorkHome() {
             {/* Image Banner */}
             <div className="relative aspect-[16/10] overflow-hidden bg-surface-0 lg:aspect-auto lg:h-full">
               <img
-                src="/plotarmr.png"
+                src="/assets/work/pro1st-hero.jpg"
                 alt="PRO1ST Professional Audio Showcase"
                 className="img-bw h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-slow"
               />

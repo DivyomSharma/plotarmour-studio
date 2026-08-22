@@ -23,7 +23,7 @@ const CLIENT_PROJECTS: Project[] = [
     kind: "client",
     tags: ["E-commerce", "Brand Identity", "Spec Engine", "Marketing"],
     description: "A custom headless storefront and specifications engine for professional audio equipment. Refined brand design, dynamic catalog configurator, and real-time inventory management.",
-    banner: "/plotarmr.png",
+    banner: "/assets/work/pro1st-hero.jpg",
     link: "/work/pro1st",
   },
   {
