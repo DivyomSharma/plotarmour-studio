@@ -55,9 +55,10 @@ Client work acts as proof of capability and a primary revenue bridge.
 * **Selected Work** are labeled as businesses PlotArmour Studio has built for (e.g. PRO1ST, VEDA).
 
 ### PRO1ST Case Study Details (`/work/pro1st`)
-* **Brand & Visuals**: Identity redesign, typographic standards, and art direction rules.
-* **Storefront Engine**: High-performance headless e-commerce interface.
-* **Item Authenticity (QR Tag)**: Woven neck tags featuring custom secure QR codes linking to digital verification workspace to verify provenance.
+* **Brand & Visuals**: Typography wordmark redesign, packaging templates, and industrial art direction rules.
+* **Storefront Engine**: High-performance headless e-commerce catalog using Next.js & Shopify.
+* **Audio Spec Configurator**: Interactive custom configuration workspace for speccing sound setups.
+* **Dealer Portal**: Automated application workflow pipeline and CRM sync.
 * **Transformation Matrix**: Direct comparison mapping before and after PlotArmour Studio's design and code intervention.
 
 ### VEDA Project Details (`/work/veda`)

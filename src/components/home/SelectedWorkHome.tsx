@@ -32,7 +32,7 @@ export function SelectedWorkHome() {
             <div className="relative aspect-[16/10] overflow-hidden bg-surface-0 lg:aspect-auto lg:h-full">
               <img
                 src="/plotarmr.png"
-                alt="PRO1ST Streetwear Showcase"
+                alt="PRO1ST Professional Audio Showcase"
                 className="img-bw h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-slow"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface-1 via-transparent to-transparent lg:hidden" />
@@ -54,29 +54,29 @@ export function SelectedWorkHome() {
                 </h3>
 
                 <p className="text-sm font-mono uppercase tracking-wider text-research">
-                  Brand · E-commerce · Digital Experience · Marketing
+                  Brand · E-commerce · System Configurator · Marketing
                 </p>
 
                 <p className="text-base leading-relaxed text-subtle">
-                  A high-end physical-to-digital streetwear experience. Custom branding, an automated catalog, digital product verification, and target marketing collateral built from the ground up.
+                  A high-end headless e-commerce storefront for professional audio equipment. Custom brand identity systems, dealer portal applications, and real-time inventory synchronization built for high-performance sound setups.
                 </p>
 
                 <ul className="grid gap-3 sm:grid-cols-2 text-sm text-subtle">
                   <li className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-                    Custom E-Commerce Engine
+                    Custom Headless Storefront
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-                    Physical Verification Tags
+                    Audio Spec Configurator
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-                    Social Creative System
+                    Dealer Application Portal
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-                    Target Marketing Collateral
+                    Visual Art Direction
                   </li>
                 </ul>
               </div>

@@ -27,7 +27,7 @@ export default function WorkPro1st() {
                 Client Case Study
               </span>
               <span className="text-white/20">|</span>
-              <span className="text-[12px] text-subtle font-mono">STREETWEAR EXPERIENCES</span>
+              <span className="text-[12px] text-subtle font-mono">PROFESSIONAL AUDIO</span>
             </div>
 
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
@@ -35,11 +35,11 @@ export default function WorkPro1st() {
             </h1>
             
             <p className="font-mono text-sm uppercase tracking-wider text-research">
-              Brand Identity · E-Commerce · Physical QR Tag Validation · Growth Collateral
+              Brand Identity · E-Commerce · System Configurator · Dealer Portals
             </p>
 
             <p className="text-xl leading-relaxed text-subtle">
-              A detailed lookup at how PlotArmour Studio took PRO1ST from a standard local apparel project to an elite, physical-digital streetwear brand with verifiable item provenance.
+              A detailed lookup at how PlotArmour Studio redesigned the PRO1ST digital catalog, engineered a high-speed headless storefront, and automated the dealer acquisition pipeline.
             </p>
           </div>
         </header>
@@ -48,7 +48,7 @@ export default function WorkPro1st() {
         <div className="mt-12 overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1">
           <img
             src="/plotarmr.png"
-            alt="PRO1ST Digital Experience"
+            alt="PRO1ST Professional Audio Storefront"
             className="img-bw w-full aspect-[16/6] object-cover"
           />
         </div>
@@ -61,10 +61,10 @@ export default function WorkPro1st() {
             <section className="space-y-4">
               <h2 className="font-display text-2xl font-semibold text-ink">The Challenge & The Brief</h2>
               <p>
-                PRO1ST arrived with a strong product vision: luxury streetwear garments with custom cuts and heavyweight fabrics. However, their online storefront and brand touchpoints didn't reflect this premium status.
+                PRO1ST arrived with a strong product vision: high-end professional audio equipment—mixers, amplifiers, speakers, and processors built loud and tuned for absolute clarity. However, their online storefront and dealer acquisition pipeline didn't reflect this premium positioning.
               </p>
               <p>
-                The digital platform lacked conversion optimization, the catalog layout made inventory navigation slow, and there was no way to verify product authenticity—a major concern in the collectible streetwear market.
+                The digital platform lacked conversion optimization, finding the right specifications for custom audio installations was slow and manual, and dealer applications were handled through fragmented email channels with no central database.
               </p>
             </section>
 
@@ -79,7 +79,7 @@ export default function WorkPro1st() {
                   01 / Brand Strategy & Visual Identity
                 </h3>
                 <p className="pl-3.5">
-                  We refined the typography system, visual assets, and brand guidelines to project an elite, clean aesthetic. We introduced strict art direction rules for photography, packaging, and digital interfaces.
+                  We refined the typographic wordmark, layout grids, and visual assets to project an elite, industrial aesthetic. We introduced strict art direction rules matching their professional audio positioning: built loud, tuned for clarity.
                 </p>
               </div>
 
@@ -87,21 +87,21 @@ export default function WorkPro1st() {
               <div className="space-y-3">
                 <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-                  02 / Custom E-Commerce Platform
+                  02 / Custom Headless Storefront
                 </h3>
                 <p className="pl-3.5">
-                  Built a custom storefront optimized for speed, product discovery, and friction-free conversion. Wired it directly into automated inventory management systems to sync stock counts instantly across warehouses.
+                  Built a custom, headless storefront optimized for catalog speed, dynamic product discovery, and friction-free dealer lookups. Wired it to handle high-fidelity images of professional amplifiers and mixers.
                 </p>
               </div>
 
-              {/* 3. Physical-Digital QR Verification */}
+              {/* 3. Audio System Configurator & Dealer Pipeline */}
               <div className="space-y-3">
                 <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-ai" />
-                  03 / QR Clothing Tag Validation
+                  03 / Audio Spec Configurator & Dealer Portal
                 </h3>
                 <p className="pl-3.5">
-                  Every garment ships with a custom, woven neck tag featuring a unique secure QR code. Scanning the code routes the user to a secure verification workspace proving item authenticity, serial number, and drop details, combatting duplicates.
+                  Introduced an interactive system specification tool. DJs, event organizers, and dealers can build custom audio packages online, getting instant technical recommendations and pricing specifications. We also built an integrated dealer application flow directly sync'd to the back-office database.
                 </p>
               </div>
             </section>
@@ -121,18 +121,18 @@ export default function WorkPro1st() {
                   <tbody className="divide-y divide-[var(--hairline)]">
                     <tr>
                       <td className="py-4 pr-4 font-semibold text-ink">Online Store</td>
-                      <td className="py-4 px-4 text-subtle/80">Standard template site with generic grids.</td>
-                      <td className="py-4 pl-4 text-ink">Custom, high-speed, and conversion-optimized headless shop layout.</td>
+                      <td className="py-4 px-4 text-subtle/80">Standard template site with slow product loading.</td>
+                      <td className="py-4 pl-4 text-ink">Custom, high-speed headless storefront with rapid catalog navigation.</td>
                     </tr>
                     <tr>
-                      <td className="py-4 pr-4 font-semibold text-ink">Item Authentication</td>
-                      <td className="py-4 px-4 text-subtle/80">None. High risk of counterfeit duplication.</td>
-                      <td className="py-4 pl-4 text-ink">Secure physical woven QR tags with verifiable digital provenance pages.</td>
+                      <td className="py-4 pr-4 font-semibold text-ink">System Specification</td>
+                      <td className="py-4 px-4 text-subtle/80">Manual phone and email inquiries to spec a setup.</td>
+                      <td className="py-4 pl-4 text-ink">Interactive audio configurator with automatic spec reports.</td>
                     </tr>
                     <tr>
-                      <td className="py-4 pr-4 font-semibold text-ink">Brand Aesthetics</td>
-                      <td className="py-4 px-4 text-subtle/80">Basic logos and inconsistent marketing graphics.</td>
-                      <td className="py-4 pl-4 text-ink">Consistent art direction guidelines, typography systems, and packaging templates.</td>
+                      <td className="py-4 pr-4 font-semibold text-ink">Dealer Onboarding</td>
+                      <td className="py-4 px-4 text-subtle/80">Unstructured contact forms and fragmented emails.</td>
+                      <td className="py-4 pl-4 text-ink">Integrated digital dealer application pipeline and CRM sync.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -147,7 +147,7 @@ export default function WorkPro1st() {
               <dl className="space-y-3.5 text-xs">
                 <div>
                   <dt className="text-subtle font-mono uppercase tracking-wider text-[10px]">Client</dt>
-                  <dd className="mt-1 font-semibold text-ink">PRO1ST Streetwear</dd>
+                  <dd className="mt-1 font-semibold text-ink">PRO1ST Audio</dd>
                 </div>
                 <div>
                   <dt className="text-subtle font-mono uppercase tracking-wider text-[10px]">Services Rendered</dt>
@@ -155,14 +155,14 @@ export default function WorkPro1st() {
                     <div>Brand Strategy & Identity</div>
                     <div>UI/UX & Web Design</div>
                     <div>Headless E-commerce</div>
-                    <div>QR Provenance Tech</div>
-                    <div>Marketing Production</div>
+                    <div>System Configurator</div>
+                    <div>Dealer Portal CRM</div>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-subtle font-mono uppercase tracking-wider text-[10px]">Ecosystem Impact</dt>
                   <dd className="mt-1 text-ink">
-                    This case study represents PlotArmour Studio's ability to wire advanced digital infrastructure directly into physical consumer products.
+                    This case study demonstrates PlotArmour Studio's capacity to build powerful digital utility engines for specialized enterprise catalogs.
                   </dd>
                 </div>
               </dl>

@@ -19,10 +19,10 @@ const CLIENT_PROJECTS: Project[] = [
   {
     slug: "pro1st",
     name: "PRO1ST",
-    type: "Streetwear Brand & E-commerce Platform",
+    type: "Professional Audio Storefront",
     kind: "client",
-    tags: ["Brand Identity", "E-commerce", "QR Validation", "Marketing"],
-    description: "A custom physical-to-digital apparel experience. Includes brand identity redesign, custom product catalogue, automated inventory sync, and digital clothing tag verification.",
+    tags: ["E-commerce", "Brand Identity", "Spec Engine", "Marketing"],
+    description: "A custom headless storefront and specifications engine for professional audio equipment. Refined brand design, dynamic catalog configurator, and real-time inventory management.",
     banner: "/plotarmr.png",
     link: "/work/pro1st",
   },
