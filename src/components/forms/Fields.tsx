@@ -1,4 +1,11 @@
 import { useEffect, useRef } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 /**
  * Shared form field primitives (spec §27). One implementation so every Studio
@@ -62,21 +69,24 @@ export function SelectField({
   return (
     <div>
       <FieldLabel htmlFor={id} label={label} required={required} hint={hint} />
-      <select
-        id={id}
-        required={required}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={onBlur}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${id}-err` : undefined}
-        className={controlClass}
-      >
-        <option value="">{placeholder}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
-        ))}
-      </select>
+      <Select value={value || undefined} onValueChange={onChange}>
+        <SelectTrigger
+          id={id}
+          onBlur={onBlur}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-err` : undefined}
+          className={controlClass + " flex items-center justify-between [&>span]:text-left"}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent className="border-[var(--hairline-strong)] bg-surface-1 text-ink">
+          {options.map((o) => (
+            <SelectItem key={o} value={o} className="text-sm text-subtle focus:bg-white/5 focus:text-ink">
+              {o}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       {error && <FieldError id={`${id}-err`}>{error}</FieldError>}
     </div>
   );

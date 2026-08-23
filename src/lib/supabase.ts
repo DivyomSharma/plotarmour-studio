@@ -36,6 +36,7 @@ export interface ContactRow {
   problem: string;
   timeline?: string;
   heard_via?: string;
+  reference: string;
 }
 
 export interface NewsletterRow {

@@ -1,4 +1,70 @@
--- Internship applications.
+-- ── Contact submissions ──────────────────────────────────────────────────────
+-- Venture & partnership enquiries from /contact. Anon can insert only.
+
+create table if not exists contact_submissions (
+  id               uuid primary key default gen_random_uuid(),
+  created_at       timestamptz not null default now(),
+  name             text not null,
+  email            text not null,
+  organization     text not null,
+  role             text,
+  enquiry_type     text not null,
+  related_venture  text,
+  problem          text not null,
+  timeline         text,
+  heard_via        text,
+  reference        text not null unique
+);
+
+create index if not exists contact_submissions_email on contact_submissions (email);
+
+alter table contact_submissions enable row level security;
+
+drop policy if exists "anon insert contact" on contact_submissions;
+create policy "anon insert contact"
+  on contact_submissions for insert
+  to anon
+  with check (true);
+
+-- ── Waitlist registrations ───────────────────────────────────────────────────
+
+create table if not exists waitlist_registrations (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  name        text not null,
+  email       text not null,
+  track       text not null,
+  stage       text,
+  work        text
+);
+
+create index if not exists waitlist_registrations_email on waitlist_registrations (email);
+
+alter table waitlist_registrations enable row level security;
+
+drop policy if exists "anon insert waitlist" on waitlist_registrations;
+create policy "anon insert waitlist"
+  on waitlist_registrations for insert
+  to anon
+  with check (true);
+
+-- ── Newsletter subscribers ───────────────────────────────────────────────────
+
+create table if not exists newsletter_subscribers (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  email       text not null unique
+);
+
+alter table newsletter_subscribers enable row level security;
+
+drop policy if exists "anon insert newsletter" on newsletter_subscribers;
+create policy "anon insert newsletter"
+  on newsletter_subscribers for insert
+  to anon
+  with check (true);
+
+-- ── Internship applications ──────────────────────────────────────────────────
 -- Run in the Supabase SQL editor. Safe to re-run: every statement is guarded
 -- except the policy, which errors if it already exists — drop it first if so.
 
