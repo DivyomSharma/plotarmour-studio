@@ -48,7 +48,7 @@ export default function WorkVeda() {
   return (
     <StudioPage
       title="VEDA Case Study · PlotArmour Studio"
-      description="How PlotArmour Studio designed and built VEDA — a mobile-first factory quality and operations platform replacing paper QC for an automotive seat-cover manufacturer."
+      description="How PlotArmour Studio designed and built VEDA for Carxen — a mobile-first factory quality and operations platform replacing paper QC for an automotive seat-cover manufacturer."
       path="/work/veda"
     >
       <article className="container-wide py-12 md:py-20">
@@ -81,14 +81,14 @@ export default function WorkVeda() {
             </p>
 
             <p className="font-mono text-sm uppercase tracking-wider text-research">
-              Client Product · Confidential Manufacturing Partner
+              Client Product · Built for Carxen
             </p>
 
             <p className="text-xl leading-relaxed text-subtle">
-              A factory quality and operations platform built for an automotive seat-cover
-              manufacturer, replacing paper-based production and QC workflows with a structured
-              digital system — designed around the realities of the floor, where workers need
-              speed and owners need accountability.
+              A factory quality and operations platform built for Carxen, an automotive
+              seat-cover manufacturer, replacing paper-based production and QC workflows with a
+              structured digital system — designed around the realities of the floor, where
+              workers need speed and owners need accountability.
             </p>
           </div>
         </header>
@@ -130,7 +130,7 @@ export default function WorkVeda() {
               <h2 className="font-display text-2xl font-semibold text-ink">The approach</h2>
               <p>
                 Rather than fitting a generic ERP over the factory, we designed the product around
-                the client's actual production and QC workflow. Every screen, role, checklist, and
+                Carxen's actual production and QC workflow. Every screen, role, checklist, and
                 interaction maps to a step that already existed on the floor — the software follows
                 the process instead of asking the process to follow the software.
               </p>
@@ -242,7 +242,7 @@ export default function WorkVeda() {
               <dl className="space-y-3.5 text-xs">
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-subtle">Client</dt>
-                  <dd className="mt-1 font-semibold text-ink">Confidential manufacturing partner</dd>
+                  <dd className="mt-1 font-semibold text-ink">Carxen — automotive seat covers</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-subtle">Category</dt>

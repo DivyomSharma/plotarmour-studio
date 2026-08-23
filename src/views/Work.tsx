@@ -32,7 +32,7 @@ const CLIENT_PROJECTS: Project[] = [
     type: "Manufacturing Quality & Operations",
     kind: "client",
     tags: ["Product Design", "PWA", "Operations", "Factory QC"],
-    description: "A factory quality and operations platform for an automotive seat-cover manufacturer. Mobile-first PWA replacing paper QC with role-specific workflows, automatic inspection templates, and photo-verified sign-off.",
+    description: "A factory quality and operations platform for Carxen, an automotive seat-cover manufacturer. Mobile-first PWA replacing paper QC with role-specific workflows, automatic inspection templates, and photo-verified sign-off.",
     banner: "/veda.png",
     link: "/work/veda",
   },

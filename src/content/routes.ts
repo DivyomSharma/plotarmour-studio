@@ -129,7 +129,7 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     path: "/work/veda",
     title: "VEDA Case Study · PlotArmour Studio",
     purpose: "A factory quality and operations platform built for an automotive manufacturer.",
-    description: "PlotArmour Studio's case study for VEDA: a mobile-first factory quality and operations PWA replacing paper QC for an automotive seat-cover manufacturer.",
+    description: "PlotArmour Studio's case study for VEDA: a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer.",
     parent: { label: "Work", href: "/work" },
   },
 ];
