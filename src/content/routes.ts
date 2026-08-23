@@ -125,4 +125,11 @@ export const SCAFFOLD_ROUTES: ScaffoldRoute[] = [
     description: "PlotArmour Studio's case study for PRO1ST: brand redesign, custom headless Shopify engine, and physical verification tag scanner.",
     parent: { label: "Work", href: "/work" },
   },
+  {
+    path: "/work/veda",
+    title: "VEDA Case Study · PlotArmour Studio",
+    purpose: "A factory quality and operations platform built for an automotive manufacturer.",
+    description: "PlotArmour Studio's case study for VEDA: a mobile-first factory quality and operations PWA replacing paper QC for an automotive seat-cover manufacturer.",
+    parent: { label: "Work", href: "/work" },
+  },
 ];

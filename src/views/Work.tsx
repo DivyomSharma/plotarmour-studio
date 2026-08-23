@@ -29,11 +29,11 @@ const CLIENT_PROJECTS: Project[] = [
   {
     slug: "veda",
     name: "VEDA",
-    type: "Product & Manufacturing Design",
+    type: "Manufacturing Quality & Operations",
     kind: "client",
-    tags: ["Product Design", "Manufacturing", "Automations"],
-    description: "Industrial design, custom hardware engineering, and manufacturing workflow automations. Transitioning physical designs into scalable, automated production pipelines.",
-    banner: "/assets/ventures/veda.jpg",
+    tags: ["Product Design", "PWA", "Operations", "Factory QC"],
+    description: "A factory quality and operations platform for an automotive seat-cover manufacturer. Mobile-first PWA replacing paper QC with role-specific workflows, automatic inspection templates, and photo-verified sign-off.",
+    banner: "/veda.png",
     link: "/work/veda",
   },
 ];
