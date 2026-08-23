@@ -21,26 +21,36 @@ export default function WorkPro1st() {
 
         {/* Hero Section */}
         <header className="mt-8 border-b border-[var(--hairline)] pb-12">
-          <div className="max-w-3xl space-y-6">
-            <div className="flex items-center gap-2.5">
-              <span className="rounded-sm bg-operations/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-operations font-semibold">
-                Client Case Study
-              </span>
-              <span className="text-white/20">|</span>
-              <span className="text-[12px] text-subtle font-mono">PROFESSIONAL AUDIO</span>
+          <div className="flex flex-wrap items-start justify-between gap-6">
+            <div className="max-w-3xl space-y-6">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-sm bg-operations/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-operations font-semibold">
+                  Client Case Study
+                </span>
+                <span className="text-white/20">|</span>
+                <span className="text-[12px] text-subtle font-mono">PROFESSIONAL AUDIO</span>
+              </div>
+
+              <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
+                PRO1ST
+              </h1>
+              
+              <p className="font-mono text-sm uppercase tracking-wider text-research">
+                Brand Identity · E-Commerce · System Configurator · Dealer Portals
+              </p>
+
+              <p className="text-xl leading-relaxed text-subtle">
+                A detailed lookup at how PlotArmour Studio redesigned the PRO1ST digital catalog, engineered a high-speed headless storefront, and automated the dealer acquisition pipeline.
+              </p>
             </div>
-
-            <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-              PRO1ST
-            </h1>
-            
-            <p className="font-mono text-sm uppercase tracking-wider text-research">
-              Brand Identity · E-Commerce · System Configurator · Dealer Portals
-            </p>
-
-            <p className="text-xl leading-relaxed text-subtle">
-              A detailed lookup at how PlotArmour Studio redesigned the PRO1ST digital catalog, engineered a high-speed headless storefront, and automated the dealer acquisition pipeline.
-            </p>
+            <a
+              href="https://pro1st.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="studio-button studio-button-primary inline-flex items-center gap-2"
+            >
+              Visit live website <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </header>
 

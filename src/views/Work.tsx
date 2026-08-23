@@ -24,7 +24,7 @@ const CLIENT_PROJECTS: Project[] = [
     tags: ["E-commerce", "Brand Identity", "Spec Engine", "Marketing"],
     description: "A custom headless storefront and specifications engine for professional audio equipment. Refined brand design, dynamic catalog configurator, and real-time inventory management.",
     banner: "/pro1st.png",
-    link: "/work/pro1st",
+    link: "https://pro1st.vercel.app",
   },
   {
     slug: "veda",
@@ -101,63 +101,77 @@ export default function Work() {
 
         {/* Portfolio Grid */}
         <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {items.map((item) => (
-            <Link
-              key={item.slug}
-              to={item.link}
-              className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
-            >
-              {/* Image banner */}
-              <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
-                <img
-                  src={item.banner}
-                  alt={`${item.name} banner`}
-                  loading="lazy"
-                  className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
-                />
-              </div>
+          {items.map((item) => {
+            const isExternal = item.link.startsWith("http");
+            const CardWrapper = isExternal ? "a" : Link;
+            const linkProps = isExternal
+              ? { href: item.link, target: "_blank", rel: "noopener noreferrer" }
+              : { to: item.link };
 
-              {/* Card content */}
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`rounded-sm px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] font-semibold ${
-                        item.kind === "client"
-                          ? "bg-operations/15 text-operations"
-                          : "bg-research/15 text-research"
-                      }`}
-                    >
-                      {item.kind === "client" ? "Client Work" : "Owned Venture"}
-                    </span>
-                    <span className="text-[11px] text-subtle font-mono">{item.type}</span>
-                  </div>
-
-                  <h2 className="font-display text-2xl font-semibold text-ink group-hover:text-ink/80 transition-colors">
-                    {item.name}
-                  </h2>
-
-                  <p className="text-[14px] leading-relaxed text-subtle">
-                    {item.description}
-                  </p>
+            return (
+              <CardWrapper
+                key={item.slug}
+                {...linkProps}
+                className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
+              >
+                {/* Image banner */}
+                <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
+                  <img
+                    src={item.banner}
+                    alt={`${item.name} banner`}
+                    loading="lazy"
+                    className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
+                  />
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[var(--hairline)] pt-4 text-sm text-subtle group-hover:text-ink transition-colors duration-fast">
-                  <span className="flex items-center gap-1.5">
-                    {item.kind === "client" ? "Read case study" : "Explore venture"}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
-                  </span>
-                  <div className="flex gap-2">
-                    {item.tags.slice(0, 2).map((t) => (
-                      <span key={t} className="rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-subtle">
-                        {t}
+                {/* Card content */}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-sm px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] font-semibold ${
+                          item.kind === "client"
+                            ? "bg-operations/15 text-operations"
+                            : "bg-research/15 text-research"
+                        }`}
+                      >
+                        {item.kind === "client" ? "Client Work" : "Owned Venture"}
                       </span>
-                    ))}
+                      <span className="text-[11px] text-subtle font-mono">{item.type}</span>
+                    </div>
+
+                    <h2 className="font-display text-2xl font-semibold text-ink group-hover:text-ink/80 transition-colors">
+                      {item.name}
+                    </h2>
+
+                    <p className="text-[14px] leading-relaxed text-subtle">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between border-t border-[var(--hairline)] pt-4 text-sm text-subtle group-hover:text-ink transition-colors duration-fast">
+                    <span className="flex items-center gap-1.5">
+                      {item.kind === "client" 
+                        ? (isExternal ? "Visit live website" : "Read case study") 
+                        : "Explore venture"}
+                      {isExternal ? (
+                        <ExternalLink className="h-4 w-4" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
+                      )}
+                    </span>
+                    <div className="flex gap-2">
+                      {item.tags.slice(0, 2).map((t) => (
+                        <span key={t} className="rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-subtle">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </CardWrapper>
+            );
+          })}
         </div>
       </section>
     </StudioPage>

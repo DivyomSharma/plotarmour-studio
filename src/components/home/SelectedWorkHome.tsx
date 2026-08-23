@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function SelectedWorkHome() {
@@ -81,12 +81,20 @@ export function SelectedWorkHome() {
                 </ul>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[var(--hairline)]">
-                <Link
-                  to="/work/pro1st"
+              <div className="mt-8 pt-6 border-t border-[var(--hairline)] flex flex-wrap gap-4">
+                <a
+                  href="https://pro1st.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="studio-button studio-button-primary inline-flex items-center gap-2"
                 >
-                  View Case Study <ArrowRight className="h-4 w-4" />
+                  Visit Website <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link
+                  to="/work/pro1st"
+                  className="studio-button studio-button-secondary inline-flex items-center gap-2"
+                >
+                  Read Case Study <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
