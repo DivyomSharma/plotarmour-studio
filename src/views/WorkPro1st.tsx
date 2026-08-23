@@ -47,7 +47,7 @@ export default function WorkPro1st() {
         {/* Banner Display */}
         <div className="mt-12 overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1">
           <img
-            src="/assets/work/pro1st-hero.jpg"
+            src="/pro1st.png"
             alt="PRO1ST Professional Audio Storefront"
             className="img-bw w-full aspect-[16/6] object-cover"
           />
