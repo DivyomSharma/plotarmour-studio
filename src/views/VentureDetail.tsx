@@ -11,18 +11,7 @@ import {
   STUDIO_PLATFORM_STACK,
 } from "@/content/studio";
 import type { Venture } from "@/content/types";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
-
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+import { accentVar, formatDate } from "@/lib/utils";
 
 export default function VentureDetail() {
   const { slug = "" } = useParams();

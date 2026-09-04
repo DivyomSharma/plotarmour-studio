@@ -1,8 +1,7 @@
 import { AppLayout } from "@/components/app/AppLayout";
 import { DASHBOARD_NAV } from "@/content/appNav";
 import { TASKS, TASK_STATE_TONE } from "@/content/workspace";
-
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+import { formatDateShort as formatDate } from "@/lib/utils";
 
 export default function DashboardTasks() {
   return (

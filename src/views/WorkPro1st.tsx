@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ChevronRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";

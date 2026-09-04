@@ -5,18 +5,9 @@ import { ArrowRight } from "lucide-react";
 import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES, HERO_SUPPORT, DISCIPLINES } from "@/content/studio";
 import { SplineScene } from "@/components/ui/splite";
 import { Spotlight } from "@/components/ui/spotlight";
+import { accentVar } from "@/lib/utils";
 
 const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
-
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
 
 const EASE_OUT_CUBIC = [0.215, 0.61, 0.355, 1] as const;
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;

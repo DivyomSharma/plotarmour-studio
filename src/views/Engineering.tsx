@@ -1,15 +1,7 @@
 import { Link } from "react-router-dom";
 import { EditorialPage } from "@/components/content/EditorialPage";
 import { DISCIPLINES } from "@/content/studio";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
+import { accentVar } from "@/lib/utils";
 
 /** How a build actually moves through the Studio, start to steady state. */
 const METHOD = [

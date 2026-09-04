@@ -2,15 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { DISCIPLINES } from "@/content/studio";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
+import { accentVar } from "@/lib/utils";
 
 /**
  * The four disciplines, as a system rather than a card wall: one open row at a

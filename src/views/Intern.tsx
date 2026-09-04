@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { AlertCircle, ArrowRight, Check, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
+import { Eyebrow as PageEyebrow } from '@/components/Eyebrow';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { roleTracks } from '@/lib/intern';
@@ -53,15 +54,6 @@ const outcomes = [
   { icon: LineChart, title: 'Performance Review', copy: 'Feedback based on execution quality, consistency, and output.' },
   { icon: Users, title: 'Completion Certificate', copy: 'Issued on successful completion with verification context.' },
 ];
-
-function PageEyebrow({ children }: { children: ReactNode }) {
-  return (
-    <div className="mb-5 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-[#8f96a3]">
-      <span className="h-px w-10 bg-white/[0.18]" />
-      <span>{children}</span>
-    </div>
-  );
-}
 
 type Field = 'name' | 'email' | 'track' | 'experience' | 'timeline' | 'consent';
 type Errors = Partial<Record<Field, string>>;

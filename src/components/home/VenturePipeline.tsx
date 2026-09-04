@@ -3,15 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { VENTURE_PIPELINE, STAGE_LABEL, AVAILABILITY_LABEL } from "@/content/studio";
 import { useVentures } from "@/hooks/useContent";
 import { StateLoading, StateError } from "@/components/states/States";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
+import { accentVar } from "@/lib/utils";
 
 export function VenturePipeline() {
   const { data: ventures, isLoading, isError, refetch } = useVentures();

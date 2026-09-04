@@ -72,20 +72,6 @@ function parseSheetData(csv: string): TeamMember[] {
     });
 }
 
-function formatDate(dateStr: string): string {
-    if (!dateStr) return '';
-    const parts = dateStr.split('/');
-    if (parts.length !== 3) return dateStr;
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const monthIdx = parseInt(parts[1], 10) - 1;
-    return `${months[monthIdx] || parts[1]} ${parts[2]}`;
-}
-
-function extractDeptShort(dept: string): string {
-    const dash = dept.indexOf(' - ');
-    return dash > 0 ? dept.substring(0, dash) : dept;
-}
-
 /* ─── Compact member card for home page ─── */
 function CompactMemberCard({ member, index }: { member: TeamMember; index: number }) {
     return (

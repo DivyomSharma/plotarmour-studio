@@ -6,15 +6,7 @@ import { StateLoading, StateError, StateNoResults } from "@/components/states/St
 import { useVentures } from "@/hooks/useContent";
 import { STAGE_LABEL, AVAILABILITY_LABEL } from "@/content/studio";
 import type { Venture } from "@/content/types";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
+import { accentVar } from "@/lib/utils";
 
 type FilterKey = "domain" | "stage";
 

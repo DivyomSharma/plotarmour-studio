@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { AppLayout } from "@/components/app/AppLayout";
 import { DASHBOARD_NAV } from "@/content/appNav";
 import { NOW_ITEM, NEEDS_ACTION, LEARNING, ANNOUNCEMENTS } from "@/content/workspace";
-
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+import { formatDateShort as formatDate } from "@/lib/utils";
 
 export default function DashboardHome() {
   return (

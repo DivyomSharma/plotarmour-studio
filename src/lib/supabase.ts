@@ -117,10 +117,6 @@ export async function insertCompletion(row: InternshipCompletionRow) {
   return supabase.from("internship_completions").insert(row);
 }
 
-export async function getCompletionsByEmail(email: string) {
-  return supabase.from("internship_completions").select("*").eq("email", email);
-}
-
 export async function getAllCompletions() {
   return supabase.from("internship_completions").select("*").order("created_at", { ascending: false });
 }

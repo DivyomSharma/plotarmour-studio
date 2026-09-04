@@ -4,15 +4,7 @@ import { StudioPage } from "@/components/site/StudioPage";
 import { StateLoading, StateError, StateNoResults } from "@/components/states/States";
 import { useCapabilities } from "@/hooks/useContent";
 import type { Capability } from "@/content/types";
-
-const accentVar: Record<string, string> = {
-  research: "var(--research)",
-  engineering: "var(--engineering)",
-  ai: "var(--ai)",
-  experiments: "var(--experiments)",
-  journal: "var(--journal)",
-  operations: "var(--operations)",
-};
+import { accentVar } from "@/lib/utils";
 
 export default function Capabilities() {
   const { data, isLoading, isError, refetch } = useCapabilities();

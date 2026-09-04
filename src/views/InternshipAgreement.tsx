@@ -9,25 +9,7 @@ import {
   TextField,
 } from "@/components/forms/Fields";
 import { insertAgreement } from "@/lib/supabase";
-
-const POSITIONS = [
-  "AI Content Creation Intern",
-  "Social Media & Brand Marketing Intern",
-  "UI/UX & Graphic Design Intern",
-  "Web Development Intern (Frontend)",
-  "Web Development Intern (Backend)",
-  "Web Development Intern (Full Stack)",
-  "Research & Development Intern",
-  "Business Marketing Operations Intern",
-];
-
-const DEPARTMENTS = [
-  "Elev8 Media",
-  "R&D Department",
-  "Business Operations",
-  "Aryn (Design)",
-  "InfluencedAI (Content)",
-];
+import { INTERN_POSITIONS as POSITIONS, INTERN_DEPARTMENTS as DEPARTMENTS } from "@/lib/intern";
 
 type Field =
   | "fullName"

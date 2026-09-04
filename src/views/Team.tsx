@@ -6,6 +6,8 @@ import { ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lu
 import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
+import { Eyebrow } from '@/components/Eyebrow';
+import { formatSheetDate } from '@/lib/utils';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -90,27 +92,11 @@ function parseSheetData(csv: string): TeamMember[] {
 }
 
 function formatDate(dateString: string): string {
-  if (!dateString) return 'Active';
-
-  const [day, month, year] = dateString.split('/');
-  if (!day || !month || !year) return dateString;
-
-  const date = new Date(Number(year), Number(month) - 1, Number(day));
-  if (Number.isNaN(date.getTime())) return dateString;
-
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    year: 'numeric',
-  });
+  return formatSheetDate(dateString, 'Active');
 }
 
 function TeamEyebrow({ children }: { children: ReactNode }) {
-  return (
-    <div className="mb-5 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-[#8f96a3]">
-      <span className="h-px w-10 bg-white/[0.18]" />
-      <span>{children}</span>
-    </div>
-  );
+  return <Eyebrow>{children}</Eyebrow>;
 }
 
 function MemberCard({ member, index }: { member: TeamMember; index: number }) {
