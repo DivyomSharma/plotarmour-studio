@@ -256,8 +256,8 @@ export interface Program {
 export const PROGRAMS: Program[] = [
   {
     name: "Internship",
-    purpose: "Structured tracks into active builds across AI, product, design, and brand.",
-    commitment: "Remote, project-based, performance-led.",
+    purpose: "Paid execution roles across business development, design, development, and growth.",
+    commitment: "Remote, project-based, paid.",
     cycle: "applications open",
     href: "/intern",
   },
@@ -283,13 +283,199 @@ export const FELLOWSHIP_TRACKS: { name: string; body: string }[] = [
   { name: "Operations", body: "Design operating systems for workforce, manufacturing, or field work." },
 ];
 
-export const INTERNSHIP_TRACKS = [
-  "AI Content Creation",
-  "Web Development",
-  "UI/UX & Graphic Design",
-  "Digital Brand & Experience",
-  "Research & Development",
-  "Business Marketing Operations",
+/**
+ * The current, open internship roles — one per domain. Slugs back the
+ * `/intern/:role` detail route; titles feed the apply-form dropdown via
+ * `INTERNSHIP_TRACKS` below, so both stay in lockstep with this list.
+ */
+export interface InternshipRole {
+  slug: string;
+  title: string;
+  category: string;
+  priority?: string;
+  pitch: string;
+  responsibilities: string[];
+  lookingFor: string[];
+  goodToHave: string[];
+  workedOn: string[];
+  evaluation: string[];
+}
+
+export const INTERNSHIP_ROLES: InternshipRole[] = [
+  {
+    slug: "business-development",
+    title: "Client Acquisition Intern",
+    category: "Business Development",
+    priority: "Highest priority",
+    pitch: "Build and manage the pipeline behind Studio's next clients.",
+    responsibilities: [
+      "Research prospects and identify businesses worth reaching out to",
+      "Run LinkedIn and email outreach, with disciplined follow-ups",
+      "Maintain the CRM and pipeline so nothing falls through",
+      "Understand what a prospect actually needs before pitching anything",
+      "Coordinate initial conversations and meetings",
+      "Support proposal drafts with research and context",
+      "Run and track client-acquisition experiments",
+    ],
+    lookingFor: [
+      "Proactive — you start outreach without being told to",
+      "Comfortable communicating with strangers, in writing and on calls",
+      "Persistent without being spammy",
+      "Commercially curious — you want to know how a business actually works",
+    ],
+    goodToHave: [
+      "Prior outreach, sales, or founder-adjacent experience",
+      "Comfort with LinkedIn, email tooling, and web research",
+    ],
+    workedOn: [
+      "A prospect list for a client vertical the Studio is entering",
+      "An outreach sequence tested and iterated over real replies",
+      "Meeting notes and proposal context for a live deal",
+    ],
+    evaluation: [
+      "Quality and relevance of prospect research",
+      "Reliability of follow-through on outreach and meetings",
+      "Ownership of the pipeline, not just individual tasks",
+      "Clarity of communication with prospects and the team",
+    ],
+  },
+  {
+    slug: "design",
+    title: "Product & Brand Design Intern",
+    category: "Design",
+    pitch: "Ship interface and brand work for Studio clients and PlotArmour ventures.",
+    responsibilities: [
+      "Design UI/UX for product and client interfaces",
+      "Contribute to brand systems — identity, guidelines, applied assets",
+      "Produce social and marketing creatives",
+      "Build presentations and client-facing decks",
+      "Extend and maintain design systems",
+      "Execute design work directly on client engagements",
+    ],
+    lookingFor: [
+      "A working process, not just visual taste",
+      "Comfort taking a brief and shipping something usable from it",
+      "Attention to typography, spacing, and hierarchy",
+    ],
+    goodToHave: [
+      "Experience with a design system or component library",
+      "Motion or prototyping skills",
+    ],
+    workedOn: [
+      "A client website or product interface, end to end",
+      "A brand system extension for a PlotArmour venture",
+      "Marketing creatives for an active campaign",
+    ],
+    evaluation: [
+      "Craft — does the work hold up under scrutiny",
+      "Speed from brief to shippable draft",
+      "Ability to take and apply feedback",
+      "Consistency with the system you're working inside",
+    ],
+  },
+  {
+    slug: "development",
+    title: "Full-Stack Development Intern",
+    category: "Development",
+    pitch: "Ship working software, not just tutorials.",
+    responsibilities: [
+      "Build frontend features for client and venture products",
+      "Build and maintain backend services and APIs",
+      "Work with databases and data models directly",
+      "Integrate third-party services and AI-enabled features",
+      "Contribute to internal tools alongside client work",
+      "Ship to production, not just to a branch",
+    ],
+    lookingFor: [
+      "Evidence you've shipped something real — a repo, a deployed app",
+      "Comfort reading and working inside an existing codebase",
+      "Willingness to ask when something is unclear, before guessing",
+    ],
+    goodToHave: [
+      "Experience with Next.js, TypeScript, or Supabase",
+      "Exposure to AI/agent integrations",
+    ],
+    workedOn: [
+      "A feature shipped on a client website or SaaS product",
+      "An internal tool used by the Studio team",
+      "An integration wiring a third-party API into a live product",
+    ],
+    evaluation: [
+      "Working software over polished intentions",
+      "Code that the next person can read and extend",
+      "Reliability — what you commit to, you deliver",
+      "Ability to learn a new part of the stack quickly",
+    ],
+  },
+  {
+    slug: "growth-content",
+    title: "Growth & Content Intern",
+    category: "Content & Growth",
+    pitch: "Build the content and distribution systems behind Studio and venture growth.",
+    responsibilities: [
+      "Produce social content and content strategy",
+      "Write case studies and brand communication",
+      "Build and run campaigns across channels",
+      "Own distribution, not just creation",
+      "Produce lead-generation content",
+      "Run growth experiments and track performance",
+    ],
+    lookingFor: [
+      "Writing or content instincts backed by actual output",
+      "Comfort with data — you check what worked, not just what shipped",
+      "Curiosity about audience and distribution, not just aesthetics",
+    ],
+    goodToHave: [
+      "Experience running a content calendar or campaign end to end",
+      "Basic analytics fluency",
+    ],
+    workedOn: [
+      "A case study for a shipped client or venture project",
+      "A campaign run across one or more channels",
+      "A growth experiment with a measured outcome",
+    ],
+    evaluation: [
+      "Output that ships on a cadence, not in bursts",
+      "Distribution thinking, not just content creation",
+      "Clarity of writing and brand voice",
+      "Willingness to track and learn from performance",
+    ],
+  },
+];
+
+/** Single source for the apply-form dropdown and the legacy schema page. */
+export const INTERNSHIP_TRACKS = INTERNSHIP_ROLES.map((role) => role.title);
+
+/**
+ * A larger track library not currently open — activated in future hiring
+ * drives. Display-only: not routed, not in the apply-form dropdown.
+ */
+export const FUTURE_INTERNSHIP_TRACKS: string[] = [
+  "AI Automation Intern",
+  "Business & Product Research Intern",
+  "Project & Operations Intern",
+  "Performance Marketing Intern",
+  "Video & Media Production Intern",
+  "Copywriting & Editorial Intern",
+];
+
+/**
+ * Studio leadership roster — single source for the Team page and the
+ * homepage leadership preview. Titles are used exactly as given; no
+ * fabricated bios, portraits, or venture attributions.
+ */
+export interface Leader {
+  name: string;
+  title: string;
+}
+
+export const LEADERSHIP: Leader[] = [
+  { name: "Divyom Sharma", title: "Founder & CEO" },
+  { name: "Nakshatra Aggarwal", title: "Founder & CEO" },
+  { name: "Ayushmaan Gaur", title: "COO" },
+  { name: "Shubhankar Rakshit", title: "CFO" },
+  { name: "Rishit Sansanwal", title: "CTO" },
+  { name: "Ujjwal Khera", title: "CSCO" },
 ];
 
 export const STUDIO = {

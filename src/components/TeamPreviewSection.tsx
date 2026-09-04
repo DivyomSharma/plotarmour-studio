@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { Users, Calendar, Building2, Loader2, AlertCircle, ArrowRight, Crown } from 'lucide-react';
 import Link from '@/components/RouterLink';
+import { LEADERSHIP } from '@/content/studio';
 
 const SHEET_CSV_URL =
     'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -13,21 +14,17 @@ interface TeamMember {
     startDate: string;
 }
 
-/* ─── Leaders hard-coded ─── */
-interface Leader {
-    name: string;
-    title: string;
-    accent: string;
-}
-
-const LEADERS: Leader[] = [
-    { name: 'Divyom Sharma', title: 'Founder & MD - PlotArmour', accent: 'from-blue-500/20 to-indigo-500/20' },
-    { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO - PlotArmour Store', accent: 'from-violet-500/20 to-purple-500/20' },
-    { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head - Suruchi', accent: 'from-yellow-500/20 to-amber-500/20' },
-    { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience - PlotArmour', accent: 'from-amber-500/20 to-orange-500/20' },
-    { name: 'Aryan Samantaray', title: 'Creative Director - Aryn', accent: 'from-rose-500/20 to-pink-500/20' },
-    { name: 'Rishit Sansanwal', title: 'CTO - PlotArmour Studio', accent: 'from-emerald-500/20 to-teal-500/20' },
+/* ─── Leadership accent rotation (cosmetic only — identity lives in LEADERSHIP) ─── */
+const LEADER_ACCENTS = [
+    'from-blue-500/20 to-indigo-500/20',
+    'from-violet-500/20 to-purple-500/20',
+    'from-yellow-500/20 to-amber-500/20',
+    'from-amber-500/20 to-orange-500/20',
+    'from-emerald-500/20 to-teal-500/20',
+    'from-rose-500/20 to-pink-500/20',
 ];
+
+const LEADER_NAMES = new Set(LEADERSHIP.map((leader) => leader.name.toLowerCase()));
 
 /* ─── CSV Parser ─── */
 function parseCSVRow(row: string): string[] {
@@ -62,13 +59,10 @@ function parseSheetData(csv: string): TeamMember[] {
             startDate: cols[7] || '',
         };
     }).filter(m => {
-        const n = m.name.trim();
-        // Filter out empty names and specific leaders who are already in the LEADERS array
+        const n = m.name.trim().toLowerCase();
+        // Filter out empty names and leaders already shown in the leadership roster
         if (!n) return false;
-        if (n.toLowerCase() === 'divyom sharma' ||
-            n.toLowerCase() === 'rishit sansanwal' ||
-            n.toLowerCase() === 'ujjwal khera') return false;
-        return true;
+        return !LEADER_NAMES.has(n);
     });
 }
 
@@ -150,7 +144,7 @@ export function TeamPreviewSection() {
                         <span className="flex-1 h-px bg-grey-800" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {LEADERS.map((leader, i) => (
+                        {LEADERSHIP.map((leader, i) => (
                             <motion.div
                                 key={leader.name}
                                 className="group relative bg-white/[0.03] border border-white/[0.08] rounded-xl p-5 transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.15]"
@@ -160,7 +154,7 @@ export function TeamPreviewSection() {
                                 transition={{ duration: 0.5, delay: i * 0.08 }}
                             >
                                 {/* Accent gradient */}
-                                <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${leader.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
+                                <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${LEADER_ACCENTS[i % LEADER_ACCENTS.length]} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
                                 <div className="relative z-10">
                                     <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-white/[0.1] to-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-3">
                                         <span className="text-base font-bold text-white/70">{leader.name.charAt(0)}</span>

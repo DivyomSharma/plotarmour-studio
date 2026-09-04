@@ -2,12 +2,13 @@
 
 import { motion } from 'framer-motion';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Building2, Calendar, Crown, Loader2, Mail, Users } from 'lucide-react';
+import { ArrowRight, Building2, Calendar, Loader2, Mail, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { Eyebrow } from '@/components/Eyebrow';
 import { formatSheetDate } from '@/lib/utils';
+import { LEADERSHIP } from '@/content/studio';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -19,20 +20,7 @@ interface TeamMember {
   startDate: string;
 }
 
-interface Leader {
-  name: string;
-  title: string;
-  team: string;
-}
-
-const leaders: Leader[] = [
-  { name: 'Divyom Sharma', title: 'Founder & MD', team: 'PlotArmour' },
-  { name: 'Nakshatra Aggarwal', title: 'Co-Founder & CEO', team: 'PlotArmour Store' },
-  { name: 'Ujjwal Khera', title: 'COO & Manufacturing Head', team: 'Suruchi' },
-  { name: 'Ayushmaan Gaur', title: 'Digital Brand Experience', team: 'Elev8 Media' },
-  { name: 'Aryan Samantaray', title: 'Creative Director', team: 'Aryn' },
-  { name: 'Rishit Sansanwal', title: 'CTO', team: 'PlotArmour Studio' },
-];
+const LEADER_NAMES = new Set(LEADERSHIP.map((leader) => leader.name.toLowerCase()));
 
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -87,7 +75,7 @@ function parseSheetData(csv: string): TeamMember[] {
       const normalized = member.name.trim().toLowerCase();
       if (!normalized) return false;
 
-      return !['divyom sharma', 'rishit sansanwal', 'ujjwal khera'].includes(normalized);
+      return !LEADER_NAMES.has(normalized);
     });
 }
 
@@ -196,8 +184,8 @@ const Team = () => {
             <div className="grid gap-4">
               <div className="studio-panel p-5">
                 <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Leadership</p>
-                <p className="mt-3 font-display text-4xl leading-none text-white">{leaders.length}</p>
-                <p className="mt-2 text-sm text-[#bcc3cc]">Core operators across the active PlotArmour network.</p>
+                <p className="mt-3 font-display text-4xl leading-none text-white">{LEADERSHIP.length}</p>
+                <p className="mt-2 text-sm text-[#bcc3cc]">The people responsible for building and operating PlotArmour.</p>
               </div>
               <div className="studio-panel p-5">
                 <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Live Roster</p>
@@ -253,31 +241,24 @@ const Team = () => {
           >
             <TeamEyebrow>Leadership</TeamEyebrow>
             <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
-              Core operators driving the Studio.
+              The people responsible for building and operating PlotArmour.
             </h2>
           </motion.div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {leaders.map((leader, index) => (
-              <motion.article
+          <div className="studio-panel divide-y divide-white/10">
+            {LEADERSHIP.map((leader, index) => (
+              <motion.div
                 key={leader.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{ ...transition, delay: Math.min(index * 0.05, 0.2) }}
-                className="studio-panel p-6"
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ ...transition, delay: Math.min(index * 0.04, 0.16) }}
+                className="flex items-center gap-6 px-6 py-6 md:px-8"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-display text-[1.6rem] leading-none text-white">{leader.name}</p>
-                    <p className="mt-2 text-sm uppercase tracking-[0.22em] text-[#8f96a3]">{leader.team}</p>
-                  </div>
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#ffb16b]/20 bg-[#ffb16b]/10 text-[#ffcf9d]">
-                    <Crown className="h-4 w-4" />
-                  </div>
-                </div>
-                <p className="mt-5 text-base leading-relaxed text-[#bcc3cc]">{leader.title}</p>
-              </motion.article>
+                <p className="font-mono text-sm text-[#8f96a3]">{String(index + 1).padStart(2, '0')}</p>
+                <p className="font-display text-2xl leading-none text-white md:text-3xl">{leader.name}</p>
+                <span className="ml-auto text-sm uppercase tracking-[0.22em] text-[#8f96a3]">{leader.title}</span>
+              </motion.div>
             ))}
           </div>
         </div>

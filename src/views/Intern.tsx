@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, Check, FileText, LineChart, ShieldCheck, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
 import { Eyebrow as PageEyebrow } from '@/components/Eyebrow';
@@ -9,6 +9,7 @@ import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { roleTracks } from '@/lib/intern';
 import { insertInternshipApplication } from '@/lib/supabase';
+import { FUTURE_INTERNSHIP_TRACKS, INTERNSHIP_ROLES, VENTURES } from '@/content/studio';
 import {
   ErrorSummary,
   FieldError,
@@ -31,8 +32,8 @@ const internshipSignals = [
     copy: 'Operate with clear expectations, feedback loops, and defined execution standards.',
   },
   {
-    title: 'Performance-led growth',
-    copy: 'Strong work can open the door to deeper roles, retained collaboration, or long-term fit.',
+    title: 'Paid execution',
+    copy: 'Compensation is determined by role, experience, project scope, and duration.',
   },
   {
     title: 'Remote by design',
@@ -40,12 +41,50 @@ const internshipSignals = [
   },
 ];
 
+const executionSequence = ['Brief', 'Work', 'Review', 'Iterate', 'Ship'];
+
+const workOnCategories = [
+  {
+    title: 'Client Work',
+    copy: 'Websites, digital products, branding, marketing systems, and business solutions for external clients.',
+  },
+  {
+    title: 'PlotArmour Ventures',
+    copy: `${VENTURES.map((v) => v.name).join(', ')} — building products across the ecosystem.`,
+  },
+  {
+    title: 'Studio Systems',
+    copy: 'Internal tools, research, growth systems, documentation, and operational infrastructure.',
+  },
+];
+
+const whoShouldApply = [
+  'People who learn quickly',
+  'People who take ownership',
+  'People who can work independently',
+  'People comfortable with ambiguity',
+  'People who communicate clearly',
+  'People who finish things',
+  'People interested in building businesses or products',
+  'People who can show actual work',
+];
+
+const studioValues = [
+  { title: 'Ownership', copy: 'Take responsibility for the output, not just the task.' },
+  { title: 'Clarity', copy: "Communicate what you're doing, what is blocked, and what happens next." },
+  { title: 'Speed', copy: 'Move quickly without sacrificing the quality of the work.' },
+  { title: 'Curiosity', copy: 'Understand the problem before jumping into execution.' },
+  { title: 'Reliability', copy: 'If you commit to something, deliver it.' },
+  { title: 'Taste', copy: 'Whether writing, designing, coding, or selling — quality matters.' },
+];
+
 const journey = [
-  { step: 'Apply', detail: 'Send the application with your track interest and relevant work.' },
-  { step: 'Review', detail: 'We review fit, execution quality, and alignment with current builds.' },
-  { step: 'Offer', detail: 'Selected candidates receive a structured internship offer and onboarding context.' },
-  { step: 'Build', detail: 'You work on active assignments with feedback, timelines, and measurable output.' },
-  { step: 'Evaluate', detail: 'The internship closes with a performance review and next-step decision.' },
+  { step: 'Apply', detail: "Tell us about yourself, what you can do, and what you've built." },
+  { step: 'Review', detail: 'We review applications based on capability, fit, and evidence of work.' },
+  { step: 'Conversation', detail: 'A short discussion about your skills, expectations, and potential project fit.' },
+  { step: 'Offer', detail: 'Selected candidates receive the role, scope, duration, and compensation details.' },
+  { step: 'Execute', detail: 'Join the project, contribute, and ship.' },
+  { step: 'Review', detail: 'Receive structured feedback throughout the internship and at completion.' },
 ];
 
 const outcomes = [
@@ -55,7 +94,22 @@ const outcomes = [
   { icon: Users, title: 'Completion Certificate', copy: 'Issued on successful completion with verification context.' },
 ];
 
-type Field = 'name' | 'email' | 'track' | 'experience' | 'timeline' | 'consent';
+const softBenefits = [
+  'Real project experience — active projects, not simulated assignments.',
+  'Direct feedback from the people actually responsible for the project.',
+  'Portfolio-worthy work, where client confidentiality allows and use is approved.',
+  'Potential continuation for strong contributors. Employment is never guaranteed.',
+];
+
+type Field =
+  | 'name'
+  | 'email'
+  | 'phone'
+  | 'location'
+  | 'track'
+  | 'experience'
+  | 'timeline'
+  | 'consent';
 type Errors = Partial<Record<Field, string>>;
 
 /**
@@ -66,10 +120,17 @@ function InternshipApplicationForm() {
   const [values, setValues] = useState({
     name: '',
     email: '',
+    phone: '',
+    location: '',
     track: '',
     portfolio: '',
+    linkedin: '',
+    github: '',
     experience: '',
     timeline: '',
+    startDate: '',
+    weeklyHours: '',
+    whyStudio: '',
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -86,10 +147,12 @@ function InternshipApplicationForm() {
     const e: Errors = {};
     if (!values.name.trim()) e.name = 'Enter your name.';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = 'Enter a valid email.';
-    if (!values.track) e.track = 'Choose the track you want.';
+    if (!values.phone.trim()) e.phone = 'Enter a phone number.';
+    if (!values.location.trim()) e.location = 'Enter your location.';
+    if (!values.track) e.track = 'Choose the role you want.';
     if (values.experience.trim().length < 20)
       e.experience = 'Tell us a little more about what you have built (at least 20 characters).';
-    if (!values.timeline.trim()) e.timeline = 'Tell us when you can start and for how long.';
+    if (!values.timeline.trim()) e.timeline = 'Tell us your preferred duration.';
     if (!values.consent) e.consent = 'Please agree to be contacted about your application.';
     return e;
   };
@@ -111,10 +174,17 @@ function InternshipApplicationForm() {
     const { error } = await insertInternshipApplication({
       name: values.name.trim(),
       email: values.email.trim(),
+      phone: values.phone.trim(),
+      location: values.location.trim(),
       track: values.track,
       portfolio: values.portfolio.trim() || undefined,
+      linkedin: values.linkedin.trim() || undefined,
+      github: values.github.trim() || undefined,
       experience: values.experience.trim(),
       timeline: values.timeline.trim(),
+      start_date: values.startDate.trim() || undefined,
+      weekly_hours: values.weeklyHours.trim() || undefined,
+      why_studio: values.whyStudio.trim() || undefined,
       consent: values.consent,
     });
     setLoading(false);
@@ -170,62 +240,127 @@ function InternshipApplicationForm() {
       <div className="grid gap-5">
         <TextField
           id="f-name"
-          label="Name"
+          label="Full name"
           required
           value={values.name}
           onChange={(v) => set('name', v)}
           onBlur={() => validateField('name')}
           error={errors.name}
         />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <TextField
+            id="f-email"
+            label="Email"
+            type="email"
+            required
+            value={values.email}
+            onChange={(v) => set('email', v)}
+            onBlur={() => validateField('email')}
+            error={errors.email}
+          />
+          <TextField
+            id="f-phone"
+            label="Phone"
+            required
+            value={values.phone}
+            onChange={(v) => set('phone', v)}
+            onBlur={() => validateField('phone')}
+            error={errors.phone}
+          />
+        </div>
         <TextField
-          id="f-email"
-          label="Email"
-          type="email"
+          id="f-location"
+          label="Location"
           required
-          value={values.email}
-          onChange={(v) => set('email', v)}
-          onBlur={() => validateField('email')}
-          error={errors.email}
+          value={values.location}
+          onChange={(v) => set('location', v)}
+          onBlur={() => validateField('location')}
+          error={errors.location}
+          placeholder="City, country"
         />
         <SelectField
           id="f-track"
-          label="Track"
+          label="Which role are you applying for?"
           required
           value={values.track}
           onChange={(v) => set('track', v)}
           onBlur={() => validateField('track')}
           error={errors.track}
           options={roleTracks}
-          placeholder="Choose a track"
+          placeholder="Choose a role"
         />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <TextField
+            id="f-linkedin"
+            label="LinkedIn"
+            hint="Optional"
+            value={values.linkedin}
+            onChange={(v) => set('linkedin', v)}
+            placeholder="https://linkedin.com/in/…"
+          />
+          <TextField
+            id="f-portfolio"
+            label="Portfolio / website"
+            hint="Optional"
+            value={values.portfolio}
+            onChange={(v) => set('portfolio', v)}
+            placeholder="https://"
+          />
+        </div>
         <TextField
-          id="f-portfolio"
-          label="Portfolio, LinkedIn, or GitHub"
-          hint="Optional"
-          value={values.portfolio}
-          onChange={(v) => set('portfolio', v)}
-          placeholder="https://"
+          id="f-github"
+          label="GitHub"
+          hint="Optional — where relevant"
+          value={values.github}
+          onChange={(v) => set('github', v)}
+          placeholder="https://github.com/…"
         />
         <TextAreaField
           id="f-experience"
-          label="What have you built?"
+          label="Tell us what you can actually contribute"
           required
           rows={4}
           value={values.experience}
           onChange={(v) => set('experience', v)}
           onBlur={() => validateField('experience')}
           error={errors.experience}
-          placeholder="A project, a repo, a design file, a campaign — shipped work counts for more than credentials here."
+          placeholder="A project, a repo, a design file, a campaign, a deal you closed — shipped work counts for more than credentials here."
         />
-        <TextField
-          id="f-timeline"
-          label="Availability"
-          required
-          value={values.timeline}
-          onChange={(v) => set('timeline', v)}
-          onBlur={() => validateField('timeline')}
-          error={errors.timeline}
-          placeholder="e.g. from March, 3 months, ~20 hrs/week"
+        <div className="grid gap-5 sm:grid-cols-3">
+          <TextField
+            id="f-timeline"
+            label="Preferred duration"
+            required
+            value={values.timeline}
+            onChange={(v) => set('timeline', v)}
+            onBlur={() => validateField('timeline')}
+            error={errors.timeline}
+            placeholder="e.g. 3 months"
+          />
+          <TextField
+            id="f-start-date"
+            label="Earliest start date"
+            hint="Optional"
+            value={values.startDate}
+            onChange={(v) => set('startDate', v)}
+            placeholder="e.g. March 2027"
+          />
+          <TextField
+            id="f-weekly-hours"
+            label="Weekly availability"
+            hint="Optional"
+            value={values.weeklyHours}
+            onChange={(v) => set('weeklyHours', v)}
+            placeholder="e.g. ~20 hrs/week"
+          />
+        </div>
+        <TextAreaField
+          id="f-why-studio"
+          label="Why PlotArmour Studio?"
+          hint="Optional"
+          rows={3}
+          value={values.whyStudio}
+          onChange={(v) => set('whyStudio', v)}
         />
 
         <div>
@@ -282,16 +417,19 @@ const Intern = () => {
               execution layer.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#c2c8d0] md:text-xl">
-              Work on real builds across AI, design, development, and digital systems. The Studio
-              internship is structured around contribution, not observation.
+              Work on real client projects and PlotArmour ventures across business, design,
+              development, and growth. Paid, remote, and project-based for 1–6 months.
             </p>
 
             <div className="studio-hero-actions mt-10">
               <a href="#apply" className="studio-button studio-button-primary">
-                Apply Now
+                View Open Roles
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link href="/team" className="studio-button studio-button-secondary">
+              <a href="#how-it-works" className="studio-button studio-button-secondary">
+                How It Works
+              </a>
+              <Link href="/team" className="studio-button studio-button-ghost">
                 Meet the Team
               </Link>
             </div>
@@ -323,9 +461,9 @@ const Intern = () => {
               <p className="mt-2 text-sm text-[#bcc3cc]">Project-led duration depending on role, fit, and current production needs.</p>
             </div>
             <div className="studio-panel p-5">
-              <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Signal</p>
-              <p className="mt-3 font-display text-4xl leading-none text-white">Real Work</p>
-              <p className="mt-2 text-sm text-[#bcc3cc]">You ship toward active outcomes instead of shadowing abstract internal exercises.</p>
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Compensation</p>
+              <p className="mt-3 font-display text-4xl leading-none text-white">Paid</p>
+              <p className="mt-2 text-sm text-[#bcc3cc]">Determined by role, experience, project scope, and duration.</p>
             </div>
           </motion.div>
         </div>
@@ -374,37 +512,61 @@ const Intern = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={transition}
-            className="grid gap-8 pb-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end"
+            className="studio-panel p-7 md:p-10"
           >
-            <div>
-              <PageEyebrow>Open Tracks</PageEyebrow>
-              <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
-                Where you can plug into the Studio.
-              </h2>
-            </div>
-            <p className="max-w-xl text-lg leading-relaxed text-[#c2c8d0]">
-              We bring interns into tracks that map directly to current output across product, brand,
-              systems, and media.
+            <PageEyebrow>Not An Observation Internship</PageEyebrow>
+            <h2 className="max-w-3xl font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+              You won't be here to watch.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#c2c8d0]">
+              PlotArmour Studio operates at the execution layer. Interns contribute to active
+              projects, ship deliverables, work with the people responsible for the outcome, and
+              receive direct feedback throughout the engagement.
             </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {executionSequence.map((step, index) => (
+                <div key={step} className="flex items-center gap-3">
+                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] text-[#c2c8d0]">
+                    {step}
+                  </span>
+                  {index < executionSequence.length - 1 && (
+                    <ArrowRight className="h-3.5 w-3.5 text-[#575e69]" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="pb-8"
+          >
+            <PageEyebrow>What You Could Work On</PageEyebrow>
+            <h2 className="max-w-3xl font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+              Depending on your role and the current project pipeline.
+            </h2>
           </motion.div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {roleTracks.map((role, index) => (
+          <div className="grid gap-4 md:grid-cols-3">
+            {workOnCategories.map((item, index) => (
               <motion.article
-                key={role}
+                key={item.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
-                transition={{ ...transition, delay: Math.min(index * 0.05, 0.2) }}
+                transition={{ ...transition, delay: Math.min(index * 0.05, 0.18) }}
                 className="studio-panel p-6"
               >
-                <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">
-                  Track {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3 className="mt-5 font-display text-[1.9rem] leading-none text-white">{role}</h3>
-                <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">
-                  Applicants should show strong curiosity, dependable execution, and a portfolio or proof of work where relevant.
-                </p>
+                <h3 className="font-display text-[1.6rem] leading-none text-white">{item.title}</h3>
+                <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">{item.copy}</p>
               </motion.article>
             ))}
           </div>
@@ -412,6 +574,156 @@ const Intern = () => {
       </section>
 
       <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="grid gap-8 pb-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end"
+          >
+            <div>
+              <PageEyebrow>Open Roles</PageEyebrow>
+              <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+                Where you can plug into the Studio.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-relaxed text-[#c2c8d0]">
+              We keep the team small and the roles practical. Apply only where you can contribute.
+              Business development is currently the highest priority.
+            </p>
+          </motion.div>
+
+          <div className="studio-panel divide-y divide-white/10">
+            {INTERNSHIP_ROLES.map((role, index) => (
+              <motion.div
+                key={role.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...transition, delay: Math.min(index * 0.05, 0.2) }}
+              >
+                <Link
+                  href={`/intern/${role.slug}`}
+                  className="group grid gap-4 px-6 py-7 transition-colors duration-200 hover:bg-white/[0.03] md:grid-cols-[64px_minmax(0,1fr)_auto] md:items-center md:px-8"
+                >
+                  <p className="font-mono text-sm text-[#8f96a3]">{String(index + 1).padStart(2, '0')}</p>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">
+                      {role.category}
+                      {role.priority ? ` · ${role.priority}` : ''}
+                    </p>
+                    <h3 className="mt-2 font-display text-2xl leading-none text-white md:text-[1.9rem]">
+                      {role.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#bcc3cc]">{role.pitch}</p>
+                    <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#7d8492]">
+                      Remote · Paid · 1–6 Months
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-white/70 transition-colors duration-200 group-hover:text-white">
+                    View role
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">Future Drives</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#8c95a1]">
+              Not currently open — activated in future hiring drives.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {FUTURE_INTERNSHIP_TRACKS.map((track) => (
+                <span
+                  key={track}
+                  className="rounded-full border border-white/10 bg-white/[0.02] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8c95a1]"
+                >
+                  {track}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+          >
+            <div>
+              <PageEyebrow>Who Should Apply</PageEyebrow>
+              <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+                You don't need to know everything. You do need to be useful.
+              </h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="studio-panel p-5">
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Technical / Design</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#bcc3cc]">
+                    Projects, portfolios, GitHub, websites, or campaigns are more useful than a long résumé.
+                  </p>
+                </div>
+                <div className="studio-panel p-5">
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Business Development</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#bcc3cc]">
+                    Show us how you research, communicate, and think about a potential client.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {whoShouldApply.map((trait) => (
+                <li key={trait} className="studio-panel flex items-center gap-3 p-4 text-sm text-[#c2c8d0]">
+                  <Check className="h-4 w-4 shrink-0 text-engineering" />
+                  {trait}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-14 md:py-18">
+        <div className="container-studio relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={transition}
+            className="pb-8"
+          >
+            <PageEyebrow>What We Value</PageEyebrow>
+            <h2 className="max-w-3xl font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
+              The standard applied to every role.
+            </h2>
+          </motion.div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {studioValues.map((item, index) => (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ ...transition, delay: Math.min(index * 0.05, 0.18) }}
+                className="studio-panel p-6"
+              >
+                <h3 className="font-display text-[1.6rem] leading-none text-white">{item.title}</h3>
+                <p className="mt-4 text-base leading-relaxed text-[#bcc3cc]">{item.copy}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="relative scroll-mt-24 py-14 md:py-18">
         <div className="container-studio relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -426,10 +738,10 @@ const Intern = () => {
             </h2>
           </motion.div>
 
-          <div className="grid gap-4 lg:grid-cols-5">
+          <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
             {journey.map((item, index) => (
               <motion.article
-                key={item.step}
+                key={`${item.step}-${index}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
@@ -439,7 +751,7 @@ const Intern = () => {
                 <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <h3 className="mt-5 font-display text-[1.6rem] leading-none text-white">{item.step}</h3>
+                <h3 className="mt-5 font-display text-[1.4rem] leading-none text-white">{item.step}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-[#bcc3cc]">{item.detail}</p>
               </motion.article>
             ))}
@@ -450,13 +762,12 @@ const Intern = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ ...transition, delay: 0.12 }}
-            className="studio-panel mt-8 grid gap-5 p-7 md:grid-cols-4 md:p-8"
+            className="studio-panel mt-8 grid gap-5 p-7 md:grid-cols-3 md:p-8"
           >
             {[
               ['Mode', 'Remote'],
               ['Duration', '1-6 Months'],
-              ['Compensation', 'Unpaid'],
-              ['Growth', 'Performance-Based'],
+              ['Compensation', 'Paid'],
             ].map(([label, value]) => (
               <div key={label}>
                 <p className="text-[11px] uppercase tracking-[0.32em] text-[#8f96a3]">{label}</p>
@@ -464,6 +775,12 @@ const Intern = () => {
               </div>
             ))}
           </motion.div>
+
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#8c95a1]">
+            Some projects may be covered by client confidentiality agreements — portfolio use of
+            client work is subject to approval. Compensation, duration, and project scope are
+            agreed before the internship begins.
+          </p>
         </div>
       </section>
 
@@ -484,6 +801,13 @@ const Intern = () => {
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#c2c8d0]">
                 The internship is documented, reviewed, and closed out with verification-oriented outputs.
               </p>
+              <ul className="mt-6 grid gap-3">
+                {softBenefits.map((benefit) => (
+                  <li key={benefit} className="text-sm leading-relaxed text-[#a9b0ba]">
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -526,13 +850,13 @@ const Intern = () => {
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
               <div>
                 <h2 className="max-w-4xl font-display text-4xl leading-[0.92] tracking-[-0.045em] text-white md:text-6xl">
-                  Ready to work
+                  Show us what
                   <br />
-                  inside the Studio?
+                  you can do.
                 </h2>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d4d9df]">
-                  Applications are read by the team building the work, not a recruiter queue. Tell us
-                  the track you want and what you have already built.
+                  Applications are read by the team building the work, not a recruiter queue. Bring
+                  something you're good at — we'll give you something real to work on.
                 </p>
 
                 <div className="studio-hero-actions mt-8">

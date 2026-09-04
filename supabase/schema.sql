@@ -73,10 +73,10 @@ create table if not exists internship_applications (
   created_at  timestamptz not null default now(),
   name        text not null,
   email       text not null,
-  track       text not null,     -- e.g. "Web Development", "UI/UX & Graphic Design"
-  portfolio   text,              -- portfolio, LinkedIn, or GitHub link
+  track       text not null,     -- e.g. "Client Acquisition Intern", "Full-Stack Development Intern"
+  portfolio   text,              -- portfolio or website link
   experience  text not null,     -- brief overview of what they have built
-  timeline    text not null,     -- desired duration / start date
+  timeline    text not null,     -- preferred internship duration
   consent     boolean not null default false,
   status      text not null default 'new'
               -- 'offered' is the approval state: setting it fires send-approval-email,
@@ -85,6 +85,17 @@ create table if not exists internship_applications (
 );
 
 create index if not exists internship_applications_email on internship_applications (email);
+
+-- Additive columns for the expanded application form. Nullable — safe to
+-- re-run, no backfill required. The existing anon-insert policy already
+-- covers every column on the table, so no policy change is needed.
+alter table internship_applications add column if not exists phone text;
+alter table internship_applications add column if not exists location text;
+alter table internship_applications add column if not exists linkedin text;
+alter table internship_applications add column if not exists github text;
+alter table internship_applications add column if not exists start_date text;   -- earliest start date, free text
+alter table internship_applications add column if not exists weekly_hours text; -- weekly availability, free text
+alter table internship_applications add column if not exists why_studio text;   -- optional "why PlotArmour Studio"
 
 alter table internship_applications enable row level security;
 

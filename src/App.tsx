@@ -17,6 +17,7 @@ import { AdminAuthProvider } from "@/auth/AdminAuthContext";
 import { RequireAdmin } from "@/components/admin/RequireAdmin";
 
 const Intern = lazy(() => import("./views/Intern"));
+const InternRoleDetail = lazy(() => import("./views/InternRoleDetail"));
 const Team = lazy(() => import("./views/Team"));
 const Ventures = lazy(() => import("./views/Ventures"));
 const VentureDetail = lazy(() => import("./views/VentureDetail"));
@@ -74,6 +75,7 @@ const REAL_PATHS = new Set([
   "/journal/:slug",
   "/experiments",
   "/intern/agreement",
+  "/intern/:role",
   "/work",
   "/work/:slug",
 ]);
@@ -144,6 +146,7 @@ const App = () => (
           <Route path="/journal/:slug" element={<Suspense fallback={routeFallback}><JournalPost /></Suspense>} />
           <Route path="/experiments" element={<Suspense fallback={routeFallback}><Experiments /></Suspense>} />
           <Route path="/intern/agreement" element={<Suspense fallback={routeFallback}><InternshipAgreement /></Suspense>} />
+          <Route path="/intern/:role" element={<Suspense fallback={routeFallback}><InternRoleDetail /></Suspense>} />
           <Route path="/work" element={<Suspense fallback={routeFallback}><Work /></Suspense>} />
           <Route path="/work/pro1st" element={<Suspense fallback={routeFallback}><WorkPro1st /></Suspense>} />
           <Route path="/work/veda" element={<Suspense fallback={routeFallback}><WorkVeda /></Suspense>} />
