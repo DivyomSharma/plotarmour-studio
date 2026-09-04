@@ -10,6 +10,7 @@ import {
 } from "@/components/forms/Fields";
 import { FELLOWSHIP_TRACKS } from "@/content/studio";
 import { insertWaitlist } from "@/lib/supabase";
+import { ApplyMenu } from "@/components/shared/ApplyMenu";
 
 /**
  * Fellowship interest register. Its own form and its own consent — it must not
@@ -220,9 +221,7 @@ export function FellowshipWaitlist() {
               It is the same work on the same ventures, and it is the strongest signal we have when
               selecting the first fellowship cohort.
             </p>
-            <Link to="/intern" className="studio-button studio-button-secondary mt-5 w-full">
-              Apply to the internship <ArrowRight className="h-4 w-4" />
-            </Link>
+            <ApplyMenu variant="secondary" align="end" className="mt-5 w-full" />
           </div>
           <p className="mt-4 px-1 text-[13px] leading-relaxed text-subtle">
             Questions about the Fellowship? Write to{" "}

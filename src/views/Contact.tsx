@@ -12,6 +12,7 @@ import {
 import { useVentures } from "@/hooks/useContent";
 import { STUDIO } from "@/content/studio";
 import { insertContact } from "@/lib/supabase";
+import { ApplyMenu } from "@/components/shared/ApplyMenu";
 
 /**
  * Venture & partnership enquiry (PRD §27.1). Talent/program enquiries have a
@@ -231,9 +232,7 @@ export default function Contact() {
                 Internships, fellowships, and the wider builder network have their own path — with
                 their own application and consent.
               </p>
-              <Link to="/intern" className="studio-button studio-button-secondary mt-5 w-full">
-                Apply to the internship <ArrowRight className="h-4 w-4" />
-              </Link>
+              <ApplyMenu variant="secondary" align="end" className="mt-5 w-full" />
             </div>
             <p className="mt-4 px-1 text-[13px] leading-relaxed text-subtle">
               Prefer email? Reach the team at{" "}

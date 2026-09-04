@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PROGRAMS, PROGRAM_CYCLE_LABEL } from "@/content/studio";
+import { ApplyMenu } from "@/components/shared/ApplyMenu";
 
 export function ProgramsContact() {
   return (
@@ -71,10 +72,7 @@ export function ProgramsContact() {
               For builders, interns, and fellows looking for a meaningful pathway into real work.
               Internship applications are open now.
             </p>
-            <Link to="/intern" className="studio-button studio-button-secondary mt-6 self-start">
-              Apply to the internship
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <ApplyMenu variant="secondary" align="end" className="mt-6 self-start" />
           </div>
         </div>
       </div>
