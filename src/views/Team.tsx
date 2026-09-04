@@ -245,21 +245,33 @@ const Team = () => {
             </h2>
           </motion.div>
 
-          <div className="studio-panel divide-y divide-white/10">
-            {LEADERSHIP.map((leader, index) => (
-              <motion.div
-                key={leader.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ ...transition, delay: Math.min(index * 0.04, 0.16) }}
-                className="flex items-center gap-6 px-6 py-6 md:px-8"
-              >
-                <p className="font-mono text-sm text-[#8f96a3]">{String(index + 1).padStart(2, '0')}</p>
-                <p className="font-display text-2xl leading-none text-white md:text-3xl">{leader.name}</p>
-                <span className="ml-auto text-sm uppercase tracking-[0.22em] text-[#8f96a3]">{leader.title}</span>
-              </motion.div>
-            ))}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {LEADERSHIP.map((leader, index) => {
+              const initials = leader.name
+                .split(' ')
+                .map((part) => part.charAt(0))
+                .slice(0, 2)
+                .join('')
+                .toUpperCase();
+
+              return (
+                <motion.div
+                  key={leader.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ ...transition, delay: Math.min(index * 0.04, 0.16) }}
+                  className="studio-panel group relative overflow-hidden p-6"
+                >
+                  <p className="font-mono text-xs text-[#8f96a3]">{String(index + 1).padStart(2, '0')}</p>
+                  <div className="mt-5 flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/[0.1] to-white/[0.03] transition-transform duration-500 group-hover:scale-105">
+                    <span className="font-display text-2xl text-white/85">{initials}</span>
+                  </div>
+                  <p className="mt-5 font-display text-xl leading-none text-white md:text-2xl">{leader.name}</p>
+                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.22em] text-[#8f96a3]">{leader.title}</span>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
