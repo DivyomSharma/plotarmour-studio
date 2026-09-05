@@ -190,8 +190,10 @@ function InternshipApplicationForm() {
     setLoading(false);
 
     if (error) {
+      // ponytail: temp diagnostic log — remove once root cause is confirmed
+      console.error('[intern-submit] supabase error:', error);
       setSubmitError(
-        `We couldn't submit that — please try again, or email your application to ${CAREERS_EMAIL}.`,
+        `We couldn't submit that — please try again, or email your application to ${CAREERS_EMAIL}. (${error.code}: ${error.message})`,
       );
       return;
     }
