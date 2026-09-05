@@ -101,6 +101,7 @@ alter table internship_applications enable row level security;
 
 -- Anonymous visitors may insert an application and nothing else. No select
 -- policy exists, so the anon key cannot read applications back.
+drop policy if exists "anon insert internship" on internship_applications;
 create policy "anon insert internship"
   on internship_applications for insert
   to anon
