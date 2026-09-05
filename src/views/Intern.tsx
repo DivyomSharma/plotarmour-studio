@@ -300,7 +300,7 @@ function InternshipApplicationForm() {
           />
           <TextField
             id="f-portfolio"
-            label="Portfolio / website"
+            label="Portfolio"
             hint="Optional"
             value={values.portfolio}
             onChange={(v) => set('portfolio', v)}
@@ -326,10 +326,10 @@ function InternshipApplicationForm() {
           error={errors.experience}
           placeholder="A project, a repo, a design file, a campaign, a deal you closed — shipped work counts for more than credentials here."
         />
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           <TextField
             id="f-timeline"
-            label="Preferred duration"
+            label="Duration"
             required
             value={values.timeline}
             onChange={(v) => set('timeline', v)}
@@ -339,7 +339,7 @@ function InternshipApplicationForm() {
           />
           <TextField
             id="f-start-date"
-            label="Earliest start date"
+            label="Start date"
             hint="Optional"
             value={values.startDate}
             onChange={(v) => set('startDate', v)}
@@ -347,11 +347,11 @@ function InternshipApplicationForm() {
           />
           <TextField
             id="f-weekly-hours"
-            label="Weekly availability"
+            label="Hours / week"
             hint="Optional"
             value={values.weeklyHours}
             onChange={(v) => set('weeklyHours', v)}
-            placeholder="e.g. ~20 hrs/week"
+            placeholder="e.g. ~20"
           />
         </div>
         <TextAreaField
