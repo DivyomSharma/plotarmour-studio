@@ -171,6 +171,9 @@ function InternshipApplicationForm() {
 
     setLoading(true);
     setSubmitError('');
+    // ponytail: temp diagnostic — remove once root cause is confirmed
+    console.log('[intern-submit] supabase url set:', !!import.meta.env.VITE_SUPABASE_URL);
+    console.log('[intern-submit] supabase key set:', !!import.meta.env.VITE_SUPABASE_ANON_KEY);
     const { error } = await insertInternshipApplication({
       name: values.name.trim(),
       email: values.email.trim(),
