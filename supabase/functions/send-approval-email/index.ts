@@ -35,7 +35,7 @@ serve(async (req) => {
               <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="vertical-align: middle; padding-right: 8px;">
-                    <img src="https://studio.theplotarmour.xyz/logo-mark.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
+                    <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
                   </td>
                   <td style="vertical-align: middle;">
                     <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
@@ -46,7 +46,7 @@ serve(async (req) => {
             <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
               <strong>PlotArmour Studio</strong><br />
               studio.theplotarmour.xyz<br />
-              theplotarmour@gmail.com
+              team@theplotarmour.xyz
             </td>
           </tr>
         </table>
@@ -109,6 +109,11 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Your PlotArmour Studio internship — next step (${record.name})`,
         html: htmlContent,
+        text: `APPLICATION APPROVED\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nCongratulations — after reviewing your application for the ${record.track} track, we are pleased to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        headers: {
+          'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
       }),
     })
 

@@ -32,7 +32,7 @@ serve(async (req) => {
                 <table border="0" cellspacing="0" cellpadding="0">
                   <tr>
                     <td style="vertical-align: middle; padding-right: 8px;">
-                      <img src="https://studio.theplotarmour.xyz/logo-mark.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block;" />
+                      <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block;" />
                     </td>
                     <td style="vertical-align: middle;">
                       <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
@@ -43,7 +43,7 @@ serve(async (req) => {
               <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
                 <strong>PlotArmour Studio</strong><br />
                 studio.theplotarmour.xyz<br />
-                careers@theplotarmour.xyz
+                team@theplotarmour.xyz
               </td>
             </tr>
           </table>
@@ -99,7 +99,7 @@ serve(async (req) => {
         <!-- ==================== SECTION 2: COMPLETION CERTIFICATE ==================== -->
         <div style="background-color: #050505; border: 2px solid #1a1a1a; border-radius: 8px; padding: 45px; text-align: center; color: #fafafa; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);">
           <!-- Logo -->
-          <img src="https://studio.theplotarmour.xyz/logo-mark.png" alt="PlotArmour Logo" style="height: 36px; width: auto; margin-bottom: 25px;" />
+          <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 36px; width: auto; margin-bottom: 25px;" />
           
           <h1 style="font-family: 'Inter Tight', Arial, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #fafafa; margin: 0 0 10px 0;">PLOTARMOUR</h1>
           
@@ -149,6 +149,11 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Internship Completion Certificate — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
+        text: `INTERNSHIP COMPLETION LETTER\n\nReference No: ${record.reference_no}\nDate: ${issuedClean}\n\nDear ${record.full_name},\n\nThis is to formally acknowledge that you have successfully completed your internship with PlotArmour Studio.\n\nPosition: ${record.position}\nDepartment: ${record.department}\nInternship Duration: ${startClean} – ${endClean}\n\nWork done: ${record.work_done}\nKey contributions: ${record.contributions}\nSkills learned: ${record.skills_learned}\n\nVerification ID: ${record.reference_no}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        headers: {
+          'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
       }),
     })
 

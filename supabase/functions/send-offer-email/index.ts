@@ -26,7 +26,7 @@ serve(async (req) => {
               <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="vertical-align: middle; padding-right: 8px;">
-                    <img src="https://studio.theplotarmour.xyz/logo-mark.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
+                    <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
                   </td>
                   <td style="vertical-align: middle;">
                     <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
@@ -37,7 +37,7 @@ serve(async (req) => {
             <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
               <strong>PlotArmour Studio</strong><br />
               studio.theplotarmour.xyz<br />
-              theplotarmour@gmail.com
+              team@theplotarmour.xyz
             </td>
           </tr>
         </table>
@@ -55,6 +55,7 @@ serve(async (req) => {
         <table style="width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 14px;">
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; width: 180px; color: #475569;">Position:</td><td style="color: #0f172a;">${record.position}</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Department:</td><td style="color: #0f172a;">${record.department}</td></tr>
+          <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Location:</td><td style="color: #0f172a;">${record.location}</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Internship Duration:</td><td style="color: #0f172a;">${startClean} – ${endClean}</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Reporting To:</td><td style="color: #0f172a;">Divyom Sharma, Founder</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Work Mode & Location:</td><td style="color: #0f172a;">${record.work_mode}</td></tr>
@@ -100,6 +101,11 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Signed Internship Offer Letter — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
+        text: `INTERNSHIP OFFER LETTER\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\nStipend: Unpaid (Performance-Based Opportunity)\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        headers: {
+          'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
       }),
     })
 
