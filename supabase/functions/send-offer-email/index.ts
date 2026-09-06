@@ -54,7 +54,7 @@ serve(async (req) => {
         </table>
 
         <!-- Title -->
-        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 1px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">INTERNSHIP OFFER LETTER</h2>
+        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 0.5px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Internship offer letter</h2>
 
         <!-- Details -->
         <p style="font-size: 13px; color: #334155;"><strong>Reference No:</strong> ${record.reference_no}</p>
@@ -95,6 +95,13 @@ serve(async (req) => {
             </td>
           </tr>
         </table>
+
+        <!-- Footer -->
+        <p style="margin-top: 24px; font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center;">
+          PlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597<br />
+          You're receiving this because you signed a PlotArmour Studio internship agreement.
+          <a href="mailto:team@theplotarmour.xyz?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
+        </p>
       </div>
     `
 
@@ -110,7 +117,7 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Signed Internship Offer Letter — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
-        text: `INTERNSHIP OFFER LETTER\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\n${isPerformanceBased ? "Compensation: Performance-oriented — further terms are provided in the Internship Agreement." : "Stipend: Unpaid (Performance-Based Opportunity)"}\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        text: `Internship offer letter\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\n${isPerformanceBased ? "Compensation: Performance-oriented — further terms are provided in the Internship Agreement." : "Stipend: Unpaid (Performance-Based Opportunity)"}\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
         headers: {
           'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

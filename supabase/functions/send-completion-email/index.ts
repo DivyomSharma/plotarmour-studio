@@ -49,7 +49,7 @@ serve(async (req) => {
           </table>
 
           <!-- Title -->
-          <h2 style="text-align: center; margin-bottom: 30px; letter-spacing: 1px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif; font-size: 18px;">INTERNSHIP COMPLETION LETTER</h2>
+          <h2 style="text-align: center; margin-bottom: 30px; letter-spacing: 0.5px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif; font-size: 18px;">Internship completion letter</h2>
 
           <p style="font-size: 13px; color: #334155; margin: 0 0 5px 0;"><strong>Reference No:</strong> ${record.reference_no}</p>
           <p style="font-size: 13px; color: #334155; margin: 0 0 25px 0;"><strong>Date:</strong> ${issuedClean}</p>
@@ -134,6 +134,13 @@ serve(async (req) => {
             </tr>
           </table>
         </div>
+
+        <!-- Footer -->
+        <p style="margin-top: 20px; font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center;">
+          PlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597<br />
+          You're receiving this because you completed a PlotArmour Studio internship.
+          <a href="mailto:team@theplotarmour.xyz?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
+        </p>
       </div>
     `
 
@@ -149,7 +156,7 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Internship Completion Certificate — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
-        text: `INTERNSHIP COMPLETION LETTER\n\nReference No: ${record.reference_no}\nDate: ${issuedClean}\n\nDear ${record.full_name},\n\nThis is to formally acknowledge that you have successfully completed your internship with PlotArmour Studio.\n\nPosition: ${record.position}\nDepartment: ${record.department}\nInternship Duration: ${startClean} – ${endClean}\n\nWork done: ${record.work_done}\nKey contributions: ${record.contributions}\nSkills learned: ${record.skills_learned}\n\nVerification ID: ${record.reference_no}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        text: `Internship completion letter\n\nReference No: ${record.reference_no}\nDate: ${issuedClean}\n\nDear ${record.full_name},\n\nThis is to formally acknowledge that you have successfully completed your internship with PlotArmour Studio.\n\nPosition: ${record.position}\nDepartment: ${record.department}\nInternship Duration: ${startClean} – ${endClean}\n\nWork done: ${record.work_done}\nKey contributions: ${record.contributions}\nSkills learned: ${record.skills_learned}\n\nVerification ID: ${record.reference_no}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
         headers: {
           'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

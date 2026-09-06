@@ -52,14 +52,14 @@ serve(async (req) => {
         </table>
 
         <!-- Title -->
-        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 1px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">APPLICATION APPROVED</h2>
+        <h2 style="text-align: center; margin-top: 30px; letter-spacing: 0.5px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Application update</h2>
 
         <p style="font-size: 13px; color: #334155;"><strong>Reference No:</strong> ${shortRef}</p>
 
         <p style="margin-top: 20px; color: #334155;">Dear ${record.name},</p>
         <p style="line-height: 1.6; color: #334155;">
-          Congratulations — after reviewing your application for the
-          <strong>${record.track}</strong> track, we are pleased to move you forward with an
+          After reviewing your application for the
+          <strong>${record.track}</strong> track, we'd like to move you forward with an
           internship offer at <strong>PlotArmour Studio</strong>.
         </p>
         <p style="line-height: 1.6; color: #334155;">
@@ -72,7 +72,7 @@ serve(async (req) => {
           <tr>
             <td style="border-radius: 8px; background-color: #0f172a;">
               <a href="${AGREEMENT_URL}" target="_blank" style="display: inline-block; padding: 12px 22px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; font-family: 'Inter', Arial, sans-serif;">
-                Review &amp; sign your agreement →
+                Review your agreement
               </a>
             </td>
           </tr>
@@ -94,6 +94,13 @@ serve(async (req) => {
             </td>
           </tr>
         </table>
+
+        <!-- Footer -->
+        <p style="margin-top: 24px; font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center;">
+          PlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597<br />
+          You're receiving this because you applied to a PlotArmour Studio internship.
+          <a href="mailto:team@theplotarmour.xyz?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
+        </p>
       </div>
     `
 
@@ -109,7 +116,7 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Your PlotArmour Studio internship — next step (${record.name})`,
         html: htmlContent,
-        text: `APPLICATION APPROVED\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nCongratulations — after reviewing your application for the ${record.track} track, we are pleased to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        text: `Application update\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nAfter reviewing your application for the ${record.track} track, we'd like to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
         headers: {
           'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
