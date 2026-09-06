@@ -67,7 +67,6 @@ export default function InternshipAgreement() {
     if (!v.fullName.trim()) e.fullName = "Enter your full name.";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) e.email = "Enter a valid email address.";
     if (!v.phoneNumber.trim()) e.phoneNumber = "Enter your phone number.";
-    if (!v.location.trim()) e.location = "Enter your location.";
     if (!v.position) e.position = "Select your offered position.";
     if (!v.department) e.department = "Select your department.";
     if (!v.startDate) e.startDate = "Select your start date.";
@@ -189,7 +188,7 @@ export default function InternshipAgreement() {
                       <TextField id="f-fullName" label="Full Name" required value={values.fullName} onChange={(v) => set("fullName", v)} onBlur={() => validateField("fullName")} error={displayErrors.fullName} />
                       <TextField id="f-email" label="Email Address" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={displayErrors.email} />
                       <TextField id="f-phoneNumber" label="Phone Number" required value={values.phoneNumber} onChange={(v) => set("phoneNumber", v)} onBlur={() => validateField("phoneNumber")} error={displayErrors.phoneNumber} />
-                      <LocationField id="f-location" label="Location" required value={values.location} onChange={(v) => set("location", v)} onBlur={() => validateField("location")} error={displayErrors.location} />
+                      <LocationField id="f-location" label="Location" hint="Optional" value={values.location} onChange={(v) => set("location", v)} onBlur={() => validateField("location")} error={displayErrors.location} />
 
                       <SelectField
                         id="f-position"
