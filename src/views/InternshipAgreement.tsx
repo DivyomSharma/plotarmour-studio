@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, AlertCircle, FileText } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
@@ -52,26 +52,33 @@ export default function InternshipAgreement() {
   const [loading, setLoading] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const set = (key: keyof typeof values, value: string | boolean) =>
-    setValues((v) => ({ ...v, [key]: value }));
+  // Fields that call onChange then onBlur synchronously in the same handler
+  // (e.g. DateField's onSelect) would otherwise have onBlur's validation read
+  // the pre-update value from the `values` closure. This ref stays current
+  // the instant `set()` runs, before React commits the re-render.
+  const valuesRef = useRef(values);
+  const set = (key: keyof typeof values, value: string | boolean) => {
+    valuesRef.current = { ...valuesRef.current, [key]: value };
+    setValues(valuesRef.current);
+  };
 
-  const validate = (): Errors => {
+  const validate = (v: typeof values = valuesRef.current): Errors => {
     const e: Errors = {};
-    if (!values.fullName.trim()) e.fullName = "Enter your full name.";
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = "Enter a valid email address.";
-    if (!values.phoneNumber.trim()) e.phoneNumber = "Enter your phone number.";
-    if (!values.location.trim()) e.location = "Enter your location.";
-    if (!values.position) e.position = "Select your offered position.";
-    if (!values.department) e.department = "Select your department.";
-    if (!values.startDate) e.startDate = "Select your start date.";
-    if (!values.endDate) e.endDate = "Select your end date.";
-    if (!values.workMode) e.workMode = "Select your work mode.";
-    if (!values.signedName.trim()) e.signedName = "Enter your full legal name as digital signature.";
-    if (values.signedName.trim().toLowerCase() !== values.fullName.trim().toLowerCase() && values.signedName.trim().length > 0) {
+    if (!v.fullName.trim()) e.fullName = "Enter your full name.";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) e.email = "Enter a valid email address.";
+    if (!v.phoneNumber.trim()) e.phoneNumber = "Enter your phone number.";
+    if (!v.location.trim()) e.location = "Enter your location.";
+    if (!v.position) e.position = "Select your offered position.";
+    if (!v.department) e.department = "Select your department.";
+    if (!v.startDate) e.startDate = "Select your start date.";
+    if (!v.endDate) e.endDate = "Select your end date.";
+    if (!v.workMode) e.workMode = "Select your work mode.";
+    if (!v.signedName.trim()) e.signedName = "Enter your full legal name as digital signature.";
+    if (v.signedName.trim().toLowerCase() !== v.fullName.trim().toLowerCase() && v.signedName.trim().length > 0) {
       e.signedName = "Digital signature must match your full name exactly.";
     }
-    if (!values.termsConfirmed) e.termsConfirmed = "Confirm acceptance of the internship terms.";
-    if (!values.ipConfirmed) e.ipConfirmed = "Confirm acceptance of the IP and confidentiality terms.";
+    if (!v.termsConfirmed) e.termsConfirmed = "Confirm acceptance of the internship terms.";
+    if (!v.ipConfirmed) e.ipConfirmed = "Confirm acceptance of the IP and confidentiality terms.";
     return e;
   };
 
@@ -134,7 +141,7 @@ export default function InternshipAgreement() {
       ]}
     >
       <section className="container-wide py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+        <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <p className="mono-label">Agreement Form</p>
             <h1 className="mt-4 max-w-2xl font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
@@ -291,10 +298,10 @@ export default function InternshipAgreement() {
             )}
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start space-y-6">
+          <aside className="space-y-6">
             <div>
               <h2 className="font-display text-lg font-semibold text-ink mb-4">Internship Terms</h2>
-              <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 space-y-4 text-[13px] leading-relaxed text-subtle max-h-[calc(100vh-14rem)] overflow-y-auto">
+              <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 space-y-4 text-[13px] leading-relaxed text-subtle">
                 <div>
                   <strong className="text-ink block mb-1">Internship Nature:</strong>
                   <ul className="list-disc list-inside pl-1 space-y-1">
@@ -313,6 +320,14 @@ export default function InternshipAgreement() {
                     <div>
                       <strong className="text-ink block mb-1">Compensation:</strong>
                       <p>{terms.compensation}</p>
+                    </div>
+                    <div>
+                      <strong className="text-ink block mb-1">Role Structure:</strong>
+                      <p>{terms.roleStructure}</p>
+                    </div>
+                    <div>
+                      <strong className="text-ink block mb-1">Reporting:</strong>
+                      <p>{terms.reporting}</p>
                     </div>
                     <div className="rounded-md border border-ink/15 bg-ink/[0.03] p-3.5">
                       <strong className="text-ink block mb-1">Closed Client — Read Carefully:</strong>

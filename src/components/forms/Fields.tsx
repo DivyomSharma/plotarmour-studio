@@ -310,9 +310,12 @@ export function ErrorSummary({
   const ref = useRef<HTMLDivElement>(null);
   const hasErrors = entries.length > 0;
 
+  // Only refocus on a new submit attempt, not on every per-field blur error —
+  // else picking a date or leaving any field scrolls the page back to top.
   useEffect(() => {
-    if (hasErrors) ref.current?.focus();
-  }, [attempt, hasErrors]);
+    if (attempt > 0 && hasErrors) ref.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]);
 
   if (!hasErrors) return null;
   return (
