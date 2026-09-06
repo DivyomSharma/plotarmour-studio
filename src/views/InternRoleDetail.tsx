@@ -86,7 +86,7 @@ const InternRoleDetail = () => {
             </div>
 
             <div className="studio-hero-actions mt-8">
-              <a href="/intern#apply" className="studio-button studio-button-primary">
+              <a href="/intern/apply" className="studio-button studio-button-primary">
                 Apply for this role
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -137,7 +137,7 @@ const InternRoleDetail = () => {
                 </h2>
               </div>
               <div className="studio-hero-actions">
-                <a href="/intern#apply" className="studio-button studio-button-primary">
+                <a href="/intern/apply" className="studio-button studio-button-primary">
                   Apply for this role
                   <ArrowRight className="h-4 w-4" />
                 </a>

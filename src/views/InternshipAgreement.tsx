@@ -3,18 +3,21 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, AlertCircle, FileText } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import {
+  DateField,
   ErrorSummary,
   FieldError,
+  LocationField,
   SelectField,
   TextField,
 } from "@/components/forms/Fields";
 import { insertAgreement } from "@/lib/supabase";
-import { INTERN_POSITIONS as POSITIONS, INTERN_DEPARTMENTS as DEPARTMENTS } from "@/lib/intern";
+import { INTERN_POSITIONS as POSITIONS, departmentForPosition } from "@/lib/intern";
 
 type Field =
   | "fullName"
   | "email"
   | "phoneNumber"
+  | "location"
   | "position"
   | "department"
   | "startDate"
@@ -31,6 +34,7 @@ export default function InternshipAgreement() {
     fullName: "",
     email: "",
     phoneNumber: "",
+    location: "",
     position: "",
     department: "",
     startDate: "",
@@ -56,6 +60,7 @@ export default function InternshipAgreement() {
     if (!values.fullName.trim()) e.fullName = "Enter your full name.";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = "Enter a valid email address.";
     if (!values.phoneNumber.trim()) e.phoneNumber = "Enter your phone number.";
+    if (!values.location.trim()) e.location = "Enter your location.";
     if (!values.position) e.position = "Select your offered position.";
     if (!values.department) e.department = "Select your department.";
     if (!values.startDate) e.startDate = "Select your start date.";
@@ -90,6 +95,7 @@ export default function InternshipAgreement() {
       full_name: values.fullName.trim(),
       email: values.email.trim(),
       phone_number: values.phoneNumber.trim(),
+      location: values.location.trim(),
       position: values.position,
       department: values.department,
       start_date: values.startDate,
@@ -168,62 +174,41 @@ export default function InternshipAgreement() {
                       <TextField id="f-fullName" label="Full Name" required value={values.fullName} onChange={(v) => set("fullName", v)} onBlur={() => validateField("fullName")} error={errors.fullName} />
                       <TextField id="f-email" label="Email Address" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={errors.email} />
                       <TextField id="f-phoneNumber" label="Phone Number" required value={values.phoneNumber} onChange={(v) => set("phoneNumber", v)} onBlur={() => validateField("phoneNumber")} error={errors.phoneNumber} />
-                      
+                      <LocationField id="f-location" label="Location" required value={values.location} onChange={(v) => set("location", v)} onBlur={() => validateField("location")} error={errors.location} />
+
                       <SelectField
                         id="f-position"
                         label="Internship Position Offered"
                         required
                         value={values.position}
-                        onChange={(v) => set("position", v)}
+                        onChange={(v) => {
+                          set("position", v);
+                          set("department", departmentForPosition(v));
+                        }}
                         onBlur={() => validateField("position")}
                         error={errors.position}
                         options={POSITIONS}
                         placeholder="Choose one"
                       />
 
-                      <SelectField
-                        id="f-department"
-                        label="Department"
-                        required
-                        value={values.department}
-                        onChange={(v) => set("department", v)}
-                        onBlur={() => validateField("department")}
-                        error={errors.department}
-                        options={DEPARTMENTS}
-                        placeholder="Choose one"
-                      />
+                      <div>
+                        <label htmlFor="f-department" className="block text-[13px] font-medium text-ink mb-1.5">
+                          Department <span className="text-red-500">*</span>
+                          <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">Auto-selected from position</span>
+                        </label>
+                        <input
+                          id="f-department"
+                          readOnly
+                          value={values.department}
+                          placeholder="Choose a position first"
+                          className="w-full cursor-not-allowed rounded-md border border-[var(--hairline-strong)] bg-surface-1/60 px-3.5 py-2.5 text-sm text-subtle placeholder:text-subtle"
+                        />
+                        {errors.department && <FieldError id="f-department-err">{errors.department}</FieldError>}
+                      </div>
 
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <div>
-                          <label htmlFor="f-startDate" className="block text-[13px] font-medium text-ink mb-1.5">
-                            Start Date <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            id="f-startDate"
-                            type="date"
-                            required
-                            value={values.startDate}
-                            onChange={(e) => set("startDate", e.target.value)}
-                            onBlur={() => validateField("startDate")}
-                            className="w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3 py-2 text-sm text-ink focus:border-ink outline-none"
-                          />
-                          {errors.startDate && <FieldError id="f-startDate-err">{errors.startDate}</FieldError>}
-                        </div>
-                        <div>
-                          <label htmlFor="f-endDate" className="block text-[13px] font-medium text-ink mb-1.5">
-                            End Date <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            id="f-endDate"
-                            type="date"
-                            required
-                            value={values.endDate}
-                            onChange={(e) => set("endDate", e.target.value)}
-                            onBlur={() => validateField("endDate")}
-                            className="w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3 py-2 text-sm text-ink focus:border-ink outline-none"
-                          />
-                          {errors.endDate && <FieldError id="f-endDate-err">{errors.endDate}</FieldError>}
-                        </div>
+                        <DateField id="f-startDate" label="Start Date" required value={values.startDate} onChange={(v) => set("startDate", v)} onBlur={() => validateField("startDate")} error={errors.startDate} />
+                        <DateField id="f-endDate" label="End Date" required value={values.endDate} onChange={(v) => set("endDate", v)} onBlur={() => validateField("endDate")} error={errors.endDate} />
                       </div>
 
                       <SelectField

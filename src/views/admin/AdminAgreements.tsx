@@ -15,6 +15,7 @@ export default function AdminAgreements() {
           <p className="font-medium text-ink">{a.full_name}</p>
           <p className="text-[12px] text-subtle">{a.email}</p>
           <p className="text-[12px] text-subtle">{a.phone_number}</p>
+          <p className="text-[12px] text-subtle">{a.location}</p>
         </div>
       ),
     },
@@ -54,7 +55,7 @@ export default function AdminAgreements() {
         empty="No signed agreements yet."
         getKey={(a) => a.id}
         onExport={() =>
-          downloadCsv("agreements.csv", data, ["created_at", "reference_no", "full_name", "email", "phone_number", "position", "department", "start_date", "end_date", "work_mode", "signed_name", "signed_date"])
+          downloadCsv("agreements.csv", data, ["created_at", "reference_no", "full_name", "email", "phone_number", "location", "position", "department", "start_date", "end_date", "work_mode", "signed_name", "signed_date"])
         }
       />
     </AdminShell>

@@ -57,6 +57,7 @@ export interface AgreementRecord {
   full_name: string;
   email: string;
   phone_number: string;
+  location: string;
   position: string;
   department: string;
   start_date: string;

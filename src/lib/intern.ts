@@ -1,28 +1,19 @@
-import { INTERNSHIP_TRACKS } from "@/content/studio";
+import { INTERNSHIP_ROLES, INTERNSHIP_TRACKS } from "@/content/studio";
 
-/** The six internship tracks — same list everywhere it appears. */
+/** The four internship tracks — same list everywhere it appears. */
 export const roleTracks = INTERNSHIP_TRACKS;
 
 /**
- * Positions offered on the agreement/completion surfaces. Both select fields
- * must stay identical so an offered position maps to a completable one.
+ * Positions offered on the agreement/completion surfaces. Derived from the
+ * same role list as the application form, so an offered position always
+ * matches one actually applied for.
  */
-export const INTERN_POSITIONS = [
-  "AI Content Creation Intern",
-  "Social Media & Brand Marketing Intern",
-  "UI/UX & Graphic Design Intern",
-  "Web Development Intern (Frontend)",
-  "Web Development Intern (Backend)",
-  "Web Development Intern (Full Stack)",
-  "Research & Development Intern",
-  "Business Marketing Operations Intern",
-];
+export const INTERN_POSITIONS = INTERNSHIP_ROLES.map((role) => role.title);
 
-/** Departments named on the agreement form — the production surface of record. */
-export const INTERN_DEPARTMENTS = [
-  "Elev8 Media",
-  "R&D Department",
-  "Business Operations",
-  "Aryn (Design)",
-  "InfluencedAI (Content)",
-];
+/** Departments named on the agreement form — one per role category. */
+export const INTERN_DEPARTMENTS = [...new Set(INTERNSHIP_ROLES.map((role) => role.category))];
+
+/** The department a given position's role belongs to. */
+export function departmentForPosition(position: string): string {
+  return INTERNSHIP_ROLES.find((role) => role.title === position)?.category ?? "";
+}

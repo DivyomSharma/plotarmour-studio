@@ -117,6 +117,7 @@ create table if not exists internship_agreements (
   full_name       text not null,
   email           text not null,
   phone_number    text not null,
+  location        text not null,
   position        text not null,
   department      text not null,
   start_date      date not null,
@@ -126,6 +127,8 @@ create table if not exists internship_agreements (
   signed_date     date not null default current_date,
   reference_no    text not null unique                 -- PA-OFFER-XXXXXX
 );
+
+alter table internship_agreements add column if not exists location text not null default '';
 
 create index if not exists internship_agreements_email on internship_agreements (email);
 
