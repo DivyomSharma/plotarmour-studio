@@ -47,13 +47,13 @@ export interface InternshipApplicationRow {
   name: string;
   email: string;
   phone: string;
-  location: string;
+  location?: string;
   track: string;
   portfolio?: string;
   linkedin?: string;
   github?: string;
-  experience: string;
-  timeline: string;
+  experience?: string;
+  timeline?: string;
   start_date?: string;
   weekly_hours?: string;
   why_studio?: string;

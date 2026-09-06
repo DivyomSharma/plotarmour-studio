@@ -64,11 +64,7 @@ export function InternshipApplicationForm() {
     if (!values.name.trim()) e.name = 'Enter your name.';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = 'Enter a valid email.';
     if (!values.phone.trim()) e.phone = 'Enter a phone number.';
-    if (!values.location.trim()) e.location = 'Enter your location.';
     if (!values.track) e.track = 'Choose the role you want.';
-    if (values.experience.trim().length < 20)
-      e.experience = 'Tell us a little more about what you have built (at least 20 characters).';
-    if (!values.timeline.trim()) e.timeline = 'Tell us your preferred duration.';
     if (!values.consent) e.consent = 'Please agree to be contacted about your application.';
     return e;
   };
@@ -94,13 +90,13 @@ export function InternshipApplicationForm() {
       name: values.name.trim(),
       email: values.email.trim(),
       phone: values.phone.trim(),
-      location: values.location.trim(),
+      location: values.location.trim() || undefined,
       track: values.track,
       portfolio: values.portfolio.trim() || undefined,
       linkedin: values.linkedin.trim() || undefined,
       github: values.github.trim() || undefined,
-      experience: values.experience.trim(),
-      timeline: values.timeline.trim(),
+      experience: values.experience.trim() || undefined,
+      timeline: values.timeline.trim() || undefined,
       start_date: values.startDate.trim() || undefined,
       weekly_hours: values.weeklyHours.trim() || undefined,
       why_studio: values.whyStudio.trim() || undefined,
@@ -192,7 +188,7 @@ export function InternshipApplicationForm() {
         <LocationField
           id="f-location"
           label="Location"
-          required
+          hint="Optional"
           value={values.location}
           onChange={(v) => set('location', v)}
           onBlur={() => validateField('location')}
@@ -238,7 +234,7 @@ export function InternshipApplicationForm() {
         <TextAreaField
           id="f-experience"
           label="Tell us what you can actually contribute"
-          required
+          hint="Optional"
           rows={4}
           value={values.experience}
           onChange={(v) => set('experience', v)}
@@ -250,7 +246,7 @@ export function InternshipApplicationForm() {
           <TextField
             id="f-timeline"
             label="Duration"
-            required
+            hint="Optional"
             value={values.timeline}
             onChange={(v) => set('timeline', v)}
             onBlur={() => validateField('timeline')}

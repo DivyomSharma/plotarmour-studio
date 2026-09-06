@@ -97,6 +97,9 @@ alter table internship_applications add column if not exists start_date text;   
 alter table internship_applications add column if not exists weekly_hours text; -- weekly availability, free text
 alter table internship_applications add column if not exists why_studio text;   -- optional "why PlotArmour Studio"
 
+alter table internship_applications alter column experience drop not null;
+alter table internship_applications alter column timeline drop not null;
+
 alter table internship_applications enable row level security;
 
 -- Anonymous visitors may insert an application and nothing else. No select
