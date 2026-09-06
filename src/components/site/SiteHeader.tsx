@@ -21,7 +21,7 @@ function ClockChip() {
 
   return (
     <div
-      className="hidden items-center gap-2 rounded-md border border-[var(--hairline)] bg-black/60 px-3 py-2 font-mono text-[11px] text-subtle backdrop-blur-xl lg:inline-flex"
+      className="hidden h-10 items-center gap-2 rounded-md border border-[var(--hairline)] bg-black/60 px-3 font-mono text-[11px] text-subtle backdrop-blur-xl lg:inline-flex"
       aria-hidden="true"
     >
       <span className="h-1.5 w-1.5 rounded-full bg-engineering" />

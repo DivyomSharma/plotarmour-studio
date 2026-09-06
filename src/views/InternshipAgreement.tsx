@@ -125,7 +125,10 @@ export default function InternshipAgreement() {
     setSubmitted(true);
   };
 
-  const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
+  // Only surface errors after a real submit attempt — not while the visitor
+  // is still tabbing through the form on first pass.
+  const displayErrors = attempt > 0 ? errors : {};
+  const errorList = useMemo(() => Object.entries(displayErrors).filter(([, v]) => v), [displayErrors]);
   const selectedRole = useMemo(() => roleForPosition(values.position), [values.position]);
   const terms = selectedRole?.agreementTerms;
 
@@ -183,10 +186,10 @@ export default function InternshipAgreement() {
                   <div className="border-b border-[var(--hairline)] pb-6">
                     <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 1: Intern Details</h2>
                     <div className="grid gap-5">
-                      <TextField id="f-fullName" label="Full Name" required value={values.fullName} onChange={(v) => set("fullName", v)} onBlur={() => validateField("fullName")} error={errors.fullName} />
-                      <TextField id="f-email" label="Email Address" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={errors.email} />
-                      <TextField id="f-phoneNumber" label="Phone Number" required value={values.phoneNumber} onChange={(v) => set("phoneNumber", v)} onBlur={() => validateField("phoneNumber")} error={errors.phoneNumber} />
-                      <LocationField id="f-location" label="Location" required value={values.location} onChange={(v) => set("location", v)} onBlur={() => validateField("location")} error={errors.location} />
+                      <TextField id="f-fullName" label="Full Name" required value={values.fullName} onChange={(v) => set("fullName", v)} onBlur={() => validateField("fullName")} error={displayErrors.fullName} />
+                      <TextField id="f-email" label="Email Address" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={displayErrors.email} />
+                      <TextField id="f-phoneNumber" label="Phone Number" required value={values.phoneNumber} onChange={(v) => set("phoneNumber", v)} onBlur={() => validateField("phoneNumber")} error={displayErrors.phoneNumber} />
+                      <LocationField id="f-location" label="Location" required value={values.location} onChange={(v) => set("location", v)} onBlur={() => validateField("location")} error={displayErrors.location} />
 
                       <SelectField
                         id="f-position"
@@ -198,7 +201,7 @@ export default function InternshipAgreement() {
                           set("department", departmentForPosition(v));
                         }}
                         onBlur={() => validateField("position")}
-                        error={errors.position}
+                        error={displayErrors.position}
                         options={POSITIONS}
                         placeholder="Choose one"
                       />
@@ -215,12 +218,12 @@ export default function InternshipAgreement() {
                           placeholder="Choose a position first"
                           className="w-full cursor-not-allowed rounded-md border border-[var(--hairline-strong)] bg-surface-1/60 px-3.5 py-2.5 text-sm text-subtle placeholder:text-subtle"
                         />
-                        {errors.department && <FieldError id="f-department-err">{errors.department}</FieldError>}
+                        {displayErrors.department && <FieldError id="f-department-err">{displayErrors.department}</FieldError>}
                       </div>
 
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <DateField id="f-startDate" label="Start Date" required value={values.startDate} onChange={(v) => set("startDate", v)} onBlur={() => validateField("startDate")} error={errors.startDate} />
-                        <DateField id="f-endDate" label="End Date" required value={values.endDate} onChange={(v) => set("endDate", v)} onBlur={() => validateField("endDate")} error={errors.endDate} />
+                        <DateField id="f-startDate" label="Start Date" required value={values.startDate} onChange={(v) => set("startDate", v)} onBlur={() => validateField("startDate")} error={displayErrors.startDate} />
+                        <DateField id="f-endDate" label="End Date" required value={values.endDate} onChange={(v) => set("endDate", v)} onBlur={() => validateField("endDate")} error={displayErrors.endDate} />
                       </div>
 
                       <SelectField
@@ -230,7 +233,7 @@ export default function InternshipAgreement() {
                         value={values.workMode}
                         onChange={(v) => set("workMode", v)}
                         onBlur={() => validateField("workMode")}
-                        error={errors.workMode}
+                        error={displayErrors.workMode}
                         options={["Remote", "Hybrid"]}
                         placeholder="Choose one"
                       />
@@ -249,14 +252,14 @@ export default function InternshipAgreement() {
                             checked={values.termsConfirmed}
                             onChange={(e) => set("termsConfirmed", e.target.checked)}
                             onBlur={() => validateField("termsConfirmed")}
-                            aria-invalid={!!errors.termsConfirmed}
+                            aria-invalid={!!displayErrors.termsConfirmed}
                             className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                           />
                           <span>
                             I confirm that I have read and understood the internship terms shown alongside this form and agree to comply with all conditions stated there. <span className="text-red-500">*</span>
                           </span>
                         </label>
-                        {errors.termsConfirmed && <FieldError id="f-termsConfirmed-err">{errors.termsConfirmed}</FieldError>}
+                        {displayErrors.termsConfirmed && <FieldError id="f-termsConfirmed-err">{displayErrors.termsConfirmed}</FieldError>}
                       </div>
 
                       <div>
@@ -267,14 +270,14 @@ export default function InternshipAgreement() {
                             checked={values.ipConfirmed}
                             onChange={(e) => set("ipConfirmed", e.target.checked)}
                             onBlur={() => validateField("ipConfirmed")}
-                            aria-invalid={!!errors.ipConfirmed}
+                            aria-invalid={!!displayErrors.ipConfirmed}
                             className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                           />
                           <span>
                             I agree that all work created during the internship belongs exclusively to PlotArmour Studio and will remain confidential. <span className="text-red-500">*</span>
                           </span>
                         </label>
-                        {errors.ipConfirmed && <FieldError id="f-ipConfirmed-err">{errors.ipConfirmed}</FieldError>}
+                        {displayErrors.ipConfirmed && <FieldError id="f-ipConfirmed-err">{displayErrors.ipConfirmed}</FieldError>}
                       </div>
 
                       <TextField
@@ -285,7 +288,7 @@ export default function InternshipAgreement() {
                         value={values.signedName}
                         onChange={(v) => set("signedName", v)}
                         onBlur={() => validateField("signedName")}
-                        error={errors.signedName}
+                        error={displayErrors.signedName}
                       />
                     </div>
                   </div>
