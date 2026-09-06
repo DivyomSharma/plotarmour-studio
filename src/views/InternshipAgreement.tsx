@@ -134,7 +134,7 @@ export default function InternshipAgreement() {
       ]}
     >
       <section className="container-wide py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
           <div>
             <p className="mono-label">Agreement Form</p>
             <h1 className="mt-4 max-w-2xl font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
@@ -230,58 +230,9 @@ export default function InternshipAgreement() {
                     </div>
                   </div>
 
-                  {/* Section 2: Terms */}
-                  <div className="border-b border-[var(--hairline)] pb-6">
-                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 2: Internship Terms</h2>
-                    <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 space-y-4 text-[13px] leading-relaxed text-subtle">
-                      <div>
-                        <strong className="text-ink block mb-1">Internship Nature:</strong>
-                        <ul className="list-disc list-inside pl-1 space-y-1">
-                          {(terms?.natureBullets ?? [
-                            "This internship is for training and skill development purposes only.",
-                            "It does not constitute employment and does not guarantee a job offer.",
-                            "This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.",
-                          ]).map((bullet) => (
-                            <li key={bullet}>{bullet}</li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {terms && (
-                        <>
-                          <div>
-                            <strong className="text-ink block mb-1">Compensation:</strong>
-                            <p>{terms.compensation}</p>
-                          </div>
-                          <div className="rounded-md border border-ink/15 bg-ink/[0.03] p-3.5">
-                            <strong className="text-ink block mb-1">Closed Client — Read Carefully:</strong>
-                            <p>{terms.closedClient}</p>
-                          </div>
-                          <div>
-                            <strong className="text-ink block mb-1">Client Attribution:</strong>
-                            <p>{terms.attribution}</p>
-                          </div>
-                          <div>
-                            <strong className="text-ink block mb-1">Payment:</strong>
-                            <p>{terms.payment}</p>
-                          </div>
-                        </>
-                      )}
-
-                      <div>
-                        <strong className="text-ink block mb-1">Confidentiality & Intellectual Property:</strong>
-                        <p>All work, designs, code, strategies, and materials created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your term.</p>
-                      </div>
-                      <div>
-                        <strong className="text-ink block mb-1">Internship Handbook:</strong>
-                        <p>PlotArmour will provide the Intern with an Internship Handbook for the duration of the internship, covering operational guidelines, processes, and role-specific instructions. The Intern is expected to read, understand, and follow the applicable guidelines throughout the internship.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Section 3: Confirmation */}
+                  {/* Section 2: Confirmation */}
                   <div>
-                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 3: Confirmation</h2>
+                    <h2 className="font-display text-lg font-semibold text-ink mb-4">SECTION 2: Confirmation</h2>
                     <div className="grid gap-5">
                       <div>
                         <label className="flex items-start gap-2.5 text-[13px] leading-snug text-subtle">
@@ -295,7 +246,7 @@ export default function InternshipAgreement() {
                             className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                           />
                           <span>
-                            I confirm that I have read and understood the internship terms and agree to comply with all conditions stated above. <span className="text-red-500">*</span>
+                            I confirm that I have read and understood the internship terms shown alongside this form and agree to comply with all conditions stated there. <span className="text-red-500">*</span>
                           </span>
                         </label>
                         {errors.termsConfirmed && <FieldError id="f-termsConfirmed-err">{errors.termsConfirmed}</FieldError>}
@@ -340,7 +291,55 @@ export default function InternshipAgreement() {
             )}
           </div>
 
-          <aside className="lg:pt-20">
+          <aside className="lg:sticky lg:top-24 lg:self-start space-y-6">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-ink mb-4">Internship Terms</h2>
+              <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5 space-y-4 text-[13px] leading-relaxed text-subtle max-h-[calc(100vh-14rem)] overflow-y-auto">
+                <div>
+                  <strong className="text-ink block mb-1">Internship Nature:</strong>
+                  <ul className="list-disc list-inside pl-1 space-y-1">
+                    {(terms?.natureBullets ?? [
+                      "This internship is for training and skill development purposes only.",
+                      "It does not constitute employment and does not guarantee a job offer.",
+                      "This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.",
+                    ]).map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {terms && (
+                  <>
+                    <div>
+                      <strong className="text-ink block mb-1">Compensation:</strong>
+                      <p>{terms.compensation}</p>
+                    </div>
+                    <div className="rounded-md border border-ink/15 bg-ink/[0.03] p-3.5">
+                      <strong className="text-ink block mb-1">Closed Client — Read Carefully:</strong>
+                      <p>{terms.closedClient}</p>
+                    </div>
+                    <div>
+                      <strong className="text-ink block mb-1">Client Attribution:</strong>
+                      <p>{terms.attribution}</p>
+                    </div>
+                    <div>
+                      <strong className="text-ink block mb-1">Payment:</strong>
+                      <p>{terms.payment}</p>
+                    </div>
+                  </>
+                )}
+
+                <div>
+                  <strong className="text-ink block mb-1">Confidentiality & Intellectual Property:</strong>
+                  <p>All work, designs, code, strategies, and materials created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your term.</p>
+                </div>
+                <div>
+                  <strong className="text-ink block mb-1">Internship Handbook:</strong>
+                  <p>PlotArmour will provide the Intern with an Internship Handbook for the duration of the internship, covering operational guidelines, processes, and role-specific instructions. The Intern is expected to read, understand, and follow the applicable guidelines throughout the internship.</p>
+                </div>
+              </div>
+            </div>
+
             <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-6">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] mb-4">
                 <FileText className="h-5 w-5 text-ink" />
