@@ -107,7 +107,10 @@ export default function InternshipAgreement() {
 
     setLoading(false);
     if (error) {
-      setSubmitError("Something went wrong — please try again or reach the careers team directly.");
+      console.error("[agreement-submit] supabase error:", error);
+      setSubmitError(
+        `Something went wrong — please try again or reach the careers team directly. (${error.code}: ${error.message})`,
+      );
       return;
     }
 
