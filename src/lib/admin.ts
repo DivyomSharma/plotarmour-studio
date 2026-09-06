@@ -51,6 +51,8 @@ export interface ApplicationRecord {
   admin_note: string | null;
 }
 
+export type AgreementDesignation = "junior_outreach_officer" | "senior_outreach_officer";
+
 export interface AgreementRecord {
   id: string;
   created_at: string;
@@ -66,6 +68,7 @@ export interface AgreementRecord {
   signed_name: string;
   signed_date: string;
   reference_no: string;
+  internal_designation: AgreementDesignation | null;
 }
 
 export interface CompletionRecord {
@@ -176,6 +179,11 @@ export async function approveCompletion(id: string) {
       decided_at: new Date().toISOString(),
     })
     .eq("id", id);
+}
+
+/** Record (or clear) the internal designation on a signed agreement. Admin-only, never candidate-facing. */
+export async function setAgreementDesignation(id: string, designation: AgreementDesignation | null) {
+  return supabase.from("internship_agreements").update({ internal_designation: designation }).eq("id", id);
 }
 
 export async function setContactHandled(id: string, handled: boolean) {

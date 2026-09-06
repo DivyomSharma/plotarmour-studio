@@ -11,7 +11,7 @@ import {
   TextField,
 } from "@/components/forms/Fields";
 import { insertAgreement } from "@/lib/supabase";
-import { INTERN_POSITIONS as POSITIONS, departmentForPosition } from "@/lib/intern";
+import { INTERN_POSITIONS as POSITIONS, departmentForPosition, roleForPosition } from "@/lib/intern";
 
 type Field =
   | "fullName"
@@ -119,6 +119,8 @@ export default function InternshipAgreement() {
   };
 
   const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
+  const selectedRole = useMemo(() => roleForPosition(values.position), [values.position]);
+  const terms = selectedRole?.agreementTerms;
 
   return (
     <StudioPage
@@ -235,14 +237,44 @@ export default function InternshipAgreement() {
                       <div>
                         <strong className="text-ink block mb-1">Internship Nature:</strong>
                         <ul className="list-disc list-inside pl-1 space-y-1">
-                          <li>This internship is for training and skill development purposes only.</li>
-                          <li>It does not constitute employment and does not guarantee a job offer.</li>
-                          <li>This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.</li>
+                          {(terms?.natureBullets ?? [
+                            "This internship is for training and skill development purposes only.",
+                            "It does not constitute employment and does not guarantee a job offer.",
+                            "This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.",
+                          ]).map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
                         </ul>
                       </div>
+
+                      {terms && (
+                        <>
+                          <div>
+                            <strong className="text-ink block mb-1">Compensation:</strong>
+                            <p>{terms.compensation}</p>
+                          </div>
+                          <div className="rounded-md border border-ink/15 bg-ink/[0.03] p-3.5">
+                            <strong className="text-ink block mb-1">Closed Client — Read Carefully:</strong>
+                            <p>{terms.closedClient}</p>
+                          </div>
+                          <div>
+                            <strong className="text-ink block mb-1">Client Attribution:</strong>
+                            <p>{terms.attribution}</p>
+                          </div>
+                          <div>
+                            <strong className="text-ink block mb-1">Payment:</strong>
+                            <p>{terms.payment}</p>
+                          </div>
+                        </>
+                      )}
+
                       <div>
                         <strong className="text-ink block mb-1">Confidentiality & Intellectual Property:</strong>
                         <p>All work, designs, code, strategies, and materials created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your term.</p>
+                      </div>
+                      <div>
+                        <strong className="text-ink block mb-1">Internship Handbook:</strong>
+                        <p>PlotArmour will provide the Intern with an Internship Handbook for the duration of the internship, covering operational guidelines, processes, and role-specific instructions. The Intern is expected to read, understand, and follow the applicable guidelines throughout the internship.</p>
                       </div>
                     </div>
                   </div>

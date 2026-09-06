@@ -130,6 +130,12 @@ create table if not exists internship_agreements (
 
 alter table internship_agreements add column if not exists location text not null default '';
 
+-- Internal-only designation, assigned by an admin after the onboarding
+-- assignment. Never set by the candidate-facing insert; never exposed on the
+-- agreement page or offer email.
+alter table internship_agreements add column if not exists internal_designation text
+  check (internal_designation in ('junior_outreach_officer', 'senior_outreach_officer'));
+
 create index if not exists internship_agreements_email on internship_agreements (email);
 
 alter table internship_agreements enable row level security;
@@ -139,6 +145,19 @@ create policy "anon insert agreements"
   on internship_agreements for insert
   to anon
   with check (true);
+
+drop policy if exists "admin reads agreements" on internship_agreements;
+create policy "admin reads agreements"
+  on internship_agreements for select
+  to authenticated
+  using (is_admin());
+
+drop policy if exists "admin updates agreements" on internship_agreements;
+create policy "admin updates agreements"
+  on internship_agreements for update
+  to authenticated
+  using (is_admin())
+  with check (is_admin());
 
 -- ── Internship completions ───────────────────────────────────────────────────
 -- Submitted at the end of an internship; admin approval issues the certificate.

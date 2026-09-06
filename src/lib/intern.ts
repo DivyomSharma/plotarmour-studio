@@ -17,3 +17,8 @@ export const INTERN_DEPARTMENTS = [...new Set(INTERNSHIP_ROLES.map((role) => rol
 export function departmentForPosition(position: string): string {
   return INTERNSHIP_ROLES.find((role) => role.title === position)?.category ?? "";
 }
+
+/** The full role record for a given position title, if one exists. */
+export function roleForPosition(position: string) {
+  return INTERNSHIP_ROLES.find((role) => role.title === position);
+}

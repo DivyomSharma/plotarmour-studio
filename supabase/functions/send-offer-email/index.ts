@@ -12,6 +12,17 @@ serve(async (req) => {
     const endClean = new Date(record.end_date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
     const signedClean = new Date(record.signed_date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
 
+    const isPerformanceBased = record.position === "Client Acquisition Intern"
+    const stipendRow = isPerformanceBased
+      ? `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">Performance-oriented</td></tr>`
+      : `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Stipend:</td><td style="color: #0f172a;">Unpaid (Performance-Based Opportunity)</td></tr>`
+    const compensationParagraphs = isPerformanceBased
+      ? `<p style="line-height: 1.6; color: #334155;">This is a performance-oriented internship opportunity. Further terms governing the internship are provided in the Internship Agreement.</p>`
+      : `
+        <p style="line-height: 1.6; color: #334155;">As a ${record.position}, you will contribute to active projects within the ${record.department} division, working closely with the core team on research-driven execution, structured development processes, and brand-aligned outputs. Your responsibilities may include executing assigned project deliverables with professionalism and consistency, collaborating across departments, and maintaining structured documentation.</p>
+        <p style="line-height: 1.6; color: #334155;">However, interns who demonstrate exceptional performance, ownership, consistency, and measurable contribution may be considered for stipends, paid extensions, or contractual roles.</p>
+      `
+
     // Compile the official letterhead HTML matching your design
     const htmlContent = `
       <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -59,12 +70,10 @@ serve(async (req) => {
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Internship Duration:</td><td style="color: #0f172a;">${startClean} – ${endClean}</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Reporting To:</td><td style="color: #0f172a;">Divyom Sharma, Founder</td></tr>
           <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Work Mode & Location:</td><td style="color: #0f172a;">${record.work_mode}</td></tr>
-          <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Stipend:</td><td style="color: #0f172a;">Unpaid (Performance-Based Opportunity)</td></tr>
+          ${stipendRow}
         </table>
 
-        <p style="line-height: 1.6; color: #334155;">As a ${record.position}, you will contribute to active projects within the ${record.department} division, working closely with the core team on research-driven execution, structured development processes, and brand-aligned outputs. Your responsibilities may include executing assigned project deliverables with professionalism and consistency, collaborating across departments, and maintaining structured documentation.</p>
-
-        <p style="line-height: 1.6; color: #334155;">However, interns who demonstrate exceptional performance, ownership, consistency, and measurable contribution may be considered for stipends, paid extensions, or contractual roles.</p>
+        ${compensationParagraphs}
 
         <h4 style="margin-top: 25px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Confidentiality & Intellectual Property:</h4>
         <p style="font-size: 13px; color: #475569; line-height: 1.5;">All work, code, designs, strategies, and systems created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your internship period.</p>
@@ -101,7 +110,7 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Signed Internship Offer Letter — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
-        text: `INTERNSHIP OFFER LETTER\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\nStipend: Unpaid (Performance-Based Opportunity)\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
+        text: `INTERNSHIP OFFER LETTER\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\n${isPerformanceBased ? "Compensation: Performance-oriented — further terms are provided in the Internship Agreement." : "Stipend: Unpaid (Performance-Based Opportunity)"}\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director`,
         headers: {
           'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

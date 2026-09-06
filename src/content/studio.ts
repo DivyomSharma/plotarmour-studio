@@ -299,6 +299,17 @@ export interface InternshipRole {
   goodToHave: string[];
   workedOn: string[];
   evaluation: string[];
+  /**
+   * Overrides the generic agreement-page terms for this role. Candidate-facing
+   * only — no commission percentages or internal designation names belong here.
+   */
+  agreementTerms?: {
+    natureBullets: string[];
+    compensation: string;
+    closedClient: string;
+    attribution: string;
+    payment: string;
+  };
 }
 
 export const INTERNSHIP_ROLES: InternshipRole[] = [
@@ -338,6 +349,21 @@ export const INTERNSHIP_ROLES: InternshipRole[] = [
       "Ownership of the pipeline, not just individual tasks",
       "Clarity of communication with prospects and the team",
     ],
+    agreementTerms: {
+      natureBullets: [
+        "This internship is for training and skill development purposes only.",
+        "It does not constitute employment and does not guarantee a job offer.",
+        "Compensation for this internship is performance-based and is determined by eligible client acquisitions successfully completed by the Intern. There is no fixed monthly stipend or guaranteed salary unless separately specified by PlotArmour in writing.",
+      ],
+      compensation:
+        "Compensation is performance-based and will be calculated according to PlotArmour's applicable performance compensation structure for the Intern's assigned responsibilities. Performance compensation depends on successful client acquisition and therefore may vary based on the Intern's performance and the number and value of qualifying clients successfully closed.",
+      closedClient:
+        "For the purposes of performance-based compensation, a client will be considered successfully closed only after PlotArmour has received the required advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the advance payment do not constitute a closed client.",
+      attribution:
+        "A client will be attributed to an Intern based on PlotArmour's official lead tracking, outreach records, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating performance compensation.",
+      payment:
+        "Eligible performance compensation will be calculated based on qualifying clients closed during the applicable calendar month and will be paid to the Intern at the end of that month, subject to verification of client attribution and payment receipt.",
+    },
   },
   {
     slug: "design",
