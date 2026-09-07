@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client Acquisition Handbook — PlotArmour Studio</title>
 <meta name="description" content="PlotArmour Studio's operating constitution for Client Acquisition Interns — research, outreach, qualification, closing and conduct.">
-<link rel="icon" href="studio logo.png">
+<link rel="icon" href="/logo-mark.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
@@ -58,6 +58,8 @@ html,body{background:var(--bg); color:var(--fg2); font-family:'Inter',Arial,sans
 .navbrand .t small{display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:8.5px; letter-spacing:.14em; color:var(--grey); text-transform:uppercase; margin-top:3px;}
 
 .navlist{list-style:none;}
+.navbook{padding:16px 22px 6px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--grey); text-transform:uppercase; border-top:1px solid var(--line); margin-top:8px;}
+.navbook:first-child{border-top:none; margin-top:0;}
 .navlist a{
   display:flex; align-items:baseline; gap:10px; padding:7px 22px;
   font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.04em; color:var(--grey);
@@ -177,6 +179,7 @@ table.commercial{width:100%; border-collapse:collapse; font-size:14px; min-width
 table.commercial th{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey2); text-align:left; padding:10px 12px; border-bottom:1px solid var(--line2); background:var(--panel2);}
 table.commercial td{padding:11px 12px; border-bottom:1px solid var(--line); color:var(--fg2);}
 table.commercial td.num{font-family:'JetBrains Mono',monospace; text-align:right; color:var(--operations); white-space:nowrap;}
+table.commercial td.center, table.commercial th.center{text-align:center; font-family:'JetBrains Mono',monospace;}
 table.commercial tr:last-child td{border-bottom:none;}
 .internalref{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.1em; color:var(--bg); background:var(--operations); padding:4px 10px; text-transform:uppercase; margin-bottom:16px;}
 
@@ -186,6 +189,23 @@ table.commercial tr:last-child td{border-bottom:none;}
 .citem:last-child{border-bottom:none;}
 
 .bignum{font-family:'JetBrains Mono',monospace; font-size:40px; font-weight:700; color:var(--accent,var(--fg)); margin:6px 0;}
+
+.stateflow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:20px 0; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;}
+.stateflow .s{border:1px solid var(--line2); padding:8px 12px; color:var(--fg2); background:var(--panel);}
+.stateflow .s.win{border-color:var(--engineering); color:var(--engineering);}
+.stateflow .arrow{color:var(--grey); font-size:11px;}
+.stateflow.terminal .s{border-color:var(--journal); color:var(--journal); background:transparent;}
+
+.objcard{border:1px solid var(--line); background:var(--panel); padding:18px 20px; margin-bottom:10px;}
+.objcard .q{font-family:'Inter Tight',sans-serif; font-weight:700; font-size:15px; color:var(--fg); margin-bottom:8px;}
+.objcard .a{font-size:14px; color:var(--grey2); margin:0;}
+.objcard .a b{color:var(--fg2);}
+
+.fieldcard{border:1px solid var(--line); background:var(--panel); padding:18px 20px;}
+.fieldcard .fl{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:13px;}
+.fieldcard .fl:last-child{border-bottom:none;}
+.fieldcard .fl span:first-child{font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); font-size:10.5px;}
+.fieldcard .fl span:last-child{color:var(--fg2); text-align:right;}
 
 .manifesto{background:var(--bg); padding:120px 32px; text-align:center;}
 .manifesto .label{font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.18em; font-size:11px; color:var(--grey2); margin-bottom:48px;}
@@ -218,46 +238,73 @@ table.commercial tr:last-child td{border-bottom:none;}
   .container{padding:0 20px;}
   .chapter{padding:64px 0;}
 }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
 
-<button class="navtoggle" id="navtoggle" aria-label="Toggle chapter navigation"><span></span></button>
+<button class="navtoggle" id="navtoggle" aria-label="Toggle chapter navigation" aria-expanded="false" aria-controls="navrail"><span></span></button>
 
 <nav class="navrail" id="navrail">
   <div class="navbrand">
-    <img src="studio logo.png" alt="">
+    <img src="/logo-mark.png" alt="">
     <div class="t">PLOTARMOUR<small>Client Acquisition Handbook</small></div>
   </div>
   <ul class="navlist" id="navlist">
     <li><a href="#hero" class="navlink" data-target="hero"><span class="num">—</span> Cover</a></li>
+
+    <li class="navbook">Book I — Identity</li>
     <li><a href="#ch00" class="navlink" data-target="ch00" style="--accent:var(--research)"><span class="num">00</span> How to use</a></li>
     <li><a href="#ch01" class="navlink" data-target="ch01" style="--accent:var(--engineering)"><span class="num">01</span> Mission</a></li>
-    <li><a href="#ch02" class="navlink" data-target="ch02" style="--accent:var(--research)"><span class="num">02</span> Roles</a></li>
+    <li><a href="#ch02" class="navlink" data-target="ch02" style="--accent:var(--research)"><span class="num">02</span> Roles &amp; the Senior system</a></li>
     <li><a href="#ch03" class="navlink" data-target="ch03" style="--accent:var(--operations)"><span class="num">03</span> Compensation</a></li>
-    <li><a href="#ch04" class="navlink" data-target="ch04" style="--accent:var(--journal)"><span class="num">04</span> Closed client</a></li>
+    <li><a href="#ch04" class="navlink" data-target="ch04" style="--accent:var(--journal)"><span class="num">04</span> Closed client &amp; attribution</a></li>
+
+    <li class="navbook">Book II — Market intelligence</li>
     <li><a href="#ch05" class="navlink" data-target="ch05" style="--accent:var(--research)"><span class="num">05</span> Agency</a></li>
     <li><a href="#ch06" class="navlink" data-target="ch06" style="--accent:var(--operations)"><span class="num">06</span> Agency pricing</a></li>
     <li><a href="#ch07" class="navlink" data-target="ch07" style="--accent:var(--engineering)"><span class="num">07</span> Verity</a></li>
-    <li><a href="#ch08" class="navlink" data-target="ch08" style="--accent:var(--operations)"><span class="num">08</span> Verity pricing</a></li>
-    <li><a href="#ch09" class="navlink" data-target="ch09" style="--accent:var(--ai)"><span class="num">09</span> Prospecting</a></li>
+    <li><a href="#ch08" class="navlink" data-target="ch08" style="--accent:var(--operations)"><span class="num">08</span> Verity pricing &amp; workflows</a></li>
+    <li><a href="#ch09" class="navlink" data-target="ch09" style="--accent:var(--ai)"><span class="num">09</span> Prospecting &amp; ICP</a></li>
     <li><a href="#ch10" class="navlink" data-target="ch10" style="--accent:var(--journal)"><span class="num">10</span> Qualification</a></li>
-    <li><a href="#ch11" class="navlink" data-target="ch11" style="--accent:var(--experiments)"><span class="num">11</span> Buying signals</a></li>
-    <li><a href="#ch12" class="navlink" data-target="ch12" style="--accent:var(--research)"><span class="num">12</span> Agency vs Verity</a></li>
-    <li><a href="#ch13" class="navlink" data-target="ch13" style="--accent:var(--ai)"><span class="num">13</span> Commercial thinking</a></li>
-    <li><a href="#ch14" class="navlink" data-target="ch14" style="--accent:var(--research)"><span class="num">14</span> Funnel &amp; outreach</a></li>
-    <li><a href="#ch15" class="navlink" data-target="ch15" style="--accent:var(--engineering)"><span class="num">15</span> Follow-up</a></li>
-    <li><a href="#ch16" class="navlink" data-target="ch16" style="--accent:var(--journal)"><span class="num">16</span> Handoff</a></li>
-    <li><a href="#ch17" class="navlink" data-target="ch17" style="--accent:var(--operations)"><span class="num">17</span> Pipeline</a></li>
-    <li><a href="#ch18" class="navlink" data-target="ch18" style="--accent:var(--journal)"><span class="num">18</span> Confidentiality</a></li>
-    <li><a href="#ch19" class="navlink" data-target="ch19" style="--accent:var(--research)"><span class="num">19</span> Performance</a></li>
-    <li><a href="#ch20" class="navlink" data-target="ch20" style="--accent:var(--ai)"><span class="num">20</span> First assignment</a></li>
-    <li><a href="#ch21" class="navlink" data-target="ch21" style="--accent:var(--engineering)"><span class="num">21</span> First 30 days</a></li>
-    <li><a href="#ch22" class="navlink" data-target="ch22" style="--accent:var(--fg)"><span class="num">22</span> Field rules</a></li>
-    <li><a href="#ch23" class="navlink" data-target="ch23" style="--accent:var(--operations)"><span class="num">23</span> Quick reference</a></li>
-    <li><a href="#ch24" class="navlink" data-target="ch24" style="--accent:var(--fg)"><span class="num">24</span> The standard</a></li>
+    <li><a href="#ch11" class="navlink" data-target="ch11" style="--accent:var(--experiments)"><span class="num">11</span> Buying signals &amp; research card</a></li>
+    <li><a href="#ch12" class="navlink" data-target="ch12" style="--accent:var(--journal)"><span class="num">12</span> Lead scoring</a></li>
+    <li><a href="#ch13" class="navlink" data-target="ch13" style="--accent:var(--research)"><span class="num">13</span> Agency vs Verity</a></li>
+    <li><a href="#ch14" class="navlink" data-target="ch14" style="--accent:var(--ai)"><span class="num">14</span> Commercial thinking</a></li>
+
+    <li class="navbook">Book III — Outreach</li>
+    <li><a href="#ch15" class="navlink" data-target="ch15" style="--accent:var(--research)"><span class="num">15</span> Funnel &amp; outreach</a></li>
+    <li><a href="#ch16" class="navlink" data-target="ch16" style="--accent:var(--ai)"><span class="num">16</span> Channel playbooks</a></li>
+    <li><a href="#ch17" class="navlink" data-target="ch17" style="--accent:var(--engineering)"><span class="num">17</span> Follow-up &amp; discovery</a></li>
+    <li><a href="#ch18" class="navlink" data-target="ch18" style="--accent:var(--journal)"><span class="num">18</span> Objection handling</a></li>
+    <li><a href="#ch19" class="navlink" data-target="ch19" style="--accent:var(--experiments)"><span class="num">19</span> Competitor positioning</a></li>
+
+    <li class="navbook">Book IV — Sales &amp; closing</li>
+    <li><a href="#ch20" class="navlink" data-target="ch20" style="--accent:var(--research)"><span class="num">20</span> Proposal &amp; RACI</a></li>
+    <li><a href="#ch21" class="navlink" data-target="ch21" style="--accent:var(--engineering)"><span class="num">21</span> Closing doctrine</a></li>
+    <li><a href="#ch22" class="navlink" data-target="ch22" style="--accent:var(--journal)"><span class="num">22</span> Disqualification</a></li>
+    <li><a href="#ch23" class="navlink" data-target="ch23" style="--accent:var(--journal)"><span class="num">23</span> Handoff &amp; escalation</a></li>
+
+    <li class="navbook">Book V — Operations</li>
+    <li><a href="#ch24" class="navlink" data-target="ch24" style="--accent:var(--operations)"><span class="num">24</span> CRM &amp; pipeline</a></li>
+    <li><a href="#ch25" class="navlink" data-target="ch25" style="--accent:var(--journal)"><span class="num">25</span> Confidentiality &amp; AI</a></li>
+    <li><a href="#ch26" class="navlink" data-target="ch26" style="--accent:var(--research)"><span class="num">26</span> Performance &amp; KPIs</a></li>
+
+    <li class="navbook">Book VI — Constitution</li>
+    <li><a href="#ch27" class="navlink" data-target="ch27" style="--accent:var(--ai)"><span class="num">27</span> First assignment</a></li>
+    <li><a href="#ch28" class="navlink" data-target="ch28" style="--accent:var(--engineering)"><span class="num">28</span> First 30 days</a></li>
+    <li><a href="#ch29" class="navlink" data-target="ch29" style="--accent:var(--fg)"><span class="num">29</span> Field rules</a></li>
+    <li><a href="#ch30" class="navlink" data-target="ch30" style="--accent:var(--operations)"><span class="num">30</span> Quick reference</a></li>
+    <li><a href="#ch31" class="navlink" data-target="ch31" style="--accent:var(--fg)"><span class="num">31</span> The standard</a></li>
   </ul>
 </nav>
 
@@ -266,9 +313,9 @@ table.commercial tr:last-child td{border-bottom:none;}
   <section class="hero" id="hero">
     <div class="corner tl"></div><div class="corner tr"></div>
     <div class="eyebrow">Brand identity system / venture building engine</div>
-    <img class="heroimg" src="studio logo.png" alt="PlotArmour Studio">
+    <img class="heroimg" src="/logo-mark.png" alt="PlotArmour Studio">
     <h1 class="herotitle">Client Acquisition<br>Handbook</h1>
-    <p class="herodeck">PlotArmour's operating constitution for Client Acquisition Interns. How we research, approach, qualify and close business — and the standards expected while doing it. It does not replace the Internship Agreement; where contractual matters are concerned, the Agreement controls.</p>
+    <p class="herodeck">PlotArmour's operating constitution for Client Acquisition Interns. How we research, approach, qualify, sell and close business — who owns what, who gets paid what, and the standards expected while doing it. It does not replace the Internship Agreement; where contractual matters are concerned, the Agreement controls.</p>
     <div class="herostats">
       <div><div class="mini">Est.</div><div class="val">2025</div></div>
       <div><div class="mini">HQ.</div><div class="val">India</div></div>
@@ -281,9 +328,9 @@ table.commercial tr:last-child td{border-bottom:none;}
 
     <section class="chapter" id="ch00">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 00</div><div class="chaplabel">How to use this book</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 00 · BOOK I</div><div class="chaplabel">How to use this book</div></div>
         <h2 class="chtitle">How to use<br>this book</h2>
-        <p class="deck">This is not a generic HR handbook. It is a field manual — a company constitution, a sales playbook and a daily reference, built to take you from a completely new intern to an effective business-development operator.</p>
+        <p class="deck">This is not a generic HR handbook. It is PlotArmour's client-acquisition operating system — how we discover commercial opportunities, not just how interns sell. It takes you from a completely new intern to an effective business-development operator, and it tells you exactly who does what, who owns what, and who gets paid what.</p>
       </div>
 
       <h3 class="section reveal" style="--accent:var(--research)">This book answers</h3>
@@ -294,34 +341,35 @@ table.commercial tr:last-child td{border-bottom:none;}
           <li>How do I recognize and research a good prospect?</li>
           <li>How do I decide Agency, Verity, or both?</li>
           <li>How do I approach someone and start a useful conversation?</li>
-          <li>How do I qualify an opportunity and record a lead?</li>
+          <li>How do I qualify, score and record a lead?</li>
+          <li>How do I handle an objection, and how do I actually close?</li>
         </ul>
         <ul>
-          <li>How does attribution and ownership work?</li>
-          <li>When is a client actually considered closed?</li>
-          <li>How does performance compensation work?</li>
+          <li>How does attribution and ownership work — in every edge case?</li>
+          <li>When is a client actually considered closed, and what happens on a partial or reversed payment?</li>
+          <li>How does performance compensation work, scenario by scenario?</li>
           <li>When do I involve a Senior or the Founders' Office?</li>
           <li>What must remain confidential, and how do I use AI?</li>
-          <li>What does good performance look like, and how do I progress?</li>
+          <li>What does good performance look like, measured how?</li>
         </ul>
       </div>
 
       <div class="rule reveal">
         <span class="tag">THE POINT OF THIS BOOK</span>
-        <p style="margin:8px 0 0; color:var(--fg2); font-size:15px;">This handbook teaches you <b>how to think</b> — not merely scripts to repeat. A script fails the moment a real conversation goes off-plan. Judgment does not.</p>
+        <p style="margin:8px 0 0; color:var(--fg2); font-size:15px;">This handbook teaches you <b>how to think</b> — not merely scripts to repeat. A script fails the moment a real conversation goes off-plan. Judgment does not. Where judgment needs scaffolding — compensation math, lead status, escalation — this book gives you the exact structure so two interns never have to guess differently.</p>
       </div>
 
       <h3 class="section reveal" style="--accent:var(--research)">Source-of-truth hierarchy</h3>
       <div class="process reveal">
         <div class="pstep"><div class="n">01</div><div class="t"><b>Internship Agreement</b> — controls all contractual matters. Where this handbook and the Agreement differ, the Agreement wins.</div></div>
         <div class="pstep"><div class="n">02</div><div class="t"><b>Approved commercial information</b> — the PlotArmour product context and internal pricing workbook, translated here into usable sales knowledge.</div></div>
-        <div class="pstep"><div class="n">03</div><div class="t"><b>This handbook</b> — operating principles: prospecting, outreach, qualification, reporting, escalation, conduct.</div></div>
-        <div class="pstep"><div class="n">04</div><div class="t"><b>Internal leadership instructions</b> — authorized PlotArmour leadership may issue updates or new process on top of this book.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>This handbook</b> — operating principles: prospecting, outreach, qualification, closing, CRM, reporting, escalation, conduct.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Internal leadership instructions</b> — authorized PlotArmour leadership may issue updates or new process on top of this book. The Founders' Office holds final say on any compensation, attribution or scope scenario this book does not explicitly cover.</div></div>
       </div>
 
       <div class="warning reveal">
         <span class="tag">NOT A CONTRACT</span>
-        <p style="margin:8px 0 0; color:var(--fg2); font-size:14.5px;">This handbook explains operational standards, not employment terms. It does not create guaranteed earnings, employment benefits, fixed hours, termination conditions, or legal obligations beyond what the Internship Agreement states.</p>
+        <p style="margin:8px 0 0; color:var(--fg2); font-size:14.5px;">This handbook explains operational standards, not employment terms. It does not create guaranteed earnings, employment benefits, fixed hours, termination conditions, or legal obligations beyond what the Internship Agreement states. Every percentage, threshold and rule below is the operating default — the Founders' Office may adjust it, and where it does, the update supersedes this text.</p>
       </div>
     </section>
 
@@ -340,7 +388,7 @@ table.commercial tr:last-child td{border-bottom:none;}
 
       <div class="quote-manifesto reveal">We don't sell technology. We solve business problems with technology.</div>
 
-      <p class="reveal">Your job is not to find people to sell something to. Your job is to find businesses with problems worth solving, and to start a conversation that makes that visible to both sides.</p>
+      <p class="reveal">Your job is not to find people to sell something to. Your job is to find businesses with problems worth solving, and to start a conversation that makes that visible to both sides. Put another way: this is not <i>"how interns sell PlotArmour"</i> — it is <i>"how PlotArmour discovers commercial opportunities."</i> You are the discovery layer.</p>
 
       <h3 class="section reveal" style="--accent:var(--engineering)">The intern's mental model</h3>
       <p class="reveal">Think like a <b>Researcher + Business Analyst + Communicator + Opportunity Finder</b> — not simply a salesperson sending messages. Notice changes, inefficiencies, growth, customer friction, operational complexity and digital gaps everywhere you look.</p>
@@ -370,8 +418,8 @@ table.commercial tr:last-child td{border-bottom:none;}
     <section class="chapter" id="ch02">
       <div class="reveal">
         <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 02</div><div class="chaplabel">Role structure</div></div>
-        <h2 class="chtitle">Roles &amp;<br>reporting</h2>
-        <p class="deck">Everyone begins in the same seat. Where you go from there is earned.</p>
+        <h2 class="chtitle">Roles &amp;<br>the Senior system</h2>
+        <p class="deck">Everyone begins in the same seat. Where you go from there is earned — and once you lead a team, your job has its own measurable shape.</p>
       </div>
 
       <div class="dtree reveal">
@@ -409,6 +457,40 @@ table.commercial tr:last-child td{border-bottom:none;}
           <tr><td><b>Senior Outreach Officer</b></td><td>Leading 4–5 Juniors, reviewing daily reports, supporting closing, team discipline, consolidated weekly reporting to Founders' Office.</td></tr>
         </table>
       </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">The Senior operating system</h3>
+      <p class="reveal">Leading 4–5 Juniors is not a title — it is a daily and weekly operating rhythm.</p>
+      <div class="grid2 reveal">
+        <div>
+          <h4 class="sub">Daily</h4>
+          <ul>
+            <li>Review each Junior's pipeline and activity for the day</li>
+            <li>Resolve any attribution or duplicate-lead question raised</li>
+            <li>Jump into any active opportunity that needs a second voice</li>
+            <li>Flag prospects going stale (no activity in 10+ days)</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sub">Weekly</h4>
+          <ul>
+            <li>Consolidated team pipeline review, sent to the Founders' Office</li>
+            <li>Top opportunities, risks and blockers for the week</li>
+            <li>One coaching note per Junior — what to do more of, less of</li>
+            <li>Vertical/industry insight worth sharing across the team</li>
+          </ul>
+        </div>
+      </div>
+      <h4 class="sub reveal">Senior KPIs</h4>
+      <p class="reveal">A Senior is not measured by "led 4–5 people." They are measured by:</p>
+      <div class="checklist reveal">
+        <div class="citem">Team qualified-opportunity count and quality (see <b>Ch. 26 — Performance &amp; KPIs</b>)</div>
+        <div class="citem">Discovery-call and proposal quality across the team</div>
+        <div class="citem">Pipeline hygiene — stale-record rate, record completeness</div>
+        <div class="citem">Team conversion rates at each funnel stage</div>
+        <div class="citem">Junior development — are Juniors visibly improving month over month</div>
+        <div class="citem">Direct closing contribution, where the Senior personally closes</div>
+        <div class="citem">Reporting accuracy and timeliness to the Founders' Office</div>
+      </div>
     </section>
 
     <section class="chapter" id="ch03">
@@ -426,11 +508,11 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="box" style="--accent:var(--operations); border-top:3px solid var(--operations);">
           <span class="tag" style="color:var(--operations)">SENIOR OUTREACH OFFICER</span>
           <div class="bignum" style="--accent:var(--operations)">10%</div>
-          <p>on qualifying clients closed by their assigned team.</p>
+          <p>override on qualifying clients closed by their assigned team.</p>
         </div>
       </div>
 
-      <p class="reveal">The Agreement also states Senior Officers may have direct closing responsibilities. There is no separate personal-closing rate for Seniors beyond what the Agreement explicitly specifies — do not assume one.</p>
+      <p class="reveal">These two rates run together: when a Junior closes their own lead, the Junior earns 15% and their Senior separately earns a 10% team override on the same deal. That is the baseline model everything below extends.</p>
 
       <h3 class="section reveal" style="--accent:var(--operations)">General principles</h3>
       <div class="checklist reveal">
@@ -446,11 +528,26 @@ table.commercial tr:last-child td{border-bottom:none;}
         <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never tell an intern, or imply to a prospect, what a particular deal or month will earn. Compensation is a function of verified closures — not forecasts.</p>
       </div>
 
+      <h3 class="section reveal" style="--accent:var(--operations)">The full scenario matrix</h3>
+      <p class="reveal">Every closed-client scenario resolves to one of the rows below. Rates are internal defaults set by the Founders' Office and may be adjusted by them at any time — this table exists so no two Seniors resolve the same scenario differently.</p>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Scenario</th><th>Junior</th><th>Senior</th><th>Notes</th></tr>
+          <tr><td>Junior originates and personally closes</td><td class="num">15%</td><td class="num">10%</td><td>Baseline. Both paid on the same deal.</td></tr>
+          <tr><td>Junior originates, Senior steps in and closes</td><td class="num">8%</td><td class="num">17%</td><td>Senior's 10% override plus a 7% direct-close premium. Total stays at 25%.</td></tr>
+          <tr><td>Senior originates and personally closes, no Junior involved</td><td>—</td><td class="num">20%</td><td>Standalone full-cycle Senior rate.</td></tr>
+          <tr><td>Founders' Office closes a Junior-originated lead directly</td><td class="num">10%</td><td>—</td><td>Reduced origination credit; no override unless the Senior was actively involved in the cycle.</td></tr>
+          <tr><td>Referral (any source refers a new prospect)</td><td class="num">+5%</td><td>—</td><td>Flat referral credit to the referring intern, on top of whoever closes at their standard rate.</td></tr>
+          <tr><td>Existing client expansion / renewal</td><td class="num">15% / 10%</td><td class="num">as above</td><td>Standard rates apply to the account owner who actively drives the expansion — not automatic on account ownership alone.</td></tr>
+          <tr><td>Agency + Verity closed with the same client</td><td colspan="2" class="center">standard rate, twice</td><td>Each venture is a separate qualifying close, compensated on its own contract value.</td></tr>
+        </table>
+      </div>
+
       <h3 class="section reveal" style="--accent:var(--operations)">Payment cycle</h3>
       <div class="process reveal">
         <div class="pstep"><div class="n">01</div><div class="t">Compensation is <b>calculated</b> for qualifying clients closed during the applicable calendar month.</div></div>
         <div class="pstep"><div class="n">02</div><div class="t">Payment receipt is <b>verified</b>.</div></div>
-        <div class="pstep"><div class="n">03</div><div class="t">Attribution is <b>verified</b>.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t">Attribution is <b>verified</b> against the scenario matrix above.</div></div>
         <div class="pstep"><div class="n">04</div><div class="t">Compensation is <b>processed</b> per the Agreement.</div></div>
         <div class="pstep"><div class="n">05</div><div class="t">Payment is made at the <b>end of the applicable month</b>.</div></div>
       </div>
@@ -463,7 +560,7 @@ table.commercial tr:last-child td{border-bottom:none;}
 
     <section class="chapter" id="ch04">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 04</div><div class="chaplabel">Closed client &amp; attribution</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 04</div><div class="chaplabel">Closed client &amp; attribution constitution</div></div>
         <h2 class="chtitle">What counts as<br>a closed client</h2>
         <p class="deck">This is one of the most important definitions in this entire book.</p>
       </div>
@@ -490,28 +587,61 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
       <p class="reveal">Repeat this distinction to yourself every time compensation comes up. Excitement is not revenue. Only the advance payment closes a client.</p>
 
-      <h3 class="section reveal" style="--accent:var(--journal)">Attribution</h3>
-      <p class="reveal">Attribution is based on PlotArmour's official internal process — lead tracking, CRM records, outreach records, communication history, timestamps and documented activity. <b>PlotArmour's determination is final for performance compensation.</b></p>
+      <h3 class="section reveal" style="--accent:var(--journal)">Payment &amp; closing edge cases</h3>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Situation</th><th>Ruling</th></tr>
+          <tr><td>Any advance received, any amount</td><td>Triggers Closed status. Compensation is paid on the amount actually received, not the full contract value — see milestone row below.</td></tr>
+          <tr><td>Milestone project (e.g. ₹20,000 of a ₹2,00,000 contract)</td><td>Closes on the first advance. Compensation is paid proportionally as each subsequent milestone payment lands, not upfront on the full contract value.</td></tr>
+          <tr><td>Payment reversed, bounced or charged back</td><td>Closed status reverts to Negotiation. Any compensation already paid on that portion is clawed back per the Agreement.</td></tr>
+          <tr><td>Payment attempted but fails outright</td><td>Client remains in Proposal / Negotiation — never Closed.</td></tr>
+          <tr><td>Client pays, then later cancels</td><td>Compensation already earned on payment actually received and non-refunded stays earned. Compensation on any un-received future milestone does not.</td></tr>
+          <tr><td>Payment arrives from a different entity than the one negotiated</td><td>Valid if traceable to the same commercial relationship and decision-maker. Founders' Office confirms before compensation is processed.</td></tr>
+          <tr><td>Client pays after the closing intern has left PlotArmour</td><td>Compensation is still paid, on the normal monthly cycle, provided the opportunity was attributed and documented in the CRM before departure.</td></tr>
+        </table>
+      </div>
 
-      <h4 class="sub reveal">If multiple people touch the same prospect</h4>
+      <h3 class="section reveal" style="--accent:var(--journal)">Attribution — the roles</h3>
+      <p class="reveal">Attribution is based on PlotArmour's official internal process — lead tracking, CRM records, outreach records, communication history, timestamps and documented activity. <b>PlotArmour's determination is final for performance compensation.</b> Four roles exist on any opportunity, and one person can hold more than one:</p>
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--research)">LEAD ORIGINATOR</span><p>The person who first creates a valid, documented prospect record for this company.</p></div>
+        <div class="box"><span class="tag" style="color:var(--engineering)">OPPORTUNITY OWNER</span><p>The person actively progressing the opportunity right now.</p></div>
+        <div class="box"><span class="tag" style="color:var(--operations)">CLOSER</span><p>The person who directly participates in getting the advance payment received.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">SENIOR / TEAM OVERRIDE</span><p>The Senior whose team the Owner belongs to at the time of closing — separate, managerial credit per Ch. 03.</p></div>
+      </div>
+
+      <h4 class="sub reveal">Attribution edge cases</h4>
+      <div class="checklist reveal">
+        <div class="citem"><b>Ownership duration.</b> An Owner keeps the opportunity as long as there is a logged activity — contact attempt, note, or status change — at least once every 14 days. No activity for 14+ days makes it eligible for reassignment by the Senior.</div>
+        <div class="citem"><b>Duplicate leads.</b> The earliest verified CRM timestamp wins origination credit. The later record is merged into it, never deleted.</div>
+        <div class="citem"><b>Pre-existing PlotArmour relationship.</b> Re-discovering an existing client or prospect already in the CRM does not create a new origination credit. It stays with the existing owner.</div>
+        <div class="citem"><b>Inbound leads.</b> Attributed to whoever is on inbound rotation and first responds and qualifies it, per the rotation the Founders' Office sets.</div>
+        <div class="citem"><b>Founder-generated leads.</b> Origination credit sits with the Founders' Office. If handed to an intern to run end to end, that intern earns the standard closer rate with no origination percentage.</div>
+        <div class="citem"><b>Transferred leads.</b> A Senior-approved reassignment gives the new person Owner status going forward. Origination credit stays with whoever discovered it, if it was recorded before the transfer.</div>
+        <div class="citem"><b>Reactivated (dead) leads.</b> Whoever reactivates a lead with a genuinely new trigger becomes the new Owner. Original origination credit is preserved only if reactivation happens within 90 days of the last logged activity.</div>
+        <div class="citem"><b>Cross-team leads.</b> The originating Senior's team keeps it by default. The Founders' Office may reassign for capacity reasons; the two Seniors involved resolve first, escalating only if they can't agree.</div>
+        <div class="citem"><b>Former-intern leads.</b> See the payment edge-case table above — attribution and compensation both survive departure if the record was documented while the person was active.</div>
+      </div>
+
+      <h4 class="sub reveal">If multiple people touch the same prospect right now</h4>
       <div class="checklist reveal">
         <div class="citem">Do not fight over ownership.</div>
         <div class="citem">Do not manipulate records, delete another person's activity, or hide previous outreach.</div>
         <div class="citem">Do not create duplicate records intentionally.</div>
         <div class="citem">Escalate the conflict and document the overlap.</div>
-        <div class="citem">Allow PlotArmour to determine attribution.</div>
+        <div class="citem">Allow PlotArmour to determine attribution using the roles and edge cases above.</div>
       </div>
 
       <div class="definition reveal">
         <span class="term">FIELD RULE</span>
         <p style="margin:0; color:var(--fg); font-size:16px; font-weight:600;">If it isn't recorded, it didn't happen.</p>
       </div>
-      <p class="reveal">Every prospect record should let a Senior Officer or Founder open it and immediately understand who the prospect is, why they were contacted, what problem was identified, what has happened, and what happens next. Ideally every record captures: company name, website, industry, location, contact name/role/channel, lead source, Agency/Verity/Both, observed problem, potential opportunity, buying signal, outreach status, last contact, next action, notes, and attribution information.</p>
+      <p class="reveal">Every prospect record should let a Senior Officer or Founder open it and immediately understand who the prospect is, why they were contacted, what problem was identified, what has happened, and what happens next. See <b>Ch. 24 — CRM &amp; pipeline</b> for the exact field list and status states.</p>
     </section>
 
     <section class="chapter" id="ch05">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 05</div><div class="chaplabel">PlotArmour Agency</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 05 · BOOK II</div><div class="chaplabel">PlotArmour Agency</div></div>
         <h2 class="chtitle">PlotArmour<br>Agency</h2>
       </div>
 
@@ -548,6 +678,11 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 06</div><div class="chaplabel">Agency commercial map</div></div>
         <h2 class="chtitle">Agency packages &amp;<br>internal pricing</h2>
         <span class="internalref">Internal reference — not public pricing</span>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">REFERENCE ≠ QUOTE</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Every number below is a <b>training reference price</b>, built for internal qualification and conversation-planning. Never quote a number to a prospect externally unless a Senior or the Founders' Office has explicitly authorized it for that specific deal.</p>
       </div>
 
       <div class="tablewrap reveal">
@@ -624,12 +759,17 @@ table.commercial tr:last-child td{border-bottom:none;}
           <li><b>AI &amp; Platform</b> — AI assistant, document/data intelligence, PWA, offline, API, integrations, audit, security</li>
         </ul>
       </div>
+
+      <div class="warning reveal">
+        <span class="tag">SELLING VERITY WRONG</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Don't ask <i>"Do you need CRM, inventory, production, procurement and analytics?"</i> — that's feature-selling and turns you into an ERP checklist salesperson. Ask <i>"How does an order move from customer enquiry to delivery today?"</i> — then find where the information breaks. See the workflow maps in <b>Ch. 08</b>.</p>
+      </div>
     </section>
 
     <section class="chapter" id="ch08">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 08</div><div class="chaplabel">Verity commercial map</div></div>
-        <h2 class="chtitle">Verity tiers &amp;<br>customization</h2>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 08</div><div class="chaplabel">Verity commercial map &amp; workflow diagnosis</div></div>
+        <h2 class="chtitle">Verity tiers,<br>workflows &amp; customization</h2>
         <span class="internalref">Internal reference — not public pricing</span>
       </div>
 
@@ -645,6 +785,22 @@ table.commercial tr:last-child td{border-bottom:none;}
           <tr><td><b>Verity Dedicated</b></td><td>Deep adaptation required</td><td class="num">₹1,80,000</td><td class="num">₹15,000</td></tr>
         </table>
       </div>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Industry workflow maps</h3>
+      <p class="reveal">The fastest way to find a Verity opportunity is to trace one of these flows in a real conversation and ask where it breaks down today.</p>
+      <h4 class="sub reveal">Manufacturer</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">QUOTE</div><div class="arrow">→</div><div class="f">ORDER</div><div class="arrow">→</div><div class="f">BOM</div><div class="arrow">→</div><div class="f">PROCUREMENT</div><div class="arrow">→</div><div class="f">PRODUCTION</div><div class="arrow">→</div><div class="f">QC</div><div class="arrow">→</div><div class="f">INVENTORY</div><div class="arrow">→</div><div class="f">DISPATCH</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <h4 class="sub reveal">Distributor</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">QUOTE</div><div class="arrow">→</div><div class="f">ORDER</div><div class="arrow">→</div><div class="f">PURCHASE</div><div class="arrow">→</div><div class="f">INVENTORY</div><div class="arrow">→</div><div class="f">DISPATCH</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <h4 class="sub reveal">Service business</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">PROPOSAL</div><div class="arrow">→</div><div class="f">CLIENT</div><div class="arrow">→</div><div class="f">PROJECT</div><div class="arrow">→</div><div class="f">TEAM</div><div class="arrow">→</div><div class="f">TIMESHEET</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <p class="reveal">Ask a prospect to walk you through their version of the relevant flow. The step where they hesitate, say "we do that manually," or mention a spreadsheet is your opportunity.</p>
 
       <h3 class="section reveal" style="--accent:var(--operations)">Customization areas</h3>
       <div class="grid2 reveal">
@@ -668,9 +824,9 @@ table.commercial tr:last-child td{border-bottom:none;}
 
     <section class="chapter" id="ch09">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 09</div><div class="chaplabel">Prospecting universe</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 09</div><div class="chaplabel">Prospecting universe &amp; ICP</div></div>
         <h2 class="chtitle">The prospecting<br>universe</h2>
-        <p class="deck">This is Verity's addressable market — and much of it overlaps with Agency. Use it as a starting map, not a script.</p>
+        <p class="deck">This is Verity and Agency's addressable market — and much of it overlaps. Use it as a starting map, not a script. Combine it with the research methodology below before you write a single message.</p>
       </div>
 
       <div class="grid3 reveal" style="font-size:14px;">
@@ -696,6 +852,24 @@ table.commercial tr:last-child td{border-bottom:none;}
           <h4 class="sub" style="color:var(--ai);">Personal Services &amp; Digital</h4>
           <p>Salons, spas, gyms, yoga studios, wedding planners, photographers, car rental/wash, auto repair, cleaning/laundry, printing, tailors — plus SaaS, software agencies, startups, e-commerce, marketplaces, app/web dev, cybersecurity, data/AI companies, gaming and content/creator businesses.</p>
         </div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">Where to look</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>Company website and "About" page</li>
+          <li>LinkedIn — company page and founder/decision-maker profile</li>
+          <li>Instagram and other public social presence</li>
+          <li>Google Maps listing and reviews</li>
+          <li>Job postings — what are they hiring for right now?</li>
+        </ul>
+        <ul>
+          <li>Press releases, funding announcements, local news</li>
+          <li>Product launches and new locations</li>
+          <li>Customer reviews — recurring complaints are signal</li>
+          <li>Visible technology stack, website performance, checkout experience</li>
+          <li>Public filings, where relevant and legitimately accessible</li>
+        </ul>
       </div>
     </section>
 
@@ -725,12 +899,12 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="box"><span class="tag" style="color:var(--journal)">04 · AUTHORITY</span><p>Who makes or influences the decision?</p></div>
         <div class="box"><span class="tag" style="color:var(--journal)">05 · TIMING</span><p>Is there a realistic opportunity to act?</p></div>
       </div>
-      <p class="reveal">A good prospect has <b>Problem + Trigger + Fit + Authority + Timing</b> — not just one of them.</p>
+      <p class="reveal">A good prospect has <b>Problem + Trigger + Fit + Authority + Timing</b> — not just one of them. Turn this into a number using <b>Ch. 12 — Lead scoring.</b></p>
     </section>
 
     <section class="chapter" id="ch11">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--experiments)">CH. 11</div><div class="chaplabel">Buying signals</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--experiments)">CH. 11</div><div class="chaplabel">Buying signals &amp; research card</div></div>
         <h2 class="chtitle">Buying signals</h2>
         <div class="quote-manifesto">Timing creates relevance.</div>
       </div>
@@ -773,11 +947,58 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="pstep"><div class="n">04</div><div class="t">What operational or digital problem might exist, and which PlotArmour solution could be relevant.</div></div>
         <div class="pstep"><div class="n">05</div><div class="t">Who likely owns the problem, and why this conversation might matter now.</div></div>
       </div>
+
+      <h3 class="section reveal" style="--accent:var(--experiments)">The Prospect Research Card</h3>
+      <p class="reveal">Every researched prospect becomes one of these before outreach is written. This is what your CRM record should capture in full.</p>
+      <div class="fieldcard reveal">
+        <div class="fl"><span>Company</span><span>—</span></div>
+        <div class="fl"><span>Industry / Location</span><span>—</span></div>
+        <div class="fl"><span>Website</span><span>—</span></div>
+        <div class="fl"><span>Decision maker / Role</span><span>—</span></div>
+        <div class="fl"><span>Contact channel</span><span>—</span></div>
+        <div class="fl"><span>Business model / Customer type</span><span>—</span></div>
+        <div class="fl"><span>Size estimate</span><span>—</span></div>
+        <div class="fl"><span>Observation</span><span>—</span></div>
+        <div class="fl"><span>Problem hypothesis</span><span>—</span></div>
+        <div class="fl"><span>Trigger</span><span>—</span></div>
+        <div class="fl"><span>Buying signal</span><span>—</span></div>
+        <div class="fl"><span>Agency fit / Verity fit</span><span>—</span></div>
+        <div class="fl"><span>Why now / Why us</span><span>—</span></div>
+        <div class="fl"><span>Opportunity score</span><span>—</span></div>
+        <div class="fl"><span>Next action</span><span>—</span></div>
+      </div>
     </section>
 
     <section class="chapter" id="ch12">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 12</div><div class="chaplabel">Agency vs Verity</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 12</div><div class="chaplabel">Lead scoring</div></div>
+        <h2 class="chtitle">Deciding which<br>5 of 30 to contact first</h2>
+        <p class="deck">"Use your judgment" isn't enough scaffolding for a new intern staring at thirty researched companies. Score them.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">The Opportunity Score</h3>
+      <p class="reveal">Score every qualified prospect 0, 1 or 2 on each of the five qualification dimensions from Ch. 10.</p>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Dimension</th><th class="center">0</th><th class="center">1</th><th class="center">2</th></tr>
+          <tr><td>Problem</td><td class="center">None</td><td class="center">Possible</td><td class="center">Evident</td></tr>
+          <tr><td>Trigger</td><td class="center">None</td><td class="center">Weak</td><td class="center">Strong</td></tr>
+          <tr><td>Fit</td><td class="center">Weak</td><td class="center">Moderate</td><td class="center">Strong</td></tr>
+          <tr><td>Authority</td><td class="center">Unknown</td><td class="center">Influencer</td><td class="center">Decision-maker</td></tr>
+          <tr><td>Timing</td><td class="center">Unknown</td><td class="center">Later</td><td class="center">Active</td></tr>
+        </table>
+      </div>
+      <p class="reveal">Maximum score: <b>10.</b></p>
+      <div class="grid3 reveal">
+        <div class="box" style="border-top:3px solid var(--engineering);"><span class="tag" style="color:var(--engineering)">8–10 · PRIORITY A</span><p>Contact this week.</p></div>
+        <div class="box" style="border-top:3px solid var(--operations);"><span class="tag" style="color:var(--operations)">5–7 · PRIORITY B</span><p>Contact once your A list is worked.</p></div>
+        <div class="box" style="border-top:3px solid var(--journal);"><span class="tag" style="color:var(--journal)">0–4 · RESEARCH MORE</span><p>Not yet ready — dig deeper or deprioritize.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch13">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 13</div><div class="chaplabel">Agency vs Verity</div></div>
         <h2 class="chtitle">Agency vs. Verity<br>decision tree</h2>
       </div>
 
@@ -820,9 +1041,9 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch13">
+    <section class="chapter" id="ch14">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 13</div><div class="chaplabel">Commercial thinking</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 14</div><div class="chaplabel">Commercial thinking</div></div>
         <h2 class="chtitle">The commercial<br>thinking model</h2>
         <p class="deck">Move from company to conversation through the problem — never straight to a pitch.</p>
       </div>
@@ -850,16 +1071,16 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch14">
+    <section class="chapter" id="ch15">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 14</div><div class="chaplabel">The funnel &amp; outreach</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 15 · BOOK III</div><div class="chaplabel">The funnel &amp; outreach</div></div>
         <h2 class="chtitle">Client acquisition<br>funnel &amp; outreach</h2>
       </div>
 
       <div class="funnel reveal" style="font-size:10.5px;">
         <div class="f">RESEARCH</div><div class="arrow">→</div><div class="f">PROSPECT</div><div class="arrow">→</div><div class="f">QUALIFY</div><div class="arrow">→</div><div class="f">CONTACT</div><div class="arrow">→</div><div class="f">CONVERSATION</div><div class="arrow">→</div><div class="f">DISCOVERY</div><div class="arrow">→</div><div class="f">HANDOFF</div><div class="arrow">→</div><div class="f">PROPOSAL</div><div class="arrow">→</div><div class="f">DECISION</div><div class="arrow">→</div><div class="f" style="border-color:var(--operations); color:var(--operations);">ADVANCE PAID</div><div class="arrow">→</div><div class="f" style="border-color:var(--engineering); color:var(--engineering);">CLOSED</div>
       </div>
-      <p class="reveal">Each stage means something different. Do not skip discovery just to send a proposal faster.</p>
+      <p class="reveal">Each stage means something different. Do not skip discovery just to send a proposal faster. The exact CRM status names for this funnel are in <b>Ch. 24</b>.</p>
 
       <h3 class="section reveal" style="--accent:var(--research)">Outreach doctrine</h3>
       <div class="principle reveal" style="--accent:var(--research);"><div class="big">Earn the conversation. Don't send a pitch.</div></div>
@@ -873,14 +1094,78 @@ table.commercial tr:last-child td{border-bottom:none;}
       <p class="reveal">Avoid: <i>"Hello sir, we are a leading technology company offering innovative solutions…"</i> Avoid: <i>"We are experts in cutting-edge AI-powered digital transformation…"</i> Avoid huge lists of services.</p>
     </section>
 
-    <section class="chapter" id="ch15">
+    <section class="chapter" id="ch16">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 15</div><div class="chaplabel">Follow-up &amp; discovery</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 16</div><div class="chaplabel">Channel playbooks</div></div>
+        <h2 class="chtitle">Channel<br>playbooks</h2>
+        <p class="deck">The outreach doctrine in Ch. 15 is universal. Every channel bends it differently.</p>
+      </div>
+
+      <h4 class="sub reveal">LinkedIn</h4>
+      <div class="grid2 reveal">
+        <ul><li>Personalize the connection note — never send it blank</li><li>Wait for acceptance before pitching anything</li><li>First message references something specific about them</li></ul>
+        <ul><li>Never pitch inside the connection request itself</li><li>One follow-up after 4–5 days of silence is enough</li></ul>
+      </div>
+      <h4 class="sub reveal">Email</h4>
+      <div class="grid2 reveal">
+        <ul><li>Subject line is specific, not "Partnership opportunity"</li><li>Opening line proves you researched them, not us</li><li>One clear call to action — a short call, not a demo</li></ul>
+        <ul><li>Follow-up cadence: Ch. 17</li><li>Never attach large files or decks unsolicited</li></ul>
+      </div>
+      <h4 class="sub reveal">WhatsApp</h4>
+      <div class="grid2 reveal">
+        <ul><li>Only after some prior contact or a clearly public business number</li><li>Business hours only</li><li>Short message — WhatsApp is not email</li></ul>
+        <ul><li>Immediately stop on any opt-out signal</li><li>Never mass-broadcast the same message</li></ul>
+      </div>
+      <h4 class="sub reveal">Instagram</h4>
+      <div class="grid2 reveal">
+        <ul><li>DM only when the business is clearly run through the account</li><li>Comment-then-DM reads as more genuine than a cold DM</li></ul>
+        <ul><li>Never send the identical DM to a list — that is spam, not outreach</li></ul>
+      </div>
+      <h4 class="sub reveal">Phone</h4>
+      <div class="grid2 reveal">
+        <ul><li>Open with who you are and why you're calling in one breath</li><li>Ask permission to continue: "Do you have two minutes?"</li><li>Qualify before pitching, exactly as in any other channel</li></ul>
+        <ul><li>If a gatekeeper answers, be honest about who you are and ask who handles this</li><li>Leave a voicemail only if it's specific, never generic</li><li>Log every call in the CRM — outcome, next action</li></ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch17">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 17</div><div class="chaplabel">Follow-up &amp; discovery</div></div>
         <h2 class="chtitle">Follow-up &amp;<br>discovery</h2>
       </div>
 
       <h3 class="section reveal" style="--accent:var(--engineering)">Follow-up doctrine</h3>
-      <p class="reveal">Never make every follow-up "just following up." A follow-up should add a new observation, a relevant business development, a useful insight, clarification, or a reference to the earlier discussion. Follow up respectfully — and if a prospect clearly asks not to be contacted, respect that.</p>
+      <p class="reveal">Never make every follow-up "just following up." A follow-up should add a new observation, a relevant business development, a useful insight, clarification, or a reference to the earlier discussion.</p>
+
+      <h4 class="sub reveal">Default cadence</h4>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">D0</div><div class="t">Initial outreach.</div></div>
+        <div class="pstep"><div class="n">D3</div><div class="t">Relevant follow-up — a new angle, not a repeat.</div></div>
+        <div class="pstep"><div class="n">D7</div><div class="t">New insight or observation.</div></div>
+        <div class="pstep"><div class="n">D14</div><div class="t">Final useful follow-up for this cycle.</div></div>
+        <div class="pstep"><div class="n">D30</div><div class="t">Re-engagement, only if something genuinely changed.</div></div>
+      </div>
+
+      <h4 class="sub reveal">When NOT to follow up</h4>
+      <div class="checklist reveal">
+        <div class="citem">Explicit "no" or "not interested"</div>
+        <div class="citem">Unsubscribe or opt-out request, on any channel</div>
+        <div class="citem">"Don't contact me/us again"</div>
+        <div class="citem">Wrong person, and no referral to the right one was offered</div>
+        <div class="citem">Clearly irrelevant business</div>
+        <div class="citem">Abusive or hostile response</div>
+        <div class="citem">A legal or compliance request to stop</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">What happens after a reply — the decision path</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t">Reply is negative or a hard no → classify the objection (Ch. 18) or the rejection reason (Ch. 22), close the loop, do not push further.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t">Reply is positive but no clear problem stated → move to discovery, ask the questions below.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t">A real problem surfaces but PlotArmour isn't relevant to it → disqualify honestly (Ch. 22), don't force a fit.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t">Problem is relevant but the decision-maker isn't in the conversation yet → identify and route to them before proposing anything.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t">Decision-maker is engaged but timing is unclear → nurture on the D30 cadence instead of pushing for a proposal.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t">Problem + authority + timing all confirmed → proceed to full discovery, then Ch. 20 — Proposal.</div></div>
+      </div>
 
       <h3 class="section reveal" style="--accent:var(--engineering)">Discovery questions — Agency</h3>
       <div class="grid2 reveal">
@@ -920,9 +1205,145 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch16">
+    <section class="chapter" id="ch18">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 16</div><div class="chaplabel">Handoff &amp; escalation</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 18</div><div class="chaplabel">Objection handling</div></div>
+        <h2 class="chtitle">Objection<br>handling doctrine</h2>
+      </div>
+
+      <div class="principle reveal" style="--accent:var(--journal);">
+        <div class="big">Do not argue with objections. Investigate them.</div>
+      </div>
+      <p class="reveal">Every objection below is a request for more information, not a debate to win.</p>
+
+      <div class="objcard reveal"><div class="q">"Not interested."</div><p class="a">Ask what prompted that reaction — a bad past experience, no perceived need, or bad timing all need different responses. Don't push past a genuine no.</p></div>
+      <div class="objcard reveal"><div class="q">"We already have someone."</div><p class="a">"What's working well with them, and where do you still end up doing things manually?" — opens a comparison, not a confrontation.</p></div>
+      <div class="objcard reveal"><div class="q">"Send details."</div><p class="a">A common way to end a conversation politely. Send something specific and short, and ask one question back rather than a generic brochure.</p></div>
+      <div class="objcard reveal"><div class="q">"What's the price?"</div><p class="a">Answer with a range only if the scope is understood; otherwise: "It depends on scope — can I ask a couple of questions first?"</p></div>
+      <div class="objcard reveal"><div class="q">"Too expensive."</div><p class="a">Ask what it's being compared against. Price objections are usually value or trust objections in disguise.</p></div>
+      <div class="objcard reveal"><div class="q">"Maybe later."</div><p class="a">Ask what would need to be true for "later" to become "now." Log the trigger and nurture on the D30 cadence.</p></div>
+      <div class="objcard reveal"><div class="q">"We don't need this."</div><p class="a">Test the hypothesis, don't argue it: "Fair — can I ask how [specific process] works today?"</p></div>
+      <div class="objcard reveal"><div class="q">"Talk to my manager."</div><p class="a">Ask for a warm introduction rather than trying to circumvent them. Note the referrer as part of the CRM record.</p></div>
+      <div class="objcard reveal"><div class="q">"We're already using Zoho/Tally/Shopify/etc."</div><p class="a">See <b>Ch. 19 — Competitor positioning.</b> Never claim to be simply "better."</p></div>
+      <div class="objcard reveal"><div class="q">"Can you do it for ₹20k?"</div><p class="a">Never negotiate unauthorized pricing. "I'll check what's realistic for that budget and get back to you" — then escalate.</p></div>
+      <div class="objcard reveal"><div class="q">"What's your portfolio? Who are your clients?"</div><p class="a">Share only what's authorized for external sharing. Escalate if a case study is requested that you don't have approved access to.</p></div>
+    </section>
+
+    <section class="chapter" id="ch19">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--experiments)">CH. 19</div><div class="chaplabel">Competitor positioning</div></div>
+        <h2 class="chtitle">Competitor<br>positioning</h2>
+        <p class="deck">Especially relevant for Verity, where the prospect is usually replacing something, not buying nothing.</p>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">NEVER</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never respond to "we already use X" with "we're better." That's an argument, and it's usually false — every tool is good at something.</p>
+      </div>
+
+      <p class="reveal">Instead, ask: <i>"What is working well with your current system, and where are you still relying on manual processes?"</i> That question does the qualification work for you.</p>
+
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>They mention</th><th>What to ask</th></tr>
+          <tr><td>Zoho / Odoo / ERPNext</td><td>"What did you end up customizing yourselves, and what still needs a workaround?"</td></tr>
+          <tr><td>Tally</td><td>"Is that just accounting, or does it also cover inventory and production for you?"</td></tr>
+          <tr><td>Salesforce / HubSpot</td><td>"Is that CRM connected to your operations side, or is that still separate?"</td></tr>
+          <tr><td>Shopify</td><td>"How's that connected to your inventory and fulfillment behind the scenes?"</td></tr>
+          <tr><td>Custom software</td><td>"Who built and maintains it, and how easy is it to change as you grow?"</td></tr>
+          <tr><td>Spreadsheets / WhatsApp</td><td>"What happens when two people update the same sheet at once?"</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch20">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 20 · BOOK IV</div><div class="chaplabel">Proposal &amp; RACI</div></div>
+        <h2 class="chtitle">Who does what,<br>from discovery to payment</h2>
+        <p class="deck">The handbook previously said "escalate." Here is exactly who owns each activity.</p>
+      </div>
+
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Activity</th><th class="center">Intern</th><th class="center">Senior</th><th class="center">Founders</th></tr>
+          <tr><td>Research</td><td class="center">R</td><td class="center">A</td><td class="center">I</td></tr>
+          <tr><td>Initial outreach</td><td class="center">R</td><td class="center">A</td><td class="center">I</td></tr>
+          <tr><td>Qualification</td><td class="center">R</td><td class="center">A</td><td class="center">I</td></tr>
+          <tr><td>Discovery call</td><td class="center">R</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Technical scope</td><td class="center">I</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Pricing</td><td class="center">I</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Proposal drafting</td><td class="center">C</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Negotiation</td><td class="center">I / C</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Contract</td><td class="center">I</td><td class="center">I</td><td class="center">A</td></tr>
+          <tr><td>Invoice / payment</td><td class="center">I</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Handoff to delivery</td><td class="center">R</td><td class="center">A</td><td class="center">C</td></tr>
+        </table>
+      </div>
+      <p class="reveal"><b>R</b> — does the work. <b>A</b> — accountable for the outcome. <b>C</b> — consulted before it moves. <b>I</b> — informed after.</p>
+    </section>
+
+    <section class="chapter" id="ch21">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 21</div><div class="chaplabel">Closing doctrine</div></div>
+        <h2 class="chtitle">Closing<br>doctrine</h2>
+        <p class="deck">The funnel ends at Advance Paid → Closed. This is the path that gets a qualified opportunity there.</p>
+      </div>
+
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t">Discovery complete — problem, trigger, fit, authority and timing all confirmed.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t">Scope confirmed with the prospect in writing or clearly documented notes.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t">Internal feasibility confirmed — Senior/Founders sign off the scope is buildable as discussed.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t">Commercial approval — pricing and terms authorized internally.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t">Proposal sent — per the RACI in Ch. 20.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t">Decision-maker alignment confirmed — the person receiving the proposal can actually say yes.</div></div>
+        <div class="pstep"><div class="n">07</div><div class="t">Objection handling — per Ch. 18, investigate before responding.</div></div>
+        <div class="pstep"><div class="n">08</div><div class="t">Negotiation — within authorized terms only.</div></div>
+        <div class="pstep"><div class="n">09</div><div class="t">Agreement reached — verbal or written yes.</div></div>
+        <div class="pstep"><div class="n">10</div><div class="t">Invoice raised / payment requested.</div></div>
+        <div class="pstep"><div class="n">11</div><div class="t">Advance received and verified.</div></div>
+        <div class="pstep"><div class="n">12</div><div class="t">Closed — per the definition in Ch. 04.</div></div>
+        <div class="pstep"><div class="n">13</div><div class="t">Handoff to delivery, with full context transferred — not a bare client name.</div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch22">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 22</div><div class="chaplabel">Disqualification &amp; rejection</div></div>
+        <h2 class="chtitle">Knowing when<br>to walk away</h2>
+        <p class="deck">A good business developer doesn't just generate pipeline. They protect the company's time.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">Grounds to disqualify</h3>
+      <div class="checklist reveal">
+        <div class="citem">No meaningful problem, after genuine discovery</div>
+        <div class="citem">No realistic budget for any relevant scope</div>
+        <div class="citem">An impossible timeline</div>
+        <div class="citem">No access to anyone with real authority</div>
+        <div class="citem">Abusive or disrespectful behavior</div>
+        <div class="citem">Expectations that no honest proposal could meet</div>
+        <div class="citem">A request PlotArmour isn't authorized or able to deliver</div>
+        <div class="citem">Fundamentally incompatible requirements</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">Rejection taxonomy</h3>
+      <p class="reveal">"Not now" and "never contact us again" are different outcomes and need different CRM statuses. Record the real reason.</p>
+      <div class="grid3 reveal">
+        <div class="box"><span class="tag" style="color:var(--journal)">NO FIT</span><p>PlotArmour genuinely isn't relevant here.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">NO BUDGET</span><p>Interested, cannot fund it now or ever at this size.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">NO TIMING</span><p>Real interest, wrong moment. Nurture on the D30 cadence.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">NOT INTERESTED</span><p>Flat no, no stated reason.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">WRONG PERSON</span><p>No path found to the actual decision-maker.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">REVISIT LATER</span><p>Explicit request to come back at a later date.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">LOST TO COMPETITOR</span><p>Chose another vendor.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">LOST ON PRICE</span><p>Chose not to proceed on cost alone.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">LOST ON SCOPE/TRUST</span><p>Scope mismatch, or confidence in PlotArmour wasn't established.</p></div>
+      </div>
+      <p class="reveal">This data is valuable to PlotArmour beyond your own pipeline — record it accurately even when a deal is lost.</p>
+    </section>
+
+    <section class="chapter" id="ch23">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 23</div><div class="chaplabel">Handoff &amp; escalation</div></div>
         <h2 class="chtitle">Pricing discipline,<br>handoff &amp; escalation</h2>
       </div>
 
@@ -939,14 +1360,21 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
       <div class="rule reveal"><span class="tag">WHEN UNCERTAIN</span><p style="margin:8px 0 0; font-size:15px; color:var(--fg2);">Escalate rather than improvise.</p></div>
 
-      <h3 class="section reveal" style="--accent:var(--journal)">Escalate to a Senior or the Founders' Office when</h3>
-      <div class="checklist reveal">
-        <div class="citem">Detailed pricing or custom scope is requested</div>
-        <div class="citem">Technical architecture, integrations, or enterprise requirements appear</div>
-        <div class="citem">Legal, contract, or security questions arise</div>
-        <div class="citem">The prospect requests guarantees</div>
-        <div class="citem">The opportunity is strategically important, or Agency + Verity may both be relevant</div>
-        <div class="citem">Multiple people claim attribution, or you are unsure what to propose</div>
+      <h3 class="section reveal" style="--accent:var(--journal)">Escalation matrix</h3>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Situation</th><th class="center">Intern</th><th class="center">Senior</th><th class="center">Founders</th></tr>
+          <tr><td>Basic prospect / service question</td><td class="center">✓</td><td class="center">—</td><td class="center">—</td></tr>
+          <tr><td>Pricing request beyond a public range</td><td class="center">→</td><td class="center">✓</td><td class="center">—</td></tr>
+          <tr><td>Custom scope</td><td class="center">→</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Technical architecture</td><td class="center">→</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Contract terms</td><td class="center">—</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Security question</td><td class="center">—</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Legal question</td><td class="center">—</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Enterprise-scale deal</td><td class="center">—</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Agency + Verity same client</td><td class="center">→</td><td class="center">→</td><td class="center">✓</td></tr>
+          <tr><td>Attribution conflict</td><td class="center">→</td><td class="center">✓</td><td class="center">escalation if unresolved</td></tr>
+        </table>
       </div>
       <p class="reveal">You don't need to know everything. You need to recognize when the next person should enter the conversation.</p>
       <div class="funnel reveal" style="justify-content:center;">
@@ -954,12 +1382,23 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch17">
+    <section class="chapter" id="ch24">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 17</div><div class="chaplabel">Pipeline discipline</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 24 · BOOK V</div><div class="chaplabel">Pipeline discipline</div></div>
         <h2 class="chtitle">CRM &amp; pipeline<br>discipline</h2>
         <p class="deck">A prospect should never exist only in someone's memory.</p>
       </div>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Lead status — the state machine</h3>
+      <p class="reveal">Every prospect record sits in exactly one of these statuses. This is the authoritative list — "interested," "qualified," "opportunity" mean nothing unless they map to one of these.</p>
+      <div class="stateflow reveal">
+        <div class="s">RESEARCH</div><div class="arrow">→</div><div class="s">PROSPECT</div><div class="arrow">→</div><div class="s">CONTACTED</div><div class="arrow">→</div><div class="s">RESPONDED</div><div class="arrow">→</div><div class="s">QUALIFIED</div><div class="arrow">→</div><div class="s">DISCOVERY</div><div class="arrow">→</div><div class="s">OPPORTUNITY</div><div class="arrow">→</div><div class="s">HANDOFF</div><div class="arrow">→</div><div class="s">PROPOSAL</div><div class="arrow">→</div><div class="s">NEGOTIATION</div><div class="arrow">→</div><div class="s">VERBAL YES</div><div class="arrow">→</div><div class="s">INVOICE / PAYMENT REQUESTED</div><div class="arrow">→</div><div class="s">ADVANCE RECEIVED</div><div class="arrow">→</div><div class="s win">CLOSED WON</div>
+      </div>
+      <h4 class="sub reveal">Terminal / negative statuses</h4>
+      <div class="stateflow terminal reveal">
+        <div class="s">NOT A FIT</div><div class="s">UNRESPONSIVE</div><div class="s">LOST</div><div class="s">DEFERRED</div><div class="s">DISQUALIFIED</div>
+      </div>
+      <p class="reveal">See <b>Ch. 22</b> for exactly which rejection reason maps to which terminal status.</p>
 
       <h3 class="section reveal" style="--accent:var(--operations)">The official system should capture</h3>
       <div class="grid3 reveal">
@@ -967,7 +1406,7 @@ table.commercial tr:last-child td{border-bottom:none;}
         <ul><li>When</li><li>Problem</li><li>Trigger</li></ul>
         <ul><li>Contact</li><li>Status &amp; next action</li><li>Attribution</li></ul>
       </div>
-      <p class="reveal">A good record lets another person take over the opportunity without starting from zero.</p>
+      <p class="reveal">A good record lets another person take over the opportunity without starting from zero. See the full Prospect Research Card in <b>Ch. 11</b> for the complete field list.</p>
 
       <h3 class="section reveal" style="--accent:var(--operations)">Lead conflict protocol</h3>
       <div class="process reveal">
@@ -975,7 +1414,7 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="pstep"><div class="n">02</div><div class="t">Do not delete or alter records.</div></div>
         <div class="pstep"><div class="n">03</div><div class="t">Inform your Senior and document the overlap.</div></div>
         <div class="pstep"><div class="n">04</div><div class="t">Do not secretly continue competing outreach.</div></div>
-        <div class="pstep"><div class="n">05</div><div class="t">Allow internal attribution to determine ownership.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t">Allow internal attribution to determine ownership per Ch. 04.</div></div>
       </div>
       <div class="warning reveal"><span class="tag">NEVER</span><p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never manipulate attribution for compensation.</p></div>
 
@@ -987,14 +1426,28 @@ table.commercial tr:last-child td{border-bottom:none;}
       <p class="reveal">Protect PlotArmour's reputation. Every message represents the company.</p>
     </section>
 
-    <section class="chapter" id="ch18">
+    <section class="chapter" id="ch25">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 18</div><div class="chaplabel">Confidentiality, IP &amp; AI</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 25</div><div class="chaplabel">Confidentiality, IP &amp; AI</div></div>
         <h2 class="chtitle">Confidentiality,<br>IP &amp; AI policy</h2>
       </div>
 
       <h3 class="section reveal" style="--accent:var(--journal)">Confidentiality</h3>
-      <p class="reveal">You may encounter internal pricing, lead lists, client and prospect information, strategies, proposals, designs, code, credentials, internal communications, product information and business processes. These must be protected. Do not share confidential documents externally, publish private information, send screenshots of internal systems, expose client information, disclose credentials, or distribute internal documents. Obligations continue per the Internship Agreement.</p>
+      <p class="reveal">You may encounter internal pricing, lead lists, client and prospect information, strategies, proposals, designs, code, credentials, internal communications, product information and business processes. These must be protected.</p>
+      <h4 class="sub reveal">Never paste any of this into an external AI tool, or share it outside PlotArmour</h4>
+      <div class="checklist reveal">
+        <div class="citem">Client names paired with private information</div>
+        <div class="citem">Phone numbers and email addresses</div>
+        <div class="citem">Contracts and proposals</div>
+        <div class="citem">Internal pricing</div>
+        <div class="citem">Source code</div>
+        <div class="citem">Credentials or API keys</div>
+        <div class="citem">Internal system screenshots</div>
+        <div class="citem">Private CRM exports</div>
+        <div class="citem">Unreleased product information</div>
+        <div class="citem">Financial information</div>
+      </div>
+      <div class="rule reveal"><span class="tag">DEFAULT RULE</span><p style="margin:8px 0 0; font-size:15px; color:var(--fg2);">If you're unsure whether something is confidential, treat it as confidential.</p></div>
 
       <h3 class="section reveal" style="--accent:var(--journal)">Intellectual property</h3>
       <p class="reveal">All work, design, code, strategy and materials created during the internship remain the exclusive property of PlotArmour Studio, per the Agreement. Do not reuse internal work independently, publish it without authorization, claim it as personal commercial property, or distribute source code, design files, or strategy documents.</p>
@@ -1014,27 +1467,36 @@ table.commercial tr:last-child td{border-bottom:none;}
       <p class="reveal">Always verify outputs, fact-check claims, and protect confidential information — never paste confidential material into an AI tool without authorization.</p>
     </section>
 
-    <section class="chapter" id="ch19">
+    <section class="chapter" id="ch26">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 19</div><div class="chaplabel">Performance standard</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 26</div><div class="chaplabel">Performance standard &amp; KPIs</div></div>
         <h2 class="chtitle">What good<br>performance looks like</h2>
         <p class="deck">Success is not defined by message count.</p>
       </div>
 
-      <div class="grid2 reveal">
-        <ul>
-          <li><b>Activity</b> — is the person consistently working?</li>
-          <li><b>Research quality</b> — are prospects actually relevant?</li>
-          <li><b>Outreach quality</b> — are messages personalized and useful?</li>
-          <li><b>Conversations</b> — can genuine interest be created?</li>
-        </ul>
-        <ul>
-          <li><b>Qualification</b> — can problem, trigger, fit, authority and timing be identified?</li>
-          <li><b>Pipeline discipline</b> — are records accurate and current?</li>
-          <li><b>Commercial judgement</b> — do they know what should and shouldn't be proposed?</li>
-          <li><b>Reliability</b> — are reports accurate and timely?</li>
-        </ul>
+      <h3 class="section reveal" style="--accent:var(--research)">The five levels</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">L1</div><div class="t"><b>Activity</b> — research completed, prospects identified, outreach sent.</div></div>
+        <div class="pstep"><div class="n">L2</div><div class="t"><b>Quality</b> — qualified prospects, response rate, positive-response rate, meaningful conversations.</div></div>
+        <div class="pstep"><div class="n">L3</div><div class="t"><b>Pipeline</b> — discovery calls, qualified opportunities, proposals sent, active negotiations.</div></div>
+        <div class="pstep"><div class="n">L4</div><div class="t"><b>Revenue</b> — advances received, closed clients, revenue generated.</div></div>
+        <div class="pstep"><div class="n">L5</div><div class="t"><b>Quality of revenue</b> — retention, client satisfaction, project quality, attribution accuracy.</div></div>
       </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">KPI definitions</h3>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>KPI</th><th>Formula</th></tr>
+          <tr><td>Response rate</td><td>Replies ÷ Delivered outreach</td></tr>
+          <tr><td>Positive response rate</td><td>Positive replies ÷ Replies</td></tr>
+          <tr><td>Qualification rate</td><td>Qualified opportunities ÷ Responses</td></tr>
+          <tr><td>Discovery conversion</td><td>Discovery meetings ÷ Qualified opportunities</td></tr>
+          <tr><td>Proposal conversion</td><td>Proposals ÷ Discovery meetings</td></tr>
+          <tr><td>Close rate</td><td>Closed clients ÷ Proposals</td></tr>
+          <tr><td>Revenue per qualified opportunity</td><td>Total closed revenue ÷ Qualified opportunities</td></tr>
+        </table>
+      </div>
+      <p class="reveal">These give a Senior or Founder an objective way to compare interns — not by who sent the most messages, but by where in the funnel their work is actually strong or weak.</p>
 
       <h3 class="section reveal" style="--accent:var(--research)">Good vs. bad, side by side</h3>
       <div class="badgood reveal">
@@ -1055,9 +1517,9 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch20">
+    <section class="chapter" id="ch27">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 20</div><div class="chaplabel">First assignment</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 27 · BOOK VI</div><div class="chaplabel">First assignment</div></div>
         <h2 class="chtitle">The 10 → 3 → 1 → 100<br>exercise</h2>
         <p class="deck">Every newly onboarded intern completes this. It is an onboarding exercise, not a hiring filter.</p>
       </div>
@@ -1070,15 +1532,30 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="pstep"><div class="n">05</div><div class="t"><b>Explain the 100-prospect system</b> — how would you find another 100 businesses similar to the strongest prospects?</div></div>
       </div>
 
+      <h3 class="section reveal" style="--accent:var(--ai)">Scoring rubric</h3>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Criterion</th><th class="num">Weight</th></tr>
+          <tr><td>Research depth</td><td class="num">20</td></tr>
+          <tr><td>Problem identification</td><td class="num">20</td></tr>
+          <tr><td>Trigger identification</td><td class="num">15</td></tr>
+          <tr><td>Agency / Verity fit</td><td class="num">15</td></tr>
+          <tr><td>Decision-maker identification</td><td class="num">10</td></tr>
+          <tr><td>Opportunity reasoning</td><td class="num">10</td></tr>
+          <tr><td>Outreach quality</td><td class="num">10</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>100</b></td></tr>
+        </table>
+      </div>
+
       <div class="definition reveal">
         <span class="term">WHAT THIS TEACHES</span>
         <p style="margin:0; font-size:15px; color:var(--fg); font-weight:600;">Research → Judgement → Communication → Scale.</p>
       </div>
     </section>
 
-    <section class="chapter" id="ch21">
+    <section class="chapter" id="ch28">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 21</div><div class="chaplabel">First 30 days</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 28</div><div class="chaplabel">First 30 days</div></div>
         <h2 class="chtitle">The first<br>30 days</h2>
       </div>
 
@@ -1092,11 +1569,11 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch22">
+    <section class="chapter" id="ch29">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--fg)">CH. 22</div><div class="chaplabel">Field rules</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--fg)">CH. 29</div><div class="chaplabel">Field rules</div></div>
         <h2 class="chtitle">Field rules</h2>
-        <p class="deck">Keep these fourteen close. They resolve most situations on their own.</p>
+        <p class="deck">Keep these close. They resolve most situations on their own.</p>
       </div>
 
       <div class="grid2 reveal">
@@ -1111,21 +1588,22 @@ table.commercial tr:last-child td{border-bottom:none;}
         <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Every conversation should create information.</p></div>
         <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Sell the outcome, not the technology.</p></div>
         <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">If it isn't recorded, it didn't happen.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Investigate objections. Don't argue with them.</p></div>
         <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Protect PlotArmour's reputation.</p></div>
         <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Never manipulate attribution.</p></div>
         <div class="rule" style="margin-bottom:12px; border-color:var(--operations);"><p style="margin:0; font-size:14.5px; color:var(--fg);">The goal is not activity. The goal is qualified opportunity.</p></div>
       </div>
     </section>
 
-    <section class="chapter" id="ch23">
+    <section class="chapter" id="ch30">
       <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 23</div><div class="chaplabel">Quick reference</div></div>
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 30</div><div class="chaplabel">Quick reference</div></div>
         <h2 class="chtitle">Quick<br>reference</h2>
       </div>
 
       <div class="grid2 reveal">
         <div class="box"><span class="tag" style="color:var(--research)">WHAT DO WE DO?</span><p><b>Agency</b> — create online systems and digital solutions for businesses.<br><br><b>Verity</b> — connect recurring business workflows into configurable operating infrastructure.</p></div>
-        <div class="box"><span class="tag" style="color:var(--journal)">WHAT IS A STRONG OPPORTUNITY?</span><p>Problem + Trigger + Fit + Authority + Timing.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">WHAT IS A STRONG OPPORTUNITY?</span><p>Problem + Trigger + Fit + Authority + Timing. Score it — Ch. 12.</p></div>
       </div>
       <div class="grid2 reveal">
         <div class="box"><span class="tag" style="color:var(--operations)">WHAT COUNTS AS CLOSED?</span><p>Required advance payment received. Nothing before that.</p></div>
@@ -1143,9 +1621,9 @@ table.commercial tr:last-child td{border-bottom:none;}
 
   </div>
 
-  <section class="manifesto chapter" id="ch24">
+  <section class="manifesto chapter" id="ch31">
     <div class="reveal">
-      <div class="label">CH. 24 — The PlotArmour standard</div>
+      <div class="label">CH. 31 — The PlotArmour standard</div>
       <div class="lines">
         <div class="quote-manifesto">We operate with curiosity before assumption.</div>
         <div class="quote-manifesto">We research before we reach out.</div>
@@ -1191,9 +1669,15 @@ table.commercial tr:last-child td{border-bottom:none;}
 
   var toggle = document.getElementById('navtoggle');
   var rail = document.getElementById('navrail');
-  toggle.addEventListener('click', function(){ rail.classList.toggle('open'); });
+  toggle.addEventListener('click', function(){
+    var open = rail.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   rail.addEventListener('click', function(e){
-    if (e.target.closest('a')) rail.classList.remove('open');
+    if (e.target.closest('a')){
+      rail.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
   });
 
   var reveals = document.querySelectorAll('.reveal');
@@ -1211,16 +1695,21 @@ table.commercial tr:last-child td{border-bottom:none;}
   var sections = Array.from(links).map(function(l){
     return document.getElementById(l.dataset.target);
   }).filter(Boolean);
+  var ratios = new Map();
   var navIo = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
-      var link = document.querySelector('.navlink[data-target="'+entry.target.id+'"]');
-      if (!link) return;
-      if (entry.isIntersecting){
-        links.forEach(function(l){ l.classList.remove('active'); });
-        link.classList.add('active');
-      }
+      ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
     });
-  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    var bestId = null, bestRatio = 0;
+    ratios.forEach(function(ratio, id){
+      if (ratio > bestRatio){ bestRatio = ratio; bestId = id; }
+    });
+    if (bestId){
+      links.forEach(function(l){ l.classList.remove('active'); });
+      var link = document.querySelector('.navlink[data-target="'+bestId+'"]');
+      if (link) link.classList.add('active');
+    }
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:[0,0.25,0.5,0.75,1]});
   sections.forEach(function(s){ navIo.observe(s); });
 })();
 </script>
