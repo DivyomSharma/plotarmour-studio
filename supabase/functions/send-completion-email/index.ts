@@ -63,7 +63,7 @@ serve(async (req) => {
             <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Department:</td><td style="color: #0f172a;">${record.department}</td></tr>
             <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Internship Duration:</td><td style="color: #0f172a;">${startClean} – ${endClean}</td></tr>
             <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Reporting To:</td><td style="color: #0f172a;">Divyom Sharma, Founder</td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Stipend:</td><td style="color: #0f172a;">Unpaid (Performance-Based Opportunity)</td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">Commission-Based Opportunity</td></tr>
           </table>
 
           <p style="line-height: 1.6; color: #334155;">During your tenure with us, you were actively involved in contributing to projects within the ${record.department} division. Your responsibilities included executing assigned tasks, maintaining workflow discipline, and contributing towards structured development and brand-driven outputs.</p>

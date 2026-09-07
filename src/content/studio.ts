@@ -352,16 +352,16 @@ export const INTERNSHIP_ROLES: InternshipRole[] = [
       natureBullets: [
         "This internship is for training and skill development purposes only.",
         "It does not constitute employment and does not guarantee a job offer.",
-        "There is no fixed monthly stipend or guaranteed salary. All earnings are performance-based, as set out below.",
+        "There is no fixed monthly stipend or guaranteed salary. All earnings are commission-based, as set out below.",
       ],
       compensation:
-        "Compensation is performance-based: 10–15% of the closed deal value for every client you successfully acquire, depending on your assigned role (see Role Structure below). PlotArmour's average client project value is approximately ₹1,00,000, which typically works out to roughly ₹10,000–₹15,000 per closed client. Earnings therefore scale directly with the number and value of clients closed — there is no cap.",
+        "Compensation is commission-based: 10–15% of the closed deal value for every client you successfully acquire, depending on your assigned role (see Role Structure below). PlotArmour's average client project value is approximately ₹1,00,000, which typically works out to roughly ₹10,000–₹15,000 per closed client. Earnings therefore scale directly with the number and value of clients closed — there is no cap.",
       roleStructure:
         "Everyone starts as a Client Acquisition Intern. After the onboarding assignment, based on performance, PlotArmour assigns each intern as either a Junior Outreach Officer or a Senior Outreach Officer. A Junior Outreach Officer works independently under a Senior Outreach Officer and earns 15% on every client they personally close. A Senior Outreach Officer leads a small team of 4–5 Junior Outreach Officers and earns 10% on every client closed by any member of their team, in addition to any they close directly.",
       reporting:
         "A Senior Outreach Officer is responsible for their team: reviewing daily reports submitted by their Junior Outreach Officers and submitting a consolidated weekly report to the Founders' Office.",
       closedClient:
-        "For the purposes of performance-based compensation, a client will be considered successfully closed only after PlotArmour has received the required advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the advance payment do not constitute a closed client.",
+        "For the purposes of commission-based compensation, a client will be considered successfully closed only after PlotArmour has received the required advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the advance payment do not constitute a closed client.",
       attribution:
         "A client will be attributed to an Intern based on PlotArmour's official lead tracking, outreach records, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating performance compensation.",
       payment:

@@ -310,7 +310,7 @@ export default function InternshipAgreement() {
                     {(terms?.natureBullets ?? [
                       "This internship is for training and skill development purposes only.",
                       "It does not constitute employment and does not guarantee a job offer.",
-                      "This internship is unpaid. Performance-based incentives or extensions are at the sole discretion of the Studio.",
+                      "There is no fixed monthly stipend or guaranteed salary. All earnings are commission-based, as set out below.",
                     ]).map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
