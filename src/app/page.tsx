@@ -23,6 +23,7 @@ export default function Page() {
         'https://merch.theplotarmour.xyz',
         'https://store.theplotarmour.xyz',
         'https://www.instagram.com/plotarmourstudio',
+        'https://chat.whatsapp.com/FvCBlmDJBzoHOs7oimqSCu',
       ],
     },
     {
