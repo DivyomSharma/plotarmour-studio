@@ -217,12 +217,12 @@ table.commercial tr:last-child td{border-bottom:none;}
   font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--grey); text-transform:uppercase;}
 
 .totop{
-  position:fixed; right:24px; bottom:24px; width:44px; height:44px; border:1px solid var(--line2); background:var(--panel);
+  position:fixed; right:24px; top:24px; width:44px; height:44px; border:1px solid var(--line2); background:var(--panel);
   display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:120; opacity:0; pointer-events:none;
   transition:opacity .3s, transform .2s; color:var(--fg2);
 }
 .totop.show{opacity:1; pointer-events:auto;}
-.totop:hover{border-color:var(--fg2); transform:translateY(-2px);}
+.totop:hover{border-color:var(--fg2); transform:translateY(-4px);}
 
 @media (max-width:960px){
   :root{--navw:0px;}
@@ -254,7 +254,7 @@ table.commercial tr:last-child td{border-bottom:none;}
 
 <button class="navtoggle" id="navtoggle" aria-label="Toggle chapter navigation" aria-expanded="false" aria-controls="navrail"><span></span></button>
 
-<nav class="navrail" id="navrail">
+<nav class="navrail" id="navrail" data-lenis-prevent>
   <div class="navbrand">
     <img src="/logo-mark.png" alt="">
     <div class="t">PLOTARMOUR<small>Client Acquisition Handbook</small></div>
@@ -265,8 +265,6 @@ table.commercial tr:last-child td{border-bottom:none;}
     <li class="navbook">Book I — Identity</li>
     <li><a href="#ch00" class="navlink" data-target="ch00" style="--accent:var(--research)"><span class="num">00</span> How to use</a></li>
     <li><a href="#ch01" class="navlink" data-target="ch01" style="--accent:var(--engineering)"><span class="num">01</span> Mission</a></li>
-    <li><a href="#ch02" class="navlink" data-target="ch02" style="--accent:var(--research)"><span class="num">02</span> Roles &amp; the Senior system</a></li>
-    <li><a href="#ch03" class="navlink" data-target="ch03" style="--accent:var(--operations)"><span class="num">03</span> Compensation</a></li>
     <li><a href="#ch04" class="navlink" data-target="ch04" style="--accent:var(--journal)"><span class="num">04</span> Closed client &amp; attribution</a></li>
 
     <li class="navbook">Book II — Market intelligence</li>
@@ -300,8 +298,6 @@ table.commercial tr:last-child td{border-bottom:none;}
     <li><a href="#ch26" class="navlink" data-target="ch26" style="--accent:var(--research)"><span class="num">26</span> Performance &amp; KPIs</a></li>
 
     <li class="navbook">Book VI — Constitution</li>
-    <li><a href="#ch27" class="navlink" data-target="ch27" style="--accent:var(--ai)"><span class="num">27</span> First assignment</a></li>
-    <li><a href="#ch28" class="navlink" data-target="ch28" style="--accent:var(--engineering)"><span class="num">28</span> First 30 days</a></li>
     <li><a href="#ch29" class="navlink" data-target="ch29" style="--accent:var(--fg)"><span class="num">29</span> Field rules</a></li>
     <li><a href="#ch30" class="navlink" data-target="ch30" style="--accent:var(--operations)"><span class="num">30</span> Quick reference</a></li>
     <li><a href="#ch31" class="navlink" data-target="ch31" style="--accent:var(--fg)"><span class="num">31</span> The standard</a></li>
@@ -412,103 +408,6 @@ table.commercial tr:last-child td{border-bottom:none;}
         </ul>
       </div>
       <p class="reveal">It does <b>not</b> constitute employment. There is no guaranteed job offer. Compensation includes a conditional monthly stipend plus uncapped performance bonuses, per the Internship Agreement.</p>
-    </section>
-
-    <section class="chapter" id="ch02">
-      <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 02</div><div class="chaplabel">Role structure</div></div>
-        <h2 class="chtitle">Roles &amp;<br>the Senior system</h2>
-        <p class="deck">Everyone begins in the same seat. Where you go from there is earned — and once you lead a team, your job has its own measurable shape.</p>
-      </div>
-
-      <div class="dtree reveal">
-        <div class="branch a">
-          <div class="h" style="color:var(--research)">JUNIOR OUTREACH OFFICER</div>
-          <ul>
-            <li>Works independently, under a Senior</li>
-            <li>Personally prospects and communicates with prospects</li>
-            <li>Personally closes qualifying clients</li>
-            <li>Earns compensation per the Agreement</li>
-          </ul>
-        </div>
-        <div class="branch b">
-          <div class="h" style="color:var(--engineering)">SENIOR OUTREACH OFFICER</div>
-          <ul>
-            <li>Leads approximately 4–5 Junior Outreach Officers</li>
-            <li>Reviews daily reports from Juniors</li>
-            <li>Supports opportunity development and closing</li>
-            <li>Submits a consolidated weekly report to the Founders' Office</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="warning reveal">
-        <span class="tag">NOT GUARANTEED</span>
-        <p style="margin:8px 0 0; color:var(--fg2); font-size:14.5px;">Promotion is not guaranteed. Role assignment is an internal operational decision based on performance and organizational requirements.</p>
-      </div>
-
-      <h3 class="section reveal" style="--accent:var(--research)">Who is responsible for what</h3>
-      <div class="tablewrap reveal">
-        <table class="commercial">
-          <tr><th>Role</th><th>Responsible for</th></tr>
-          <tr><td><b>Sales & Outreach Intern</b></td><td>Research, prospecting, outreach, maintaining records, reporting activity, escalating questions.</td></tr>
-          <tr><td><b>Junior Outreach Officer</b></td><td>Independent outreach, pipeline building, qualifying prospects, closing personal opportunities, reporting to Senior, accurate records.</td></tr>
-          <tr><td><b>Senior Outreach Officer</b></td><td>Leading 4–5 Juniors, reviewing daily reports, supporting closing, team discipline, consolidated weekly reporting to Founders' Office.</td></tr>
-        </table>
-      </div>
-
-      <h3 class="section reveal" style="--accent:var(--research)">The Senior operating system</h3>
-      <p class="reveal">Leading 4–5 Juniors is not a title — it is a daily and weekly operating rhythm.</p>
-      <div class="grid2 reveal">
-        <div>
-          <h4 class="sub">Daily</h4>
-          <ul>
-            <li>Review each Junior's pipeline and activity for the day</li>
-            <li>Resolve any attribution or duplicate-lead question raised</li>
-            <li>Jump into any active opportunity that needs a second voice</li>
-            <li>Flag prospects going stale (no activity in 10+ days)</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="sub">Weekly</h4>
-          <ul>
-            <li>Consolidated team pipeline review, sent to the Founders' Office</li>
-            <li>Top opportunities, risks and blockers for the week</li>
-            <li>One coaching note per Junior — what to do more of, less of</li>
-            <li>Vertical/industry insight worth sharing across the team</li>
-          </ul>
-        </div>
-      </div>
-      <h4 class="sub reveal">Senior KPIs</h4>
-      <p class="reveal">A Senior is not measured by "led 4–5 people." They are measured by:</p>
-      <div class="checklist reveal">
-        <div class="citem">Team qualified-opportunity count and quality (see <b>Ch. 26 — Performance &amp; KPIs</b>)</div>
-        <div class="citem">Discovery-call and proposal quality across the team</div>
-        <div class="citem">Pipeline hygiene — stale-record rate, record completeness</div>
-        <div class="citem">Team conversion rates at each funnel stage</div>
-        <div class="citem">Junior development — are Juniors visibly improving month over month</div>
-        <div class="citem">Direct closing contribution, where the Senior personally closes</div>
-        <div class="citem">Reporting accuracy and timeliness to the Founders' Office</div>
-      </div>
-    </section>
-
-    <section class="chapter" id="ch03">
-      <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 03</div><div class="chaplabel">Compensation</div></div>
-        <h2 class="chtitle">Compensation</h2>
-      </div>
-
-      <div class="rule reveal">
-        <span class="tag">NOT COVERED HERE</span>
-        <p style="margin:8px 0 0; font-size:16px; color:var(--fg);">This handbook does not set out compensation. Stipend and bonus structure, eligibility thresholds, and payout mechanics are governed exclusively by your individually signed Internship Agreement, which controls in full.</p>
-      </div>
-
-      <p class="reveal">What this handbook does cover is how a conversion is <b>credited</b> — see Ch. 04 for the closed-client definition and attribution rules. How that credited conversion translates into pay is between you and the terms of your own Agreement.</p>
-
-      <div class="warning reveal">
-        <span class="tag">NEVER PROMISE A NUMBER</span>
-        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never tell an intern, or imply to a prospect, what a particular deal or month will earn. Point them to their Agreement.</p>
-      </div>
     </section>
 
     <section class="chapter" id="ch04">
@@ -1469,57 +1368,6 @@ table.commercial tr:last-child td{border-bottom:none;}
       </div>
     </section>
 
-    <section class="chapter" id="ch27">
-      <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 27 · BOOK VI</div><div class="chaplabel">First assignment</div></div>
-        <h2 class="chtitle">The 10 → 3 → 1 → 100<br>exercise</h2>
-        <p class="deck">Every newly onboarded intern completes this. It is an onboarding exercise, not a hiring filter.</p>
-      </div>
-
-      <div class="process reveal">
-        <div class="pstep"><div class="n">01</div><div class="t"><b>Find 10 businesses</b> PlotArmour could realistically approach. For each: company name, website, industry, Agency/Verity/Both, why it may be relevant, observed problem, possible buying signal, likely decision maker.</div></div>
-        <div class="pstep"><div class="n">02</div><div class="t"><b>Pick the top 3.</b> Explain why these three, what makes them stronger, what opportunity exists, and what evidence supports the choice.</div></div>
-        <div class="pstep"><div class="n">03</div><div class="t"><b>Write one outreach message</b> to one prospect.</div></div>
-        <div class="pstep"><div class="n">04</div><div class="t"><b>Write a follow-up</b> that would be sent 3–4 days later if appropriate.</div></div>
-        <div class="pstep"><div class="n">05</div><div class="t"><b>Explain the 100-prospect system</b> — how would you find another 100 businesses similar to the strongest prospects?</div></div>
-      </div>
-
-      <h3 class="section reveal" style="--accent:var(--ai)">Scoring rubric</h3>
-      <div class="tablewrap reveal">
-        <table class="commercial">
-          <tr><th>Criterion</th><th class="num">Weight</th></tr>
-          <tr><td>Research depth</td><td class="num">20</td></tr>
-          <tr><td>Problem identification</td><td class="num">20</td></tr>
-          <tr><td>Trigger identification</td><td class="num">15</td></tr>
-          <tr><td>Agency / Verity fit</td><td class="num">15</td></tr>
-          <tr><td>Decision-maker identification</td><td class="num">10</td></tr>
-          <tr><td>Opportunity reasoning</td><td class="num">10</td></tr>
-          <tr><td>Outreach quality</td><td class="num">10</td></tr>
-          <tr><td><b>Total</b></td><td class="num"><b>100</b></td></tr>
-        </table>
-      </div>
-
-      <div class="definition reveal">
-        <span class="term">WHAT THIS TEACHES</span>
-        <p style="margin:0; font-size:15px; color:var(--fg); font-weight:600;">Research → Judgement → Communication → Scale.</p>
-      </div>
-    </section>
-
-    <section class="chapter" id="ch28">
-      <div class="reveal">
-        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 28</div><div class="chaplabel">First 30 days</div></div>
-        <h2 class="chtitle">The first<br>30 days</h2>
-      </div>
-
-      <div class="process reveal">
-        <div class="pstep"><div class="n">D1–2</div><div class="t">Understand PlotArmour, Agency, Verity, the Agreement, this handbook, and the commercial structure.</div></div>
-        <div class="pstep"><div class="n">D3–4</div><div class="t">Learn research, prospecting, qualification, outreach and CRM discipline.</div></div>
-        <div class="pstep"><div class="n">D5–7</div><div class="t">Complete the 10 → 3 → 1 → 100 assignment and review it with a Senior/leadership.</div></div>
-        <div class="pstep"><div class="n">WK2</div><div class="t">Start controlled prospecting, pipeline building, personalized outreach, conversation practice.</div></div>
-        <div class="pstep"><div class="n">WK3</div><div class="t">Focus on better qualification, real conversations, follow-up, identifying stronger opportunities.</div></div>
-        <div class="pstep"><div class="n">WK4</div><div class="t">Focus on repeatable prospecting, stronger verticals, opportunity quality, qualified conversations, and progressing toward real closures.</div></div>
-      </div>
-    </section>
 
     <section class="chapter" id="ch29">
       <div class="reveal">
