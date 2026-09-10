@@ -41,7 +41,7 @@ export default function AdminApplications() {
         <div>
           <p className="font-medium text-ink">{a.name}</p>
           <p className="text-[12px] text-subtle">{a.email}</p>
-          {a.phone_number && <p className="text-[12px] text-subtle">{a.phone_number}</p>}
+          {a.phone && <p className="text-[12px] text-subtle">{a.phone}</p>}
           {a.portfolio && (
             <a href={a.portfolio} target="_blank" rel="noopener noreferrer" className="text-[12px] text-research underline underline-offset-2">
               portfolio
@@ -101,7 +101,7 @@ export default function AdminApplications() {
         empty="No applications yet."
         getKey={(a) => a.id}
         onExport={() =>
-          downloadCsv("applications.csv", rows, ["created_at", "name", "email", "track", "timeline", "status", "consent"])
+          downloadCsv("applications.csv", rows, ["created_at", "name", "email", "phone", "track", "timeline", "status", "consent"])
         }
         toolbar={
           <div className="flex flex-wrap gap-1.5">

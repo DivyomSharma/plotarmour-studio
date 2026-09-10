@@ -41,6 +41,7 @@ export interface ApplicationRecord {
   created_at: string;
   name: string;
   email: string;
+  phone: string;
   track: string;
   portfolio: string | null;
   experience: string;
