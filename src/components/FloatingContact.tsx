@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Mail, Plus } from "lucide-react";
+import { Mail, MessageCircle, X } from "lucide-react";
 
 interface ContactLink {
   label: string;
@@ -17,14 +17,8 @@ const InstagramIcon = () => (
 );
 
 const WhatsAppIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-    <path
-      d="M12 3a8.5 8.5 0 0 0-7.35 12.75L3 21l5.4-1.6A8.5 8.5 0 1 0 12 3Z"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M8.6 8.4c.2-.5.4-.5.6-.5h.5c.15 0 .35 0 .5.4.2.5.65 1.7.7 1.8.05.15.1.3 0 .5-.1.2-.15.3-.3.45l-.4.45c-.15.15-.3.3-.15.6.15.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.35.3.15.5.1.65-.1.2-.2.7-.85.9-1.15.2-.3.4-.25.65-.15.3.1 1.7.8 2 1 .3.15.5.2.55.35.1.15.1.85-.2 1.65-.3.8-1.65 1.5-2.3 1.6-.6.1-1.35.15-2.15-.15-.5-.15-1.15-.4-2-.75-3.5-1.5-5.75-5.15-5.9-5.4-.15-.25-1.25-1.65-1.25-3.15 0-1.5.8-2.2 1.05-2.5Z"
-    />
+  <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+    <path d="M17.6 6.32A8.86 8.86 0 0 0 11.94 4C7.03 4 3.03 8 3.03 12.91c0 1.61.42 3.18 1.23 4.56L3 21.5l4.14-1.23a8.9 8.9 0 0 0 4.79 1.39h.01c4.91 0 8.91-4 8.91-8.91 0-2.38-.93-4.62-2.62-6.3l-.63.63.63-.63ZM11.94 20.15a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.8.83.83-2.72-.18-.28a7.39 7.39 0 0 1-1.13-3.94c0-4.09 3.33-7.42 7.43-7.42a7.4 7.4 0 0 1 5.25 2.18 7.36 7.36 0 0 1 2.17 5.24c0 4.1-3.33 7.3-7.53 7.3Zm4.07-5.5c-.22-.11-1.32-.65-1.53-.73-.2-.08-.36-.11-.51.11-.15.22-.58.73-.72.88-.13.15-.26.16-.48.05-.22-.11-.94-.35-1.79-1.1-.66-.59-1.11-1.32-1.24-1.54-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.4-.06-.11-.51-1.23-.7-1.69-.18-.44-.37-.38-.51-.39h-.44c-.15 0-.4.06-.61.28-.21.22-.8.78-.8 1.9s.82 2.21.94 2.36c.11.15 1.6 2.45 3.89 3.43.54.24.97.38 1.3.48.55.17 1.05.15 1.45.09.44-.07 1.32-.54 1.51-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.16-.42-.27Z" />
   </svg>
 );
 
@@ -129,13 +123,24 @@ export function FloatingContact() {
         aria-label={open ? "Close contact menu" : "Contact us"}
         className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-ink text-surface-0 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-transform duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:scale-105 active:scale-95"
       >
-        <motion.span
-          animate={{ rotate: open ? 135 : 0 }}
-          transition={spring}
-          className="flex items-center justify-center"
-        >
-          <Plus className="h-6 w-6" strokeWidth={2} />
-        </motion.span>
+        <span className="relative flex h-6 w-6 items-center justify-center">
+          <AnimatePresence initial={false} mode="wait">
+            <motion.span
+              key={open ? "close" : "message"}
+              initial={{ opacity: 0, scale: 0.6, rotate: -45 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.6, rotate: 45 }}
+              transition={spring}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              {open ? (
+                <X className="h-6 w-6" strokeWidth={2} />
+              ) : (
+                <MessageCircle className="h-6 w-6" strokeWidth={2} />
+              )}
+            </motion.span>
+          </AnimatePresence>
+        </span>
       </button>
     </div>
   );

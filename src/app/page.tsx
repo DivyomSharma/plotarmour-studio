@@ -19,9 +19,9 @@ export default function Page() {
       description:
         'PlotArmour Studio is the execution layer of PlotArmour, where brands, products, games, and systems are built and shipped.',
       sameAs: [
-        'https://theplotarmour.xyz',
-        'https://merch.theplotarmour.xyz',
-        'https://store.theplotarmour.xyz',
+        'https://plotarmour.in',
+        'https://merch.plotarmour.in',
+        'https://store.plotarmour.in',
         'https://www.instagram.com/plotarmourstudio',
         'https://chat.whatsapp.com/FvCBlmDJBzoHOs7oimqSCu',
       ],

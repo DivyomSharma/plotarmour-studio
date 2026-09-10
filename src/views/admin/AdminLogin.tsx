@@ -73,7 +73,7 @@ export default function AdminLogin() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@theplotarmour.xyz"
+              placeholder="you@plotarmour.in"
               className="mt-1.5 w-full rounded-md border border-[var(--hairline-strong)] bg-surface-1 px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-ink"
             />
             <button

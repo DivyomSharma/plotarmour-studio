@@ -29,7 +29,7 @@ serve(async (req) => {
               <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="vertical-align: middle; padding-right: 8px;">
-                    <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
+                    <img src="https://studio.plotarmour.in/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
                   </td>
                   <td style="vertical-align: middle;">
                     <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
@@ -39,8 +39,8 @@ serve(async (req) => {
             </td>
             <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
               <strong>PlotArmour Studio</strong><br />
-              studio.theplotarmour.xyz<br />
-              team@theplotarmour.xyz
+              studio.plotarmour.in<br />
+              team@plotarmour.in
             </td>
           </tr>
         </table>
@@ -75,7 +75,7 @@ serve(async (req) => {
           <tr>
             <td style="width: 50%; vertical-align: top;">
               <p style="font-size: 12px; color: #64748b; margin: 0;">For PlotArmour</p>
-              <img src="https://studio.theplotarmour.xyz/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
+              <img src="https://studio.plotarmour.in/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
               <p style="font-size: 13px; font-weight: bold; margin: 0; color: #0f172a;">Divyom Sharma</p>
               <p style="font-size: 11px; color: #64748b; margin: 0;">Founder & Managing Director</p>
             </td>
@@ -92,7 +92,7 @@ serve(async (req) => {
         <p style="margin-top: 24px; font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center;">
           PlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597<br />
           You're receiving this because you signed a PlotArmour Studio internship agreement.
-          <a href="mailto:team@theplotarmour.xyz?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
+          <a href="mailto:team@plotarmour.in?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
         </p>
       </div>
     `
@@ -104,14 +104,14 @@ serve(async (req) => {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'PlotArmour Careers <careers@theplotarmour.xyz>',
+        from: 'PlotArmour Careers <career@plotarmour.in>',
         to: record.email,
-        cc: 'theplotarmour@gmail.com',
+        cc: 'team@plotarmour.in',
         subject: `Signed Internship Offer Letter — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
-        text: `Internship offer letter\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\nCompensation: ₹10,000 monthly stipend + uncapped bonus — further terms are provided in the Internship Agreement.\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
+        text: `Internship offer letter\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\nCompensation: ₹10,000 monthly stipend + uncapped bonus — further terms are provided in the Internship Agreement.\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@plotarmour.in?subject=unsubscribe`,
         headers: {
-          'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
+          'List-Unsubscribe': '<mailto:team@plotarmour.in?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
       }),

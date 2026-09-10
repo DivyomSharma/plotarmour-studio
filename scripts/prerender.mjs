@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const SITE = "https://studio.theplotarmour.xyz";
+const SITE = "https://studio.plotarmour.in";
 const OG_IMAGE = `${SITE}/banner.png`;
 const NOW = new Date().toISOString().slice(0, 10);
 

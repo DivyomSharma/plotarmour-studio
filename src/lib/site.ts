@@ -1,1 +1,1 @@
-export const DEFAULT_SITE_URL = 'https://studio.theplotarmour.xyz';
+export const DEFAULT_SITE_URL = 'https://studio.plotarmour.in';

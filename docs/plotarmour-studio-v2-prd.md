@@ -3,7 +3,7 @@
 **Status:** Foundation specification  
 **Product:** PlotArmour Studio  
 **Version:** 2.0  
-**Primary surface:** `studio.theplotarmour.xyz`  
+**Primary surface:** `studio.plotarmour.in`  
 **Last updated:** 31 July 2026
 
 ## 1. Executive vision

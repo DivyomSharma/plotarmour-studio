@@ -18,8 +18,8 @@ export default async function handler(request: Request) {
     const title = 'Our Team | PlotArmour Studio';
     const description =
         'Meet the team building the next generation of digital experiences, games, and brands at PlotArmour Studio.';
-    const image = 'https://studio.theplotarmour.xyz/banner.png';
-    const pageUrl = 'https://studio.theplotarmour.xyz/team';
+    const image = 'https://studio.plotarmour.in/banner.png';
+    const pageUrl = 'https://studio.plotarmour.in/team';
 
     const html = `<!DOCTYPE html>
 <html lang="en">

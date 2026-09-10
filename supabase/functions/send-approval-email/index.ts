@@ -3,7 +3,7 @@ import { serve } from "https://deno.land/std@0.131.0/http/server.ts"
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
 
 // Where the intern signs. Update if the public host changes.
-const AGREEMENT_URL = 'https://studio.theplotarmour.xyz/intern/agreement'
+const AGREEMENT_URL = 'https://studio.plotarmour.in/intern/agreement'
 
 serve(async (req) => {
   try {
@@ -35,7 +35,7 @@ serve(async (req) => {
               <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="vertical-align: middle; padding-right: 8px;">
-                    <img src="https://studio.theplotarmour.xyz/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
+                    <img src="https://studio.plotarmour.in/logo-mark-black.png" alt="PlotArmour Logo" style="height: 24px; width: auto; display: block; border: none;" />
                   </td>
                   <td style="vertical-align: middle;">
                     <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #000000; font-family: 'Inter Tight', Arial, sans-serif; line-height: 1;">PLOTARMOUR</span>
@@ -45,8 +45,8 @@ serve(async (req) => {
             </td>
             <td style="text-align: right; font-size: 11px; line-height: 1.4; color: #64748b; font-family: 'Inter', Arial, sans-serif;">
               <strong>PlotArmour Studio</strong><br />
-              studio.theplotarmour.xyz<br />
-              team@theplotarmour.xyz
+              studio.plotarmour.in<br />
+              team@plotarmour.in
             </td>
           </tr>
         </table>
@@ -88,7 +88,7 @@ serve(async (req) => {
           <tr>
             <td style="vertical-align: top;">
               <p style="font-size: 12px; color: #64748b; margin: 0;">For PlotArmour</p>
-              <img src="https://studio.theplotarmour.xyz/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
+              <img src="https://studio.plotarmour.in/signature.png" alt="Divyom Sharma Signature" style="height: 45px; margin: 10px 0; display: block;" />
               <p style="font-size: 13px; font-weight: bold; margin: 0; color: #0f172a;">Divyom Sharma</p>
               <p style="font-size: 11px; color: #64748b; margin: 0;">Founder & Managing Director</p>
             </td>
@@ -99,7 +99,7 @@ serve(async (req) => {
         <p style="margin-top: 24px; font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center;">
           PlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597<br />
           You're receiving this because you applied to a PlotArmour Studio internship.
-          <a href="mailto:team@theplotarmour.xyz?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
+          <a href="mailto:team@plotarmour.in?subject=unsubscribe" style="color: #94a3b8;">Unsubscribe</a>
         </p>
       </div>
     `
@@ -111,14 +111,14 @@ serve(async (req) => {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'PlotArmour Careers <careers@theplotarmour.xyz>',
+        from: 'PlotArmour Careers <career@plotarmour.in>',
         to: record.email,
-        cc: 'theplotarmour@gmail.com',
+        cc: 'team@plotarmour.in',
         subject: `Your PlotArmour Studio internship — next step (${record.name})`,
         html: htmlContent,
-        text: `Application update\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nAfter reviewing your application for the ${record.track} track, we'd like to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
+        text: `Application update\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nAfter reviewing your application for the ${record.track} track, we'd like to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@plotarmour.in?subject=unsubscribe`,
         headers: {
-          'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
+          'List-Unsubscribe': '<mailto:team@plotarmour.in?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
       }),

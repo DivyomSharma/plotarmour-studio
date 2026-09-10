@@ -41,6 +41,7 @@ export default function AdminApplications() {
         <div>
           <p className="font-medium text-ink">{a.name}</p>
           <p className="text-[12px] text-subtle">{a.email}</p>
+          {a.phone_number && <p className="text-[12px] text-subtle">{a.phone_number}</p>}
           {a.portfolio && (
             <a href={a.portfolio} target="_blank" rel="noopener noreferrer" className="text-[12px] text-research underline underline-offset-2">
               portfolio

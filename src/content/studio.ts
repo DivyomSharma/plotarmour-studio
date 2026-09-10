@@ -412,7 +412,7 @@ export const STUDIO = {
 
   status: "Actively building",
   ventureCount: VENTURES.length,
-  mainSite: "https://theplotarmour.xyz",
+  mainSite: "https://plotarmour.in",
   ventureEnquiry: "https://wa.me/8744069597",
   careerEmail: "career.theplotarmour@gmail.com",
   internshipForm:
