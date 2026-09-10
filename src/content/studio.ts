@@ -314,8 +314,8 @@ export interface InternshipRole {
 export const INTERNSHIP_ROLES: InternshipRole[] = [
   {
     slug: "business-development",
-    title: "Client Acquisition Intern",
-    category: "Business Development",
+    title: "Sales & Outreach Intern",
+    category: "Sales & Outreach",
     priority: "Highest priority",
     pitch: "Build and manage the pipeline behind Studio's next clients.",
     responsibilities: [
@@ -352,123 +352,21 @@ export const INTERNSHIP_ROLES: InternshipRole[] = [
       natureBullets: [
         "This internship is for training and skill development purposes only.",
         "It does not constitute employment and does not guarantee a job offer.",
-        "There is no fixed monthly stipend or guaranteed salary. All earnings are commission-based, as set out below.",
+        "Compensation includes a conditional monthly stipend plus uncapped performance bonuses, as set out below.",
       ],
       compensation:
-        "Compensation is commission-based: 10–15% of the closed deal value for every client you successfully acquire, depending on your assigned role (see Role Structure below). PlotArmour's average client project value is approximately ₹1,00,000, which typically works out to roughly ₹10,000–₹15,000 per closed client. Earnings therefore scale directly with the number and value of clients closed — there is no cap.",
+        "Interns receive a ₹10,000 monthly stipend, provided the minimum eligibility criterion of 2 successful client conversions in that month is met. In addition, interns earn a 10% bonus on every successful conversion after their first two in that month. For example, at PlotArmour's average client ticket size of approximately ₹80,000, each qualifying conversion after the first two earns an additional ₹8,000 bonus. There is no cap on additional earnings — the stipend is a predictable baseline, and strong performance is rewarded on top of it.",
       roleStructure:
-        "Everyone starts as a Client Acquisition Intern. After the onboarding assignment, based on performance, PlotArmour assigns each intern as either a Junior Outreach Officer or a Senior Outreach Officer. A Junior Outreach Officer works independently under a Senior Outreach Officer and earns 15% on every client they personally close. A Senior Outreach Officer leads a small team of 4–5 Junior Outreach Officers and earns 10% on every client closed by any member of their team, in addition to any they close directly.",
+        "Everyone joins as a Sales & Outreach Intern, working under the Founders' Office. Interns operate independently on their own outreach pipeline; the stipend and bonus structure above applies uniformly to every intern in this role.",
       reporting:
-        "A Senior Outreach Officer is responsible for their team: reviewing daily reports submitted by their Junior Outreach Officers and submitting a consolidated weekly report to the Founders' Office.",
+        "Interns submit a daily report of their outreach activity and pipeline status to the Founders' Office.",
       closedClient:
-        "For the purposes of commission-based compensation, a client will be considered successfully closed only after PlotArmour has received the required advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the advance payment do not constitute a closed client.",
+        "A lead counts as a successful conversion only when it becomes a paying client and PlotArmour has received 50% advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the 50% advance do not constitute a successful conversion.",
       attribution:
-        "A client will be attributed to an Intern based on PlotArmour's official lead tracking, outreach records, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating performance compensation.",
+        "A client will be attributed to an Intern based on PlotArmour's official lead tracking, outreach records, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating compensation.",
       payment:
-        "Eligible performance compensation will be calculated based on qualifying clients closed during the applicable calendar month and will be paid to the Intern at the end of that month, subject to verification of client attribution and payment receipt.",
+        "The monthly stipend and any bonus earned will be calculated based on qualifying conversions during the applicable calendar month and will be paid to the Intern at the end of that month, subject to verification of client attribution and 50% advance receipt.",
     },
-  },
-  {
-    slug: "design",
-    title: "Product & Brand Design Intern",
-    category: "Design",
-    pitch: "Ship interface and brand work for Studio clients and PlotArmour ventures.",
-    responsibilities: [
-      "Design UI/UX for product and client interfaces",
-      "Contribute to brand systems — identity, guidelines, applied assets",
-      "Produce social and marketing creatives",
-      "Build presentations and client-facing decks",
-      "Extend and maintain design systems",
-      "Execute design work directly on client engagements",
-    ],
-    lookingFor: [
-      "A working process, not just visual taste",
-      "Comfort taking a brief and shipping something usable from it",
-      "Attention to typography, spacing, and hierarchy",
-    ],
-    goodToHave: [
-      "Experience with a design system or component library",
-      "Motion or prototyping skills",
-    ],
-    workedOn: [
-      "A client website or product interface, end to end",
-      "A brand system extension for a PlotArmour venture",
-      "Marketing creatives for an active campaign",
-    ],
-    evaluation: [
-      "Craft — does the work hold up under scrutiny",
-      "Speed from brief to shippable draft",
-      "Ability to take and apply feedback",
-      "Consistency with the system you're working inside",
-    ],
-  },
-  {
-    slug: "development",
-    title: "Full-Stack Development Intern",
-    category: "Development",
-    pitch: "Ship working software, not just tutorials.",
-    responsibilities: [
-      "Build frontend features for client and venture products",
-      "Build and maintain backend services and APIs",
-      "Work with databases and data models directly",
-      "Integrate third-party services and AI-enabled features",
-      "Contribute to internal tools alongside client work",
-      "Ship to production, not just to a branch",
-    ],
-    lookingFor: [
-      "Evidence you've shipped something real — a repo, a deployed app",
-      "Comfort reading and working inside an existing codebase",
-      "Willingness to ask when something is unclear, before guessing",
-    ],
-    goodToHave: [
-      "Experience with Next.js, TypeScript, or Supabase",
-      "Exposure to AI/agent integrations",
-    ],
-    workedOn: [
-      "A feature shipped on a client website or SaaS product",
-      "An internal tool used by the Studio team",
-      "An integration wiring a third-party API into a live product",
-    ],
-    evaluation: [
-      "Working software over polished intentions",
-      "Code that the next person can read and extend",
-      "Reliability — what you commit to, you deliver",
-      "Ability to learn a new part of the stack quickly",
-    ],
-  },
-  {
-    slug: "growth-content",
-    title: "Growth & Content Intern",
-    category: "Content & Growth",
-    pitch: "Build the content and distribution systems behind Studio and venture growth.",
-    responsibilities: [
-      "Produce social content and content strategy",
-      "Write case studies and brand communication",
-      "Build and run campaigns across channels",
-      "Own distribution, not just creation",
-      "Produce lead-generation content",
-      "Run growth experiments and track performance",
-    ],
-    lookingFor: [
-      "Writing or content instincts backed by actual output",
-      "Comfort with data — you check what worked, not just what shipped",
-      "Curiosity about audience and distribution, not just aesthetics",
-    ],
-    goodToHave: [
-      "Experience running a content calendar or campaign end to end",
-      "Basic analytics fluency",
-    ],
-    workedOn: [
-      "A case study for a shipped client or venture project",
-      "A campaign run across one or more channels",
-      "A growth experiment with a measured outcome",
-    ],
-    evaluation: [
-      "Output that ships on a cadence, not in bursts",
-      "Distribution thinking, not just content creation",
-      "Clarity of writing and brand voice",
-      "Willingness to track and learn from performance",
-    ],
   },
 ];
 

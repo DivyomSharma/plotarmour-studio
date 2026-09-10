@@ -12,16 +12,8 @@ serve(async (req) => {
     const endClean = new Date(record.end_date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
     const signedClean = new Date(record.signed_date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
 
-    const isPerformanceBased = record.position === "Client Acquisition Intern"
-    const stipendRow = isPerformanceBased
-      ? `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">Commission-oriented</td></tr>`
-      : `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">Commission-Based Opportunity</td></tr>`
-    const compensationParagraphs = isPerformanceBased
-      ? `<p style="line-height: 1.6; color: #334155;">This is a commission-oriented internship opportunity. Further terms governing the internship are provided in the Internship Agreement.</p>`
-      : `
-        <p style="line-height: 1.6; color: #334155;">As a ${record.position}, you will contribute to active projects within the ${record.department} division, working closely with the core team on research-driven execution, structured development processes, and brand-aligned outputs. Your responsibilities may include executing assigned project deliverables with professionalism and consistency, collaborating across departments, and maintaining structured documentation.</p>
-        <p style="line-height: 1.6; color: #334155;">However, interns who demonstrate exceptional performance, ownership, consistency, and measurable contribution may be considered for stipends, paid extensions, or contractual roles.</p>
-      `
+    const stipendRow = `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">₹10,000 monthly stipend + uncapped bonus</td></tr>`
+    const compensationParagraphs = `<p style="line-height: 1.6; color: #334155;">You will receive a ₹10,000 monthly stipend, provided you meet the minimum eligibility criterion of 2 successful client conversions in that month, plus a 10% bonus on every successful conversion after your first two. Further terms governing the internship, including the definition of a successful conversion, are provided in the Internship Agreement.</p>`
 
     // Compile the official letterhead HTML matching your design
     const htmlContent = `
@@ -117,7 +109,7 @@ serve(async (req) => {
         cc: 'theplotarmour@gmail.com',
         subject: `Signed Internship Offer Letter — ${record.full_name} (${record.reference_no})`,
         html: htmlContent,
-        text: `Internship offer letter\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\n${isPerformanceBased ? "Compensation: Commission-oriented — further terms are provided in the Internship Agreement." : "Compensation: Commission-Based Opportunity"}\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
+        text: `Internship offer letter\n\nReference No: ${record.reference_no}\nDate: ${signedClean}\n\nDear ${record.full_name},\n\nWe are pleased to offer you the opportunity to join PlotArmour Studio as:\n\nPosition: ${record.position}\nDepartment: ${record.department}\nLocation: ${record.location}\nInternship Duration: ${startClean} – ${endClean}\nWork Mode & Location: ${record.work_mode}\nCompensation: ₹10,000 monthly stipend + uncapped bonus — further terms are provided in the Internship Agreement.\n\nSigned by: ${record.signed_name} (${record.full_name})\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@theplotarmour.xyz?subject=unsubscribe`,
         headers: {
           'List-Unsubscribe': '<mailto:team@theplotarmour.xyz?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
