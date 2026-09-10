@@ -71,6 +71,20 @@ function pageHtml(template, { path, title, description }) {
   html = upsert(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`);
   html = upsert(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`);
   html = upsert(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${OG_IMAGE}" />`);
+
+  const pageSchema = `<script type="application/ld+json" data-prerender-schema="true">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${SITE}/#org` },
+  })}</script>`;
+  html = html.replace(/<script type="application\/ld\+json" data-prerender-schema="true">[\s\S]*?<\/script>/, "");
+  html = html.replace("</head>", `  ${pageSchema}\n</head>`);
+
   return html;
 }
 
@@ -88,14 +102,34 @@ for (const route of ROUTES) {
 // sitemap.xml
 const urls = ROUTES.map(
   (r) =>
-    `  <url><loc>${SITE}${r.path === "/" ? "" : r.path}</loc><lastmod>${NOW}</lastmod><priority>${r.priority ?? "0.7"}</priority></url>`
+    `  <url><loc>${SITE}${r.path === "/" ? "" : r.path}</loc><lastmod>${NOW}</lastmod><changefreq>weekly</changefreq><priority>${r.priority ?? "0.7"}</priority></url>`
 ).join("\n");
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 );
 
-// robots.txt
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// robots.txt — private/auth-gated paths blocked; general crawlers and the
+// major AI-answer-engine bots explicitly allowed so the site is sourceable.
+const PRIVATE_PATHS = ["/admin", "/dashboard", "/auth", "/handbook-outreach", "/intern/agreement"];
+const disallow = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join("\n");
+const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
+const aiBotBlocks = AI_BOTS.map((bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\n`).join("\n");
+writeFileSync(
+  join(DIST, "robots.txt"),
+  `User-agent: *\nAllow: /\n${disallow}\n\n${aiBotBlocks}\nSitemap: ${SITE}/sitemap.xml\n`
+);
+
+// llms.txt — plain-language index for LLM/AI-answer-engine crawlers that
+// don't render JS or parse sitemaps the way search engines do.
+const llmsLines = [
+  "# PlotArmour Studio",
+  "",
+  "> Venture-building engine — designing, engineering, and launching category-defining operating companies through research and systems.",
+  "",
+  "## Pages",
+  ...ROUTES.map((r) => `- [${r.title}](${SITE}${r.path === "/" ? "" : r.path}): ${r.description}`),
+];
+writeFileSync(join(DIST, "llms.txt"), llmsLines.join("\n") + "\n");
 
 console.log(`prerender: ${written} routes + sitemap.xml + robots.txt written to dist/`);
