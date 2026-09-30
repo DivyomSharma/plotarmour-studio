@@ -6,14 +6,14 @@ import { DEFAULT_SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Intern at PlotArmour Studio | Apply for Active Build Roles',
   description:
-    'Apply for PlotArmour Studio internships across AI, design, development, research, and digital systems with real project contribution.',
+    'Apply for the Product Manager Intern role at PlotArmour Studio: run client calls, demo Verity, close clients, and set up their workflows.',
   alternates: {
     canonical: '/intern',
   },
   openGraph: {
     title: 'Intern at PlotArmour Studio | Apply for Active Build Roles',
     description:
-      'Apply for PlotArmour Studio internships across AI, design, development, research, and digital systems with real project contribution.',
+      'Apply for the Product Manager Intern role at PlotArmour Studio: run client calls, demo Verity, close clients, and set up their workflows.',
     url: '/intern',
     images: ['/intern-banner.png'],
   },
@@ -26,7 +26,7 @@ export default function Page() {
     name: 'PlotArmour Studio Internships',
     url: `${DEFAULT_SITE_URL}/intern`,
     description:
-      'Apply for PlotArmour Studio internships across AI, web development, design, research, and digital brand work.',
+      'Apply for the Product Manager Intern role at PlotArmour Studio: run client calls, demo Verity, close clients, and set up their workflows.',
     isPartOf: {
       '@type': 'WebSite',
       name: 'PlotArmour Studio',

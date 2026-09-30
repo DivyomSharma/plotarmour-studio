@@ -38,10 +38,10 @@ export function InternshipApplicationForm() {
     email: '',
     phone: '',
     location: '',
-    track: '',
+    // With a single open role there is nothing to choose — preselect it.
+    track: roleTracks.length === 1 ? roleTracks[0] : '',
     portfolio: '',
     linkedin: '',
-    github: '',
     experience: '',
     timeline: '',
     startDate: '',
@@ -94,7 +94,6 @@ export function InternshipApplicationForm() {
       track: values.track,
       portfolio: values.portfolio.trim() || undefined,
       linkedin: values.linkedin.trim() || undefined,
-      github: values.github.trim() || undefined,
       experience: values.experience.trim() || undefined,
       timeline: values.timeline.trim() || undefined,
       start_date: values.startDate.trim() || undefined,
@@ -223,14 +222,6 @@ export function InternshipApplicationForm() {
             placeholder="https://"
           />
         </div>
-        <TextField
-          id="f-github"
-          label="GitHub"
-          hint="Optional — where relevant"
-          value={values.github}
-          onChange={(v) => set('github', v)}
-          placeholder="https://github.com/…"
-        />
         <TextAreaField
           id="f-experience"
           label="Tell us what you can actually contribute"
@@ -240,7 +231,7 @@ export function InternshipApplicationForm() {
           onChange={(v) => set('experience', v)}
           onBlur={() => validateField('experience')}
           error={errors.experience}
-          placeholder="A project, a repo, a design file, a campaign, a deal you closed — shipped work counts for more than credentials here."
+          placeholder="A client call you ran, a process you mapped, a deal you closed, software you rolled out for a team — real work counts for more than credentials here."
         />
         <div className="grid gap-5 md:grid-cols-3">
           <TextField

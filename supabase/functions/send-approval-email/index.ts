@@ -59,7 +59,7 @@ serve(async (req) => {
         <p style="margin-top: 20px; color: #334155;">Dear ${record.name},</p>
         <p style="line-height: 1.6; color: #334155;">
           After reviewing your application for the
-          <strong>${record.track}</strong> track, we'd like to move you forward with an
+          <strong>${record.track}</strong> role, we'd like to move you forward with an
           internship offer at <strong>PlotArmour Studio</strong>.
         </p>
         <p style="line-height: 1.6; color: #334155;">
@@ -116,7 +116,7 @@ serve(async (req) => {
         cc: 'team@plotarmour.in',
         subject: `Your PlotArmour Studio internship — next step (${record.name})`,
         html: htmlContent,
-        text: `Application update\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nAfter reviewing your application for the ${record.track} track, we'd like to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@plotarmour.in?subject=unsubscribe`,
+        text: `Application update\n\nReference No: ${shortRef}\n\nDear ${record.name},\n\nAfter reviewing your application for the ${record.track} role, we'd like to move you forward with an internship offer at PlotArmour Studio.\n\nTo accept, review and digitally sign your internship agreement: ${AGREEMENT_URL}\n\nFor PlotArmour\nDivyom Sharma\nFounder & Managing Director\n\nPlotArmour Studio · 31/44, Gali No. 1, Bhikam Singh Colony, Block 17, Vishwas Nagar, Shahdara, New Delhi, Delhi 110014, India · +91 8744069597\nUnsubscribe: mailto:team@plotarmour.in?subject=unsubscribe`,
         headers: {
           'List-Unsubscribe': '<mailto:team@plotarmour.in?subject=unsubscribe>',
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

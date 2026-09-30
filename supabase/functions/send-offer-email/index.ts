@@ -15,6 +15,22 @@ serve(async (req) => {
     const stipendRow = `<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #475569;">Compensation:</td><td style="color: #0f172a;">₹10,000 monthly stipend + uncapped bonus</td></tr>`
     const compensationParagraphs = `<p style="line-height: 1.6; color: #334155;">You will receive a ₹10,000 monthly stipend, provided you meet the minimum eligibility criterion of 2 successful client conversions in that month, plus a 10% bonus on every successful conversion after your first two. Further terms governing the internship, including the definition of a successful conversion, are provided in the Internship Agreement.</p>`
 
+    // Role-specific summary, shown only for positions that have one. Keep the
+    // duties in step with the role in src/content/studio.ts.
+    const PM_DUTIES = [
+      'Handle qualified prospects passed on by the Sales & Outreach team',
+      'Run client calls and understand their business and workflows',
+      'Demo and position Verity against each client\'s requirements',
+      'Close qualified prospects',
+      'Map each client\'s workflow and carry out its initial implementation in Verity',
+      'Coordinate with the product and tech team, and turn client feedback into product improvements',
+    ]
+    const roleParagraphs = record.position === 'Product Manager Intern'
+      ? `<h4 style="margin-top: 25px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Your role:</h4>
+        <ul style="font-size: 13px; color: #475569; line-height: 1.6; padding-left: 20px;">${PM_DUTIES.map((d) => `<li>${d}</li>`).join('')}</ul>
+        <p style="font-size: 13px; color: #475569; line-height: 1.5;">You will submit a daily report of your client calls, pipeline status, and implementation progress to the Founders' Office. Read the <a href="https://studio.plotarmour.in/handbook-pm" style="color: #334155;">Product Manager Handbook</a> before you start — it covers the role in detail.</p>`
+      : ''
+
     // Compile the official letterhead HTML matching your design
     const htmlContent = `
       <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -66,6 +82,8 @@ serve(async (req) => {
         </table>
 
         ${compensationParagraphs}
+
+        ${roleParagraphs}
 
         <h4 style="margin-top: 25px; color: #0f172a; font-family: 'Inter Tight', Arial, sans-serif;">Confidentiality & Intellectual Property:</h4>
         <p style="font-size: 13px; color: #475569; line-height: 1.5;">All work, code, designs, strategies, and systems created during the internship remain the exclusive property of PlotArmour Studio. You agree to maintain strict confidentiality of all internal data during and after your internship period.</p>

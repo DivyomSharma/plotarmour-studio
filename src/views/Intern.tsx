@@ -283,7 +283,7 @@ const Intern = () => {
             </div>
             <p className="max-w-xl text-lg leading-relaxed text-[#c2c8d0]">
               We keep the team small and the roles practical. Apply only where you can contribute.
-              Business development is currently the highest priority.
+              Product Manager is the one role open right now.
             </p>
           </motion.div>
 
@@ -358,15 +358,15 @@ const Intern = () => {
               </h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="studio-panel p-5">
-                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Technical / Design</p>
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Product Manager</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#bcc3cc]">
-                    Projects, portfolios, GitHub, websites, or campaigns are more useful than a long résumé.
+                    Show us how you listen to a client, map how their business runs, and turn it into a working setup.
                   </p>
                 </div>
                 <div className="studio-panel p-5">
-                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Business Development</p>
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#8f96a3]">Any evidence of work</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#bcc3cc]">
-                    Show us how you research, communicate, and think about a potential client.
+                    Projects, case studies, or a process you improved are more useful than a long résumé.
                   </p>
                 </div>
               </div>

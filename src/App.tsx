@@ -40,6 +40,7 @@ const InternshipAgreement = lazy(() => import("./views/InternshipAgreement"));
 const Work = lazy(() => import("./views/Work"));
 const WorkPro1st = lazy(() => import("./views/WorkPro1st"));
 const WorkVeda = lazy(() => import("./views/WorkVeda"));
+const HandbookPm = lazy(() => import("./views/HandbookPm"));
 const HandbookOutreach = lazy(() => import("./views/HandbookOutreach"));
 
 // Authenticated (demo) surfaces
@@ -157,6 +158,7 @@ const App = () => (
           <Route path="/work/veda" element={<Suspense fallback={routeFallback}><WorkVeda /></Suspense>} />
           <Route path="/work/:slug" element={<Placeholder route={{ path: "/work/:slug", title: "Project · PlotArmour Studio", purpose: "Case study placeholder.", description: "Case study." }} />} />
           <Route path="/handbook-outreach" element={<Suspense fallback={routeFallback}><HandbookOutreach /></Suspense>} />
+          <Route path="/handbook-pm" element={<Suspense fallback={routeFallback}><HandbookPm /></Suspense>} />
 
           {/* Authenticated (demo) surfaces */}
           <Route path="/auth" element={<Suspense fallback={routeFallback}><Auth /></Suspense>} />

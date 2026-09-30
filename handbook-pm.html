@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Manager Handbook — PlotArmour Studio</title>
+<meta name="description" content="PlotArmour Studio operating handbook for Product Manager Interns — client calls, Verity demos, closing, workflow mapping and implementation.">
+<link rel="icon" href="/logo-mark.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#0A0A0A;
+  --panel:#111111;
+  --panel2:#1A1A1A;
+  --line:#2A2A2A;
+  --line2:#3A3A3A;
+  --grey:#7A7A7A;
+  --grey2:#9A9A9A;
+  --fg2:#E5E5E5;
+  --fg:#FAFAFA;
+  --research:#2563EB;
+  --engineering:#22C55E;
+  --ai:#A855F7;
+  --experiments:#F97316;
+  --journal:#E11D48;
+  --operations:#FACC15;
+  --navw:264px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--bg); color:var(--fg2); font-family:'Inter',Arial,sans-serif; font-size:16px; line-height:1.7; overflow-x:hidden;}
+::selection{background:var(--fg); color:var(--bg);}
+
+.progress{position:fixed; top:0; left:0; height:3px; background:var(--fg); width:0%; z-index:200; transition:width .08s linear;}
+
+.navtoggle{
+  position:fixed; top:16px; left:16px; z-index:210; width:42px; height:42px;
+  background:var(--panel); border:1px solid var(--line2); display:none;
+  align-items:center; justify-content:center; cursor:pointer;
+}
+.navtoggle span, .navtoggle span::before, .navtoggle span::after{
+  content:""; display:block; width:18px; height:2px; background:var(--fg); position:relative;
+}
+.navtoggle span::before{position:absolute; top:-6px;}
+.navtoggle span::after{position:absolute; top:6px;}
+
+.navrail{
+  position:fixed; top:0; left:0; bottom:0; width:var(--navw);
+  border-right:1px solid var(--line); background:var(--bg);
+  overflow-y:auto; z-index:150; padding:28px 0 28px;
+}
+.navrail::-webkit-scrollbar{width:6px;}
+.navrail::-webkit-scrollbar-thumb{background:var(--line2);}
+.navbrand{display:flex; align-items:center; gap:10px; padding:0 22px 22px; border-bottom:1px solid var(--line); margin-bottom:6px;}
+.navbrand img{width:28px; height:28px; mix-blend-mode:screen;}
+.navbrand .t{font-family:'Inter Tight',sans-serif; font-weight:800; font-size:14px; color:var(--fg); letter-spacing:-0.01em; line-height:1.15;}
+.navbrand .t small{display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:8.5px; letter-spacing:.14em; color:var(--grey); text-transform:uppercase; margin-top:3px;}
+
+.navlist{list-style:none;}
+.navbook{padding:16px 22px 6px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--grey); text-transform:uppercase; border-top:1px solid var(--line); margin-top:8px;}
+.navbook:first-child{border-top:none; margin-top:0;}
+.navlist a{
+  display:flex; align-items:baseline; gap:10px; padding:7px 22px;
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.04em; color:var(--grey);
+  text-decoration:none; border-left:2px solid transparent; transition:color .2s, border-color .2s, background .2s;
+}
+.navlist a .num{color:var(--grey2); flex-shrink:0; font-weight:600;}
+.navlist a:hover{color:var(--fg2); background:var(--panel);}
+.navlist a.active{color:var(--fg); border-left-color:var(--accent,var(--fg)); background:var(--panel);}
+.navlist a.active .num{color:var(--accent,var(--fg));}
+
+.wrap{margin-left:var(--navw); min-height:100vh;}
+.container{max-width:740px; margin:0 auto; padding:0 32px;}
+
+.hero{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:120px 32px 80px; max-width:900px; margin:0 auto; position:relative;
+}
+.corner{position:absolute; width:14px; height:14px; border:1px solid var(--line2); opacity:.8;}
+.corner.tl{top:28px; left:28px; border-right:none; border-bottom:none;}
+.corner.tr{top:28px; right:28px; border-left:none; border-bottom:none;}
+.hero .eyebrow{
+  font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.18em; font-size:11px;
+  color:var(--grey2); display:flex; align-items:center; gap:10px; margin-bottom:40px;
+}
+.hero .eyebrow::before{content:""; width:7px; height:7px; background:var(--fg); flex-shrink:0;}
+.heroimg{width:88px; height:88px; margin-bottom:28px; mix-blend-mode:screen;}
+.herotitle{
+  font-family:'Inter Tight',sans-serif; font-weight:900; letter-spacing:-0.02em; color:var(--fg);
+  font-size:clamp(40px,7vw,84px); line-height:1.0; margin-bottom:22px;
+}
+.herodeck{font-family:'Inter',sans-serif; font-size:clamp(15px,1.6vw,19px); color:var(--fg2); font-weight:400; max-width:620px; margin-bottom:44px;}
+.herostats{display:grid; grid-template-columns:repeat(3,auto); gap:48px; border-top:1px solid var(--line); padding-top:24px; margin-bottom:36px;}
+.herostats .mini{font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--grey);}
+.herostats .val{font-family:'JetBrains Mono',monospace; color:var(--fg2); font-size:15px; margin-top:5px;}
+.herostats .val.green{color:var(--engineering);}
+.scrollcue{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); display:flex; align-items:center; gap:8px;}
+.scrollcue .arrow{animation:bob 1.8s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+.hero .eyebrow, .heroimg, .herotitle, .herodeck, .herostats, .scrollcue{
+  opacity:0; transform:translateY(18px); animation:heroin .8s ease forwards;
+}
+.heroimg{animation-delay:.05s;}
+.herotitle{animation-delay:.15s;}
+.herodeck{animation-delay:.28s;}
+.herostats{animation-delay:.4s;}
+.scrollcue{animation-delay:.52s;}
+@keyframes heroin{to{opacity:1; transform:none;}}
+
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.visible{opacity:1; transform:none;}
+
+.chapter{padding:96px 0; border-bottom:1px solid var(--line); scroll-margin-top:24px;}
+.chapter:last-of-type{border-bottom:none;}
+.chaphead{margin-bottom:8px;}
+.chapno{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent,var(--fg)); letter-spacing:.15em;}
+.chaplabel{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); margin-top:4px;}
+h2.chtitle{font-family:'Inter Tight',sans-serif; font-weight:800; font-size:clamp(28px,4vw,40px); letter-spacing:-0.02em; color:var(--fg); margin:10px 0 18px; line-height:1.08;}
+p.deck{font-family:'Inter',sans-serif; font-size:17px; color:var(--fg2); margin-bottom:20px; max-width:600px;}
+
+h3.section{font-family:'Inter Tight',sans-serif; font-weight:700; font-size:20px; color:var(--fg); margin:40px 0 16px; letter-spacing:-0.01em; display:flex; align-items:center; gap:10px;}
+h3.section::before{content:""; width:3px; height:16px; background:var(--accent,var(--fg));}
+h4.sub{font-family:'Inter Tight',sans-serif; font-weight:600; font-size:14px; color:var(--fg2); margin:18px 0 8px; text-transform:uppercase; letter-spacing:.04em;}
+p{color:var(--grey2); margin-bottom:14px; font-size:15.5px;}
+p b, li b{color:var(--fg2); font-weight:600;}
+ul,ol{margin:0 0 14px 20px; color:var(--grey2);}
+li{margin-bottom:6px; font-size:15.2px;}
+
+.box{border:1px solid var(--line); background:var(--panel); padding:22px; border-radius:2px;}
+.box .tag{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--accent,var(--grey2)); margin-bottom:10px; display:block;}
+.box p{margin:0; font-size:14.5px;}
+.principle{border-left:3px solid var(--accent,var(--fg)); background:var(--panel); padding:24px 26px;}
+.principle .big{font-family:'Inter Tight',sans-serif; font-weight:700; font-size:19px; color:var(--fg); letter-spacing:-0.01em; line-height:1.4;}
+.rule{border:1px solid var(--fg); padding:20px 24px; background:var(--panel2);}
+.rule .tag{color:var(--fg);}
+.warning{border:1px solid var(--experiments); background:#1a1006; padding:20px 24px;}
+.warning .tag{color:var(--experiments);}
+.definition{border-left:2px solid var(--research); padding-left:20px; margin:20px 0;}
+.definition .term{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--research); margin-bottom:6px; display:block;}
+.quote-manifesto{font-family:'Inter Tight',sans-serif; font-weight:600; font-size:19px; color:var(--fg); border-left:2px solid var(--line2); padding-left:22px; margin:16px 0; line-height:1.5;}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0;}
+.tag{font-family:'JetBrains Mono',monospace;}
+
+.badgood{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0;}
+.badgood .cell{border:1px solid var(--line); padding:20px; background:var(--panel);}
+.badgood .cell.bad{border-top:3px solid var(--journal);}
+.badgood .cell.good{border-top:3px solid var(--engineering);}
+.badgood .celltag{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; display:block;}
+.badgood .cell.bad .celltag{color:var(--journal);}
+.badgood .cell.good .celltag{color:var(--engineering);}
+.badgood p{font-size:14px; margin:0;}
+.badgood i{color:var(--grey);}
+
+.process{display:flex; flex-direction:column; margin:20px 0;}
+.pstep{display:flex; gap:18px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line);}
+.pstep:last-child{border-bottom:none;}
+.pstep .n{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent,var(--fg)); width:34px; flex-shrink:0; padding-top:2px;}
+.pstep .t{font-size:14.8px; color:var(--grey2);}
+.pstep .t b{color:var(--fg2);}
+
+.funnel{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:20px 0; font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;}
+.funnel .f{border:1px solid var(--line2); padding:9px 13px; color:var(--fg2); background:var(--panel);}
+.funnel .arrow{color:var(--grey);}
+
+.dtree{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0;}
+.dtree .branch{border:1px solid var(--line); background:var(--panel); padding:20px;}
+.dtree .branch .h{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+.dtree .branch.a .h{color:var(--research);}
+.dtree .branch.b .h{color:var(--engineering);}
+.dtree .branch ul{margin-left:16px;}
+.dtree .branch li{font-size:13.6px;}
+
+.tablewrap{overflow-x:auto; margin:20px 0;}
+table.commercial{width:100%; border-collapse:collapse; font-size:14px; min-width:480px;}
+table.commercial th{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey2); text-align:left; padding:10px 12px; border-bottom:1px solid var(--line2); background:var(--panel2);}
+table.commercial td{padding:11px 12px; border-bottom:1px solid var(--line); color:var(--fg2);}
+table.commercial td.num{font-family:'JetBrains Mono',monospace; text-align:right; color:var(--operations); white-space:nowrap;}
+table.commercial td.center, table.commercial th.center{text-align:center; font-family:'JetBrains Mono',monospace;}
+table.commercial tr:last-child td{border-bottom:none;}
+.internalref{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.1em; color:var(--bg); background:var(--operations); padding:4px 10px; text-transform:uppercase; margin-bottom:16px;}
+
+.checklist{margin:20px 0;}
+.citem{display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px; color:var(--fg2);}
+.citem::before{content:""; width:9px; height:9px; border:1px solid var(--grey2); flex-shrink:0; margin-top:4px;}
+.citem:last-child{border-bottom:none;}
+
+.bignum{font-family:'JetBrains Mono',monospace; font-size:40px; font-weight:700; color:var(--accent,var(--fg)); margin:6px 0;}
+
+.stateflow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:20px 0; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;}
+.stateflow .s{border:1px solid var(--line2); padding:8px 12px; color:var(--fg2); background:var(--panel);}
+.stateflow .s.win{border-color:var(--engineering); color:var(--engineering);}
+.stateflow .arrow{color:var(--grey); font-size:11px;}
+.stateflow.terminal .s{border-color:var(--journal); color:var(--journal); background:transparent;}
+
+.objcard{border:1px solid var(--line); background:var(--panel); padding:18px 20px; margin-bottom:10px;}
+.objcard .q{font-family:'Inter Tight',sans-serif; font-weight:700; font-size:15px; color:var(--fg); margin-bottom:8px;}
+.objcard .a{font-size:14px; color:var(--grey2); margin:0;}
+.objcard .a b{color:var(--fg2);}
+
+.fieldcard{border:1px solid var(--line); background:var(--panel); padding:18px 20px;}
+.fieldcard .fl{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:13px;}
+.fieldcard .fl:last-child{border-bottom:none;}
+.fieldcard .fl span:first-child{font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); font-size:10.5px;}
+.fieldcard .fl span:last-child{color:var(--fg2); text-align:right;}
+
+.manifesto{background:var(--bg); padding:120px 32px; text-align:center;}
+.manifesto .label{font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.18em; font-size:11px; color:var(--grey2); margin-bottom:48px;}
+.manifesto .lines{max-width:640px; margin:0 auto; text-align:left;}
+.manifesto .quote-manifesto{font-size:clamp(18px,2.4vw,24px); margin-bottom:20px;}
+.manifesto .rule{display:inline-block; text-align:left; max-width:520px; margin-top:48px;}
+
+.sitefooter{border-top:1px solid var(--line); padding:40px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--grey); text-transform:uppercase;}
+
+.totop{
+  position:fixed; right:24px; top:24px; width:44px; height:44px; border:1px solid var(--line2); background:var(--panel);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:120; opacity:0; pointer-events:none;
+  transition:opacity .3s, transform .2s; color:var(--fg2);
+}
+.totop.show{opacity:1; pointer-events:auto;}
+.totop:hover{border-color:var(--fg2); transform:translateY(-4px);}
+
+@media (max-width:960px){
+  :root{--navw:0px;}
+  .navrail{transform:translateX(-100%); transition:transform .3s ease; width:280px; box-shadow:0 0 40px rgba(0,0,0,.6);}
+  .navrail.open{transform:translateX(0);}
+  .navtoggle{display:flex;}
+  .wrap{margin-left:0;}
+  .hero{padding:100px 22px 60px;}
+}
+@media (max-width:640px){
+  .grid2,.grid3,.badgood,.dtree{grid-template-columns:1fr;}
+  .herostats{gap:28px;}
+  .container{padding:0 20px;}
+  .chapter{padding:64px 0;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<button class="navtoggle" id="navtoggle" aria-label="Toggle chapter navigation" aria-expanded="false" aria-controls="navrail"><span></span></button>
+
+<nav class="navrail" id="navrail" data-lenis-prevent>
+  <div class="navbrand">
+    <img src="/logo-mark.png" alt="">
+    <div class="t">PLOTARMOUR<small>Product Manager Handbook</small></div>
+  </div>
+  <ul class="navlist" id="navlist">
+    <li><a href="#hero" class="navlink" data-target="hero"><span class="num">—</span> Cover</a></li>
+
+    <li class="navbook">Book I — The role</li>
+    <li><a href="#ch00" class="navlink" data-target="ch00" style="--accent:var(--research)"><span class="num">00</span> How to use</a></li>
+    <li><a href="#ch01" class="navlink" data-target="ch01" style="--accent:var(--engineering)"><span class="num">01</span> The role &amp; the journey</a></li>
+    <li><a href="#ch02" class="navlink" data-target="ch02" style="--accent:var(--journal)"><span class="num">02</span> Closed client &amp; attribution</a></li>
+    <li><a href="#ch03" class="navlink" data-target="ch03" style="--accent:var(--research)"><span class="num">03</span> Who does what</a></li>
+
+    <li class="navbook">Book II — The product</li>
+    <li><a href="#ch04" class="navlink" data-target="ch04" style="--accent:var(--engineering)"><span class="num">04</span> Verity</a></li>
+    <li><a href="#ch05" class="navlink" data-target="ch05" style="--accent:var(--operations)"><span class="num">05</span> Tiers &amp; workflow maps</a></li>
+    <li><a href="#ch06" class="navlink" data-target="ch06" style="--accent:var(--ai)"><span class="num">06</span> Positioning &amp; the USP</a></li>
+
+    <li class="navbook">Book III — Prospect to client</li>
+    <li><a href="#ch07" class="navlink" data-target="ch07" style="--accent:var(--research)"><span class="num">07</span> Receiving a handoff</a></li>
+    <li><a href="#ch08" class="navlink" data-target="ch08" style="--accent:var(--engineering)"><span class="num">08</span> The client call</a></li>
+    <li><a href="#ch09" class="navlink" data-target="ch09" style="--accent:var(--ai)"><span class="num">09</span> Demo &amp; positioning</a></li>
+    <li><a href="#ch10" class="navlink" data-target="ch10" style="--accent:var(--journal)"><span class="num">10</span> Objection handling</a></li>
+    <li><a href="#ch11" class="navlink" data-target="ch11" style="--accent:var(--engineering)"><span class="num">11</span> Closing doctrine</a></li>
+    <li><a href="#ch12" class="navlink" data-target="ch12" style="--accent:var(--journal)"><span class="num">12</span> Walking away</a></li>
+
+    <li class="navbook">Book IV — Client to live</li>
+    <li><a href="#ch13" class="navlink" data-target="ch13" style="--accent:var(--research)"><span class="num">13</span> Mapping the workflow</a></li>
+    <li><a href="#ch14" class="navlink" data-target="ch14" style="--accent:var(--engineering)"><span class="num">14</span> Initial implementation</a></li>
+    <li><a href="#ch15" class="navlink" data-target="ch15" style="--accent:var(--ai)"><span class="num">15</span> Working with product &amp; tech</a></li>
+    <li><a href="#ch16" class="navlink" data-target="ch16" style="--accent:var(--experiments)"><span class="num">16</span> Feedback into product</a></li>
+
+    <li class="navbook">Book V — Operations</li>
+    <li><a href="#ch17" class="navlink" data-target="ch17" style="--accent:var(--operations)"><span class="num">17</span> Pipeline &amp; reporting</a></li>
+    <li><a href="#ch18" class="navlink" data-target="ch18" style="--accent:var(--journal)"><span class="num">18</span> Confidentiality &amp; AI</a></li>
+    <li><a href="#ch19" class="navlink" data-target="ch19" style="--accent:var(--research)"><span class="num">19</span> Performance</a></li>
+
+    <li class="navbook">Book VI — Constitution</li>
+    <li><a href="#ch20" class="navlink" data-target="ch20" style="--accent:var(--fg)"><span class="num">20</span> Field rules</a></li>
+    <li><a href="#ch21" class="navlink" data-target="ch21" style="--accent:var(--operations)"><span class="num">21</span> Quick reference</a></li>
+    <li><a href="#ch22" class="navlink" data-target="ch22" style="--accent:var(--fg)"><span class="num">22</span> The standard</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero" id="hero">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="eyebrow">Product Manager Intern / prospect to live implementation</div>
+    <img class="heroimg" src="/logo-mark.png" alt="PlotArmour Studio">
+    <h1 class="herotitle">Product Manager<br>Handbook</h1>
+    <p class="herodeck">PlotArmour's operating book for Product Manager Interns. How you take a qualified prospect from first call to paying client to a working Verity setup — who owns what, and the standards expected along the way. It does not replace the Internship Agreement; where contractual matters, including compensation, are concerned, the Agreement controls.</p>
+    <div class="herostats">
+      <div><div class="mini">Est.</div><div class="val">2025</div></div>
+      <div><div class="mini">HQ.</div><div class="val">India</div></div>
+      <div><div class="mini">Status.</div><div class="val green">Building</div></div>
+    </div>
+    <div class="scrollcue">Scroll to begin <span class="arrow">↓</span></div>
+  </section>
+
+  <div class="container">
+
+    <section class="chapter" id="ch00">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 00 · BOOK I</div><div class="chaplabel">How to use this book</div></div>
+        <h2 class="chtitle">How to use<br>this book</h2>
+        <p class="deck">This is not a generic HR handbook. It is the playbook for one job: owning a client from qualified prospect to a live Verity implementation, and turning what you learn into a better product.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">This book answers</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>What is Verity, and who is it for?</li>
+          <li>What arrives from Sales &amp; Outreach, and what do I do with it?</li>
+          <li>How do I run a client call that actually teaches me the business?</li>
+          <li>How do I demo Verity against real requirements?</li>
+          <li>How do I handle an objection, and how do I close?</li>
+        </ul>
+        <ul>
+          <li>When is a client actually closed, and who gets credit?</li>
+          <li>How do I map a workflow and set it up in Verity?</li>
+          <li>How do I hand requirements to product and tech?</li>
+          <li>What must stay confidential, and how do I use AI?</li>
+          <li>What does good performance look like?</li>
+        </ul>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">THE POINT OF THIS BOOK</span>
+        <p style="margin:8px 0 0; color:var(--fg2); font-size:15px;">This handbook teaches you <b>how to think</b> — not scripts to repeat. A script fails the moment a real call goes off-plan. Judgment does not. Where judgment needs structure — lead status, escalation, what to hand to product — this book gives you the exact shape so nobody has to guess.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">Source-of-truth hierarchy</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Internship Agreement</b> — controls all contractual matters. Where this handbook and the Agreement differ, the Agreement wins.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Approved commercial information</b> — the Verity product context and internal pricing, translated here into usable knowledge.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>This handbook</b> — operating principles: calls, demos, closing, implementation, reporting, escalation, conduct.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Founders' Office instructions</b> — the Founders' Office may issue updates on top of this book, and holds final say on any compensation, attribution, pricing, or scope scenario it does not explicitly cover.</div></div>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">NOT A CONTRACT</span>
+        <p style="margin:8px 0 0; color:var(--fg2); font-size:14.5px;">This handbook explains operational standards, not employment terms. It does not create guaranteed earnings, employment benefits, fixed hours, or legal obligations beyond what the Internship Agreement states. Every rule below is the operating default — the Founders' Office may adjust it, and where it does, the update supersedes this text.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch01">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 01</div><div class="chaplabel">The role &amp; the journey</div></div>
+        <h2 class="chtitle">One owner,<br>start to finish</h2>
+        <p class="deck">You own the journey from qualified prospect, to client, to successful implementation.</p>
+      </div>
+
+      <div class="funnel reveal">
+        <div class="f">QUALIFIED PROSPECT</div><div class="arrow">→</div><div class="f">CALL</div><div class="arrow">→</div><div class="f">DEMO</div><div class="arrow">→</div><div class="f">CLOSE</div><div class="arrow">→</div><div class="f">MAP WORKFLOW</div><div class="arrow">→</div><div class="f">IMPLEMENT</div><div class="arrow">→</div><div class="f" style="color:var(--engineering); border-color:var(--engineering);">LIVE CLIENT</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">What you do</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Take the handoff.</b> Handle high-quality prospects passed to you by the Sales &amp; Outreach team.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Run client calls.</b> Understand their business and how their workflows actually run.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Demo and position Verity</b> against what they told you, not against a feature list.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Close</b> qualified prospects.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Map the workflow</b> and carry out its initial implementation in Verity.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t"><b>Coordinate with product and tech</b> for requirements you can't configure yourself.</div></div>
+        <div class="pstep"><div class="n">07</div><div class="t"><b>Collect client feedback</b> and translate it into product improvements.</div></div>
+      </div>
+
+      <div class="principle reveal" style="--accent:var(--engineering);">
+        <div class="big">Unlike a traditional ERP rollout, the initial workflow implementation is part of the Verity experience — you are the person who delivers it.</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">The mental model</h3>
+      <p class="reveal">Think like a <b>Consultant + Business Analyst + Product Manager + Closer</b>. You are not reading a script at a buyer. You are working out how a business really runs, showing them a better way to run it, and then building the first version of that with them.</p>
+      <div class="grid3 reveal">
+        <div class="box"><span class="tag" style="color:var(--research)">LISTEN</span><p>Understand the business before you show anything.</p></div>
+        <div class="box"><span class="tag" style="color:var(--ai)">TRANSLATE</span><p>Turn how they work into a workflow Verity can run.</p></div>
+        <div class="box"><span class="tag" style="color:var(--operations)">DELIVER</span><p>A signed client is the start. A working setup is the finish.</p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">This internship is for</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>Training and skill development</li>
+          <li>Practical commercial experience</li>
+          <li>Learning discovery, demos and closing</li>
+        </ul>
+        <ul>
+          <li>Learning to map real business workflows</li>
+          <li>Learning to configure and deliver software</li>
+          <li>Learning to turn client feedback into product</li>
+        </ul>
+      </div>
+      <p class="reveal">It does <b>not</b> constitute employment. There is no guaranteed job offer. Compensation is a conditional monthly stipend plus uncapped performance bonuses, per the Internship Agreement.</p>
+    </section>
+
+    <section class="chapter" id="ch02">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 02</div><div class="chaplabel">Closed client &amp; attribution</div></div>
+        <h2 class="chtitle">What counts as<br>a closed client</h2>
+        <p class="deck">One of the most important definitions in this book.</p>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">DEFINITION — CLOSED CLIENT</span>
+        <p style="margin:8px 0 0; font-size:16px; color:var(--fg);">A lead is a successful conversion only after it becomes a paying client and PlotArmour <b>receives the advance payment specified in your Internship Agreement</b> for the applicable project.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">What does NOT count</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>A handoff from Sales &amp; Outreach</li>
+          <li>A positive response</li>
+          <li>A client call or a demo</li>
+          <li>A proposal or quotation</li>
+        </ul>
+        <ul>
+          <li>Negotiation, verbal confirmation</li>
+          <li>"Yes, we want to do it"</li>
+          <li>Intent to proceed</li>
+          <li>Starting to map their workflow</li>
+        </ul>
+      </div>
+      <p class="reveal">Never start unpaid implementation work on the strength of a verbal yes. Excitement is not revenue. Only the qualifying advance turns a lead into a successful conversion — check your Agreement for how that translates into pay.</p>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">Closing edge cases</h3>
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Situation</th><th>Ruling</th></tr>
+          <tr><td>Advance received below the qualifying amount</td><td>Not a successful conversion. The client stays in Proposal / Negotiation until the amount in the Agreement is met.</td></tr>
+          <tr><td>Staged payments against a larger contract</td><td>Converts once cumulative payments received clear the qualifying amount — not on an earlier milestone unless that one clears it.</td></tr>
+          <tr><td>Payment reversed, bounced or charged back</td><td>Status reverts to Negotiation. Pay already counted is treated per the Agreement.</td></tr>
+          <tr><td>Payment attempted but fails</td><td>Client remains in Proposal / Negotiation.</td></tr>
+          <tr><td>Client pays, then later cancels</td><td>The conversion already earned stays earned.</td></tr>
+          <tr><td>Payment arrives from a different entity than the one negotiated</td><td>Valid if traceable to the same relationship and decision-maker. The Founders' Office confirms before it is counted.</td></tr>
+        </table>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">Attribution</h3>
+      <p class="reveal">Attribution follows PlotArmour's official records — lead tracking, communication history, timestamps and documented activity. <b>PlotArmour's determination is final for compensation.</b> Two people usually touch a lead: whoever sourced it, and you.</p>
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--research)">SOURCED BY</span><p>Sales &amp; Outreach — the person who researched the prospect and passed it to you with a documented handoff.</p></div>
+        <div class="box"><span class="tag" style="color:var(--engineering)">CLOSED BY</span><p>You — the person who directly takes the client to the qualifying advance payment.</p></div>
+      </div>
+      <div class="checklist reveal">
+        <div class="citem"><b>Hand off cleanly.</b> A lead you receive should arrive with a record: who they are, why they were contacted, the problem spotted, and history so far. If it doesn't, send it back and ask.</div>
+        <div class="citem"><b>Log from your first touch.</b> The date of your first logged contact is what protects your attribution.</div>
+        <div class="citem"><b>Duplicates.</b> The earliest verified record wins. The later one is merged into it, never deleted.</div>
+        <div class="citem"><b>Existing clients.</b> Re-finding a client already in the records does not create a new conversion.</div>
+        <div class="citem"><b>Stale ownership.</b> An opportunity with no logged activity for 14+ days may be reassigned by the Founders' Office.</div>
+        <div class="citem"><b>Dispute.</b> Don't argue, edit or delete anyone's records. Document the overlap and escalate to the Founders' Office.</div>
+      </div>
+
+      <div class="definition reveal">
+        <span class="term">FIELD RULE</span>
+        <p style="margin:0; color:var(--fg); font-size:16px; font-weight:600;">If it isn't recorded, it didn't happen.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch03">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 03</div><div class="chaplabel">Who does what</div></div>
+        <h2 class="chtitle">Who does what,<br>from handoff to live</h2>
+        <p class="deck">There is no tiered hierarchy inside this role. Every Product Manager Intern owns their own clients, and the Founders' Office is the single point of escalation.</p>
+      </div>
+
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Activity</th><th class="center">PM Intern</th><th class="center">Sales &amp; Outreach</th><th class="center">Product / Tech</th><th class="center">Founders</th></tr>
+          <tr><td>Prospect research &amp; outreach</td><td class="center">I</td><td class="center">R / A</td><td class="center">—</td><td class="center">I</td></tr>
+          <tr><td>Handoff of a qualified prospect</td><td class="center">C</td><td class="center">R</td><td class="center">—</td><td class="center">A</td></tr>
+          <tr><td>Client calls &amp; discovery</td><td class="center">R / A</td><td class="center">I</td><td class="center">—</td><td class="center">I</td></tr>
+          <tr><td>Demo &amp; positioning</td><td class="center">R / A</td><td class="center">I</td><td class="center">C</td><td class="center">I</td></tr>
+          <tr><td>Pricing &amp; commercial terms</td><td class="center">C</td><td class="center">—</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Closing &amp; advance payment</td><td class="center">R</td><td class="center">I</td><td class="center">—</td><td class="center">A</td></tr>
+          <tr><td>Workflow mapping</td><td class="center">R / A</td><td class="center">—</td><td class="center">C</td><td class="center">I</td></tr>
+          <tr><td>Initial Verity implementation</td><td class="center">R</td><td class="center">—</td><td class="center">C</td><td class="center">A</td></tr>
+          <tr><td>Custom requirements &amp; new builds</td><td class="center">C</td><td class="center">—</td><td class="center">R</td><td class="center">A</td></tr>
+          <tr><td>Client feedback into product</td><td class="center">R</td><td class="center">—</td><td class="center">C</td><td class="center">A</td></tr>
+        </table>
+      </div>
+      <p class="reveal"><b>R</b> — does the work. <b>A</b> — accountable for the outcome. <b>C</b> — consulted before it moves. <b>I</b> — informed after.</p>
+
+      <div class="rule reveal">
+        <span class="tag">THE LINE YOU DON'T CROSS</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">You do not set prices, approve discounts, or promise a customization on your own. Those are authorized by the Founders' Office or confirmed by product and tech first.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch04">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 04 · BOOK II</div><div class="chaplabel">Verity</div></div>
+        <h2 class="chtitle">Verity</h2>
+        <p class="deck">The product you demo, close and implement.</p>
+      </div>
+
+      <div class="principle reveal" style="--accent:var(--engineering);">
+        <div class="big">Configurable business operating infrastructure for businesses with recurring, interconnected workflows.</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">The problem it solves</h3>
+      <p class="reveal">Many businesses run on spreadsheets, WhatsApp, paper processes, disconnected applications, manual approvals, isolated databases and separate accounting tools. As they grow, this produces duplication, delays, errors, poor visibility and difficult reporting. Verity brings the relevant workflows into one connected operating environment.</p>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">Verity module map</h3>
+      <div class="grid3 reveal">
+        <ul>
+          <li><b>Core</b> — org &amp; admin, dashboard, workspaces</li>
+          <li><b>CRM</b> — customers, leads, enquiries, quotations</li>
+          <li><b>Sales</b> — orders, invoicing, receivables</li>
+          <li><b>Procurement</b> — vendors, purchase orders</li>
+          <li><b>Inventory</b> — SKU master, stock, warehousing, reorder</li>
+        </ul>
+        <ul>
+          <li><b>Production</b> — BOM, planning, shop-floor, consumption</li>
+          <li><b>Quality</b> — QC templates, inspection, CAPA</li>
+          <li><b>Projects &amp; Services</b> — jobs, timesheets, work logs</li>
+          <li><b>Workforce</b> — directory, attendance, leave</li>
+          <li><b>Finance</b> — expenses, payments, collections, accounting</li>
+        </ul>
+        <ul>
+          <li><b>Documents</b> — document management</li>
+          <li><b>Workflow</b> — approvals, engine, business processes</li>
+          <li><b>Analytics</b> — reports, MIS, management dashboards</li>
+          <li><b>Automation</b> — notifications, alerts, business rules</li>
+          <li><b>AI &amp; Platform</b> — AI assistant, PWA, offline, API, integrations, audit, security</li>
+        </ul>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">SELLING VERITY WRONG</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Don't ask <i>"Do you need CRM, inventory, production, procurement and analytics?"</i> — that turns you into an ERP checklist salesperson. Ask <i>"How does an order move from customer enquiry to delivery today?"</i> — then find where the information breaks.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch05">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 05</div><div class="chaplabel">Tiers &amp; workflow maps</div></div>
+        <h2 class="chtitle">Verity tiers &amp;<br>workflow maps</h2>
+        <span class="internalref">Internal reference — not public pricing</span>
+      </div>
+
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Tier</th><th>Best fit</th><th>Setup</th><th>Monthly</th></tr>
+          <tr><td><b>Verity Core</b></td><td>Service / professional MSMEs</td><td class="num">₹40,000+</td><td class="num">₹2,000</td></tr>
+          <tr><td><b>Verity Trade</b></td><td>Distributors, dealers, trading</td><td class="num">₹50,000+</td><td class="num">₹3,000</td></tr>
+          <tr><td><b>Verity Services</b></td><td>Consulting, agencies, engineering, legal/accounting, field services</td><td class="num">₹75,000+</td><td class="num">₹5,000</td></tr>
+          <tr><td><b>Verity Production</b></td><td>Small / mid manufacturers</td><td class="num">₹90,000+</td><td class="num">₹8,000</td></tr>
+          <tr><td><b>Verity Mfg Plus</b></td><td>More complex factories</td><td class="num">₹1,25,000+</td><td class="num">₹10,000</td></tr>
+          <tr><td><b>Verity Enterprise</b></td><td>Custom / multi-function enterprise</td><td class="num">₹1,50,000+</td><td class="num">₹12,000+</td></tr>
+          <tr><td><b>Verity Dedicated</b></td><td>Deep adaptation required</td><td class="num">₹1,80,000</td><td class="num">₹15,000</td></tr>
+        </table>
+      </div>
+      <p class="reveal">The tier is a starting point, not a quote. The final price for any client is authorized by the Founders' Office — never quote from this table on your own.</p>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Industry workflow maps</h3>
+      <p class="reveal">The fastest way to find what a client needs is to trace their flow and ask where it breaks down today.</p>
+      <h4 class="sub reveal">Manufacturer</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">QUOTE</div><div class="arrow">→</div><div class="f">ORDER</div><div class="arrow">→</div><div class="f">BOM</div><div class="arrow">→</div><div class="f">PROCUREMENT</div><div class="arrow">→</div><div class="f">PRODUCTION</div><div class="arrow">→</div><div class="f">QC</div><div class="arrow">→</div><div class="f">INVENTORY</div><div class="arrow">→</div><div class="f">DISPATCH</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <h4 class="sub reveal">Distributor</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">QUOTE</div><div class="arrow">→</div><div class="f">ORDER</div><div class="arrow">→</div><div class="f">PURCHASE</div><div class="arrow">→</div><div class="f">INVENTORY</div><div class="arrow">→</div><div class="f">DISPATCH</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <h4 class="sub reveal">Service business</h4>
+      <div class="funnel reveal">
+        <div class="f">LEAD</div><div class="arrow">→</div><div class="f">PROPOSAL</div><div class="arrow">→</div><div class="f">CLIENT</div><div class="arrow">→</div><div class="f">PROJECT</div><div class="arrow">→</div><div class="f">TEAM</div><div class="arrow">→</div><div class="f">TIMESHEET</div><div class="arrow">→</div><div class="f">INVOICE</div><div class="arrow">→</div><div class="f" style="color:var(--operations); border-color:var(--operations);">COLLECTION</div>
+      </div>
+      <p class="reveal">Have the client walk you through their version. The step where they hesitate, say "we do that manually," or mention a spreadsheet is where Verity earns its place.</p>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Customization areas</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>Custom fields, forms, workflows, approvals</li>
+          <li>Reports, dashboards, PDF/document templates</li>
+          <li>APIs, accounting/ERP integrations</li>
+        </ul>
+        <ul>
+          <li>WhatsApp/SMS integrations, PWA/offline workflows</li>
+          <li>AI features, data migration, custom modules</li>
+          <li>Client portals, mobile workflows, analytics/BI, priority SLA</li>
+        </ul>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">REMEMBER</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Verity is configurable, not one-size-fits-all. Never promise a customization without confirmation from product and tech.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch06">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 06</div><div class="chaplabel">Positioning &amp; the USP</div></div>
+        <h2 class="chtitle">Positioning &amp;<br>the USP</h2>
+      </div>
+
+      <div class="principle reveal" style="--accent:var(--ai);">
+        <div class="big">Traditional ERP implementations can cost ₹1.5L+ before the client sees a working workflow. With Verity, the initial workflow implementation is part of the product experience.</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">How to use it</h3>
+      <div class="badgood reveal">
+        <div class="cell bad"><span class="celltag">DON'T</span><p><i>"We're cheaper than an ERP."</i><br><br>A price fight against every ERP vendor is one you don't need.</p></div>
+        <div class="cell good"><span class="celltag">DO</span><p><i>"We'll set up your first workflow with you as part of getting started, so you're using it before you've spent months on a rollout."</i></p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">What the USP does and doesn't cover</h3>
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--engineering)">COVERED</span><p>Mapping the client's workflow and the initial implementation of it in Verity, delivered by you with product and tech support.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">NOT AUTOMATICALLY COVERED</span><p>Custom modules, integrations, data migration, and deep adaptation. These are scoped and priced separately — confirm before you speak to them.</p></div>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">DON'T OVER-PROMISE</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">"Initial workflow implementation" means the first workflow, set up properly. If a client hears "we'll build everything for free," you have created a problem PlotArmour has to fix. Be specific about what is included, and confirm scope with the Founders' Office if the client's ask is bigger.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch07">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 07 · BOOK III</div><div class="chaplabel">Receiving a handoff</div></div>
+        <h2 class="chtitle">Receiving a<br>qualified handoff</h2>
+        <p class="deck">Your pipeline starts with what Sales &amp; Outreach passes you.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">What a good handoff contains</h3>
+      <div class="fieldcard reveal">
+        <div class="fl"><span>Company</span><span>Name, size, industry, location</span></div>
+        <div class="fl"><span>Contact</span><span>Name, role, channel, decision-maker or not</span></div>
+        <div class="fl"><span>Why contacted</span><span>The trigger or signal that made them a prospect</span></div>
+        <div class="fl"><span>Problem spotted</span><span>What appears to be broken in their operations</span></div>
+        <div class="fl"><span>History</span><span>Every message and reply, with dates</span></div>
+        <div class="fl"><span>Sourced by</span><span>Who researched and passed it on</span></div>
+        <div class="fl"><span>Next step</span><span>What was agreed with the prospect</span></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">Your first 24 hours</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Read the whole record</b> before contacting anyone. Never ask the client something Sales already learned.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Check the fit.</b> Does this look like a business with recurring, connected workflows? If not, return it to Sales with the reason.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Research the company yourself.</b> Website, products, team size, how they take orders, what tools they mention.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Log your acceptance</b> and reach out to schedule the call, continuing the thread Sales started.</div></div>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">SENDING IT BACK IS FINE</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">A thin handoff or a poor-fit prospect is not yours to rescue. Return it with a specific reason so Sales improves. Spending calls on bad leads costs you conversions.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch08">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 08</div><div class="chaplabel">The client call</div></div>
+        <h2 class="chtitle">The client call</h2>
+        <p class="deck">The purpose of the first call is to learn how the business runs — not to pitch.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">Before the call</h3>
+      <div class="checklist reveal">
+        <div class="citem">Read the handoff record and your own research notes.</div>
+        <div class="citem">Write three hypotheses about where their workflow may break.</div>
+        <div class="citem">Know which industry flow from Ch. 05 is closest to theirs.</div>
+        <div class="citem">Confirm who is on the call and whether the decision-maker is one of them.</div>
+        <div class="citem">Prepare the questions below. Don't prepare slides.</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">Structure of the call</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Open.</b> Say who you are, why you're calling, and how long you need. Reference what they told Sales, briefly.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Their business.</b> What they do, who their customers are, how big the team is, how they've grown.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Walk the flow.</b> "Take me through what happens from the moment an order comes in." Follow it step by step.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Find the break.</b> Where do they use spreadsheets, WhatsApp, paper, re-typing, or chasing people for updates?</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Cost of the problem.</b> Time lost, errors, delays, lost money, things nobody can see.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t"><b>Decision &amp; timing.</b> Who decides, what else they're considering, when they'd want to start.</div></div>
+        <div class="pstep"><div class="n">07</div><div class="t"><b>Agree the next step</b> — usually the demo — with a date, before you hang up.</div></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">Questions worth asking</h3>
+      <div class="grid2 reveal">
+        <ul>
+          <li>How does an order/job move from enquiry to payment today?</li>
+          <li>Which tools or sheets does each step live in?</li>
+          <li>Who has to be asked for an update?</li>
+          <li>What did you last lose track of?</li>
+        </ul>
+        <ul>
+          <li>What reports do you wish you could see, and can't?</li>
+          <li>What happens when someone is on leave?</li>
+          <li>Have you tried software before? What went wrong?</li>
+          <li>What would make this worth doing in the next quarter?</li>
+        </ul>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">After the call</h3>
+      <div class="checklist reveal">
+        <div class="citem">Log notes within 24 hours: business, workflow as described, problems, decision-maker, timing, next step.</div>
+        <div class="citem">Send a short recap to the client in your own words. It shows you listened and gives them a chance to correct you.</div>
+        <div class="citem">Update the lead status and set the next-action date.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch09">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 09</div><div class="chaplabel">Demo &amp; positioning</div></div>
+        <h2 class="chtitle">Demo &amp; positioning</h2>
+        <p class="deck">Show their workflow, not the menu.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">Build the demo around them</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Pick the one or two flows</b> that hurt most, from your call notes.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Use their language.</b> Their product names, their stages, their form fields — not generic sample data.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Start from the pain.</b> "You told me quotes are tracked in a sheet. Here is the same quote, from enquiry to order."</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Show the connection.</b> The point of Verity is that one step feeds the next — show the order flowing into inventory, invoice, and a report.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Stop early.</b> Ten minutes on their flow beats forty on the product.</div></div>
+      </div>
+
+      <div class="badgood reveal">
+        <div class="cell bad"><span class="celltag">FEATURE TOUR</span><p><i>"And here's the inventory module, and the production module, and the analytics module…"</i></p></div>
+        <div class="cell good"><span class="celltag">THEIR WORKFLOW</span><p><i>"You said dispatch gets held up waiting on stock counts. Watch what happens here when stock changes."</i></p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">Positioning rules</h3>
+      <div class="checklist reveal">
+        <div class="citem">Sell the outcome — fewer errors, faster dispatch, one view — not the technology.</div>
+        <div class="citem">Only demo what Verity does today. Never show or describe a feature that isn't built.</div>
+        <div class="citem">If they ask for something you're unsure about, say so: "Let me confirm that with our product team" — then do.</div>
+        <div class="citem">Use the USP from Ch. 06 accurately. Be specific about what the initial implementation includes.</div>
+        <div class="citem">Never disparage a competitor or the client's current tools. Acknowledge what works, then show what's missing.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch10">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 10</div><div class="chaplabel">Objection handling</div></div>
+        <h2 class="chtitle">Objection<br>handling</h2>
+        <p class="deck">Investigate objections. Don't argue with them.</p>
+      </div>
+
+      <p class="reveal">An objection is information about what the client is worried about. Ask a question first, so you know which real objection is underneath.</p>
+
+      <div class="objcard reveal"><div class="q">"We already use Tally / Excel and it works."</div><p class="a"><b>Ask:</b> What do you do when you need one number that lives in two places? Where does it break as you grow? Don't ask them to abandon what works — show where the gaps are.</p></div>
+      <div class="objcard reveal"><div class="q">"ERPs are expensive and take months."</div><p class="a"><b>Ask:</b> What have you seen or been quoted? Then explain the difference: we set up your first workflow as part of getting started, so they aren't paying for a long rollout before they see a result.</p></div>
+      <div class="objcard reveal"><div class="q">"My team won't use it."</div><p class="a"><b>Ask:</b> Who worries you most, and why? Adoption is a real concern. Offer to start with one flow and one team, and involve the people who will use it in the workflow mapping.</p></div>
+      <div class="objcard reveal"><div class="q">"Send me a proposal and I'll think about it."</div><p class="a"><b>Ask:</b> What would you need to see to say yes? Who else needs to review it? If nobody can name a concern or a date, the deal isn't real yet.</p></div>
+      <div class="objcard reveal"><div class="q">"It's too expensive."</div><p class="a"><b>Ask:</b> Compared to what — and what does the current way cost you in time and mistakes? Never discount on your own. Any pricing change goes to the Founders' Office.</p></div>
+      <div class="objcard reveal"><div class="q">"Can it do X?" (and you don't know)</div><p class="a"><b>Say:</b> "I want to give you an accurate answer — let me confirm with the product team." Then confirm and return with a real one.</p></div>
+    </section>
+
+    <section class="chapter" id="ch11">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 11</div><div class="chaplabel">Closing doctrine</div></div>
+        <h2 class="chtitle">Closing<br>doctrine</h2>
+        <p class="deck">The path ends at Advance Received → Closed. This is how a qualified opportunity gets there.</p>
+      </div>
+
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t">Discovery complete — problem, workflow, fit, decision-maker and timing all confirmed.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t">Scope agreed with the client in writing or clearly documented notes: which workflow, which tier, what is included.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t">Feasibility confirmed with product and tech — what you've discussed is actually buildable.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t">Commercial terms authorized by the Founders' Office.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t">Proposal sent, to the person who can actually say yes.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t">Objections handled per Ch. 10. Negotiation only within authorized terms.</div></div>
+        <div class="pstep"><div class="n">07</div><div class="t">Agreement reached — verbal or written yes.</div></div>
+        <div class="pstep"><div class="n">08</div><div class="t">Invoice raised and payment requested.</div></div>
+        <div class="pstep"><div class="n">09</div><div class="t">Advance received and verified.</div></div>
+        <div class="pstep"><div class="n">10</div><div class="t">Closed — per the definition in Ch. 02. Only now does workflow mapping begin.</div></div>
+      </div>
+
+      <div class="warning reveal">
+        <span class="tag">DON'T CLOSE BY CONFUSION</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never push a client to pay by implying scope, timelines or features that haven't been confirmed. A client who signs on a misunderstanding becomes a bad implementation and a reversed payment.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch12">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 12</div><div class="chaplabel">Walking away</div></div>
+        <h2 class="chtitle">Knowing when<br>to walk away</h2>
+      </div>
+
+      <div class="tablewrap reveal">
+        <table class="commercial">
+          <tr><th>Situation</th><th>Status</th><th>What to do</th></tr>
+          <tr><td>Business has no recurring, connected workflow to improve</td><td>NOT A FIT</td><td>Say so plainly. Return to Sales with the reason.</td></tr>
+          <tr><td>No reply after repeated follow-ups over several weeks</td><td>UNRESPONSIVE</td><td>Log it, stop chasing, leave a final courteous note.</td></tr>
+          <tr><td>Client chose a competitor or stayed as-is</td><td>LOST</td><td>Ask why, record it, and share it with product.</td></tr>
+          <tr><td>Genuine interest, but not now</td><td>DEFERRED</td><td>Set a follow-up date tied to their stated timing.</td></tr>
+          <tr><td>Asks for something PlotArmour can't or won't do</td><td>DISQUALIFIED</td><td>Escalate to the Founders' Office before you decline.</td></tr>
+        </table>
+      </div>
+      <p class="reveal">Walking away from a bad fit is good judgment, not failure. A client who is a poor match costs more in implementation than they pay.</p>
+    </section>
+
+    <section class="chapter" id="ch13">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 13 · BOOK IV</div><div class="chaplabel">Mapping the workflow</div></div>
+        <h2 class="chtitle">Mapping the<br>client's workflow</h2>
+        <p class="deck">A closed client is the start. A workflow that runs in Verity is the finish.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">The mapping session</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Pick the first workflow.</b> Agree with the client which single flow matters most. Don't map the whole company at once.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Walk it end to end</b> with the people who actually do it, not only the owner. Note every step, input, output, handoff and approval.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Collect the real artefacts:</b> the sheets, forms, invoices, WhatsApp templates, reports they use today.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Draw the current flow,</b> then the intended flow in Verity. Mark what changes.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Have the client confirm</b> the intended flow before you configure anything.</div></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">What a workflow map records</h3>
+      <div class="fieldcard reveal">
+        <div class="fl"><span>Trigger</span><span>What starts the flow</span></div>
+        <div class="fl"><span>Steps</span><span>Ordered, each with an owner</span></div>
+        <div class="fl"><span>Data</span><span>Fields captured at each step</span></div>
+        <div class="fl"><span>Approvals</span><span>Who signs off, and on what</span></div>
+        <div class="fl"><span>Outputs</span><span>Documents, notifications, reports</span></div>
+        <div class="fl"><span>Exceptions</span><span>What happens when it goes wrong</span></div>
+        <div class="fl"><span>Gaps</span><span>Anything Verity can't yet do as described</span></div>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">GAPS GO TO PRODUCT, NOT INTO A PROMISE</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Anything Verity can't do as the client describes it goes in the Gaps field and to product and tech (Ch. 15). Tell the client what's possible, what's a workaround, and what needs building — don't hide it.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch14">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--engineering)">CH. 14</div><div class="chaplabel">Initial implementation</div></div>
+        <h2 class="chtitle">Initial<br>implementation</h2>
+        <p class="deck">You set up the client's first workflow in Verity.</p>
+      </div>
+
+      <div class="stateflow reveal">
+        <div class="s">MAPPED</div><div class="arrow">→</div><div class="s">CONFIGURED</div><div class="arrow">→</div><div class="s">SAMPLE DATA</div><div class="arrow">→</div><div class="s">CLIENT REVIEW</div><div class="arrow">→</div><div class="s">REAL DATA</div><div class="arrow">→</div><div class="s">TEAM WALKTHROUGH</div><div class="arrow">→</div><div class="s win">LIVE</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">How to run it</h3>
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Configure to the confirmed map:</b> workspaces, fields, forms, approvals, roles and access for the first workflow.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Load sample data</b> that looks like theirs, and run a full order or job through it yourself.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Client review.</b> Walk them through it with their own scenarios. Fix what they point out.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Real data.</b> Bring in their actual records with care. Anything larger than a simple import is a data-migration question for product and tech.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Team walkthrough.</b> Show the people who'll use it each day how to do their part.</div></div>
+        <div class="pstep"><div class="n">06</div><div class="t"><b>Go live</b> with the one workflow, and check in within the first days to catch problems early.</div></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--engineering)">Standards</h3>
+      <div class="checklist reveal">
+        <div class="citem">Configure only what was mapped and confirmed. No silent extras.</div>
+        <div class="citem">Handle client data as confidential from the first file they send (Ch. 18).</div>
+        <div class="citem">Test with real scenarios before the client sees it.</div>
+        <div class="citem">Keep a short setup log: what was configured, what's outstanding, what was deferred.</div>
+        <div class="citem">When configuration isn't enough, stop and involve product and tech — don't improvise a workaround that will break later.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch15">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--ai)">CH. 15</div><div class="chaplabel">Working with product &amp; tech</div></div>
+        <h2 class="chtitle">Working with<br>product &amp; tech</h2>
+        <p class="deck">You are the voice of the client inside the building.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">What a good requirement looks like</h3>
+      <div class="fieldcard reveal">
+        <div class="fl"><span>Client</span><span>Who, and which tier or deal</span></div>
+        <div class="fl"><span>Workflow</span><span>Where in the map this sits</span></div>
+        <div class="fl"><span>Need</span><span>What the client is trying to achieve</span></div>
+        <div class="fl"><span>Today</span><span>How they do it now</span></div>
+        <div class="fl"><span>Ask</span><span>What they want Verity to do</span></div>
+        <div class="fl"><span>Impact</span><span>Blocks go-live? Nice to have?</span></div>
+        <div class="fl"><span>Deadline</span><span>Anything the client has committed to</span></div>
+      </div>
+
+      <div class="badgood reveal">
+        <div class="cell bad"><span class="celltag">DON'T</span><p><i>"Client wants a better invoice."</i></p></div>
+        <div class="cell good"><span class="celltag">DO</span><p><i>"Client X needs invoices to show GST split per line and their logo, because their buyers reject invoices without it. Blocks go-live."</i></p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--ai)">Rules</h3>
+      <div class="checklist reveal">
+        <div class="citem">Bring the need, not a solution. Let product and tech decide how to build it.</div>
+        <div class="citem">Never promise the client a build date. Give what you've confirmed, and update them when it changes.</div>
+        <div class="citem">One requirement per request. Don't bundle five asks into one message.</div>
+        <div class="citem">Close the loop: when something ships, tell the client and update your notes.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch16">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--experiments)">CH. 16</div><div class="chaplabel">Feedback into product</div></div>
+        <h2 class="chtitle">Turning feedback<br>into product</h2>
+        <p class="deck">Every client teaches PlotArmour something. Your job is to make sure it isn't lost.</p>
+      </div>
+
+      <div class="process reveal">
+        <div class="pstep"><div class="n">01</div><div class="t"><b>Capture</b> what clients say, in their words, during calls, demos, setup and after go-live.</div></div>
+        <div class="pstep"><div class="n">02</div><div class="t"><b>Classify</b> it: bug, missing feature, confusing flow, or a training gap.</div></div>
+        <div class="pstep"><div class="n">03</div><div class="t"><b>Look for patterns.</b> One client asking is a request. Three clients asking is a product signal.</div></div>
+        <div class="pstep"><div class="n">04</div><div class="t"><b>Pass it on</b> with the requirement shape from Ch. 15.</div></div>
+        <div class="pstep"><div class="n">05</div><div class="t"><b>Report back</b> to the client on what happened to their request.</div></div>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">ALSO RECORD WHY YOU LOST</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Lost and deferred deals are feedback too. The reason someone said no is often the most useful thing product will hear all month.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch17">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 17 · BOOK V</div><div class="chaplabel">Pipeline &amp; reporting</div></div>
+        <h2 class="chtitle">Pipeline &amp;<br>daily reporting</h2>
+        <p class="deck">A client should never exist only in your memory.</p>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Status — the state machine</h3>
+      <p class="reveal">Every client record sits in exactly one of these statuses. "Interested" and "warm" mean nothing unless they map to one of them.</p>
+      <div class="stateflow reveal">
+        <div class="s">HANDOFF RECEIVED</div><div class="arrow">→</div><div class="s">CALL DONE</div><div class="arrow">→</div><div class="s">DEMO DONE</div><div class="arrow">→</div><div class="s">PROPOSAL</div><div class="arrow">→</div><div class="s">NEGOTIATION</div><div class="arrow">→</div><div class="s">VERBAL YES</div><div class="arrow">→</div><div class="s">PAYMENT REQUESTED</div><div class="arrow">→</div><div class="s">ADVANCE RECEIVED</div><div class="arrow">→</div><div class="s win">CLOSED WON</div><div class="arrow">→</div><div class="s">WORKFLOW MAPPED</div><div class="arrow">→</div><div class="s">IMPLEMENTING</div><div class="arrow">→</div><div class="s win">LIVE</div>
+      </div>
+      <h4 class="sub reveal">Terminal statuses</h4>
+      <div class="stateflow terminal reveal">
+        <div class="s">NOT A FIT</div><div class="s">UNRESPONSIVE</div><div class="s">LOST</div><div class="s">DEFERRED</div><div class="s">DISQUALIFIED</div><div class="s">RETURNED TO SALES</div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">The daily report</h3>
+      <p class="reveal">Every working day, submit a report to the Founders' Office covering:</p>
+      <div class="checklist reveal">
+        <div class="citem">Client calls and demos held, and with whom</div>
+        <div class="citem">Status changes on each active client</div>
+        <div class="citem">Implementation progress: what was configured, what's blocked</div>
+        <div class="citem">Requirements or feedback passed to product and tech</div>
+        <div class="citem">What you're doing next, and anything you need from someone</div>
+      </div>
+
+      <div class="warning reveal"><span class="tag">NEVER</span><p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">Never manipulate records or attribution for compensation. Never mark a status the evidence doesn't support.</p></div>
+
+      <h3 class="section reveal" style="--accent:var(--operations)">Ethical conduct — never</h3>
+      <div class="grid2 reveal">
+        <ul><li>Misrepresent PlotArmour or Verity</li><li>Fabricate features, results, or clients</li><li>Lie about pricing or what's included</li></ul>
+        <ul><li>Promise unauthorized terms or timelines</li><li>Pressure a client with false urgency</li><li>Contact a client outside agreed channels after they've said stop</li></ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch18">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--journal)">CH. 18</div><div class="chaplabel">Confidentiality &amp; AI</div></div>
+        <h2 class="chtitle">Confidentiality,<br>IP &amp; AI policy</h2>
+        <p class="deck">Clients hand you their operations. Treat them accordingly.</p>
+      </div>
+
+      <div class="rule reveal">
+        <span class="tag">THE PRINCIPLE</span>
+        <p style="margin:8px 0 0; font-size:14.5px; color:var(--fg2);">All work created during the internship belongs to PlotArmour Studio and stays confidential. In this role that includes every client's business data — customers, prices, stock, payroll, financials, and the workflows themselves.</p>
+      </div>
+
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--engineering)">DO</span><p>Keep client data in PlotArmour-approved systems only. Share it only with the people who need it. Anonymise anything used as an example.</p></div>
+        <div class="box"><span class="tag" style="color:var(--journal)">DON'T</span><p>Store client files on personal drives or chats, reuse one client's data in another's demo, or discuss a client's business publicly.</p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">Using AI tools</h3>
+      <div class="checklist reveal">
+        <div class="citem">AI is welcome for research, drafting, summaries and structuring notes.</div>
+        <div class="citem">Don't paste client data, credentials, pricing, or unreleased product details into external AI tools that aren't approved by PlotArmour.</div>
+        <div class="citem">You remain responsible for anything you send. Check every claim about Verity before it goes to a client.</div>
+        <div class="citem">Never let AI invent features, case studies, testimonials, or numbers.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch19">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--research)">CH. 19</div><div class="chaplabel">Performance</div></div>
+        <h2 class="chtitle">What good<br>performance looks like</h2>
+      </div>
+
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--research)">CONVERSIONS</span><p>Qualified prospects that become paying clients with the advance received. The number that drives your stipend and bonus — see your Agreement.</p></div>
+        <div class="box"><span class="tag" style="color:var(--engineering)">CALL QUALITY</span><p>Notes that show you understood the business and found real problems, not just a list of features discussed.</p></div>
+        <div class="box"><span class="tag" style="color:var(--operations)">IMPLEMENTATION</span><p>Accuracy and speed of getting a client's first workflow live, and how often it works without rework.</p></div>
+        <div class="box"><span class="tag" style="color:var(--ai)">SIGNAL TO PRODUCT</span><p>Clear requirements and feedback that product and tech can act on.</p></div>
+      </div>
+
+      <h3 class="section reveal" style="--accent:var(--research)">A strong intern</h3>
+      <div class="checklist reveal">
+        <div class="citem">Reports every day, on time, with nothing hidden.</div>
+        <div class="citem">Returns poor-fit leads instead of sitting on them.</div>
+        <div class="citem">Never has to be asked for an update on a client.</div>
+        <div class="citem">Says "I'll confirm" rather than guess, and then does.</div>
+        <div class="citem">Leaves every client record so someone else could take it over.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch20">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--fg)">CH. 20 · BOOK VI</div><div class="chaplabel">Field rules</div></div>
+        <h2 class="chtitle">Field rules</h2>
+        <p class="deck">Keep these close. They resolve most situations on their own.</p>
+      </div>
+
+      <div class="grid2 reveal">
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Read the handoff before the first call.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Listen before you show.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Demo their workflow, not the menu.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Never promise what you can't control.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Never invent features, prices or dates.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">No unpaid implementation on a verbal yes.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Investigate objections. Don't argue with them.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Configure only what was confirmed.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Client data is confidential from the first file.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">If it isn't recorded, it didn't happen.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">Never manipulate attribution.</p></div>
+        <div class="rule" style="margin-bottom:12px;"><p style="margin:0; font-size:14.5px; color:var(--fg2);">When uncertain, confirm — then answer.</p></div>
+        <div class="rule" style="margin-bottom:12px; border-color:var(--operations);"><p style="margin:0; font-size:14.5px; color:var(--fg);">A signed client is not the goal. A client running on Verity is.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch21">
+      <div class="reveal">
+        <div class="chaphead"><div class="chapno" style="--accent:var(--operations)">CH. 21</div><div class="chaplabel">Quick reference</div></div>
+        <h2 class="chtitle">Quick<br>reference</h2>
+      </div>
+
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--research)">WHAT IS MY JOB?</span><p>Take a qualified prospect to a paying client to a live Verity workflow, and feed what I learn back to product.</p></div>
+        <div class="box"><span class="tag" style="color:var(--operations)">WHAT COUNTS AS A CONVERSION?</span><p>The qualifying advance payment received, per your Agreement. Nothing before that.</p></div>
+      </div>
+      <div class="grid2 reveal">
+        <div class="box"><span class="tag" style="color:var(--engineering)">WHAT IS THE USP?</span><p>The initial workflow implementation is part of the Verity experience, unlike ERP rollouts that can cost ₹1.5L+.</p></div>
+        <div class="box"><span class="tag" style="color:var(--ai)">WHAT IF I DON'T KNOW?</span><p>Say "I'll confirm." Ask product and tech, or the Founders' Office. Then answer.</p></div>
+      </div>
+      <div class="box reveal"><span class="tag" style="color:var(--journal)">POOR-FIT HANDOFF?</span><p>Return it to Sales &amp; Outreach with a specific reason.</p></div>
+
+      <h3 class="section reveal" style="--accent:var(--journal)">What you should never do</h3>
+      <div class="grid3 reveal">
+        <ul><li>Fabricate</li><li>Over-promise scope</li></ul>
+        <ul><li>Manipulate attribution</li><li>Expose client data</li></ul>
+        <ul><li>Set prices alone</li><li>Misrepresent Verity</li></ul>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="manifesto chapter" id="ch22">
+    <div class="reveal">
+      <div class="label">CH. 22 — The PlotArmour standard</div>
+      <div class="lines">
+        <div class="quote-manifesto">We listen before we show.</div>
+        <div class="quote-manifesto">We understand how a business runs before we propose how it should.</div>
+        <div class="quote-manifesto">We say only what we can deliver, and we deliver what we say.</div>
+        <div class="quote-manifesto">We record what we do.</div>
+        <div class="quote-manifesto">We protect every client and every piece of information entrusted to us.</div>
+        <div class="quote-manifesto">We never manufacture certainty. We confirm when we do not know.</div>
+        <div class="quote-manifesto">We treat every client as a business, not a number.</div>
+        <div class="quote-manifesto" style="color:var(--fg);">And we build PlotArmour through every client we get running on Verity.</div>
+        <div class="rule">
+          <span class="tag">THE SINGLE MOST IMPORTANT IDEA</span>
+          <p style="margin:8px 0 0; font-size:16px; color:var(--fg); font-weight:600;">Don't sell software. Get a business running better — and make sure it stays that way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sitefooter">
+    <span>PlotArmour Studio — Product Manager Handbook</span>
+    <span>Est. 2025</span>
+  </footer>
+
+</div>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  function onScroll(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (scrolled / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    totop.classList.toggle('show', scrolled > window.innerHeight * 0.6);
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  var toggle = document.getElementById('navtoggle');
+  var rail = document.getElementById('navrail');
+  toggle.addEventListener('click', function(){
+    var open = rail.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  rail.addEventListener('click', function(e){
+    if (e.target.closest('a')){
+      rail.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(function(el){ io.observe(el); });
+
+  var links = document.querySelectorAll('.navlink');
+  var sections = Array.from(links).map(function(l){
+    return document.getElementById(l.dataset.target);
+  }).filter(Boolean);
+  var ratios = new Map();
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+    });
+    var bestId = null, bestRatio = 0;
+    ratios.forEach(function(ratio, id){
+      if (ratio > bestRatio){ bestRatio = ratio; bestId = id; }
+    });
+    if (bestId){
+      links.forEach(function(l){ l.classList.remove('active'); });
+      var link = document.querySelector('.navlink[data-target="'+bestId+'"]');
+      if (link) link.classList.add('active');
+    }
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:[0,0.25,0.5,0.75,1]});
+  sections.forEach(function(s){ navIo.observe(s); });
+})();
+</script>
+
+</body>
+</html>

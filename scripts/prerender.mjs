@@ -111,7 +111,7 @@ writeFileSync(
 
 // robots.txt — private/auth-gated paths blocked; general crawlers and the
 // major AI-answer-engine bots explicitly allowed so the site is sourceable.
-const PRIVATE_PATHS = ["/admin", "/dashboard", "/auth", "/handbook-outreach", "/intern/agreement"];
+const PRIVATE_PATHS = ["/admin", "/dashboard", "/auth", "/handbook-outreach", "/handbook-pm", "/intern/agreement"];
 const disallow = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join("\n");
 const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
 const aiBotBlocks = AI_BOTS.map((bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\n`).join("\n");

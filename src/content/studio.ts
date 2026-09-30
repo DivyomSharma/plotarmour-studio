@@ -313,40 +313,42 @@ export interface InternshipRole {
 
 export const INTERNSHIP_ROLES: InternshipRole[] = [
   {
-    slug: "business-development",
-    title: "Sales & Outreach Intern",
-    category: "Sales & Outreach",
-    priority: "Highest priority",
-    pitch: "Build and manage the pipeline behind Studio's next clients.",
+    slug: "product-manager",
+    title: "Product Manager Intern",
+    category: "Product & Client Success",
+    priority: "Now open",
+    pitch:
+      "Own the journey from qualified prospect to client to a live Verity implementation.",
     responsibilities: [
-      "Research prospects and identify businesses worth reaching out to",
-      "Run LinkedIn and email outreach, with disciplined follow-ups",
-      "Maintain the CRM and pipeline so nothing falls through",
-      "Understand what a prospect actually needs before pitching anything",
-      "Coordinate initial conversations and meetings",
-      "Support proposal drafts with research and context",
-      "Run and track client-acquisition experiments",
+      "Handle high-quality prospects passed on by the Sales & Outreach team",
+      "Run client calls and understand their business and day-to-day workflows",
+      "Demo and position Verity against what each client actually needs",
+      "Close qualified prospects",
+      "Map the client's workflow and carry out its initial implementation in Verity",
+      "Coordinate with the product and tech team to turn requirements into work",
+      "Collect client feedback and translate it into product improvements",
     ],
     lookingFor: [
-      "Proactive — you start outreach without being told to",
-      "Comfortable communicating with strangers, in writing and on calls",
-      "Persistent without being spammy",
-      "Commercially curious — you want to know how a business actually works",
+      "Strong communicator — you can run a discovery call and a demo with equal ease",
+      "Curious about how businesses run, and patient enough to map a workflow properly",
+      "Ownership from first call to a working setup, not just the handoff",
+      "Comfortable turning messy client input into clear requirements",
     ],
     goodToHave: [
-      "Prior outreach, sales, or founder-adjacent experience",
-      "Comfort with LinkedIn, email tooling, and web research",
+      "Prior sales, customer-success, product, or operations exposure",
+      "Familiarity with ERP, CRM, or workflow tools",
+      "Comfort configuring software without writing code",
     ],
     workedOn: [
-      "A prospect list for a client vertical the Studio is entering",
-      "An outreach sequence tested and iterated over real replies",
-      "Meeting notes and proposal context for a live deal",
+      "A discovery call and workflow map for a live prospect",
+      "A tailored Verity demo built around one client's requirements",
+      "An initial Verity setup for a new client, with feedback fed back to the product team",
     ],
     evaluation: [
-      "Quality and relevance of prospect research",
-      "Reliability of follow-through on outreach and meetings",
-      "Ownership of the pipeline, not just individual tasks",
-      "Clarity of communication with prospects and the team",
+      "Quality of discovery and how well the demo fits the client",
+      "Conversion of qualified prospects into paying clients",
+      "Accuracy and speed of the initial workflow implementation",
+      "Clarity of the requirements and feedback passed to the product team",
     ],
     agreementTerms: {
       natureBullets: [
@@ -355,15 +357,15 @@ export const INTERNSHIP_ROLES: InternshipRole[] = [
         "Compensation includes a conditional monthly stipend plus uncapped performance bonuses, as set out below.",
       ],
       compensation:
-        "Interns receive a ₹10,000 monthly stipend, provided the minimum eligibility criterion of 2 successful client conversions in that month is met. In addition, interns earn a 10% bonus on every successful conversion after their first two in that month. For example, at PlotArmour's average client ticket size of approximately ₹80,000, each qualifying conversion after the first two earns an additional ₹8,000 bonus. There is no cap on additional earnings — the stipend is a predictable baseline, and strong performance is rewarded on top of it.",
+        "Interns receive a ₹10,000 monthly stipend, provided the minimum eligibility criterion of 2 successful client conversions in that month is met. In addition, interns earn a 10% bonus on every successful conversion after their first two in that month. There is no cap on additional earnings — the stipend is a predictable baseline, and strong performance is rewarded on top of it.",
       roleStructure:
-        "Everyone joins as a Sales & Outreach Intern, working under the Founders' Office. Interns operate independently on their own outreach pipeline; the stipend and bonus structure above applies uniformly to every intern in this role.",
+        "Everyone joins as a Product Manager Intern, working under the Founders' Office. Interns take qualified prospects passed on by the Sales & Outreach team through calls, demos, closing, and the initial Verity workflow implementation, coordinating with the product and tech team as needed. The stipend and bonus structure above applies uniformly to every intern in this role.",
       reporting:
-        "Interns submit a daily report of their outreach activity and pipeline status to the Founders' Office.",
+        "Interns submit a daily report of their client calls, pipeline status, and implementation progress to the Founders' Office.",
       closedClient:
-        "A lead counts as a successful conversion only when it becomes a paying client and PlotArmour has received 50% advance payment for the applicable project. Leads, positive responses, meetings, proposals, verbal confirmations, or other stages before receipt of the 50% advance do not constitute a successful conversion.",
+        "A lead counts as a successful conversion only when it becomes a paying client and PlotArmour has received 50% advance payment for the applicable project. Leads, positive responses, meetings, demos, proposals, verbal confirmations, or other stages before receipt of the 50% advance do not constitute a successful conversion.",
       attribution:
-        "A client will be attributed to an Intern based on PlotArmour's official lead tracking, outreach records, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating compensation.",
+        "A client will be attributed to an Intern based on PlotArmour's official lead tracking, communication history, and internal attribution process. Where multiple individuals have interacted with the same prospect, including the Sales & Outreach team that passed the lead on, PlotArmour will determine the applicable attribution based on its records and internal process. PlotArmour's determination of attribution will be final for the purposes of calculating compensation.",
       payment:
         "The monthly stipend and any bonus earned will be calculated based on qualifying conversions during the applicable calendar month and will be paid to the Intern at the end of that month, subject to verification of client attribution and 50% advance receipt.",
     },
