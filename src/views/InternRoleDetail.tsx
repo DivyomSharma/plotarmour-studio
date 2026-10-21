@@ -7,7 +7,29 @@ import Link from '@/components/RouterLink';
 import { Eyebrow as PageEyebrow } from '@/components/Eyebrow';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/site/SiteHeader';
-import { INTERNSHIP_ROLES } from '@/content/studio';
+import { Seo } from '@/components/Seo';
+import { INTERNSHIP_ROLES, type InternshipRole } from '@/content/studio';
+import { DEFAULT_SITE_URL } from '@/lib/site';
+
+const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+
+/** Google for Jobs structured data, built only from facts the page itself states. */
+const jobPosting = (role: InternshipRole) => ({
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: role.title,
+  description: `<p>${role.pitch}</p><h3>What you'll do</h3>${list(role.responsibilities)}<h3>What we're looking for</h3>${list(role.lookingFor)}`,
+  datePosted: role.postedAt,
+  employmentType: 'INTERN',
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: 'PlotArmour Studio',
+    sameAs: DEFAULT_SITE_URL,
+    logo: `${DEFAULT_SITE_URL}/logo-mark.png`,
+  },
+  jobLocationType: 'TELECOMMUTE',
+  applicantLocationRequirements: { '@type': 'Country', name: 'IN' },
+});
 
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -26,6 +48,12 @@ const InternRoleDetail = () => {
   if (!role) {
     return (
       <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+        <Seo
+          title="Role not found · PlotArmour Studio"
+          description="This internship role isn't open right now."
+          path={`/intern/${slug ?? ''}`}
+          robots="noindex, follow"
+        />
         <SiteHeader />
         <section className="relative pt-32 md:pt-36">
           <div className="container-studio relative z-10">
@@ -51,6 +79,12 @@ const InternRoleDetail = () => {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <Seo
+        title={`${role.title} (Paid, Remote) · PlotArmour Studio`}
+        description={`${role.pitch} A paid, remote internship at PlotArmour Studio.`}
+        path={`/intern/${role.slug}`}
+        schema={jobPosting(role)}
+      />
       <div className="studio-noise" />
       <SiteHeader />
 

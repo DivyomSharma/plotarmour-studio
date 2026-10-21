@@ -3,3 +3,6 @@ import App from "./App.tsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
+
+// Drop the build-time text mirror (scripts/prerender.mjs) now the live app owns the page.
+document.getElementById("prerender")?.remove();

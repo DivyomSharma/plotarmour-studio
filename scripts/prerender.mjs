@@ -2,36 +2,52 @@
  * Post-build SEO prerender for the Vite SPA (rendering-model resolution, spec §11).
  *
  * Keeps the client-rendered SPA but writes a static HTML file per public route
- * with that route's <title>, description, canonical, and Open Graph/Twitter tags
- * baked into the initial markup — so crawlers and social unfurlers get correct,
- * unique metadata without a meta-framework migration. Also emits sitemap.xml and
- * robots.txt. Browser-free and deterministic, so it runs anywhere (incl. Vercel).
+ * with that route's <title>, description, canonical, Open Graph/Twitter tags and
+ * JSON-LD baked into the initial markup, plus a text mirror of the rendered page
+ * (headings, paragraphs, links) so crawlers that never run JS — AI-answer-engine
+ * bots, Bing's fetcher, social unfurlers — see real content, not an empty root.
+ * Also emits sitemap.xml, robots.txt and llms.txt.
  *
- * Route list mirrors src/App.tsx + src/content/routes.ts. Keep in sync when
- * adding public routes.
+ * Rendering: a headless Chrome walks the built SPA from the routes below and
+ * follows internal links, so new public pages (e.g. /intern/<role>) are picked
+ * up without editing this file. If no browser can be launched the script falls
+ * back to metadata-only output for the listed routes — the deploy never fails
+ * because of SEO tooling.
+ *
+ * Browser: CHROME_PATH, else a local Chrome/Edge, else @sparticuz/chromium on Linux (Vercel).
+ *
+ * Route list mirrors src/App.tsx + src/content/routes.ts. The title/description
+ * here win over runtime <Seo> values; pages not listed take them from the rendered page.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createReadStream } from "node:fs";
+import { createServer } from "node:http";
+import { join, dirname, extname, normalize, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const SITE = "https://studio.plotarmour.in";
+
+// Single source of truth for the canonical host is src/lib/site.ts.
+const siteSrc = readFileSync(join(ROOT, "src/lib/site.ts"), "utf8");
+const SITE = siteSrc.match(/DEFAULT_SITE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1]?.replace(/\/+$/, "");
+if (!SITE) throw new Error("prerender: could not read DEFAULT_SITE_URL from src/lib/site.ts");
 const OG_IMAGE = `${SITE}/banner.png`;
-const NOW = new Date().toISOString().slice(0, 10);
+
+const BRAND_SUFFIX = " · PlotArmour Studio";
+const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "PlotArmour Studio", description: "PlotArmour Studio is a venture-building engine — designing, engineering, and launching category-defining operating companies through research and systems.", priority: "1.0" },
+  { path: "/", title: "PlotArmour Studio | Venture Studio for Brands, Products & Games", description: "PlotArmour Studio designs, engineers and launches operating companies, products and games. Explore our ventures, work, paid internships and fellowship." },
   { path: "/about", title: "About · PlotArmour Studio", description: "How PlotArmour Studio works — a research-led, systems-first venture-building engine building real operating companies." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
-  { path: "/ventures", title: "Ventures · PlotArmour Studio", description: "The connected index of PlotArmour Studio operating ventures — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage.", priority: "0.9" },
+  { path: "/ventures", title: "Ventures · PlotArmour Studio", description: "The connected index of PlotArmour Studio operating ventures — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage." },
   { path: "/ventures/convoke", title: "Convoke · PlotArmour Studio", description: "Convoke is PlotArmour Studio's talent and community infrastructure: events, hackathons, internships, fellowships, and an opportunity marketplace." },
   { path: "/ventures/keystone", title: "Keystone · PlotArmour Studio", description: "Keystone is PlotArmour Studio's enterprise workforce infrastructure: acquisition, deployment, payroll, compliance, EOR, and facility management." },
   { path: "/ventures/verity", title: "Verity · PlotArmour Studio", description: "Verity is PlotArmour Studio's enterprise operations platform: CRM, workforce, workflows, inventory, quality, and analytics, configured per industry." },
   { path: "/ventures/candor", title: "Candor · PlotArmour Studio", description: "Candor is PlotArmour Studio's conversation-first AI product — natural interaction and personalization over traditional productivity interfaces." },
   { path: "/ventures/battalion", title: "Battalion · PlotArmour Studio", description: "Battalion is PlotArmour Studio's gaming venture — original interactive IP across multiplayer, competitive, and story-driven experiences." },
-  { path: "/work", title: "Work · PlotArmour Studio", description: "Selected client work and built ventures of PlotArmour Studio — brand, design, engineering, growth, and AI automation.", priority: "0.9" },
+  { path: "/work", title: "Work · PlotArmour Studio", description: "Selected client work and built ventures of PlotArmour Studio — brand, design, engineering, growth, and AI automation." },
   { path: "/work/pro1st", title: "PRO1ST · PlotArmour Studio", description: "PRO1ST case study — a physical-digital streetwear experience with custom brand identity, e-commerce, QR verification tags, and marketing systems by PlotArmour Studio." },
   { path: "/work/veda", title: "VEDA Case Study · PlotArmour Studio", description: "PlotArmour Studio's case study for VEDA — a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to." },
@@ -43,21 +59,43 @@ const ROUTES = [
   { path: "/journal", title: "Journal · PlotArmour Studio", description: "The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies." },
   { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour Studio", description: "The seven-stage method behind every PlotArmour Studio venture — the question each stage answers, its output, and the gate that decides whether it continues." },
   { path: "/team", title: "Team · PlotArmour Studio", description: "The operators, designers, and engineers building PlotArmour Studio's operating companies." },
-  { path: "/intern", title: "Internship · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — structured tracks into active builds across AI, product, design, and brand." },
-  { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open.", priority: "0.9" },
+  { path: "/intern", title: "Paid Internships · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — paid, remote roles on active builds across product, design, engineering and growth." },
+  { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour Studio", description: "PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements." },
   { path: "/contact", title: "Contact · PlotArmour Studio", description: "Start a venture or partnership conversation with PlotArmour Studio, or find the talent and program path." },
 ];
+const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
+
+// Private/auth-gated paths: never crawled, listed, or indexed.
+const PRIVATE_PATHS = ["/admin", "/dashboard", "/auth", "/handbook-outreach", "/handbook-pm", "/intern/agreement"];
+const isPrivate = (p) => PRIVATE_PATHS.some((x) => p === x || p.startsWith(`${x}/`));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const urlFor = (path) => `${SITE}${path === "/" ? "" : path}`;
 
 /** Replace/insert a tag matched by a regex; if absent, inject before </head>. */
 function upsert(html, regex, replacement) {
   return regex.test(html) ? html.replace(regex, replacement) : html.replace("</head>", `  ${replacement}\n</head>`);
 }
 
-function pageHtml(template, { path, title, description }) {
-  const url = `${SITE}${path === "/" ? "" : path}`;
+function breadcrumbs(path, titleFor) {
+  const parts = path.split("/").filter(Boolean);
+  if (parts.length === 0) return null;
+  const items = [{ name: "Home", path: "/" }];
+  for (let i = 1; i <= parts.length; i++) {
+    const p = `/${parts.slice(0, i).join("/")}`;
+    const name = titleFor(p);
+    if (name) items.push({ name, path: p });
+  }
+  if (items.length < 2) return null;
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: urlFor(it.path) })),
+  };
+}
+
+function pageHtml(template, { path, title, description, body = "", schemas = [], crumbs = null }) {
+  const url = urlFor(path);
   const t = esc(title);
   const d = esc(description);
   let html = template;
@@ -72,38 +110,225 @@ function pageHtml(template, { path, title, description }) {
   html = upsert(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`);
   html = upsert(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${OG_IMAGE}" />`);
 
-  const pageSchema = `<script type="application/ld+json" data-prerender-schema="true">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${url}#webpage`,
-    url,
-    name: title,
-    description,
-    isPartOf: { "@id": `${SITE}/#website` },
-    about: { "@id": `${SITE}/#org` },
-  })}</script>`;
-  html = html.replace(/<script type="application\/ld\+json" data-prerender-schema="true">[\s\S]*?<\/script>/, "");
-  html = html.replace("</head>", `  ${pageSchema}\n</head>`);
+  const graph = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      isPartOf: { "@id": `${SITE}/#website` },
+      about: { "@id": `${SITE}/#org` },
+    },
+    ...(crumbs ? [crumbs] : []),
+  ];
+  const ld = (obj) => `<script type="application/ld+json" data-prerender-schema="true">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+  html = html.replace("</head>", `  ${ld({ "@context": "https://schema.org", "@graph": graph })}\n${schemas.map((s) => `  ${ld(s)}\n`).join("")}</head>`);
 
+  // Text mirror for crawlers that don't run JS. Hidden from users and removed by
+  // src/main.tsx once the app mounts, so it never duplicates the live page.
+  if (body) {
+    const mirror = `<div id="prerender" inert aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">${body}</div>`;
+    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n  ${mirror}`);
+  }
   return html;
 }
 
-const template = readFileSync(join(DIST, "index.html"), "utf8");
+// ---------------------------------------------------------------- rendering
 
-let written = 0;
-for (const route of ROUTES) {
-  const html = pageHtml(template, route);
-  const outDir = route.path === "/" ? DIST : join(DIST, route.path);
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "index.html"), html);
-  written++;
+const MIME = {
+  ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+  ".woff2": "font/woff2", ".woff": "font/woff", ".ico": "image/x-icon", ".txt": "text/plain", ".xml": "application/xml",
+};
+
+/** Static server over dist/ that answers every non-file URL with the pristine SPA shell. */
+function serve(shell) {
+  const server = createServer((req, res) => {
+    const pathname = new URL(req.url, "http://localhost").pathname;
+    let file = null;
+    try {
+      file = join(DIST, normalize(decodeURIComponent(pathname)));
+    } catch {
+      /* malformed URL → treated as a route */
+    }
+    if (file && file.startsWith(DIST) && extname(file) && basename(file) !== "index.html" && existsSync(file) && statSync(file).isFile()) {
+      res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
+      createReadStream(file).pipe(res);
+      return;
+    }
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(shell);
+  });
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve({ server, origin: `http://127.0.0.1:${server.address().port}` }))
+  );
 }
 
-// sitemap.xml
-const urls = ROUTES.map(
-  (r) =>
-    `  <url><loc>${SITE}${r.path === "/" ? "" : r.path}</loc><lastmod>${NOW}</lastmod><changefreq>weekly</changefreq><priority>${r.priority ?? "0.7"}</priority></url>`
-).join("\n");
+async function launchBrowser() {
+  const puppeteer = (await import("puppeteer-core")).default;
+  let executablePath = process.env.CHROME_PATH;
+  let args = ["--no-sandbox"];
+  if (!executablePath) {
+    if (process.platform === "linux") {
+      const chromium = (await import("@sparticuz/chromium")).default;
+      executablePath = await chromium.executablePath();
+      args = chromium.args;
+    } else {
+      executablePath = [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+        "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      ].find(existsSync);
+      if (!executablePath) throw new Error("no local Chrome/Edge found; set CHROME_PATH");
+    }
+  }
+  return puppeteer.launch({ executablePath, args, headless: process.platform === "linux" ? "shell" : true });
+}
+
+/** Runs inside the page: pull metadata, a text mirror of the content, and internal links. */
+function extractPage() {
+  const root = document.getElementById("root");
+  const BLOCK = "h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,th,td,summary";
+  const SAFE_HREF = /^(\/(?!\/)|https?:\/\/|mailto:|tel:)/;
+
+  const mirror = (el, tag) => {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll("svg,script,style,button,input,select,textarea,canvas,video,iframe,img").forEach((n) => n.remove());
+    const text = clone.textContent.replace(/\s+/g, " ").trim();
+    if (!text) return null;
+    for (const n of [clone, ...clone.querySelectorAll("*")]) {
+      for (const a of [...n.attributes]) {
+        if (!(n.tagName === "A" && a.name === "href" && SAFE_HREF.test(a.value))) n.removeAttribute(a.name);
+      }
+    }
+    return `<${tag}>${clone.innerHTML.trim()}</${tag}>`;
+  };
+
+  const out = [];
+  let last = "";
+  for (const el of root.querySelectorAll(`${BLOCK},a[href]`)) {
+    if (el.closest('[aria-label^="Notifications"]') || !el.checkVisibility()) continue;
+    const isAnchor = el.tagName === "A";
+    if (isAnchor ? el.closest(BLOCK) : el.querySelector(BLOCK)) continue; // leaf blocks + stray anchors only
+    const tag = /^H[1-6]$/.test(el.tagName) ? el.tagName.toLowerCase() : "p";
+    const html = mirror(el, tag);
+    if (html && html !== last) out.push((last = html));
+  }
+
+  const meta = (sel) => document.querySelector(sel)?.getAttribute("content") ?? "";
+  return {
+    title: document.title,
+    description: meta('meta[name="description"]'),
+    robots: meta('meta[name="robots"]'),
+    h1: document.querySelector("h1")?.textContent.trim() ?? "",
+    schemas: [...document.querySelectorAll('script[data-seo-schema="true"]')].map((s) => s.text),
+    links: [...root.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
+    body: out.join("\n"),
+  };
+}
+
+async function renderPage(browser, origin, path) {
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: 1280, height: 900 });
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+      const heavy = ["image", "media", "font"].includes(req.resourceType()) || /spline\.design/.test(req.url());
+      heavy ? req.abort() : req.continue();
+    });
+    await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForSelector("h1", { timeout: 20000 });
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 10000 }).catch(() => {});
+    // Scroll through the page so in-view-gated sections mount before extraction.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      window.scrollTo(0, 0);
+    });
+    await new Promise((r) => setTimeout(r, 300));
+    return await page.evaluate(extractPage);
+  } finally {
+    await page.close();
+  }
+}
+
+function normalizeLink(href) {
+  const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  if (!path.startsWith("/") || path.startsWith("//") || extname(path) || isPrivate(path)) return null;
+  return path;
+}
+
+// -------------------------------------------------------------------- main
+
+const shell = readFileSync(join(DIST, "index.html"), "utf8");
+if (shell.includes('id="prerender"')) throw new Error("prerender: dist/index.html is already prerendered — run vite build first");
+const shellTitle = shell.match(/<title>([\s\S]*?)<\/title>/)?.[1];
+
+/** Title/description for a page that isn't in ROUTES, taken from what it rendered. */
+function metaFromRender(path, data) {
+  const hasOwnSeo = data.title && data.title !== shellTitle;
+  const title = hasOwnSeo ? data.title : `${data.h1 || path}${BRAND_SUFFIX}`;
+  const description = data.description || `${data.h1 || title} — PlotArmour Studio.`;
+  return { title, description };
+}
+
+const rendered = new Map(); // path -> extractPage() result
+let browser;
+let server;
+try {
+  let origin;
+  ({ server, origin } = await serve(shell));
+  browser = await launchBrowser();
+  const queue = ROUTES.map((r) => r.path);
+  const seen = new Set(queue);
+  while (queue.length && rendered.size < MAX_PAGES) {
+    const path = queue.shift();
+    try {
+      const data = await renderPage(browser, origin, path);
+      if (data.body.length < 200) console.warn(`prerender: ${path} rendered almost no text (${data.body.length} bytes) — page may have crashed`);
+      rendered.set(path, data);
+      for (const href of data.links) {
+        const next = normalizeLink(href);
+        if (next && !seen.has(next)) {
+          seen.add(next);
+          queue.push(next);
+        }
+      }
+    } catch (err) {
+      console.warn(`prerender: render failed for ${path} (${err.message.split("\n")[0]}); using metadata only`);
+    }
+  }
+} catch (err) {
+  console.warn(`prerender: headless render unavailable (${err.message.split("\n")[0]}); writing metadata-only pages`);
+} finally {
+  await browser?.close();
+  server?.close();
+}
+
+// Final page set: listed routes + rendered discoveries, minus noindex pages (404, unknown roles).
+const pages = [];
+for (const path of new Set([...ROUTES.map((r) => r.path), ...rendered.keys()])) {
+  const data = rendered.get(path);
+  if (data?.robots.includes("noindex")) continue;
+  const { title, description } = TABLE.get(path) ?? metaFromRender(path, data);
+  pages.push({ path, title, description, body: data?.body ?? "", schemas: (data?.schemas ?? []).map((s) => JSON.parse(s)) });
+}
+const crumbTitle = new Map(pages.map((p) => [p.path, p.title.replace(BRAND_SUFFIX, "").replace(/ \| .*$/, "")]));
+
+for (const p of pages) {
+  const html = pageHtml(shell, { ...p, crumbs: breadcrumbs(p.path, (x) => crumbTitle.get(x)) });
+  const outDir = p.path === "/" ? DIST : join(DIST, p.path);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "index.html"), html);
+}
+
+// sitemap.xml — only canonical, indexable URLs. changefreq/priority are ignored by
+// Google and lastmod is omitted rather than faked with the build date.
+const urls = pages.map((p) => `  <url><loc>${urlFor(p.path)}</loc></url>`).join("\n");
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
@@ -111,14 +336,10 @@ writeFileSync(
 
 // robots.txt — private/auth-gated paths blocked; general crawlers and the
 // major AI-answer-engine bots explicitly allowed so the site is sourceable.
-const PRIVATE_PATHS = ["/admin", "/dashboard", "/auth", "/handbook-outreach", "/handbook-pm", "/intern/agreement"];
 const disallow = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join("\n");
 const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
 const aiBotBlocks = AI_BOTS.map((bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\n`).join("\n");
-writeFileSync(
-  join(DIST, "robots.txt"),
-  `User-agent: *\nAllow: /\n${disallow}\n\n${aiBotBlocks}\nSitemap: ${SITE}/sitemap.xml\n`
-);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n${disallow}\n\n${aiBotBlocks}\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // llms.txt — plain-language index for LLM/AI-answer-engine crawlers that
 // don't render JS or parse sitemaps the way search engines do.
@@ -128,8 +349,10 @@ const llmsLines = [
   "> Venture-building engine — designing, engineering, and launching category-defining operating companies through research and systems.",
   "",
   "## Pages",
-  ...ROUTES.map((r) => `- [${r.title}](${SITE}${r.path === "/" ? "" : r.path}): ${r.description}`),
+  ...pages.map((p) => `- [${p.title}](${urlFor(p.path)}): ${p.description}`),
 ];
 writeFileSync(join(DIST, "llms.txt"), llmsLines.join("\n") + "\n");
 
-console.log(`prerender: ${written} routes + sitemap.xml + robots.txt written to dist/`);
+console.log(
+  `prerender: ${pages.length} routes (${rendered.size} rendered, ${pages.length - rendered.size} metadata-only) + sitemap.xml + robots.txt + llms.txt written to dist/`
+);

@@ -293,6 +293,8 @@ export interface InternshipRole {
   title: string;
   category: string;
   priority?: string;
+  /** ISO date the role went live — feeds JobPosting `datePosted`. */
+  postedAt: string;
   pitch: string;
   responsibilities: string[];
   lookingFor: string[];
@@ -317,6 +319,7 @@ export const INTERNSHIP_ROLES: InternshipRole[] = [
     title: "Product Manager Intern",
     category: "Product & Client Success",
     priority: "Now open",
+    postedAt: "2026-09-30",
     pitch:
       "Own the journey from qualified prospect to client to a live Verity implementation.",
     responsibilities: [

@@ -21,6 +21,7 @@ const NotFound = () => {
       title="404 · PlotArmour Studio"
       description="The page you requested could not be found on PlotArmour Studio."
       path={location.pathname}
+      robots="noindex, follow"
     >
       <section className="container-wide py-20 md:py-28">
         <p className="mono-label flex items-center gap-2">

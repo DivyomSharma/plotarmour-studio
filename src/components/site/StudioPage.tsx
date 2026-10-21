@@ -9,15 +9,16 @@ interface StudioPageProps {
   title: string;
   description: string;
   path: string;
+  robots?: string;
   breadcrumb?: { label: string; href: string }[];
   children: ReactNode;
 }
 
 /** Shared public-page shell: header + SEO + optional breadcrumb + main + footer. */
-export function StudioPage({ title, description, path, breadcrumb, children }: StudioPageProps) {
+export function StudioPage({ title, description, path, robots, breadcrumb, children }: StudioPageProps) {
   return (
     <div className="min-h-screen bg-surface-0 text-ink">
-      <Seo title={title} description={description} path={path} />
+      <Seo title={title} description={description} path={path} robots={robots} />
       <SiteHeader />
       <main id="main" className="pt-24 md:pt-28">
         {breadcrumb && breadcrumb.length > 0 && (
