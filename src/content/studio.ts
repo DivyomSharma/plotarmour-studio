@@ -14,11 +14,11 @@ export { VENTURES };
 export type { Venture } from "./types";
 
 /** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
-export const HEADLINE_LINES = ["The operating system", "for building and growing."];
+export const HEADLINE_LINES = ["Ideas into", "reality."];
 
 /** Supporting line under the hero headline — names the four disciplines up front. */
 export const HERO_SUPPORT =
-  "Brand, design engineering, growth, and intelligence — four disciplines run as one execution layer, for our own ventures and for the companies we build with.";
+  "We build brands, products, technology and businesses. From physical commerce and creative experiences to intelligent software and original ventures, PlotArmour brings ideas to life through design, engineering and execution.";
 
 /**
  * The four disciplines the Studio sells and staffs against. This is the
@@ -399,16 +399,22 @@ export const FUTURE_INTERNSHIP_TRACKS: string[] = [
 export interface Leader {
   name: string;
   title: string;
+  linkedin?: string;
+  /** Member of the Founders' Office — shown in its own section on /team. */
+  foundersOffice?: boolean;
 }
 
 export const LEADERSHIP: Leader[] = [
-  { name: "Divyom Sharma", title: "Founder & CEO" },
-  { name: "Nakshatra Aggarwal", title: "Founder & CEO" },
-  { name: "Ayushmaan Gaur", title: "COO" },
-  { name: "Shubhankar Rakshit", title: "CFO" },
+  { name: "Divyom Sharma", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/divyomsharma/", foundersOffice: true },
+  { name: "Nakshatra Aggarwal", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/nakshatra-aggarwal/", foundersOffice: true },
+  { name: "Shubhankar Rakshit", title: "CFO", linkedin: "https://www.linkedin.com/in/shubhankar-rakshit-ab36012aa/", foundersOffice: true },
+  { name: "Ayushmaan Gaur", title: "COO", linkedin: "https://www.linkedin.com/in/ayushmaan-gaur-20b544321/", foundersOffice: true },
   { name: "Rishit Sansanwal", title: "CTO" },
   { name: "Ujjwal Khera", title: "CSCO" },
 ];
+
+export const FOUNDERS_OFFICE = LEADERSHIP.filter((leader) => leader.foundersOffice);
+export const OTHER_LEADERSHIP = LEADERSHIP.filter((leader) => !leader.foundersOffice);
 
 export const STUDIO = {
   name: "PlotArmour Studio",

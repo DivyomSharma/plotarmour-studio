@@ -62,6 +62,7 @@ const ROUTES = [
   { path: "/intern", title: "Paid Internships · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — paid, remote roles on active builds across product, design, engineering and growth." },
   { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour Studio", description: "PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements." },
+  { path: "/store", title: "PlotArmour Store · Custom Merchandise & Apparel", description: "PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies." },
   { path: "/contact", title: "Contact · PlotArmour Studio", description: "Start a venture or partnership conversation with PlotArmour Studio, or find the talent and program path." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));

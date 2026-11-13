@@ -102,12 +102,13 @@ alter table internship_applications alter column timeline drop not null;
 
 alter table internship_applications enable row level security;
 
--- Anonymous visitors may insert an application and nothing else. No select
--- policy exists, so the anon key cannot read applications back.
+-- Anyone may insert an application and nothing else — signed-in visitors
+-- (role authenticated) included, so a logged-in tester is not rejected. No select
+-- policy exists for them, so the keys cannot read applications back.
 drop policy if exists "anon insert internship" on internship_applications;
 create policy "anon insert internship"
   on internship_applications for insert
-  to anon
+  to anon, authenticated
   with check (true);
 
 -- ── Internship agreements ────────────────────────────────────────────────────
@@ -146,7 +147,7 @@ alter table internship_agreements enable row level security;
 drop policy if exists "anon insert agreements" on internship_agreements;
 create policy "anon insert agreements"
   on internship_agreements for insert
-  to anon
+  to anon, authenticated
   with check (true);
 
 drop policy if exists "admin reads agreements" on internship_agreements;
@@ -193,5 +194,5 @@ alter table internship_completions enable row level security;
 drop policy if exists "anon insert completions" on internship_completions;
 create policy "anon insert completions"
   on internship_completions for insert
-  to anon
+  to anon, authenticated
   with check (true);

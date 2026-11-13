@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { ECOSYSTEM_NODES, STUDIO, HEADLINE_LINES, HERO_SUPPORT, DISCIPLINES } from "@/content/studio";
+import { HEADLINE_LINES, HERO_SUPPORT } from "@/content/studio";
 import { SplineScene } from "@/components/ui/splite";
 import { Spotlight } from "@/components/ui/spotlight";
-import { accentVar } from "@/lib/utils";
 
 const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
@@ -68,6 +67,18 @@ export function HomeHero() {
         className="relative flex min-h-[100svh] items-center overflow-hidden"
         aria-labelledby="hero-heading"
       >
+        {/* Still backdrop: the poster for the 3D scene, and the whole hero on phones. */}
+        <img
+          src="/images/home-hero-backdrop.webp"
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+
         {/* This Spotlight takes no `fill` — the ibelick build is gradient-driven
             (from-/via-/to- classes), unlike the aceternity SVG one. */}
         <Spotlight className="from-white/25 via-white/10 to-transparent" size={420} />
@@ -75,11 +86,6 @@ export function HomeHero() {
         <div className="container-wide pointer-events-none relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
           {/* Left — thesis */}
           <div className="pointer-events-auto max-w-[46rem]">
-            <p className="mono-label mb-6 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-engineering animate-pulse" />
-              PlotArmour OS · Core cockpit
-            </p>
- 
             <h1
               id="hero-heading"
               className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink"
@@ -120,12 +126,12 @@ export function HomeHero() {
               animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, ease: EASE_OUT_QUART, delay: 0.9 }}
             >
-              <Link to="/ventures" className="studio-button studio-button-primary is-block">
-                Explore the ecosystem
+              <Link to="/work" className="studio-button studio-button-primary is-block">
+                Explore our work
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/contact" className="studio-button studio-button-secondary is-block">
-                Build with PlotArmour
+                Build with us
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
@@ -137,22 +143,12 @@ export function HomeHero() {
               transition={{ duration: 0.6, delay: 1.05 }}
             >
               <div>
-                <dt className="mono-label !text-white/70">Status</dt>
-                <dd className="mt-1 text-sm text-white">{STUDIO.status}</dd>
+                <dt className="mono-label !text-white/70">Positioning</dt>
+                <dd className="mt-1 text-sm text-white">Venture Building · Technology · Creative</dd>
               </div>
               <div>
-                <dt className="mono-label !text-white/70">Operating ventures</dt>
-                <dd className="mt-1 font-mono-nums text-sm text-white">{STUDIO.ventureCount}</dd>
-              </div>
-              <div>
-                <dt className="mono-label !text-white/70">Model</dt>
-                <dd className="mt-1 text-sm text-white">Long-horizon venture building</dd>
-              </div>
-              <div>
-                <dt className="mono-label !text-white/70">Disciplines</dt>
-                <dd className="mt-1 text-sm text-white">
-                  {DISCIPLINES.map((d) => d.name).join(" · ")}
-                </dd>
+                <dt className="mono-label !text-white/70">Philosophy</dt>
+                <dd className="mt-1 text-sm text-white">One vision. Many builds.</dd>
               </div>
             </motion.dl>
           </div>
@@ -171,82 +167,6 @@ export function HomeHero() {
             <SplineScene scene={HERO_SCENE} className="h-full w-full" />
           </motion.div>
         )}
-      </section>
-
-      {/* Ecosystem — Studio core + its capability nodes (ring spacing derives from the count) */}
-      <section className="border-t border-[var(--hairline)] py-20 md:py-28" aria-labelledby="ecosystem-heading">
-        <div className="container-wide grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
-          <div>
-            <p className="mono-label">The ecosystem</p>
-            <h2 id="ecosystem-heading" className="mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-              One Studio core, five capability layers.
-            </h2>
-            <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-subtle">
-              Research, design, and engineering labs feed the ventures and the capability
-              catalogue — a connected system, not a set of unrelated cards.
-            </p>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[480px]">
-            <p className="mono-label mb-3 lg:hidden">Studio core + {ECOSYSTEM_NODES.length} layers</p>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 400"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full text-surface-2 lg:block"
-            >
-              <circle cx="200" cy="200" r="150" fill="none" stroke="var(--hairline)" strokeWidth="1" strokeDasharray="2 6" />
-              <circle cx="200" cy="200" r="88" fill="none" stroke="var(--hairline)" strokeWidth="1" />
-              {ECOSYSTEM_NODES.map((_, i) => {
-                const a = (-90 + (i * 360) / ECOSYSTEM_NODES.length) * (Math.PI / 180);
-                return (
-                  <line
-                    key={i}
-                    x1="200"
-                    y1="200"
-                    x2={200 + 150 * Math.cos(a)}
-                    y2={200 + 150 * Math.sin(a)}
-                    stroke="var(--hairline)"
-                    strokeWidth="1"
-                  />
-                );
-              })}
-            </svg>
-
-            <div className="relative lg:aspect-square">
-              <div className="absolute left-1/2 top-1/2 z-10 hidden h-[110px] w-[110px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-surface-1 text-center lg:flex">
-                <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
-                <span className="mt-1.5 px-2 text-[11px] font-medium leading-tight text-ink">Studio core</span>
-              </div>
-
-              <ol className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:mt-0 lg:block">
-                {ECOSYSTEM_NODES.map((node, i) => {
-                  const a = (-90 + (i * 360) / ECOSYSTEM_NODES.length) * (Math.PI / 180);
-                  const left = 50 + 46 * Math.cos(a);
-                  const top = 50 + 46 * Math.sin(a);
-                  return (
-                    <li
-                      key={node.id}
-                      className="lg:absolute lg:w-[132px] lg:-translate-x-1/2 lg:-translate-y-1/2"
-                      style={{ left: `${left}%`, top: `${top}%` }}
-                    >
-                      <Link
-                        to={node.href}
-                        aria-label={`${node.label} — ${node.description}`}
-                        className="group flex h-full flex-col rounded-md border border-[var(--hairline)] bg-surface-1 p-2.5 transition-colors duration-fast hover:border-[var(--hairline-strong)] focus-visible:border-ink"
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: accentVar[node.accent] }} />
-                          <span className="font-mono text-[9px] text-subtle">{String(i + 1).padStart(2, "0")}</span>
-                        </span>
-                        <span className="mt-1 text-[12px] font-medium leading-tight text-ink">{node.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </div>
       </section>
     </>
   );

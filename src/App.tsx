@@ -24,6 +24,7 @@ const Team = lazy(() => import("./views/Team"));
 const Ventures = lazy(() => import("./views/Ventures"));
 const VentureDetail = lazy(() => import("./views/VentureDetail"));
 const Contact = lazy(() => import("./views/Contact"));
+const Store = lazy(() => import("./views/Store"));
 const Capabilities = lazy(() => import("./views/Capabilities"));
 const About = lazy(() => import("./views/About"));
 const VentureBuilding = lazy(() => import("./views/VentureBuilding"));
@@ -138,6 +139,7 @@ const App = () => (
             }
           />
           <Route path="/contact" element={<Suspense fallback={routeFallback}><Contact /></Suspense>} />
+          <Route path="/store" element={<Suspense fallback={routeFallback}><Store /></Suspense>} />
           <Route path="/capabilities" element={<Suspense fallback={routeFallback}><Capabilities /></Suspense>} />
           <Route path="/about" element={<Suspense fallback={routeFallback}><About /></Suspense>} />
           <Route path="/venture-building" element={<Suspense fallback={routeFallback}><VentureBuilding /></Suspense>} />
