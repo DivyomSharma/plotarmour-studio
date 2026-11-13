@@ -12,7 +12,7 @@ export default function JournalPost() {
   const { slug = "" } = useParams();
   const { data: post, isLoading, isError, refetch } = useJournalPost(slug);
 
-  const shell = (children: ReactNode, title = "Journal · PlotArmour Studio", description?: string) => (
+  const shell = (children: ReactNode, title = "Journal · PlotArmour", description?: string) => (
     <StudioPage
       title={title}
       description={description ?? "A PlotArmour Studio journal entry."}
@@ -41,7 +41,7 @@ export default function JournalPost() {
       </div>,
     );
 
-  return shell(<PostBody post={post} />, `${post.title} · PlotArmour Studio`, post.seoDescription ?? post.summary);
+  return shell(<PostBody post={post} />, `${post.title} · PlotArmour`, post.seoDescription ?? post.summary);
 }
 
 function PostBody({ post }: { post: Post }) {

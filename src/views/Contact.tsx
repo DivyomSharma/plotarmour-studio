@@ -24,6 +24,7 @@ type Field = "name" | "email" | "organization" | "enquiryType" | "problem" | "co
 type Errors = Partial<Record<Field, string>>;
 
 const ENQUIRY_TYPES = [
+  "Merchandise, Bulk Apparel or Gifting (Store)",
   "Brand & Digital Product Development",
   "Growth & Marketing Campaign",
   "AI & Workflow Automation System",
@@ -105,8 +106,8 @@ export default function Contact() {
 
   return (
     <StudioPage
-      title="Contact · PlotArmour Studio"
-      description="Start a venture or partnership conversation with PlotArmour Studio, or find the talent and program path."
+      title="Contact · PlotArmour"
+      description="Start a project with PlotArmour: a merchandise or bulk apparel order, a brand or product build, automation, or a venture partnership."
       path="/contact"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -117,10 +118,13 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
           {/* Form / confirmation */}
           <div>
-            <p className="mono-label">Venture & partnership</p>
-            <h1 className="mt-4 max-w-2xl font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-              Bring an operational problem into the Studio.
+            <h1 className="max-w-2xl font-display text-[clamp(2.2rem,5.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.035em] text-ink">
+              Tell us what you're building.
             </h1>
+            <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-subtle">
+              A merchandise order for your college or company, a brand or product to design and build, or a problem
+              worth a venture. One form, and a real person replies.
+            </p>
 
             {submitted ? (
               <div className="mt-8 max-w-xl rounded-lg border border-engineering/25 bg-engineering/10 p-7">
@@ -130,8 +134,8 @@ export default function Contact() {
                 <h2 className="mt-4 font-display text-xl font-semibold text-ink">Enquiry received</h2>
                 <p className="mt-2 text-sm leading-relaxed text-subtle">
                   Your reference is{" "}
-                  <span className="font-mono text-ink">{reference}</span>. We read every venture
-                  enquiry and reply to serious ones directly. We use your details only to respond to
+                  <span className="font-mono text-ink">{reference}</span>. We read every enquiry
+                  and reply directly. We use your details only to respond to
                   this enquiry.
                 </p>
                 <a
@@ -189,7 +193,7 @@ export default function Contact() {
                     onChange={(v) => set("problem", v)}
                     onBlur={() => validateField("problem")}
                     error={errors.problem}
-                    placeholder="What operational problem are you trying to solve?"
+                    placeholder="What do you need? For merchandise, include rough quantity and delivery date."
                   />
 
                   <TextField id="f-timeline" label="Desired timeline" hint="Optional" value={values.timeline} onChange={(v) => set("timeline", v)} />

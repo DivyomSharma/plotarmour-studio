@@ -419,7 +419,7 @@ export const OTHER_LEADERSHIP = LEADERSHIP.filter((leader) => !leader.foundersOf
 export const STUDIO = {
   name: "PlotArmour Studio",
   mission:
-    "We build, validate, and launch physical-digital venture infrastructure.",
+    "Ideas into reality. We build brands, products, technology and businesses.",
 
   status: "Actively building",
   ventureCount: VENTURES.length,

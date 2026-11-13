@@ -47,7 +47,7 @@ const RESULTS = [
 export default function WorkVeda() {
   return (
     <StudioPage
-      title="VEDA Case Study · PlotArmour Studio"
+      title="VEDA Case Study · PlotArmour"
       description="How PlotArmour Studio designed and built VEDA for Carxen — a mobile-first factory quality and operations platform replacing paper QC for an automotive seat-cover manufacturer."
       path="/work/veda"
     >

@@ -1,179 +1,235 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { useVentures } from "@/hooks/useContent";
+import { VENTURE_COVERS } from "@/content/ventureCovers";
+
+type Kind = "client" | "store" | "venture";
 
 interface Project {
   slug: string;
   name: string;
+  kind: Kind;
   type: string;
-  kind: "client" | "venture";
-  tags: string[];
   description: string;
-  banner: string;
+  image: { src: string; alt: string; w: number; h: number };
   link: string;
+  cta: string;
+  tags: string[];
 }
 
-const CLIENT_PROJECTS: Project[] = [
-  {
-    slug: "pro1st",
-    name: "PRO1ST",
-    type: "Professional Audio Storefront",
-    kind: "client",
-    tags: ["E-commerce", "Brand Identity", "Spec Engine", "Marketing"],
-    description: "A custom headless storefront and specifications engine for professional audio equipment. Refined brand design, dynamic catalog configurator, and real-time inventory management.",
-    banner: "/pro1st.png",
-    link: "https://pro1st.vercel.app",
-  },
+const KIND_LABEL: Record<Kind, string> = {
+  client: "Client build",
+  store: "Store",
+  venture: "Venture",
+};
+
+const FILTER_LABEL: Record<"all" | Kind, string> = {
+  all: "All work",
+  client: "Client builds",
+  store: "Store",
+  venture: "Ventures",
+};
+
+const FIXED: Project[] = [
   {
     slug: "veda",
     name: "VEDA",
-    type: "Manufacturing Quality & Operations",
     kind: "client",
-    tags: ["Product Design", "PWA", "Operations", "Factory QC"],
-    description: "A factory quality and operations platform for Carxen, an automotive seat-cover manufacturer. Mobile-first PWA replacing paper QC with role-specific workflows, automatic inspection templates, and photo-verified sign-off.",
-    banner: "/veda.png",
+    type: "Manufacturing quality and operations",
+    description:
+      "A factory quality platform for Carxen, an automotive seat-cover manufacturer. A mobile-first PWA that replaced paper QC with role-specific workflows, automatic inspection templates and photo-verified sign-off. It later grew into Verity.",
+    image: { src: "/images/work-veda.webp", alt: "VEDA quality-control screens on a phone and tablet", w: 1600, h: 828 },
     link: "/work/veda",
+    cta: "Read the case study",
+    tags: ["Product design", "PWA", "Factory QC"],
+  },
+  {
+    slug: "pro1st",
+    name: "PRO1ST",
+    kind: "client",
+    type: "Professional audio storefront",
+    description:
+      "A headless storefront and specifications engine for professional audio equipment: brand refresh, a configurable catalogue and live inventory.",
+    image: { src: "/images/work-pro1st.webp", alt: "The PRO1ST storefront home page", w: 1600, h: 740 },
+    link: "/work/pro1st",
+    cta: "Read the case study",
+    tags: ["E-commerce", "Brand", "Spec engine"],
+  },
+  {
+    slug: "institutional",
+    name: "Institutional merchandise",
+    kind: "store",
+    type: "IIT, IIM and 20+ schools and colleges",
+    description:
+      "Coordinated apparel programmes for universities, societies, events and companies: artwork, approvals, quantity planning, production, quality checks and fixed delivery dates.",
+    image: {
+      src: "/images/work-institutional.webp",
+      alt: "Plain sweatshirts on hangers in a print shop with a screen-print frame behind",
+      w: 1400,
+      h: 934,
+    },
+    link: "/store",
+    cta: "See the Store",
+    tags: ["Bulk apparel", "Gifting", "Production"],
   },
 ];
 
 export default function Work() {
   const { data: ventures } = useVentures();
-  const [filter, setFilter] = useState<"all" | "client" | "venture">("all");
+  const [filter, setFilter] = useState<"all" | Kind>("all");
 
-  const normalizedVentures = useMemo<Project[]>(() => {
-    return (ventures ?? []).map((v) => ({
-      slug: v.slug,
-      name: v.name,
-      type: v.domain,
-      kind: "venture",
-      tags: v.tags,
-      description: v.summary,
-      banner: `/assets/ventures/${v.slug}.png`,
-      link: v.canonicalPath,
-    }));
-  }, [ventures]);
+  const ventureItems = useMemo<Project[]>(
+    () =>
+      (ventures ?? []).map((v) => {
+        const cover = VENTURE_COVERS[v.slug];
+        return {
+          slug: v.slug,
+          name: v.name,
+          kind: "venture",
+          type: v.domain,
+          description: v.summary,
+          image: cover
+            ? { src: cover.src, alt: cover.alt, w: 1600, h: 1067 }
+            : { src: `/assets/ventures/${v.slug}.png`, alt: "", w: 1600, h: 1067 },
+          link: v.canonicalPath,
+          cta: "Open venture",
+          tags: v.tags.slice(0, 2),
+        };
+      }),
+    [ventures],
+  );
 
-  const items = useMemo(() => {
-    if (filter === "client") return CLIENT_PROJECTS;
-    if (filter === "venture") return normalizedVentures;
-    return [...CLIENT_PROJECTS, ...normalizedVentures];
-  }, [filter, normalizedVentures]);
+  const all = useMemo(() => [...FIXED, ...ventureItems], [ventureItems]);
+  const items = filter === "all" ? all : all.filter((p) => p.kind === filter);
+  const count = (k: "all" | Kind) => (k === "all" ? all.length : all.filter((p) => p.kind === k).length);
+
+  const [featured, ...rest] = items;
 
   return (
     <StudioPage
-      title="Selected Work · PlotArmour Studio"
-      description="PlotArmour Studio's selected portfolio — brands, digital products, and systems we've shipped for clients and built for ourselves."
+      title="Work · PlotArmour"
+      description="Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves."
       path="/work"
+      breadcrumb={[
+        { label: "Home", href: "/" },
+        { label: "Work", href: "/work" },
+      ]}
     >
-      <section className="container-wide py-16 md:py-24">
-        <div className="max-w-2xl">
-          <p className="mono-label">PORTFOLIO</p>
-          <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-            Selected Work
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-subtle">
-            Ecosystem proof. Explore the products we build for clients alongside the ventures we spin out internally.
-          </p>
-        </div>
+      <section className="container-wide pb-10 pt-14 md:pt-20">
+        <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
+          Things we have shipped, worn and launched.
+        </h1>
+        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
+          Software for clients, merchandise for institutions, and companies of our own. The same team works across all
+          three.
+        </p>
 
-        {/* Filters */}
-        <div className="mt-10 flex gap-2 overflow-x-auto pb-4 scrollbar-none">
-          {[
-            { id: "all", label: "All Work" },
-            { id: "client", label: "Client Work (Selected Work)" },
-            { id: "venture", label: "Owned Ventures" },
-          ].map((opt) => (
-            <button
-              key={opt.id}
-              onClick={() => setFilter(opt.id as typeof filter)}
-              className={`whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors duration-fast ${
-                filter === opt.id
-                  ? "bg-surface-2 text-ink"
-                  : "text-subtle hover:bg-surface-1 hover:text-ink"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Portfolio Grid */}
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {items.map((item) => {
-            const isExternal = item.link.startsWith("http");
-            const CardWrapper = isExternal ? "a" : Link;
-            const linkProps = isExternal
-              ? { href: item.link, target: "_blank", rel: "noopener noreferrer" }
-              : { to: item.link };
-
+        <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter work">
+          {(["all", "client", "store", "venture"] as const).map((k) => {
+            const on = filter === k;
             return (
-              <CardWrapper
-                key={item.slug}
-                {...linkProps}
-                className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
+              <button
+                key={k}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setFilter(k)}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-fast ${
+                  on
+                    ? "border-ink bg-ink text-surface-0"
+                    : "border-[var(--hairline)] bg-surface-1 text-subtle hover:border-[var(--hairline-strong)] hover:text-ink"
+                }`}
               >
-                {/* Image banner */}
-                <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
-                  <img
-                    src={item.banner}
-                    alt={`${item.name} banner`}
-                    loading="lazy"
-                    className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
-                  />
-                </div>
-
-                {/* Card content */}
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`rounded-sm px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] font-semibold ${
-                          item.kind === "client"
-                            ? "bg-operations/15 text-operations"
-                            : "bg-research/15 text-research"
-                        }`}
-                      >
-                        {item.kind === "client" ? "Client Work" : "Owned Venture"}
-                      </span>
-                      <span className="text-[11px] text-subtle font-mono">{item.type}</span>
-                    </div>
-
-                    <h2 className="font-display text-2xl font-semibold text-ink group-hover:text-ink/80 transition-colors">
-                      {item.name}
-                    </h2>
-
-                    <p className="text-[14px] leading-relaxed text-subtle">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-[var(--hairline)] pt-4 text-sm text-subtle group-hover:text-ink transition-colors duration-fast">
-                    <span className="flex items-center gap-1.5">
-                      {item.kind === "client" 
-                        ? (isExternal ? "Visit live website" : "Read case study") 
-                        : "Explore venture"}
-                      {isExternal ? (
-                        <ExternalLink className="h-4 w-4" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
-                      )}
-                    </span>
-                    <div className="flex gap-2">
-                      {item.tags.slice(0, 2).map((t) => (
-                        <span key={t} className="rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-subtle">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </CardWrapper>
+                {FILTER_LABEL[k]}
+                <span className={`font-mono text-[11px] tabular-nums ${on ? "text-surface-0/70" : "text-subtle/70"}`}>
+                  {count(k)}
+                </span>
+              </button>
             );
           })}
         </div>
       </section>
+
+      <section className="container-wide pb-24">
+        {featured && <WorkCard project={featured} featured />}
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {rest.map((p) => (
+            <WorkCard key={p.slug} project={p} />
+          ))}
+        </div>
+
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[var(--hairline-strong)] pt-10 md:flex-row md:items-end">
+          <p className="max-w-[22ch] font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
+            Have something that should be on this page?
+          </p>
+          <Link to="/contact" className="studio-button studio-button-primary">
+            Start a project
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
     </StudioPage>
+  );
+}
+
+function WorkCard({ project: p, featured = false }: { project: Project; featured?: boolean }) {
+  const external = p.link.startsWith("http");
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  const className = `group flex overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+    featured ? "flex-col lg:grid lg:grid-cols-[1.5fr_1fr]" : "flex-col"
+  }`;
+
+  const body = (
+    <>
+      <div className={`relative overflow-hidden bg-surface-0 ${featured ? "aspect-[16/9] lg:aspect-auto lg:min-h-[420px]" : "aspect-[3/2]"}`}>
+        <img
+          src={p.image.src}
+          alt={p.image.alt}
+          width={p.image.w}
+          height={p.image.h}
+          loading={featured ? "eager" : "lazy"}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      </div>
+      <div className={`flex flex-1 flex-col ${featured ? "p-7 md:p-10" : "p-6"}`}>
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+          {KIND_LABEL[p.kind]} · {p.type}
+        </p>
+        <h2
+          className={`mt-3 font-display font-semibold tracking-[-0.025em] text-ink ${
+            featured ? "text-[clamp(2rem,4vw,3rem)] leading-[1]" : "text-2xl"
+          }`}
+        >
+          {p.name}
+        </h2>
+        <p className={`mt-4 leading-relaxed text-subtle ${featured ? "text-base md:text-lg" : "text-[15px]"}`}>
+          {p.description}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink">
+            {p.cta}
+            <Icon className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
+          </span>
+          <span className="flex gap-1.5">
+            {p.tags.slice(0, featured ? 3 : 2).map((t) => (
+              <span key={t} className="rounded-full border border-[var(--hairline)] px-2 py-0.5 text-[11px] text-subtle">
+                {t}
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+
+  return external ? (
+    <a href={p.link} target="_blank" rel="noopener noreferrer" className={className}>
+      {body}
+    </a>
+  ) : (
+    <Link to={p.link} className={className}>
+      {body}
+    </Link>
   );
 }

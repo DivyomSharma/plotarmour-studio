@@ -49,7 +49,7 @@ const InternRoleDetail = () => {
     return (
       <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
         <Seo
-          title="Role not found · PlotArmour Studio"
+          title="Role not found · PlotArmour"
           description="This internship role isn't open right now."
           path={`/intern/${slug ?? ''}`}
           robots="noindex, follow"
@@ -80,7 +80,7 @@ const InternRoleDetail = () => {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <Seo
-        title={`${role.title} (Paid, Remote) · PlotArmour Studio`}
+        title={`${role.title} (Paid, Remote) · PlotArmour`}
         description={`${role.pitch} A paid, remote internship at PlotArmour Studio.`}
         path={`/intern/${role.slug}`}
         schema={jobPosting(role)}

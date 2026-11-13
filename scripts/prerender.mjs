@@ -36,37 +36,41 @@ const OG_IMAGE = `${SITE}/og/home.jpg`;
 const OG_BY_PATH = { "/ventures": "ventures", "/team": "team", "/intern": "intern", "/fellowship": "fellowship", "/store": "store" };
 const ogFor = (path) => (OG_BY_PATH[path] ? `${SITE}/og/${OG_BY_PATH[path]}.jpg` : OG_IMAGE);
 
-const BRAND_SUFFIX = " · PlotArmour Studio";
+const BRAND_SUFFIX = " · PlotArmour";
+const SUFFIX_RE = / · PlotArmour( Studio| Store)?$/;
 const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "PlotArmour Studio | Venture Studio for Brands, Products & Games", description: "PlotArmour Studio designs, engineers and launches operating companies, products and games. Explore our ventures, work, paid internships and fellowship." },
-  { path: "/about", title: "About · PlotArmour Studio", description: "How PlotArmour Studio works — a research-led, systems-first venture-building engine building real operating companies." },
+  { path: "/", title: "PlotArmour | Brands, Products, Technology & Ventures", description: "PlotArmour builds brands, products, technology and businesses: custom merchandise through PlotArmour Store, design and software through PlotArmour Studio, and eight ventures." },
+  { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
-  { path: "/ventures", title: "Ventures · PlotArmour Studio", description: "The connected index of PlotArmour Studio operating ventures — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage." },
-  { path: "/ventures/convoke", title: "Convoke · PlotArmour Studio", description: "Convoke is PlotArmour Studio's talent and community infrastructure: events, hackathons, internships, fellowships, and an opportunity marketplace." },
-  { path: "/ventures/keystone", title: "Keystone · PlotArmour Studio", description: "Keystone is PlotArmour Studio's enterprise workforce infrastructure: acquisition, deployment, payroll, compliance, EOR, and facility management." },
-  { path: "/ventures/verity", title: "Verity · PlotArmour Studio", description: "Verity is PlotArmour Studio's enterprise operations platform: CRM, workforce, workflows, inventory, quality, and analytics, configured per industry." },
-  { path: "/ventures/candor", title: "Candor · PlotArmour Studio", description: "Candor is PlotArmour Studio's conversation-first AI product — natural interaction and personalization over traditional productivity interfaces." },
-  { path: "/ventures/battalion", title: "Battalion · PlotArmour Studio", description: "Battalion is PlotArmour Studio's gaming venture — original interactive IP across multiplayer, competitive, and story-driven experiences." },
-  { path: "/work", title: "Work · PlotArmour Studio", description: "Selected client work and built ventures of PlotArmour Studio — brand, design, engineering, growth, and AI automation." },
-  { path: "/work/pro1st", title: "PRO1ST · PlotArmour Studio", description: "PRO1ST case study — a physical-digital streetwear experience with custom brand identity, e-commerce, QR verification tags, and marketing systems by PlotArmour Studio." },
-  { path: "/work/veda", title: "VEDA Case Study · PlotArmour Studio", description: "PlotArmour Studio's case study for VEDA — a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
+  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki, Relay and SOOTH, grouped by how far each has moved from idea to scale." },
+  { path: "/ventures/convoke", title: "Convoke · PlotArmour", description: "Convoke is PlotArmour's talent and community venture: events, hackathons, internships, fellowships and an opportunity marketplace." },
+  { path: "/ventures/keystone", title: "Keystone · PlotArmour", description: "Keystone is PlotArmour's enterprise workforce venture: acquisition, deployment, payroll, compliance, EOR and facility management." },
+  { path: "/ventures/verity", title: "Verity · PlotArmour", description: "Verity is PlotArmour's enterprise operations platform: CRM, workforce, workflows, inventory, quality and analytics, configured per industry." },
+  { path: "/ventures/candor", title: "Candor · PlotArmour", description: "Candor is PlotArmour's conversation-first AI product, built around natural interaction and personalisation rather than productivity screens." },
+  { path: "/ventures/battalion", title: "Battalion · PlotArmour", description: "Battalion is PlotArmour's gaming venture: original interactive IP across multiplayer, competitive and story-driven experiences." },
+  { path: "/ventures/neki", title: "Neki · PlotArmour", description: "Neki is PlotArmour's social impact venture, in research: making giving, volunteering and community support more accessible and transparent." },
+  { path: "/ventures/relay", title: "Relay · PlotArmour", description: "Relay is PlotArmour's AI business acquisition venture, in research: conversational and WhatsApp-based customer journeys and automation." },
+  { path: "/ventures/sooth", title: "SOOTH · PlotArmour", description: "SOOTH is a PlotArmour home and lifestyle brand concept: bedding, objects, ritual products and gifting." },
+  { path: "/work", title: "Work · PlotArmour", description: "Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves." },
+  { path: "/work/pro1st", title: "PRO1ST Case Study · PlotArmour", description: "PRO1ST case study: a physical-digital streetwear experience with brand identity, e-commerce, QR verification tags and marketing systems by PlotArmour Studio." },
+  { path: "/work/veda", title: "VEDA Case Study · PlotArmour", description: "Case study for VEDA: a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to." },
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
   { path: "/solutions", title: "Solutions · PlotArmour Studio", description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases." },
   { path: "/services", title: "Services · PlotArmour Studio", description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries." },
   { path: "/experiments", title: "Experiments · PlotArmour Studio", description: "Time-boxed PlotArmour Studio experiments — hypothesis, intended learning, status, and outcomes." },
-  { path: "/journal", title: "Journal · PlotArmour Studio", description: "The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies." },
-  { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour Studio", description: "The seven-stage method behind every PlotArmour Studio venture — the question each stage answers, its output, and the gate that decides whether it continues." },
-  { path: "/team", title: "Team · PlotArmour Studio", description: "The operators, designers, and engineers building PlotArmour Studio's operating companies." },
-  { path: "/intern", title: "Paid Internships · PlotArmour Studio", description: "Apply to the PlotArmour Studio internship — paid, remote roles on active builds across product, design, engineering and growth." },
-  { path: "/fellowship", title: "Fellowship · PlotArmour Studio", description: "The PlotArmour Studio Fellowship — a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
-  { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour Studio", description: "PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements." },
+  { path: "/journal", title: "Journal · PlotArmour", description: "The PlotArmour journal: studio notes, venture updates and perspectives on building brands, products and companies." },
+  { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour", description: "The seven-stage method behind every PlotArmour venture: the question each stage answers, its output, and the gate that decides whether it continues." },
+  { path: "/team", title: "Team · PlotArmour", description: "PlotArmour's Founders' Office and leadership: Divyom Sharma, Nakshatra Aggarwal, Shubhankar Rakshit, Ayushmaan Gaur and the people building the Store, Studio and ventures." },
+  { path: "/intern", title: "Paid Internships · PlotArmour", description: "Apply to a PlotArmour internship: paid, remote roles on live builds across product, design, engineering and growth, working with the founders." },
+  { path: "/fellowship", title: "Fellowship · PlotArmour", description: "The PlotArmour Fellowship: a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
+  { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour", description: "PlotArmour Fellowship tracks: curricula, live projects, mentors and completion requirements." },
   { path: "/store", title: "PlotArmour Store · Custom Merchandise & Apparel", description: "PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies." },
-  { path: "/contact", title: "Contact · PlotArmour Studio", description: "Start a venture or partnership conversation with PlotArmour Studio, or find the talent and program path." },
+  { path: "/contact", title: "Contact · PlotArmour", description: "Start a project with PlotArmour: a merchandise or bulk apparel order, a brand or product build, automation, or a venture partnership." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
 
@@ -276,7 +280,7 @@ const shellTitle = shell.match(/<title>([\s\S]*?)<\/title>/)?.[1];
 function metaFromRender(path, data) {
   const hasOwnSeo = data.title && data.title !== shellTitle;
   const title = hasOwnSeo ? data.title : `${data.h1 || path}${BRAND_SUFFIX}`;
-  const description = data.description || `${data.h1 || title} — PlotArmour Studio.`;
+  const description = data.description || `${data.h1 || title} — PlotArmour.`;
   return { title, description };
 }
 
@@ -321,7 +325,7 @@ for (const path of new Set([...ROUTES.map((r) => r.path), ...rendered.keys()])) 
   const { title, description } = TABLE.get(path) ?? metaFromRender(path, data);
   pages.push({ path, title, description, body: data?.body ?? "", schemas: (data?.schemas ?? []).map((s) => JSON.parse(s)) });
 }
-const crumbTitle = new Map(pages.map((p) => [p.path, p.title.replace(BRAND_SUFFIX, "").replace(/ \| .*$/, "")]));
+const crumbTitle = new Map(pages.map((p) => [p.path, p.title.replace(SUFFIX_RE, "").replace(/ \| .*$/, "")]));
 
 for (const p of pages) {
   const html = pageHtml(shell, { ...p, crumbs: breadcrumbs(p.path, (x) => crumbTitle.get(x)) });
@@ -348,9 +352,9 @@ writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n${disallow}\n\
 // llms.txt — plain-language index for LLM/AI-answer-engine crawlers that
 // don't render JS or parse sitemaps the way search engines do.
 const llmsLines = [
-  "# PlotArmour Studio",
+  "# PlotArmour",
   "",
-  "> Venture-building engine — designing, engineering, and launching category-defining operating companies through research and systems.",
+  "> PlotArmour builds brands, products, technology and businesses. Two arms: PlotArmour Store (streetwear, institutional and corporate merchandise) and PlotArmour Studio (design, technology, growth and venture building), plus eight ventures.",
   "",
   "## Pages",
   ...pages.map((p) => `- [${p.title}](${urlFor(p.path)}): ${p.description}`),

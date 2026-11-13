@@ -4,7 +4,7 @@ import { FELLOWSHIP_TRACKS } from "@/content/studio";
 export default function FellowshipTracks() {
   return (
     <EditorialPage
-      title="Fellowship tracks · PlotArmour Studio"
+      title="Fellowship tracks · PlotArmour"
       description="PlotArmour Studio Fellowship tracks — curricula, live projects, mentors, and completion requirements."
       path="/fellowship/tracks"
       breadcrumbLabel="Fellowship tracks"

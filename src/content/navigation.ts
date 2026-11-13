@@ -22,23 +22,24 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   {
     id: "studio",
-    label: "Studio",
-    intro: "Who we are, how we think, and our operational philosophy.",
+    label: "Company",
+    intro: "Who we are, where we came from, and who runs it.",
     items: [
-      { label: "About", href: "/about", blurb: "Our story, model, and ecosystem principles." },
+      { label: "About", href: "/about", blurb: "From a streetwear store to brands, products and ventures." },
       { label: "Venture building", href: "/venture-building", blurb: "Our seven-stage development framework." },
-      { label: "Team", href: "/team", blurb: "Meet the engineers, designers, and builders." },
-      { label: "Contact", href: "/contact", blurb: "Start a venture or client project kickoff." },
+      { label: "Team", href: "/team", blurb: "The Founders' Office and leadership." },
+      { label: "Contact", href: "/contact", blurb: "Merchandise orders, builds and partnerships." },
     ],
   },
   {
     id: "execution",
     label: "Execution",
-    intro: "What we build, what we offer, and proof that we can ship it.",
+    intro: "What we make, what we build, and proof that we ship it.",
     items: [
-      { label: "Capabilities", href: "/capabilities", blurb: "Brand, Design, Engineering, Growth, and Intelligence." },
-      { label: "Work", href: "/work", blurb: "Selected client case studies and built ventures." },
-      { label: "Ventures", href: "/ventures", blurb: "Convoke, Keystone, Verity, Candor, and Battalion." },
+      { label: "Store", href: "/store", blurb: "Streetwear, institutional merchandise and gifting." },
+      { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
+      { label: "Work", href: "/work", blurb: "Client builds, Store programmes and our ventures." },
+      { label: "Ventures", href: "/ventures", blurb: "Eight ventures, from research to operating." },
     ],
   },
   {
@@ -66,7 +67,7 @@ export const NAV_GROUPS: NavGroup[] = [
 /** Footer ecosystem-map + route groups. */
 export const FOOTER_GROUPS: { title: string; items: { label: string; href: string }[] }[] = [
   {
-    title: "Studio",
+    title: "Company",
     items: [
       { label: "About", href: "/about" },
       { label: "Process", href: "/venture-building" },
@@ -77,6 +78,7 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
   {
     title: "Execution",
     items: [
+      { label: "Store", href: "/store" },
       { label: "Capabilities", href: "/capabilities" },
       { label: "Work", href: "/work" },
       { label: "Ventures", href: "/ventures" },

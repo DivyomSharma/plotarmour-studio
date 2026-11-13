@@ -1,7 +1,7 @@
 import type { Venture } from "../types";
 
 /**
- * The five operating ventures (portfolio spec, docs/studio-spec.md). These are
+ * The eight ventures (group doc, 2026-11-13; earlier five-venture spec in docs/studio-spec.md). These are
  * `public` — real and honestly staged. Record timestamps reflect when the record
  * was authored/updated; no fabricated traction, customers, or market figures
  * (PRD §2, §16.2). Candor and Battalion are early-stage: no stack is claimed

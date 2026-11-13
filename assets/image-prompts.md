@@ -65,9 +65,9 @@ Share images are crops, not generations: `public/og/{home,ventures,team,intern,f
 | 1 | home-hero-backdrop | kept | HomeHero backdrop, index.html preload, og/home |
 | 2–3 | arm-store, arm-studio | kept | ExecutionArms; arm-studio also og/team |
 | 4–8 | origin-1..5 | kept (origin-2: picked first of two variants) | OriginTimeline plates; origin-5 also og/ventures |
-| 9–16 | venture-* (8) | kept; battalion flagged (figure holds a rifle) | VentureUniverse covers |
+| 9–16 | venture-* (8) | kept; battalion flagged (figure holds a rifle) | `src/content/ventureCovers.ts`: VentureUniverse, Ventures index, Work, VentureDetail |
 | 17–19 | store-hero, store-institutional, store-gifting | kept | Store page |
-| 20 | work-institutional | kept | not wired yet (Work page restyle) |
+| 20 | work-institutional | kept | Work page, Store card |
 | 21–22 | program-internship, program-fellowship | kept | Intern and Fellowship pages; og/intern, og/fellowship |
 | 23 | empty-404 | kept, real alpha (83% clear) | NotFound |
 

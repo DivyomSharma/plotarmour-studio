@@ -18,7 +18,7 @@ const NotFound = () => {
 
   return (
     <StudioPage
-      title="404 · PlotArmour Studio"
+      title="404 · PlotArmour"
       description="The page you requested could not be found on PlotArmour Studio."
       path={location.pathname}
       robots="noindex, follow"

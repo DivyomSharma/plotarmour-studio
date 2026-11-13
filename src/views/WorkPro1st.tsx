@@ -5,7 +5,7 @@ import { StudioPage } from "@/components/site/StudioPage";
 export default function WorkPro1st() {
   return (
     <StudioPage
-      title="PRO1ST Case Study · PlotArmour Studio"
+      title="PRO1ST Case Study · PlotArmour"
       description="Read how PlotArmour Studio redesigned the PRO1ST brand, engineered a custom e-commerce solution, and built a physical-to-digital QR clothing verification system."
       path="/work/pro1st"
     >

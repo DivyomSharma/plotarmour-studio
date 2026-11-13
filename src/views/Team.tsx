@@ -212,8 +212,8 @@ const Team = () => {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <Seo
-        title="Team · PlotArmour Studio"
-        description="The operators, designers, and engineers building PlotArmour Studio's operating companies."
+        title="Team · PlotArmour"
+        description="PlotArmour's Founders' Office and leadership: the people building the Store, the Studio and every venture."
         path="/team"
         schema={teamSchema}
       />

@@ -88,11 +88,11 @@ export function SiteHeader() {
             <Link
               to="/"
               className="flex shrink-0 items-center gap-2.5"
-              aria-label="PlotArmour Studio home"
+              aria-label="PlotArmour home"
             >
               <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
               <span className="hidden font-display text-[15px] font-semibold tracking-[-0.01em] text-ink sm:inline">
-                PlotArmour Studio
+                PlotArmour
               </span>
             </Link>
 
@@ -257,7 +257,7 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
       <div className="flex h-[76px] items-center justify-between border-b border-[var(--hairline)] px-5">
         <span className="flex items-center gap-2.5">
           <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
-          <span className="font-display text-[15px] font-semibold text-ink">PlotArmour Studio</span>
+          <span className="font-display text-[15px] font-semibold text-ink">PlotArmour</span>
         </span>
         <button
           type="button"

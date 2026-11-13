@@ -11,13 +11,14 @@ import {
   STUDIO_PLATFORM_STACK,
 } from "@/content/studio";
 import type { Venture } from "@/content/types";
+import { VENTURE_COVERS } from "@/content/ventureCovers";
 import { accentVar, formatDate } from "@/lib/utils";
 
 export default function VentureDetail() {
   const { slug = "" } = useParams();
   const { data: venture, isLoading, isError, refetch } = useVenture(slug);
 
-  const shell = (children: ReactNode, title = "Venture · PlotArmour Studio") => (
+  const shell = (children: ReactNode, title = "Venture · PlotArmour") => (
     <StudioPage
       title={title}
       description="A PlotArmour Studio venture profile — problem, system role, and updates."
@@ -46,7 +47,7 @@ export default function VentureDetail() {
       </div>
     );
 
-  return shell(<VentureBody venture={venture} />, `${venture.name} · PlotArmour Studio`);
+  return shell(<VentureBody venture={venture} />, `${venture.name} · PlotArmour`);
 }
 
 function VentureBody({ venture: v }: { venture: Venture }) {
@@ -69,10 +70,11 @@ function VentureBody({ venture: v }: { venture: Venture }) {
       <div className="group border-b border-[var(--hairline)]">
         <div className="relative aspect-[16/6] w-full overflow-hidden bg-surface-0 md:aspect-[16/5] flex items-center justify-center">
           <img
-            src={`/assets/ventures/${v.slug}.png`}
-            alt={`${v.name} — ${v.domain}`}
+            src={VENTURE_COVERS[v.slug]?.src ?? `/assets/ventures/${v.slug}.png`}
+            alt={VENTURE_COVERS[v.slug]?.alt ?? `${v.name} — ${v.domain}`}
             loading="eager"
-            className="img-bw h-full w-full object-cover"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
           />
         </div>
       </div>
@@ -119,7 +121,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           <Meta label="Stage">{STAGE_LABEL[v.stage]}</Meta>
           <Meta label="Status">{statusLabel}</Meta>
-          <Meta label="Owner">PlotArmour Studio</Meta>
+          <Meta label="Owner">PlotArmour</Meta>
           <Meta label="Updated">{formatDate(v.updatedAt)}</Meta>
         </dl>
       </section>

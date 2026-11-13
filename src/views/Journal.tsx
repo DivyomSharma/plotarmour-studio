@@ -10,7 +10,7 @@ export default function Journal() {
 
   return (
     <StudioPage
-      title="Journal · PlotArmour Studio"
+      title="Journal · PlotArmour"
       description="The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies."
       path="/journal"
       breadcrumb={[

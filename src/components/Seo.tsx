@@ -98,7 +98,7 @@ export function Seo({
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:image', imageUrl);
-    upsertMeta('property', 'og:site_name', 'PlotArmour Studio');
+    upsertMeta('property', 'og:site_name', 'PlotArmour');
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);

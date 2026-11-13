@@ -37,10 +37,10 @@ export function Footer() {
         {/* Ecosystem map + newsletter */}
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
           <div>
-            <Link to="/" className="flex items-center gap-2.5" aria-label="PlotArmour Studio home">
+            <Link to="/" className="flex items-center gap-2.5" aria-label="PlotArmour home">
               <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-7 w-auto" />
               <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-ink">
-                PlotArmour Studio
+                PlotArmour
               </span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-subtle">{STUDIO.mission}</p>
@@ -64,10 +64,10 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mono-label">Studio updates</p>
+            <p className="mono-label">Updates</p>
             {submitted ? (
               <p className="mt-3 rounded-md border border-engineering/25 bg-engineering/10 px-4 py-3 text-sm text-ink">
-                Thanks — you're on the list. We'll only send Studio updates.
+                Thanks — you're on the list. We'll only send PlotArmour updates.
               </p>
             ) : submitError ? (
               <p className="mt-3 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{submitError}</p>
@@ -93,7 +93,7 @@ export function Footer() {
                     className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                   />
                   <span>
-                    I agree to receive Studio updates by email. I can unsubscribe at any time.
+                    I agree to receive PlotArmour updates by email. I can unsubscribe at any time.
                   </span>
                 </label>
                 <button
@@ -132,7 +132,7 @@ export function Footer() {
         {/* Legal + status line */}
         <div className="mt-12 flex flex-col gap-4 border-t border-[var(--hairline)] pt-8 text-xs text-subtle md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="font-mono">© {year} PlotArmour Studio</span>
+            <span className="font-mono">© {year} PlotArmour</span>
             <Link to="/about" className="hover:text-ink">Privacy</Link>
             <Link to="/about" className="hover:text-ink">Terms</Link>
             <a

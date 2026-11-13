@@ -4,205 +4,202 @@ import { ArrowRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { StateLoading, StateError, StateNoResults } from "@/components/states/States";
 import { useVentures } from "@/hooks/useContent";
-import { STAGE_LABEL, AVAILABILITY_LABEL } from "@/content/studio";
+import { STAGE_LABEL, AVAILABILITY_LABEL, VENTURE_PIPELINE } from "@/content/studio";
+import { VENTURE_COVERS } from "@/content/ventureCovers";
 import type { Venture } from "@/content/types";
 import { accentVar } from "@/lib/utils";
 
-type FilterKey = "domain" | "stage";
+const stageIndex = (stage: Venture["stage"]) => VENTURE_PIPELINE.findIndex((s) => s.id === stage);
 
+/**
+ * Ventures index. The portfolio's real shape is a pipeline, so ventures are
+ * grouped by stage (most advanced first) and each row states its position in
+ * words and as a six-segment bar. Domain filter stays URL-synced.
+ */
 export default function Ventures() {
   const { data: ventures, isLoading, isError, refetch } = useVentures();
   const [params, setParams] = useSearchParams();
-
   const activeDomain = params.get("domain") ?? "";
-  const activeStage = params.get("stage") ?? "";
 
-  const { domains, stages } = useMemo(() => {
-    const d = new Set<string>();
-    const s = new Set<string>();
-    (ventures ?? []).forEach((v) => {
-      d.add(v.domain);
-      s.add(v.stage);
-    });
-    return { domains: [...d], stages: [...s] };
+  const domainCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    (ventures ?? []).forEach((v) => m.set(v.domain, (m.get(v.domain) ?? 0) + 1));
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [ventures]);
 
-  const filtered = useMemo(() => {
-    return (ventures ?? []).filter(
-      (v) => (!activeDomain || v.domain === activeDomain) && (!activeStage || v.stage === activeStage)
-    );
-  }, [ventures, activeDomain, activeStage]);
+  const lanes = useMemo(() => {
+    const list = (ventures ?? []).filter((v) => !activeDomain || v.domain === activeDomain);
+    return [...VENTURE_PIPELINE]
+      .reverse()
+      .map((stage) => ({ stage, items: list.filter((v) => v.stage === stage.id) }))
+      .filter((lane) => lane.items.length > 0);
+  }, [ventures, activeDomain]);
 
-  const setFilter = (key: FilterKey, value: string) => {
+  const total = ventures?.length ?? 0;
+  const shown = lanes.reduce((n, l) => n + l.items.length, 0);
+
+  const setDomain = (value: string) => {
     const next = new URLSearchParams(params);
-    if (!value || next.get(key) === value) next.delete(key);
-    else next.set(key, value);
+    if (!value || next.get("domain") === value) next.delete("domain");
+    else next.set("domain", value);
     setParams(next, { replace: true });
   };
-  const clearAll = () => setParams(new URLSearchParams(), { replace: true });
-  const hasFilters = Boolean(activeDomain || activeStage);
 
   return (
     <StudioPage
-      title="Ventures · PlotArmour Studio"
-      description="The connected index of PlotArmour Studio operating ventures — Convoke, Keystone, Verity, Candor, Battalion — with domain and stage."
+      title="Ventures · PlotArmour"
+      description="The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki, Relay and SOOTH, grouped by how far each has moved from idea to scale."
       path="/ventures"
       breadcrumb={[
         { label: "Home", href: "/" },
         { label: "Ventures", href: "/ventures" },
       ]}
     >
-      <section className="container-wide py-14 md:py-20">
-        <p className="mono-label">Ecosystem</p>
-        <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-          Operating ventures, connected as one system.
+      <section className="container-wide pb-10 pt-14 md:pb-14 md:pt-20">
+        <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
+          Eight ventures, each at a different point between an idea and a company.
         </h1>
-        <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-subtle">
-          Five ventures moving through the Studio's venture-building pipeline, spanning talent,
-          workforce, enterprise operations, consumer AI, and gaming. Each connects to the others as
-          infrastructure, operations, or audience — not a static portfolio.
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-subtle">
+          Enterprise software, talent, consumer AI, games, social impact and home. Some are operating, some are being
+          built, some are still research. They are listed by how far they have come.
         </p>
 
-        {/* Filter bar — URL-synced, clearable */}
-        <div className="mt-10 flex flex-col gap-4 border-y border-[var(--hairline)] py-5">
-          <FilterRow label="Domain" active={activeDomain} options={domains} onSelect={(v) => setFilter("domain", v)} />
-          <FilterRow
-            label="Stage"
-            active={activeStage}
-            options={stages}
-            format={(s) => STAGE_LABEL[s as Venture["stage"]] ?? s}
-            onSelect={(v) => setFilter("stage", v)}
-          />
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-              {filtered.length} {filtered.length === 1 ? "venture" : "ventures"}
-            </span>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle underline-offset-4 hover:text-ink hover:underline"
-              >
-                Clear all
-              </button>
-            )}
-          </div>
-        </div>
+        {/* Pipeline overview: where the portfolio sits, at a glance */}
+        {total > 0 && (
+          <ol className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--hairline-strong)] bg-[var(--hairline)] md:grid-cols-6">
+            {VENTURE_PIPELINE.map((s, i) => {
+              const here = (ventures ?? []).filter((v) => v.stage === s.id);
+              return (
+                <li key={s.id} className="bg-surface-1 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">
+                    <span className="block tabular-nums text-subtle/60">0{i + 1}</span>
+                    {s.label}
+                  </p>
+                  <p className={`mt-2 font-display text-3xl font-semibold tabular-nums ${here.length ? "text-ink" : "text-subtle/40"}`}>
+                    {here.length}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1" aria-hidden="true">
+                    {here.map((v) => (
+                      <span key={v.slug} className="h-1.5 w-4 rounded-full" style={{ background: accentVar[v.accent] }} />
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
 
-        {/* Results */}
-        <div className="mt-8">
-          {isLoading && <StateLoading rows={4} label="Loading ventures" />}
-          {isError && <StateError onRetry={() => refetch()} />}
-          {!isLoading && !isError && filtered.length === 0 && (
-            <StateNoResults onClear={clearAll} />
-          )}
-          <div className="grid gap-3">
-            {filtered.map((v) => (
-              <VentureCard key={v.slug} venture={v} />
-            ))}
-          </div>
+        {/* Domain filter with counts */}
+        <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by domain">
+          <FilterChip on={!activeDomain} onClick={() => setDomain("")} label="All" count={total} />
+          {domainCounts.map(([d, n]) => (
+            <FilterChip key={d} on={activeDomain === d} onClick={() => setDomain(d)} label={d} count={n} />
+          ))}
         </div>
+        {activeDomain && (
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle" aria-live="polite">
+            Showing {shown} of {total}
+          </p>
+        )}
+      </section>
+
+      <section className="container-wide pb-24">
+        {isLoading && <StateLoading rows={4} label="Loading ventures" />}
+        {isError && <StateError onRetry={() => refetch()} />}
+        {!isLoading && !isError && shown === 0 && <StateNoResults onClear={() => setDomain("")} />}
+
+        {lanes.map((lane) => (
+          <div key={lane.stage.id} className="border-t border-[var(--hairline-strong)] pt-6 [&+&]:mt-16">
+            <h2 className="flex items-baseline gap-3 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+              {lane.stage.label}
+              <span className="font-mono text-xs font-normal uppercase tracking-[0.12em] text-subtle">
+                Stage {stageIndex(lane.stage.id) + 1} of {VENTURE_PIPELINE.length} · {lane.items.length}
+              </span>
+            </h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {lane.items.map((v) => (
+                <VentureCard key={v.slug} venture={v} />
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
     </StudioPage>
   );
 }
 
-function FilterRow({
-  label,
-  active,
-  options,
-  onSelect,
-  format,
-}: {
-  label: string;
-  active: string;
-  options: string[];
-  onSelect: (value: string) => void;
-  format?: (value: string) => string;
-}) {
+function FilterChip({ on, onClick, label, count }: { on: boolean; onClick: () => void; label: string; count: number }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 w-16 shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-        {label}
-      </span>
-      {options.map((opt) => {
-        const on = active === opt;
-        return (
-          <button
-            key={opt}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onSelect(opt)}
-            className={`rounded-md border px-3 py-1.5 text-[13px] transition-colors duration-fast ${
-              on
-                ? "border-ink bg-ink text-surface-0"
-                : "border-[var(--hairline)] bg-surface-1 text-subtle hover:border-[var(--hairline-strong)] hover:text-ink"
-            }`}
-          >
-            {format ? format(opt) : opt}
-          </button>
-        );
-      })}
-    </div>
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-fast ${
+        on
+          ? "border-ink bg-ink text-surface-0"
+          : "border-[var(--hairline)] bg-surface-1 text-subtle hover:border-[var(--hairline-strong)] hover:text-ink"
+      }`}
+    >
+      {label}
+      <span className={`font-mono text-[11px] tabular-nums ${on ? "text-surface-0/70" : "text-subtle/70"}`}>{count}</span>
+    </button>
   );
 }
 
 function VentureCard({ venture: v }: { venture: Venture }) {
-  const statusLabel = AVAILABILITY_LABEL[v.availability] ?? v.status;
+  const cover = VENTURE_COVERS[v.slug];
+  const idx = stageIndex(v.stage);
+  const status = AVAILABILITY_LABEL[v.availability] ?? v.status;
   return (
     <Link
       to={v.canonicalPath}
-      className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)]"
+      className="group flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      <div className="relative aspect-[16/6] w-full overflow-hidden border-b border-[var(--hairline)] bg-surface-0 flex items-center justify-center">
-        <img
-          src={`/assets/ventures/${v.slug}.png`}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="img-bw h-full w-full object-cover group-hover:scale-[1.02]"
-        />
-      </div>
-
-      <div className="grid gap-5 p-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div>
-        <div className="flex items-center gap-3">
-          <span
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-0 font-mono text-xs font-semibold text-ink overflow-hidden"
-            style={{ boxShadow: `inset 0 0 0 1px ${accentVar[v.accent]}22` }}
-          >
-            {["convoke", "keystone", "candor", "battalion"].includes(v.slug) ? (
-              <img
-                src={`/assets/logos/${v.slug}.png`}
-                alt={`${v.name} logo`}
-                className="h-full w-full object-contain p-1.5"
-              />
-            ) : (
-              v.mark
-            )}
-          </span>
-          <div>
-            <h2 className="font-display text-xl font-semibold text-ink">{v.name}</h2>
-            <p className="text-[13px] text-subtle">{v.domain}</p>
-          </div>
-        </div>
-        <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-subtle">{v.thesis}</p>
-      </div>
-
-      <div className="flex flex-col justify-between gap-4 md:items-end md:text-right">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-            {STAGE_LABEL[v.stage]} · {statusLabel}
-          </p>
-          <p className="mt-2 max-w-[42ch] text-[13px] leading-relaxed text-subtle md:ml-auto">
-            {v.systemRole}
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors duration-fast group-hover:text-ink">
-          Open venture
-          <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
+      <div className="relative aspect-[3/2] overflow-hidden bg-surface-0">
+        {cover ? (
+          <img
+            src={cover.src}
+            alt={cover.alt}
+            width={1600}
+            height={1067}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <div className="grid h-full place-items-center font-display text-5xl font-semibold text-subtle/40">{v.mark}</div>
+        )}
+        <span className="absolute left-4 top-4 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink backdrop-blur-sm">
+          {status}
         </span>
       </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">{v.name}</h3>
+          <span className="text-right text-[13px] text-subtle">{v.domain}</span>
+        </div>
+        <p className="mt-3 text-[15px] leading-relaxed text-subtle">{v.thesis}</p>
+
+        <div className="mt-auto pt-6">
+          <div className="flex gap-1" aria-hidden="true">
+            {VENTURE_PIPELINE.map((s, i) => (
+              <span
+                key={s.id}
+                className="h-1 flex-1 rounded-full"
+                style={{ background: i <= idx ? accentVar[v.accent] : "var(--hairline-strong)" }}
+              />
+            ))}
+          </div>
+          <div className="mt-3 flex items-center justify-between text-[13px] text-subtle">
+            <span>
+              Stage {idx + 1} of {VENTURE_PIPELINE.length}: {STAGE_LABEL[v.stage]}
+            </span>
+            <span className="inline-flex items-center gap-1.5 transition-colors duration-fast group-hover:text-ink">
+              Open
+              <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </div>
       </div>
     </Link>
   );
