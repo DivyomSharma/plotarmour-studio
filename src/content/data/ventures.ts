@@ -1,7 +1,7 @@
 import type { Venture } from "../types";
 
 /**
- * The eight ventures (group doc, 2026-11-13; earlier five-venture spec in docs/studio-spec.md). These are
+ * The seven ventures (group doc, 2026-11-13; earlier five-venture spec in docs/studio-spec.md). These are
  * `public` — real and honestly staged. Record timestamps reflect when the record
  * was authored/updated; no fabricated traction, customers, or market figures
  * (PRD §2, §16.2). Candor and Battalion are early-stage: no stack is claimed
@@ -259,34 +259,5 @@ export const VENTURES: Venture[] = [
       "Relay is a PlotArmour venture exploring AI lead qualification, follow-up automation and conversational sales workflows.",
     tags: ["ai", "sales", "automation"],
     relatedContentIds: ["venture-verity"],
-  },
-  {
-    kind: "venture",
-    id: "venture-sooth",
-    slug: "sooth",
-    name: "SOOTH",
-    mark: "SO",
-    domain: "Home & lifestyle",
-    stage: "idea",
-    status: "research",
-    availability: "researching",
-    thesis: "Crafted for softer living: a considered home and lifestyle brand built around comfort, materials and quality.",
-    problemStatement:
-      "Home products are often made for volume, not for feel; there is room for a brand built on tactile materials and understated design.",
-    systemRole: "Lifestyle layer — a consumer brand concept drawing on PlotArmour's commerce and creative experience.",
-    focus: ["Sleep", "Objects", "Sacred", "Gifting"],
-    currentPhase: 1,
-    accent: "operations",
-    summary: "A home and lifestyle brand concept: bedding, objects, ritual products and gifting.",
-    visibility: "public",
-    ownerId: "person-studio-lead",
-    createdAt: "2026-11-13",
-    updatedAt: "2026-11-13",
-    canonicalPath: "/ventures/sooth",
-    seoTitle: "SOOTH — A considered life at home",
-    seoDescription:
-      "SOOTH is a PlotArmour home and lifestyle brand concept covering sleep, objects, sacred products and gifting.",
-    tags: ["lifestyle", "brand", "home"],
-    relatedContentIds: [],
   },
 ];

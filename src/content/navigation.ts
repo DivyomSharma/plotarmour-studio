@@ -39,7 +39,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Store", href: "/store", blurb: "Streetwear, institutional merchandise and gifting." },
       { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
       { label: "Work", href: "/work", blurb: "Client builds, Store programmes and our ventures." },
-      { label: "Ventures", href: "/ventures", blurb: "Eight ventures, from research to operating." },
+      { label: "Ventures", href: "/ventures", blurb: "Seven ventures, from research to operating." },
     ],
   },
   {

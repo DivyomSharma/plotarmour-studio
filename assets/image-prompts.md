@@ -18,7 +18,7 @@ Everything ships as WebP via `imgtool.py fit`, cover <= 150 KB, banner <= 150 KB
 | Duplicate and orphan files | `public/battalion.png` equals `assets/logos/battalion.png`; `futureip.png`, `placeholder.svg` unused | Delete after migration |
 | Portfolio files in `public/` root | `aryn`, `cavalier`, `diver`, `elev8`, `influencedai`, `plotarmr`, `procession`, `suruchi` used only by `PortfolioSection` | Move to `public/work/`, keep, compress |
 | No team portraits, no per-page OG images | Team cards are initials; every page shares `banner.png` | Real photos from you (not generated); OG set below |
-| No imagery for the Store arm, origin story, or venture entities Neki, Relay, SOOTH | Not on site yet | New rows below, only if adopted |
+| No imagery for the Store arm, origin story, or venture entities Neki, Relay | Not on site yet | New rows below, only if adopted |
 
 ## Prompt list
 
@@ -41,7 +41,6 @@ Rows marked (new) need your decision on content first. Rows marked (replace) imp
 | 13 | venture-keystone.webp (replace) | Ventures | 3:2 | no | An architectural keystone stone locked at the top of a stone arch, low angle. Accent: steel blue. |
 | 14 | venture-neki.webp (new) | Ventures | 3:2 | no | Two open hands passing a small glowing warm light, hands only, abstract, no faces. Accent: warm coral. |
 | 15 | venture-relay.webp (new) | Ventures | 3:2 | no | A phone-sized glass slab emitting chat-bubble silhouettes (no text) in a chain across a dark desk. Accent: mint. |
-| 16 | venture-sooth.webp (new) | Ventures | 3:2 | no | Soft undyed linen duvet and a ceramic cup in morning window light, calm, tactile. Accent: sand. |
 | 17 | store-hero.webp (new) | Store page banner | 3:1 | no | Warehouse rail of identical black and navy hoodies receding into depth, left third dark and empty. |
 | 18 | store-institutional.webp (new) | Store page card | 3:2 | no | Neatly packed cartons of apparel with blank kraft labels beside a folded university-style varsity jacket. |
 | 19 | store-gifting.webp (new) | Store page card | 3:2 | no | An onboarding gift box open on a table: black tee, notebook, bottle, blank card. |

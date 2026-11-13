@@ -42,10 +42,10 @@ const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "PlotArmour | Brands, Products, Technology & Ventures", description: "PlotArmour builds brands, products, technology and businesses: custom merchandise through PlotArmour Store, design and software through PlotArmour Studio, and eight ventures." },
+  { path: "/", title: "PlotArmour | Brands, Products, Technology & Ventures", description: "PlotArmour builds brands, products, technology and businesses: custom merchandise through PlotArmour Store, design and software through PlotArmour Studio, and seven ventures." },
   { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
-  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki, Relay and SOOTH, grouped by how far each has moved from idea to scale." },
+  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki and Relay, grouped by how far each has moved from idea to scale." },
   { path: "/ventures/convoke", title: "Convoke · PlotArmour", description: "Convoke is PlotArmour's talent and community venture: events, hackathons, internships, fellowships and an opportunity marketplace." },
   { path: "/ventures/keystone", title: "Keystone · PlotArmour", description: "Keystone is PlotArmour's enterprise workforce venture: acquisition, deployment, payroll, compliance, EOR and facility management." },
   { path: "/ventures/verity", title: "Verity · PlotArmour", description: "Verity is PlotArmour's enterprise operations platform: CRM, workforce, workflows, inventory, quality and analytics, configured per industry." },
@@ -53,7 +53,6 @@ const ROUTES = [
   { path: "/ventures/battalion", title: "Battalion · PlotArmour", description: "Battalion is PlotArmour's gaming venture: original interactive IP across multiplayer, competitive and story-driven experiences." },
   { path: "/ventures/neki", title: "Neki · PlotArmour", description: "Neki is PlotArmour's social impact venture, in research: making giving, volunteering and community support more accessible and transparent." },
   { path: "/ventures/relay", title: "Relay · PlotArmour", description: "Relay is PlotArmour's AI business acquisition venture, in research: conversational and WhatsApp-based customer journeys and automation." },
-  { path: "/ventures/sooth", title: "SOOTH · PlotArmour", description: "SOOTH is a PlotArmour home and lifestyle brand concept: bedding, objects, ritual products and gifting." },
   { path: "/work", title: "Work · PlotArmour", description: "Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves." },
   { path: "/work/pro1st", title: "PRO1ST Case Study · PlotArmour", description: "PRO1ST case study: a physical-digital streetwear experience with brand identity, e-commerce, QR verification tags and marketing systems by PlotArmour Studio." },
   { path: "/work/veda", title: "VEDA Case Study · PlotArmour", description: "Case study for VEDA: a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
@@ -354,7 +353,7 @@ writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n${disallow}\n\
 const llmsLines = [
   "# PlotArmour",
   "",
-  "> PlotArmour builds brands, products, technology and businesses. Two arms: PlotArmour Store (streetwear, institutional and corporate merchandise) and PlotArmour Studio (design, technology, growth and venture building), plus eight ventures.",
+  "> PlotArmour builds brands, products, technology and businesses. Two arms: PlotArmour Store (streetwear, institutional and corporate merchandise) and PlotArmour Studio (design, technology, growth and venture building), plus seven ventures.",
   "",
   "## Pages",
   ...pages.map((p) => `- [${p.title}](${urlFor(p.path)}): ${p.description}`),

@@ -48,7 +48,7 @@ export default function Ventures() {
   return (
     <StudioPage
       title="Ventures · PlotArmour"
-      description="The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki, Relay and SOOTH, grouped by how far each has moved from idea to scale."
+      description="The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki and Relay, grouped by how far each has moved from idea to scale."
       path="/ventures"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -57,10 +57,10 @@ export default function Ventures() {
     >
       <section className="container-wide pb-10 pt-14 md:pb-14 md:pt-20">
         <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
-          Eight ventures, each at a different point between an idea and a company.
+          Seven ventures, each at a different point between an idea and a company.
         </h1>
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-subtle">
-          Enterprise software, talent, consumer AI, games, social impact and home. Some are operating, some are being
+          Enterprise software, talent, consumer AI, games, social impact and sales automation. Some are operating, some are being
           built, some are still research. They are listed by how far they have come.
         </p>
 

@@ -1,6 +1,5 @@
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getLenis } from "@/lib/lenis";
 
 /**
  * Every route change starts at the top — including back/forward, where the
@@ -20,19 +19,14 @@ export function ScrollToTop() {
   }, []);
 
   useLayoutEffect(() => {
-    const lenis = getLenis();
-
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
-        if (lenis) lenis.scrollTo(target as HTMLElement, { immediate: true });
-        else target.scrollIntoView();
+        target.scrollIntoView();
         return;
       }
     }
-
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-    else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return null;

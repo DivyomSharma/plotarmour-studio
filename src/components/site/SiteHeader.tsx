@@ -73,7 +73,7 @@ export function SiteHeader() {
       <div
         className={`border-b transition-colors duration-standard ${
           scrolled
-            ? "border-[var(--hairline)] bg-surface-0/85 backdrop-blur-xl"
+            ? "border-[var(--hairline)] bg-surface-0/95 md:bg-surface-0/80 md:backdrop-blur-md"
             : "border-transparent bg-transparent"
         }`}
       >

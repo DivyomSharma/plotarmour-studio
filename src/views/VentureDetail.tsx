@@ -127,7 +127,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
       </section>
 
       {/* Anchor nav */}
-      <nav aria-label="On this page" className="sticky top-[64px] z-20 border-b border-[var(--hairline)] bg-surface-0/85 backdrop-blur-xl">
+      <nav aria-label="On this page" className="sticky top-[64px] z-20 border-b border-[var(--hairline)] bg-surface-0/95 md:bg-surface-0/80 md:backdrop-blur-md">
         <div className="container-wide flex gap-1 overflow-x-auto py-2">
           {sections.map((s) => (
             <a
