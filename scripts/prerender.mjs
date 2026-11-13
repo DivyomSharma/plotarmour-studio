@@ -31,7 +31,10 @@ const DIST = join(ROOT, "dist");
 const siteSrc = readFileSync(join(ROOT, "src/lib/site.ts"), "utf8");
 const SITE = siteSrc.match(/DEFAULT_SITE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1]?.replace(/\/+$/, "");
 if (!SITE) throw new Error("prerender: could not read DEFAULT_SITE_URL from src/lib/site.ts");
-const OG_IMAGE = `${SITE}/banner.png`;
+const OG_IMAGE = `${SITE}/og/home.jpg`;
+/** Per-route share image (public/og); everything else uses the home image. */
+const OG_BY_PATH = { "/ventures": "ventures", "/team": "team", "/intern": "intern", "/fellowship": "fellowship", "/store": "store" };
+const ogFor = (path) => (OG_BY_PATH[path] ? `${SITE}/og/${OG_BY_PATH[path]}.jpg` : OG_IMAGE);
 
 const BRAND_SUFFIX = " · PlotArmour Studio";
 const MAX_PAGES = 60;
@@ -106,10 +109,10 @@ function pageHtml(template, { path, title, description, body = "", schemas = [],
   html = upsert(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}" />`);
   html = upsert(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`);
   html = upsert(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
-  html = upsert(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${OG_IMAGE}" />`);
+  html = upsert(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${ogFor(path)}" />`);
   html = upsert(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`);
   html = upsert(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`);
-  html = upsert(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${OG_IMAGE}" />`);
+  html = upsert(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${ogFor(path)}" />`);
 
   const graph = [
     {

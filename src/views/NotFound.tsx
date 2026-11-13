@@ -23,7 +23,15 @@ const NotFound = () => {
       path={location.pathname}
       robots="noindex, follow"
     >
-      <section className="container-wide py-20 md:py-28">
+      <section className="container-wide relative py-20 md:py-28">
+        <img
+          src="/images/empty-404.webp"
+          alt=""
+          aria-hidden="true"
+          width={640}
+          height={640}
+          className="pointer-events-none mb-8 h-40 w-40 md:absolute md:right-0 md:top-16 md:mb-0 md:h-72 md:w-72"
+        />
         <p className="mono-label flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-journal" />
           404 · Not found

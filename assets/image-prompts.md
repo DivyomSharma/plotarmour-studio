@@ -54,3 +54,21 @@ Rows marked (new) need your decision on content first. Rows marked (replace) imp
 Real photos required (not generated): four Founders' Office portraits (Divyom, Nakshatra, Shubhankar, Ayushmaan), plus Rishit and Ujjwal if shown.
 
 Count: 28 images at about 60 seconds each, roughly 30 minutes plus review.
+
+## Status (2026-11-13)
+
+All 23 generated images kept; sources in `assets/generated/*.png`, web copies in `public/images/*.webp` (22–70 KB).
+Share images are crops, not generations: `public/og/{home,ventures,team,intern,fellowship,store}.jpg` (1200x630).
+
+| # | file | status | wired into |
+|---|------|--------|-----------|
+| 1 | home-hero-backdrop | kept | HomeHero backdrop, index.html preload, og/home |
+| 2–3 | arm-store, arm-studio | kept | ExecutionArms; arm-studio also og/team |
+| 4–8 | origin-1..5 | kept (origin-2: picked first of two variants) | OriginTimeline plates; origin-5 also og/ventures |
+| 9–16 | venture-* (8) | kept; battalion flagged (figure holds a rifle) | VentureUniverse covers |
+| 17–19 | store-hero, store-institutional, store-gifting | kept | Store page |
+| 20 | work-institutional | kept | not wired yet (Work page restyle) |
+| 21–22 | program-internship, program-fellowship | kept | Intern and Fellowship pages; og/intern, og/fellowship |
+| 23 | empty-404 | kept, real alpha (83% clear) | NotFound |
+
+Process note: open a fresh ChatGPT chat before each generation, or Pixel Bridge can capture earlier images from the same chat.

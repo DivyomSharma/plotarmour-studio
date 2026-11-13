@@ -32,11 +32,11 @@ const Store = () => (
     {/* Hero */}
     <section className="relative isolate overflow-hidden">
       <img
-        src="/images/arm-store.webp"
+        src="/images/store-hero.webp"
         alt=""
         aria-hidden="true"
-        width={1400}
-        height={933}
+        width={2400}
+        height={800}
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
@@ -92,6 +92,14 @@ const Store = () => (
             and fixed delivery dates.
           </p>
           <p className="mt-4 text-sm text-subtle">Company-reported figures.</p>
+          <img
+            src="/images/store-institutional.webp"
+            alt="Packed cartons of folded apparel beside a navy varsity jacket"
+            width={1400}
+            height={933}
+            loading="lazy"
+            className="mt-10 w-full rounded-lg border border-[var(--hairline-strong)] object-cover"
+          />
         </div>
         <ol className="grid gap-px overflow-hidden rounded-lg border border-[var(--hairline-strong)] bg-[var(--hairline)] sm:grid-cols-2">
           {STEPS.map((step, i) => (
@@ -107,6 +115,14 @@ const Store = () => (
     {/* Philosophy + CTA */}
     <section className="border-t border-[var(--hairline)] py-20 md:py-32">
       <div className="container-wide">
+        <img
+          src="/images/store-gifting.webp"
+          alt="An open onboarding gift box with a t-shirt, notebook, bottle and card"
+          width={1400}
+          height={933}
+          loading="lazy"
+          className="mb-14 aspect-[21/9] w-full rounded-lg border border-[var(--hairline-strong)] object-cover"
+        />
         <p className="max-w-[24ch] font-display text-[clamp(2.2rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-ink">
           A t-shirt can represent a university, an event, a company or an idea.
         </p>

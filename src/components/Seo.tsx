@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DEFAULT_SITE_URL } from '@/lib/site';
 
-const DEFAULT_IMAGE_PATH = '/banner.png';
+const DEFAULT_IMAGE_PATH = '/og/home.jpg';
 
 type JsonLd = Record<string, unknown> | Array<Record<string, unknown>>;
 

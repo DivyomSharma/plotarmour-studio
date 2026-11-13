@@ -136,7 +136,7 @@ const Intern = () => {
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40">
               <img
-                src="/assets/programs/internship.jpg"
+                src="/images/program-internship.webp"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"

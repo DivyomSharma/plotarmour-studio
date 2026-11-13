@@ -15,31 +15,36 @@ const CHAPTERS: Chapter[] = [
     numeral: "I",
     title: "The commerce experiment",
     body: "It began with an online store, streetwear and apparel. Product design, sourcing, pricing, printing, logistics and customers, learned from scratch with no playbook.",
+    image: "/images/origin-1-commerce.webp",
     alt: "A black streetwear hoodie on a steel rail",
   },
   {
     numeral: "II",
     title: "Building for organisations",
     body: "Custom merchandise grew into institutional orders for universities, schools, societies, events and teams. Bulk production, approvals and delivery became the daily work.",
+    image: "/images/origin-2-institutions.webp",
     alt: "Stacked identical hoodies on a warehouse pallet",
   },
   {
     numeral: "III",
     title: "The creative studio",
     body: "Brand identity, graphic design, UI/UX, websites and applications. PlotArmour Studio emerged as a creative and technology capability of its own.",
+    image: "/images/origin-3-studio.webp",
     alt: "Brand swatch cards fanned on a dark surface",
   },
   {
     numeral: "IV",
     title: "Building technology products",
     body: "Beyond individual projects: original products and reusable foundations in enterprise software, artificial intelligence, community platforms and business automation.",
+    image: "/images/origin-4-technology.webp",
     alt: "Macro of a circuit board with one glowing trace",
   },
   {
     numeral: "V",
     title: "The venture ecosystem",
     body: "A set of connected ventures, each exploring a different problem. A place where ideas are researched, tested, designed, built and grown into independent products.",
-    alt: "Small spheres linked by hairlines like a constellation",
+    image: "/images/origin-5-ecosystem.webp",
+    alt: "Eight tinted spheres linked to a central sphere like a constellation",
   },
 ];
 
