@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HEADLINE_LINES, HERO_SUPPORT } from "@/content/studio";
 import { SplineScene } from "@/components/ui/splite";
+import { Spotlight } from "@/components/ui/spotlight";
 
 const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
@@ -46,11 +47,18 @@ export function HomeHero() {
 
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden" aria-labelledby="hero-heading">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_52%_70%_at_82%_58%,rgba(255,255,255,0.15),rgba(255,255,255,0.035)_36%,transparent_68%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#050505_0%,#050505_42%,rgba(5,5,5,0.76)_60%,rgba(5,5,5,0.15)_100%)]" />
+      <Spotlight className="from-white/20 via-white/8 to-transparent" size={560} springOptions={{ stiffness: 120, damping: 24 }} />
       <div className="container-wide pointer-events-none relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         <div className="pointer-events-auto max-w-[46rem]">
+          <motion.p className="mono-label mb-7 flex items-center gap-3 !text-white/65" {...fade(0)}>
+            <span className="h-1.5 w-1.5 rounded-full bg-engineering shadow-[0_0_14px_rgba(34,197,94,0.9)]" />
+            PlotArmour OS · Core cockpit
+          </motion.p>
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink"
+            className="font-display text-[clamp(3.1rem,5.4vw,5.35rem)] font-semibold leading-[0.91] tracking-[-0.065em] text-ink"
           >
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="-mb-[0.22em] block overflow-hidden pb-[0.22em] pt-[0.02em]">
@@ -66,11 +74,11 @@ export function HomeHero() {
             ))}
           </h1>
 
-          <motion.p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.2)}>
+          <motion.p className="mt-8 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-[1.35rem]" {...fade(0.24)}>
             {HERO_SUPPORT}
           </motion.p>
 
-          <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.3)}>
+          <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.34)}>
             <Link to="/work" className="studio-button studio-button-primary is-block">
               Explore our work
               <ArrowRight className="h-4 w-4" />
@@ -81,14 +89,18 @@ export function HomeHero() {
             </Link>
           </motion.div>
 
-          <motion.dl className="mt-10 flex w-full flex-wrap gap-x-12 gap-y-4 border-t border-white/15 pt-6" {...fade(0.4, 0)}>
+          <motion.dl className="mt-11 flex w-full max-w-[46rem] flex-wrap gap-x-12 gap-y-5 border-t border-white/15 pt-6" {...fade(0.44, 0)}>
             <div>
-              <dt className="mono-label !text-white/70">Positioning</dt>
-              <dd className="mt-1 text-sm text-white">Venture Building · Technology · Creative</dd>
+              <dt className="mono-label !text-white/70">Status</dt>
+              <dd className="mt-1 text-sm text-white">Actively building</dd>
             </div>
             <div>
-              <dt className="mono-label !text-white/70">Philosophy</dt>
-              <dd className="mt-1 text-sm text-white">One vision. Many builds.</dd>
+              <dt className="mono-label !text-white/70">Operating ventures</dt>
+              <dd className="mt-1 text-sm text-white">5</dd>
+            </div>
+            <div>
+              <dt className="mono-label !text-white/70">Model</dt>
+              <dd className="mt-1 text-sm text-white">Long-horizon venture building</dd>
             </div>
           </motion.dl>
         </div>

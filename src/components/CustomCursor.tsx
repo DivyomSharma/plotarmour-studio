@@ -19,7 +19,7 @@ const RING_LERP = 0.35;
 
 const DOT_SIZE = 8;
 const RING_SIZE = 36;
-const RING_SIZE_ACTIVE = 48;
+const RING_SIZE_ACTIVE = 46;
 
 /**
  * The dot is written straight from the pointer event, so it is 1:1 with the
@@ -88,6 +88,7 @@ export function CustomCursor() {
         ringX = pointerX;
         ringY = pointerY;
         dot.style.opacity = '1';
+        ring.style.opacity = '1';
       }
     };
 
@@ -96,7 +97,7 @@ export function CustomCursor() {
       const next = Boolean(target?.closest(INTERACTIVE_SELECTOR));
       if (next === interactive) return;
       interactive = next;
-      ring.style.opacity = next ? '1' : '0';
+      ring.style.opacity = seen ? '1' : '0';
     };
 
     const onPointerLeave = () => {
@@ -143,7 +144,7 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/20 opacity-0 will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border border-white/60 opacity-0 shadow-[0_0_22px_rgba(255,255,255,0.12)] will-change-transform"
         style={{ width: RING_SIZE, height: RING_SIZE }}
       />
       <div

@@ -10,6 +10,7 @@ import Placeholder from "./views/Placeholder";
 import { SCAFFOLD_ROUTES } from "./content/routes";
 import { FloatingContact } from "@/components/FloatingContact";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { CustomCursor } from "@/components/CustomCursor";
 import { AuthProvider } from "@/auth/AuthContext";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { AdminAuthProvider } from "@/auth/AdminAuthContext";
@@ -186,6 +187,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         <FloatingContact />
+        <CustomCursor />
       </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>

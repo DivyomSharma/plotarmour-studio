@@ -27,3 +27,14 @@ dist-ssr
 
 # graphify generated knowledge graph
 graphify-out
+
+# Local trailer/video production scratch work
+trailer/BSES/
+trailer/public/bses/
+trailer/public/bses2/
+trailer/src/bses/
+trailer/src/bses2/
+trailer/scripts-subs.mjs
+trailer/scripts-sync.mjs
+trailer/scripts-sync2.mjs
+trailer/scripts-tts.mjs

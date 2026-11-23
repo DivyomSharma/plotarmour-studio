@@ -14,11 +14,11 @@ export { VENTURES };
 export type { Venture } from "./types";
 
 /** The 6 visible pipeline stages shown on the home (paused/archived omitted). */
-export const HEADLINE_LINES = ["Ideas into", "reality."];
+export const HEADLINE_LINES = ["The operating system", "for building", "and growing."];
 
 /** Supporting line under the hero headline — names the four disciplines up front. */
 export const HERO_SUPPORT =
-  "We build brands, products, technology and businesses. From physical commerce and creative experiences to intelligent software and original ventures, PlotArmour brings ideas to life through design, engineering and execution.";
+  "Brand, design engineering, growth, and intelligence work as one execution layer — for our ventures and the companies we build with.";
 
 /**
  * The four disciplines the Studio sells and staffs against. This is the
