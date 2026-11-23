@@ -10,6 +10,43 @@ const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode
 
 const EASE_OUT_CUBIC = [0.215, 0.61, 0.355, 1] as const;
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
+const HERO_DISCIPLINES = ["Brand", "Design Engineering", "Growth", "Intelligence"] as const;
+
+function ServiceType({ reduce }: { reduce: boolean | null }) {
+  const [serviceIndex, setServiceIndex] = useState(0);
+  const [characterCount, setCharacterCount] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const service = HERO_DISCIPLINES[serviceIndex];
+
+  useEffect(() => {
+    if (reduce) return undefined;
+
+    const atEnd = characterCount === service.length;
+    const atStart = characterCount === 0;
+    const delay = deleting ? 32 : atEnd ? 1400 : 48;
+    const timeout = window.setTimeout(() => {
+      if (atEnd && !deleting) {
+        setDeleting(true);
+      } else if (atStart && deleting) {
+        setServiceIndex((index) => (index + 1) % HERO_DISCIPLINES.length);
+        setDeleting(false);
+      } else {
+        setCharacterCount((count) => count + (deleting ? -1 : 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [characterCount, deleting, reduce, service.length]);
+
+  if (reduce) return <span>Brand · Design Engineering · Growth · Intelligence</span>;
+
+  return (
+    <span aria-hidden="true" className="inline-flex min-w-[19ch] items-baseline text-ink">
+      {service.slice(0, characterCount)}
+      <span className="ml-0.5 inline-block h-[1em] w-px translate-y-0.5 bg-engineering animate-pulse" />
+    </span>
+  );
+}
 
 /**
  * The 3D scene mounts only where it is actually shown. A `hidden lg:block`
@@ -50,15 +87,15 @@ export function HomeHero() {
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_52%_70%_at_82%_58%,rgba(255,255,255,0.15),rgba(255,255,255,0.035)_36%,transparent_68%)]" />
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#050505_0%,#050505_42%,rgba(5,5,5,0.76)_60%,rgba(5,5,5,0.15)_100%)]" />
       <Spotlight className="from-white/20 via-white/8 to-transparent" size={560} springOptions={{ stiffness: 120, damping: 24 }} />
-      <div className="container-wide pointer-events-none relative z-10 grid items-center gap-10 pb-16 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
-        <div className="pointer-events-auto max-w-[46rem]">
-          <motion.p className="mono-label mb-7 flex items-center gap-3 !text-white/65" {...fade(0)}>
+      <div className="container-wide pointer-events-none relative z-10 grid items-center gap-10 pb-10 pt-32 md:pt-36 lg:grid-cols-[minmax(0,1.16fr)_minmax(28rem,0.84fr)] lg:gap-6 lg:pb-8">
+        <div className="pointer-events-auto max-w-[58rem]">
+          <motion.p className="mono-label mb-6 flex items-center gap-3 !text-white/65" {...fade(0)}>
             <span className="h-1.5 w-1.5 rounded-full bg-engineering shadow-[0_0_14px_rgba(34,197,94,0.9)]" />
             PlotArmour OS · Core cockpit
           </motion.p>
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(3.1rem,5.4vw,5.35rem)] font-semibold leading-[0.91] tracking-[-0.065em] text-ink"
+            className="font-display text-[clamp(3rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-ink"
           >
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="-mb-[0.22em] block overflow-hidden pb-[0.22em] pt-[0.02em]">
@@ -74,7 +111,13 @@ export function HomeHero() {
             ))}
           </h1>
 
-          <motion.p className="mt-8 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-[1.35rem]" {...fade(0.24)}>
+          <motion.p className="mono-label mt-5 flex items-center gap-2 !text-white/65" {...fade(0.18, 6)}>
+            <span className="text-white/40">Execution layer:</span>
+            <ServiceType reduce={reduce} />
+            <span className="sr-only">Brand, Design Engineering, Growth, and Intelligence.</span>
+          </motion.p>
+
+          <motion.p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.24)}>
             {HERO_SUPPORT}
           </motion.p>
 
@@ -89,7 +132,7 @@ export function HomeHero() {
             </Link>
           </motion.div>
 
-          <motion.dl className="mt-11 flex w-full max-w-[46rem] flex-wrap gap-x-12 gap-y-5 border-t border-white/15 pt-6" {...fade(0.44, 0)}>
+          <motion.dl className="mt-9 flex w-full max-w-[52rem] flex-wrap gap-x-12 gap-y-5 border-t border-white/15 pt-5" {...fade(0.44, 0)}>
             <div>
               <dt className="mono-label !text-white/70">Status</dt>
               <dd className="mt-1 text-sm text-white">Actively building</dd>
