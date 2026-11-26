@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { AVAILABILITY_LABEL, STAGE_LABEL, VENTURES, VENTURE_PIPELINE } from "@/content/studio";
 import { accentVar } from "@/lib/utils";

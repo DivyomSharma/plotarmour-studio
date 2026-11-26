@@ -1,8 +1,8 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView } from 'motion/react';
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { Users, Calendar, Building2, Loader2, AlertCircle, ArrowRight, Crown } from 'lucide-react';
 import Link from '@/components/RouterLink';
-import { LEADERSHIP } from '@/content/studio';
+import { LEADERSHIP, ROSTER_EXCLUDED_NAMES } from '@/content/studio';
 
 const SHEET_CSV_URL =
     'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -23,8 +23,6 @@ const LEADER_ACCENTS = [
     'from-emerald-500/20 to-teal-500/20',
     'from-rose-500/20 to-pink-500/20',
 ];
-
-const LEADER_NAMES = new Set(LEADERSHIP.map((leader) => leader.name.toLowerCase()));
 
 /* ─── CSV Parser ─── */
 function parseCSVRow(row: string): string[] {
@@ -62,7 +60,7 @@ function parseSheetData(csv: string): TeamMember[] {
         const n = m.name.trim().toLowerCase();
         // Filter out empty names and leaders already shown in the leadership roster
         if (!n) return false;
-        return !LEADER_NAMES.has(n);
+        return !ROSTER_EXCLUDED_NAMES.has(n);
     });
 }
 

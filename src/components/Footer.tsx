@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FOOTER_GROUPS } from "@/content/navigation";
 import { STUDIO, VENTURES } from "@/content/studio";
 import { supabase } from "@/lib/supabase";
+import { MERCH_URL } from "@/content/figures";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -135,6 +136,7 @@ export function Footer() {
             <span className="font-mono">© {year} PlotArmour</span>
             <Link to="/about" className="hover:text-ink">Privacy</Link>
             <Link to="/about" className="hover:text-ink">Terms</Link>
+            <a href={MERCH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink">Merch <ArrowUpRight className="h-3 w-3" /></a>
             <a
               href={STUDIO.mainSite}
               target="_blank"

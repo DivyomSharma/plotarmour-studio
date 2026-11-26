@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, X, ChevronDown, Search } from "lucide-react";
 import { NAV_GROUPS } from "@/content/navigation";
 import { STUDIO } from "@/content/studio";
 import { SearchDialog } from "@/components/search/SearchDialog";
+import { MERCH_URL } from "@/content/figures";
 
 /** Live local clock chip — H:MMam/pm + short date, updates every second (PRD §15). */
 function ClockChip() {
@@ -166,6 +167,7 @@ export function SiteHeader() {
 
             {/* Right cluster */}
             <div className="flex items-center gap-2.5">
+              <a href={MERCH_URL} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center px-2 text-sm text-subtle transition-colors duration-fast hover:text-ink xl:inline-flex">Merch <ArrowUpRight className="ml-1 h-3.5 w-3.5" /></a>
               <button
                 type="button"
                 aria-label="Search"
@@ -324,12 +326,12 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
           Start a project
         </Link>
         <a
-          href={STUDIO.mainSite}
+          href={MERCH_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="studio-button studio-button-ghost is-block mt-2 w-full"
         >
-          Visit PlotArmour <ArrowUpRight className="h-4 w-4" />
+          Visit PlotArmour Merch <ArrowUpRight className="h-4 w-4" />
         </a>
       </div>
     </div>

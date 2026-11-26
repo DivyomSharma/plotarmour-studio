@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
+import { STUDIO_FIGURES } from "@/content/figures";
 
 const OFFERINGS = [
   {
@@ -87,11 +88,10 @@ const Store = () => (
             Built for how institutions actually buy.
           </h2>
           <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-subtle">
-            We have worked across the IIT and IIM ecosystem and more than 20 schools, colleges and universities in
-            Delhi. Institutional orders mean coordinated designs, approvals, quantity planning, production schedules
+            We have worked with {STUDIO_FIGURES.merchAndCompany[2].value}+ institutions. Institutional orders mean coordinated designs, approvals, quantity planning, production schedules
             and fixed delivery dates.
           </p>
-          <p className="mt-4 text-sm text-subtle">Company-reported figures.</p>
+          <p className="mt-4 text-sm text-subtle">{STUDIO_FIGURES.note}</p>
           <img
             src="/images/store-institutional.webp"
             alt="Packed cartons of folded apparel beside a navy varsity jacket"

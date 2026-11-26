@@ -9,6 +9,7 @@ import { SelectedWorkHome } from "./home/SelectedWorkHome";
 import { FoundersOfficeHome } from "./home/FoundersOfficeHome";
 import { BeliefLedger } from "./home/BeliefLedger";
 import { ProgramsContact } from "./home/ProgramsContact";
+import { MerchSection } from "./home/MerchSection";
 
 /** One continuous story: origin, scale, the two arms, the ventures, the work, the people, the beliefs, the next step. */
 export function StudioHomepage() {
@@ -19,6 +20,7 @@ export function StudioHomepage() {
         <HomeHero />
         <OriginTimeline />
         <ScaleStatement />
+        <MerchSection />
         <ExecutionArms />
         <VentureUniverse />
         <SelectedWorkHome />

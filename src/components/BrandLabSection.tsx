@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'motion/react';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Zap } from 'lucide-react';
 

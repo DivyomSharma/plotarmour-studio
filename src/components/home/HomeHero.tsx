@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { HEADLINE_LINES, HERO_SUPPORT } from "@/content/studio";
 import { SplineScene } from "@/components/ui/splite";

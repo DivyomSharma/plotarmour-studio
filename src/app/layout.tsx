@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { QueryClientProvider } from '@/components/QueryClientProvider';
-import { CustomCursor } from '@/components/CustomCursor';
-import { SmoothScroll } from '@/components/SmoothScroll';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -50,9 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            <SmoothScroll />
             {children}
-            <CustomCursor />
           </TooltipProvider>
         </QueryClientProvider>
       </body>

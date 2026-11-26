@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { HeroScene } from './HeroScene';
 import { ArrowRight, Play } from 'lucide-react';
 

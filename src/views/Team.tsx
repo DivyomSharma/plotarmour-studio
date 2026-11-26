@@ -1,8 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Building2, Calendar, Linkedin, Loader2, Mail, Users } from 'lucide-react';
+import { motion } from 'motion/react';
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Building2, Calendar, Loader2, Mail, Users } from 'lucide-react';
 import Link from '@/components/RouterLink';
 import { Footer } from '@/components/Footer';
 import { Seo } from '@/components/Seo';
@@ -10,7 +10,8 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { Eyebrow } from '@/components/Eyebrow';
 import { formatSheetDate } from '@/lib/utils';
 import { DEFAULT_SITE_URL } from '@/lib/site';
-import { FOUNDERS_OFFICE, LEADERSHIP, OTHER_LEADERSHIP, type Leader } from '@/content/studio';
+import { FOUNDERS_OFFICE, LEADERSHIP, ROSTER_EXCLUDED_NAMES } from '@/content/studio';
+import { LeadershipCards } from '@/components/leadership/LeadershipCard';
 
 const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QbWAjn3aVOemm-IkFzN9Lg6dJQDwJWaxiMulvBtf4aA/gviz/tq?tqx=out:csv&gid=1633769344';
@@ -22,9 +23,8 @@ interface TeamMember {
   startDate: string;
 }
 
-const LEADER_NAMES = new Set(LEADERSHIP.map((leader) => leader.name.toLowerCase()));
-
 const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
+const SHEET_TIMEOUT_MS = 8_000;
 
 /** Person entities for the Founders' Office — only name, title and LinkedIn, nothing inferred. */
 const teamSchema = {
@@ -98,7 +98,7 @@ function parseSheetData(csv: string): TeamMember[] {
       const normalized = member.name.trim().toLowerCase();
       if (!normalized) return false;
 
-      return !LEADER_NAMES.has(normalized);
+      return !ROSTER_EXCLUDED_NAMES.has(normalized);
     });
 }
 
@@ -143,43 +143,20 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
   );
 }
 
-function FounderCard({ leader, index }: { leader: Leader; index: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ ...transition, delay: Math.min(index * 0.04, 0.16) }}
-      className="studio-panel group relative flex flex-col p-6"
-    >
-      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/[0.1] to-white/[0.03] transition-transform duration-500 group-hover:scale-105">
-        <span className="font-display text-2xl text-white/85">{initialsOf(leader.name)}</span>
-      </div>
-      <h3 className="mt-5 font-display text-xl leading-none text-white md:text-2xl">{leader.name}</h3>
-      <p className="mt-2 text-xs uppercase tracking-[0.22em] text-[#8f96a3]">{leader.title}</p>
-      {leader.linkedin ? (
-        <a
-          href={leader.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${leader.name} on LinkedIn (opens in a new tab)`}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded text-sm text-[#c2c8d0] transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/70 after:absolute after:inset-0 after:content-['']"
-        >
-          <Linkedin className="h-4 w-4" aria-hidden="true" />
-          LinkedIn
-        </a>
-      ) : null}
-    </motion.article>
-  );
-}
-
 const Team = () => {
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const requestId = useRef(0);
 
-  useEffect(() => {
-    fetch(SHEET_CSV_URL)
+  const loadMembers = useCallback(() => {
+    const currentRequest = ++requestId.current;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), SHEET_TIMEOUT_MS);
+    setLoading(true);
+    setError('');
+
+    fetch(SHEET_CSV_URL, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch team data');
@@ -187,14 +164,27 @@ const Team = () => {
         return response.text();
       })
       .then((csv) => {
+        if (currentRequest !== requestId.current) return;
         setMembers(parseSheetData(csv));
+        setError('');
         setLoading(false);
       })
       .catch((err: Error) => {
-        setError(err.message || 'Something went wrong');
+        if (currentRequest !== requestId.current) return;
+        setError(err.name === 'AbortError' ? 'The team sheet took too long to respond.' : err.message || 'Something went wrong');
         setLoading(false);
+      })
+      .finally(() => {
+        window.clearTimeout(timeout);
       });
+    return () => {
+      requestId.current += 1;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
+
+  useEffect(() => loadMembers(), [loadMembers]);
 
   const groupedMembers = useMemo(() => {
     const groups = new Map<string, TeamMember[]>();
@@ -289,65 +279,7 @@ const Team = () => {
         </div>
       </section>
 
-      <section className="relative py-14 md:py-18">
-        <div className="container-studio relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={transition}
-            className="pb-8"
-          >
-            <TeamEyebrow>Founders' Office</TeamEyebrow>
-            <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
-              The founders and operating leads.
-            </h2>
-          </motion.div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FOUNDERS_OFFICE.map((leader, index) => (
-              <FounderCard key={leader.name} leader={leader} index={index} />
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={transition}
-            className="pb-8 pt-16 md:pt-20"
-          >
-            <TeamEyebrow>Leadership</TeamEyebrow>
-            <h2 className="font-display text-4xl leading-[0.94] tracking-[-0.04em] text-white md:text-5xl">
-              The people responsible for building and operating PlotArmour.
-            </h2>
-          </motion.div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {OTHER_LEADERSHIP.map((leader, index) => {
-              const initials = initialsOf(leader.name);
-
-              return (
-                <motion.div
-                  key={leader.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ ...transition, delay: Math.min(index * 0.04, 0.16) }}
-                  className="studio-panel group relative overflow-hidden p-6"
-                >
-                  <p className="font-mono text-xs text-[#8f96a3]">{String(index + FOUNDERS_OFFICE.length + 1).padStart(2, '0')}</p>
-                  <div className="mt-5 flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/[0.1] to-white/[0.03] transition-transform duration-500 group-hover:scale-105">
-                    <span className="font-display text-2xl text-white/85">{initials}</span>
-                  </div>
-                  <p className="mt-5 font-display text-xl leading-none text-white md:text-2xl">{leader.name}</p>
-                  <span className="mt-2 inline-block text-xs uppercase tracking-[0.22em] text-[#8f96a3]">{leader.title}</span>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <LeadershipCards leaders={LEADERSHIP} />
 
       <section className="relative py-14 md:py-18">
         <div className="container-studio relative z-10">
@@ -379,6 +311,7 @@ const Team = () => {
                 above or contact the Studio directly.
               </p>
               <p className="mt-3 text-sm text-[#8f96a3]">{error}</p>
+              <button type="button" onClick={loadMembers} className="studio-button studio-button-secondary mt-5">Try again</button>
             </div>
           ) : null}
 

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { useVentures } from "@/hooks/useContent";
 import { VENTURE_COVERS } from "@/content/ventureCovers";
+import { STUDIO_FIGURES } from "@/content/figures";
 
 type Kind = "client" | "store" | "venture";
 
@@ -61,7 +62,7 @@ const FIXED: Project[] = [
     slug: "institutional",
     name: "Institutional merchandise",
     kind: "store",
-    type: "IIT, IIM and 20+ schools and colleges",
+    type: `${STUDIO_FIGURES.merchAndCompany[2].value}+ institutions`,
     description:
       "Coordinated apparel programmes for universities, societies, events and companies: artwork, approvals, quantity planning, production, quality checks and fixed delivery dates.",
     image: {

@@ -398,23 +398,27 @@ export const FUTURE_INTERNSHIP_TRACKS: string[] = [
  */
 export interface Leader {
   name: string;
+  /** Portrait file name in /images/leadership. */
+  slug: string;
   title: string;
   linkedin?: string;
-  /** Member of the Founders' Office — shown in its own section on /team. */
+  /** Member of the Founders' Office. */
   foundersOffice?: boolean;
 }
 
 export const LEADERSHIP: Leader[] = [
-  { name: "Divyom Sharma", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/divyomsharma/", foundersOffice: true },
-  { name: "Nakshatra Aggarwal", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/nakshatra-aggarwal/", foundersOffice: true },
-  { name: "Shubhankar Rakshit", title: "CFO", linkedin: "https://www.linkedin.com/in/shubhankar-rakshit-ab36012aa/", foundersOffice: true },
-  { name: "Ayushmaan Gaur", title: "COO", linkedin: "https://www.linkedin.com/in/ayushmaan-gaur-20b544321/", foundersOffice: true },
-  { name: "Rishit Sansanwal", title: "CTO" },
-  { name: "Ujjwal Khera", title: "CSCO" },
+  { name: "Divyom Sharma", slug: "divyom-sharma", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/divyomsharma/", foundersOffice: true },
+  { name: "Nakshatra Aggarwal", slug: "nakshatra-aggarwal", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/nakshatra-aggarwal/", foundersOffice: true },
+  { name: "Shubhankar Rakshit", slug: "shubhankar-rakshit", title: "CFO", linkedin: "https://www.linkedin.com/in/shubhankar-rakshit-ab36012aa/", foundersOffice: true },
+  { name: "Ayushmaan Gaur", slug: "ayushmaan-gaur", title: "COO", linkedin: "https://www.linkedin.com/in/ayushmaan-gaur-20b544321/", foundersOffice: true },
 ];
 
 export const FOUNDERS_OFFICE = LEADERSHIP.filter((leader) => leader.foundersOffice);
-export const OTHER_LEADERSHIP = LEADERSHIP.filter((leader) => !leader.foundersOffice);
+
+/** Names the live team sheet must not list: leaders (shown as cards) and people removed from the site. */
+export const ROSTER_EXCLUDED_NAMES = new Set(
+  [...LEADERSHIP.map((leader) => leader.name), "Rishit Sansanwal", "Ujjwal Khera"].map((name) => name.toLowerCase()),
+);
 
 export const STUDIO = {
   name: "PlotArmour Studio",

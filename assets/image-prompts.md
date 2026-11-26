@@ -71,3 +71,8 @@ Share images are crops, not generations: `public/og/{home,ventures,team,intern,f
 | 23 | empty-404 | kept, real alpha (83% clear) | NotFound |
 
 Process note: open a fresh ChatGPT chat before each generation, or Pixel Bridge can capture earlier images from the same chat.
+
+## Leadership portraits (2026-11-26)
+
+The cards use the leaders' own photos in black and white (`public/images/leadership/`). Generated robot portraits were
+rejected and deleted.

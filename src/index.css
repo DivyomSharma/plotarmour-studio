@@ -48,7 +48,7 @@
     /* Motion duration tokens */
     --motion-fast: 160ms;
     --motion-standard: 240ms;
-    --motion-slow: 420ms;
+    --motion-slow: 360ms;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* --- shadcn/ui bridge: map its HSL vars onto the palette --- */
@@ -94,8 +94,6 @@
   }
 
   html {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
     background-color: var(--surface-0);
   }
 
@@ -183,21 +181,13 @@
     filter: grayscale(0);
   }
 
-  /* Suspense fallback for the Spline scene. Reduced-motion users get the ring
-     without the spin (the global reduced-motion block caps the animation). */
+  /* Static suspense fallback: the page never depends on a perpetual loop. */
   .loader {
     width: 28px;
     height: 28px;
     border-radius: 9999px;
     border: 2px solid var(--hairline-strong);
     border-top-color: var(--ink);
-    animation: pa-spin 700ms linear infinite;
-  }
-
-  @keyframes pa-spin {
-    to {
-      transform: rotate(360deg);
-    }
   }
 
   /* Button group: wraps on narrow viewports, keeps a consistent gap. Pages add
@@ -279,11 +269,6 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
 }
 
 /* ============================================================

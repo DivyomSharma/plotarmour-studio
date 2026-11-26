@@ -1,22 +1,39 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "motion/react";
+import { STUDIO_FIGURES } from "@/content/figures";
 
 /** Counts up once when scrolled into view; renders the final value for reduced motion. */
 function Count({ to, plus = false }: { to: number; plus?: boolean }) {
   const reduce = useReducedMotion();
+  // The prerender browser must capture the settled milestone, not an
+  // intermediate count. This also keeps automated accessibility captures calm.
+  const prerendering = typeof navigator !== "undefined" && navigator.webdriver;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const [value, setValue] = useState(reduce ? to : 0);
+  // The server and first client render expose the real milestone. JS may then
+  // replay the count once in view; without JS there is never a zero.
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (reduce || prerendering) return;
+
+    // Start at zero only while this number is off-screen. This preserves the
+    // real milestone for prerender/no-JS and eliminates a visible final-to-zero
+    // jump when the section first enters the viewport.
+    if (!inView) {
+      const rect = ref.current?.getBoundingClientRect();
+      const isVisible = rect && rect.bottom > 0 && rect.top < window.innerHeight;
+      if (!isVisible) setValue(0);
+      return;
+    }
+
     const controls = animate(0, to, {
       duration: 1.4,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setValue(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, reduce, to]);
+  }, [inView, reduce, prerendering, to]);
 
   return (
     <span
@@ -39,17 +56,28 @@ export function ScaleStatement() {
         <h2 id="scale-heading" className="sr-only">
           PlotArmour in numbers
         </h2>
-        <p className="max-w-[28ch] font-display text-[clamp(1.9rem,4.6vw,3.9rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink/55 sm:max-w-[34ch] lg:max-w-[40ch]">
-          Nearly <Count to={500} /> online customers. <Count to={50} plus /> bulk merchandise engagements for
-          IITs, IIMs and <Count to={20} plus /> Delhi schools, colleges and universities.{" "}
-          <Count to={15} plus /> technology client engagements. <Count to={100} plus /> interns and{" "}
-          <Count to={10} plus /> employees along the way.
-        </p>
-        <p className="mt-10 max-w-[62ch] text-sm leading-relaxed text-subtle">
-          Company-reported cumulative milestones. Categories overlap, so they are not a count of unique customers.
-          We see them as markers on an ongoing journey, not the measure of what we want to build.
-        </p>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <FigureGroup title="Ecosystem" figures={STUDIO_FIGURES.ecosystem} />
+          <FigureGroup title="Merch and company" figures={STUDIO_FIGURES.merchAndCompany} />
+        </div>
+        <p className="mt-10 max-w-[62ch] text-sm leading-relaxed text-subtle">{STUDIO_FIGURES.note}</p>
       </div>
+    </section>
+  );
+}
+
+function FigureGroup({ title, figures }: { title: string; figures: readonly { value: number; label: string }[] }) {
+  return (
+    <section className="border border-[var(--hairline-strong)] bg-surface-1/60" aria-label={title}>
+      <p className="border-b border-[var(--hairline)] px-5 py-4 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-subtle md:px-7">{title}</p>
+      <ul className="grid grid-cols-2 divide-x divide-y divide-[var(--hairline)] sm:grid-cols-3">
+        {figures.map((figure) => (
+          <li key={figure.label} className="min-h-36 px-5 py-6 md:min-h-44 md:px-7 md:py-8">
+            <p className="font-mono-nums text-[clamp(2.55rem,6vw,5.25rem)] font-semibold leading-[0.82] tracking-[-0.075em] text-ink"><Count to={figure.value} plus /></p>
+            <p className="mt-4 max-w-[13ch] text-xs leading-snug text-subtle md:text-sm">{figure.label}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

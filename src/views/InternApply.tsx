@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Link from '@/components/RouterLink';
 import { Eyebrow as PageEyebrow } from '@/components/Eyebrow';
 import { Footer } from '@/components/Footer';
