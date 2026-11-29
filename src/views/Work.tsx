@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVentures } from "@/hooks/useContent";
 import { VENTURE_COVERS } from "@/content/ventureCovers";
 import { STUDIO_FIGURES } from "@/content/figures";
@@ -76,6 +77,37 @@ const FIXED: Project[] = [
     tags: ["Bulk apparel", "Gifting", "Production"],
   },
 ];
+
+const INSPECTOR_PROJECTS = [
+  {
+    id: "veda",
+    name: "VEDA",
+    type: "Manufacturing quality and operations",
+    image: "/veda.png",
+    alt: "The VEDA factory dashboard with production KPIs, a floor progress timeline and factory signals.",
+    caption: "Owner dashboard — live floor state in one view.",
+    notes: [
+      ["Production timeline", "CAD, cutting, stitching, quality check and packing are shown together."],
+      ["Factory signals", "Pending verifications, workers on the floor and blocked stations are surfaced for the owner."],
+      ["Inspection record", "The case study documents mandatory photo capture and a final inspector sign-off."],
+    ],
+    href: "/work/veda",
+  },
+  {
+    id: "pro1st",
+    name: "PRO1ST",
+    type: "Professional audio storefront",
+    image: "/pro1st.png",
+    alt: "The PRO1ST professional audio storefront.",
+    caption: "PRO1ST storefront — brand, catalogue and product discovery in one surface.",
+    notes: [
+      ["Brand system", "The case study records a typography wordmark, layout-grid and visual-asset refresh."],
+      ["Catalogue", "A custom headless storefront supports product discovery for professional audio equipment."],
+      ["Dealer flow", "The documented engagement includes a dealer application workflow and CRM sync."],
+    ],
+    href: "/work/pro1st",
+  },
+] as const;
 
 export default function Work() {
   const { data: ventures } = useVentures();
@@ -169,8 +201,66 @@ export default function Work() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+
+        <WorkInspector />
       </section>
     </StudioPage>
+  );
+}
+
+function WorkInspector() {
+  return (
+    <section className="mt-24 border-t border-[var(--hairline-strong)] pt-12 md:mt-32 md:pt-16" aria-labelledby="work-inspector-heading">
+      <h2 id="work-inspector-heading" className="max-w-[13ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
+        Inspect the work, not a claim.
+      </h2>
+      <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-subtle md:text-lg">
+        Pick a build and see the real product screen beside what went into it.
+      </p>
+
+      <Tabs defaultValue={INSPECTOR_PROJECTS[0].id} className="mt-10">
+        <TabsList className="h-auto w-full justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-0" aria-label="Project screenshots">
+          {INSPECTOR_PROJECTS.map((project) => (
+            <TabsTrigger
+              key={project.id}
+              value={project.id}
+              className="min-h-11 shrink-0 rounded-full border border-[var(--hairline)] bg-surface-1 px-4 py-2 text-sm text-subtle shadow-none transition-colors duration-fast hover:border-[var(--hairline-strong)] hover:text-ink data-[state=active]:border-ink data-[state=active]:bg-ink data-[state=active]:text-surface-0 data-[state=active]:shadow-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0"
+            >
+              {project.name}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+
+        {INSPECTOR_PROJECTS.map((project) => (
+          <TabsContent key={project.id} value={project.id} className="mt-6">
+            <div className="grid overflow-hidden rounded-lg border border-[var(--hairline-strong)] bg-surface-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.75fr)]">
+              <figure className="border-b border-[var(--hairline)] bg-surface-0 lg:border-b-0 lg:border-r">
+                <img src={project.image} alt={project.alt} className="h-auto w-full" />
+                <figcaption className="border-t border-[var(--hairline)] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-subtle sm:px-6">
+                  {project.caption}
+                </figcaption>
+              </figure>
+              <div className="flex min-w-0 flex-col p-5 sm:p-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">{project.type}</p>
+                <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">{project.name}</h3>
+                <dl className="mt-7 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+                  {project.notes.map(([term, detail]) => (
+                    <div key={term} className="py-4">
+                      <dt className="font-display text-base font-semibold text-ink">{term}</dt>
+                      <dd className="mt-1.5 text-sm leading-relaxed text-subtle">{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link to={project.href} className="group mt-7 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 transition-colors duration-fast hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                  Read the full case study
+                  <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </Link>
+              </div>
+            </div>
+          </TabsContent>
+        ))}
+      </Tabs>
+    </section>
   );
 }
 

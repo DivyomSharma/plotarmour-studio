@@ -1,7 +1,11 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { EditorialPage } from "@/components/content/EditorialPage";
 import { DISCIPLINES } from "@/content/studio";
 import { accentVar } from "@/lib/utils";
+
+// The trace owns the GSAP dependency, keeping it out of the app's first-load bundle.
+const DeliveryTrace = lazy(() => import("@/components/engineering/DeliveryTrace"));
 
 /** How a build actually moves through the Studio, start to steady state. */
 const METHOD = [
@@ -85,29 +89,24 @@ export default function Engineering() {
         },
       ]}
     >
-      {/* Method — the sequence a build actually moves through. */}
-      <div className="mt-12 border-t border-[var(--hairline)] pt-10">
-        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
-          How we engineer
-        </h2>
-        <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-subtle">
-          Five phases, run in order. The order is the point: most of what goes wrong in
-          software is a decision made two phases too late.
-        </p>
-
-        <ol className="mt-8 border-t border-[var(--hairline)]">
-          {METHOD.map((phase) => (
-            <li
-              key={phase.step}
-              className="grid gap-2 border-b border-[var(--hairline)] py-6 md:grid-cols-[64px_200px_minmax(0,1fr)] md:items-baseline md:gap-6"
-            >
-              <span className="font-mono text-[11px] text-subtle">{phase.step}</span>
-              <h3 className="font-display text-lg font-semibold text-ink">{phase.title}</h3>
-              <p className="max-w-[64ch] text-sm leading-relaxed text-subtle">{phase.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <Suspense
+        fallback={
+          <div className="mt-12 border-t border-[var(--hairline)] pt-10">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">How we engineer</h2>
+            <ol className="mt-8 border-t border-[var(--hairline)]">
+              {METHOD.map((phase) => (
+                <li key={phase.step} className="grid gap-2 border-b border-[var(--hairline)] py-6 md:grid-cols-[64px_200px_minmax(0,1fr)] md:items-baseline md:gap-6">
+                  <span className="font-mono text-[11px] text-subtle">{phase.step}</span>
+                  <h3 className="font-display text-lg font-semibold text-ink">{phase.title}</h3>
+                  <p className="max-w-[64ch] text-sm leading-relaxed text-subtle">{phase.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        }
+      >
+        <DeliveryTrace phases={METHOD} />
+      </Suspense>
 
       {/* Where engineering sits relative to the other three disciplines. */}
       <div className="mt-12 border-t border-[var(--hairline)] pt-10">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { STUDIO_FIGURES } from "@/content/figures";
 
@@ -14,7 +14,10 @@ function Count({ to, plus = false }: { to: number; plus?: boolean }) {
   // replay the count once in view; without JS there is never a zero.
   const [value, setValue] = useState(to);
 
-  useEffect(() => {
+  // A layout effect preserves the final SSR/no-JS value while moving an
+  // off-screen counter to its animation origin before the browser paints.
+  // That avoids the visible final-value-to-zero flash from a passive effect.
+  useLayoutEffect(() => {
     if (reduce || prerendering) return;
 
     // Start at zero only while this number is off-screen. This preserves the
