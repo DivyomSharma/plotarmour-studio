@@ -6,6 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVentures } from "@/hooks/useContent";
 import { VENTURE_COVERS } from "@/content/ventureCovers";
 import { STUDIO_FIGURES } from "@/content/figures";
+import { STAGE_LABEL } from "@/content/studio";
+import { Blueprints } from "@/components/work/Blueprints";
+import { BLUEPRINTS } from "@/content/workListings";
 
 type Kind = "client" | "store" | "venture";
 
@@ -19,6 +22,8 @@ interface Project {
   link: string;
   cta: string;
   tags: string[];
+  /** Where the work stands today. */
+  stage: string;
 }
 
 const KIND_LABEL: Record<Kind, string> = {
@@ -38,6 +43,7 @@ const FIXED: Project[] = [
   {
     slug: "veda",
     name: "VEDA",
+    stage: "Delivered",
     kind: "client",
     type: "Manufacturing quality and operations",
     description:
@@ -50,6 +56,7 @@ const FIXED: Project[] = [
   {
     slug: "pro1st",
     name: "PRO1ST",
+    stage: "Delivered",
     kind: "client",
     type: "Professional audio storefront",
     description:
@@ -62,6 +69,7 @@ const FIXED: Project[] = [
   {
     slug: "institutional",
     name: "Institutional merchandise",
+    stage: "Ongoing",
     kind: "store",
     type: `${STUDIO_FIGURES.merchAndCompany[2].value}+ institutions`,
     description:
@@ -121,6 +129,7 @@ export default function Work() {
           slug: v.slug,
           name: v.name,
           kind: "venture",
+          stage: STAGE_LABEL[v.stage],
           type: v.domain,
           description: v.summary,
           image: cover
@@ -158,6 +167,10 @@ export default function Work() {
           Software for clients, merchandise for institutions, and companies of our own. The same team works across all
           three.
         </p>
+        <a href="#blueprints" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink">
+          See {BLUEPRINTS.length} systems we can build for you
+          <ArrowRight className="h-4 w-4 rotate-90" />
+        </a>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter work">
           {(["all", "client", "store", "venture"] as const).map((k) => {
@@ -192,6 +205,10 @@ export default function Work() {
           ))}
         </div>
 
+        <WorkInspector />
+
+        <Blueprints />
+
         <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[var(--hairline-strong)] pt-10 md:flex-row md:items-end">
           <p className="max-w-[22ch] font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
             Have something that should be on this page?
@@ -201,8 +218,6 @@ export default function Work() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-
-        <WorkInspector />
       </section>
     </StudioPage>
   );
@@ -285,7 +300,7 @@ function WorkCard({ project: p, featured = false }: { project: Project; featured
       </div>
       <div className={`flex flex-1 flex-col ${featured ? "p-7 md:p-10" : "p-6"}`}>
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-          {KIND_LABEL[p.kind]} · {p.type}
+          {KIND_LABEL[p.kind]} · {p.stage} · {p.type}
         </p>
         <h2
           className={`mt-3 font-display font-semibold tracking-[-0.025em] text-ink ${

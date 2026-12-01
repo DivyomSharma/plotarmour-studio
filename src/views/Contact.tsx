@@ -12,6 +12,7 @@ import {
 import { useVentures } from "@/hooks/useContent";
 import { STUDIO } from "@/content/studio";
 import { insertContact } from "@/lib/supabase";
+import { WHATSAPP_DISPLAY, whatsappLink } from "@/content/contact";
 import { ApplyMenu } from "@/components/shared/ApplyMenu";
 
 /**
@@ -239,6 +240,13 @@ export default function Contact() {
               <ApplyMenu variant="secondary" align="end" className="mt-5 w-full" />
             </div>
             <p className="mt-4 px-1 text-[13px] leading-relaxed text-subtle">
+              For a project, message us on WhatsApp:{" "}
+              <a href={whatsappLink("Hi PlotArmour, I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
+                {WHATSAPP_DISPLAY}
+              </a>
+              .
+            </p>
+            <p className="mt-2 px-1 text-[13px] leading-relaxed text-subtle">
               Prefer email? Reach the team at{" "}
               <a href="mailto:career.theplotarmour@gmail.com" className="text-ink underline underline-offset-4">
                 career.theplotarmour@gmail.com

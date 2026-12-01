@@ -76,3 +76,7 @@ Process note: open a fresh ChatGPT chat before each generation, or Pixel Bridge 
 
 The cards use the leaders' own photos in black and white (`public/images/leadership/`). Generated robot portraits were
 rejected and deleted.
+
+## Work blueprint covers (2026-12-01)
+
+28 covers, generated as seven 2x2 sheets (`assets/generated/work-covers/`), cropped to 768x512 in `public/images/work/`. Illustrations, not product screenshots.

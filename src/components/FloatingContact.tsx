@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Mail, MessageCircle, X } from "lucide-react";
+import { whatsappLink } from "@/content/contact";
 
 interface ContactLink {
   label: string;
@@ -35,7 +36,7 @@ const links: ContactLink[] = [
   },
   {
     label: "Message Us",
-    href: "https://wa.me/8744069597",
+    href: whatsappLink("Hi PlotArmour, I would like to discuss a project."),
     icon: <WhatsAppIcon />,
   },
   {

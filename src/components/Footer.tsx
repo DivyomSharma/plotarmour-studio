@@ -5,6 +5,7 @@ import { FOOTER_GROUPS } from "@/content/navigation";
 import { STUDIO, VENTURES } from "@/content/studio";
 import { supabase } from "@/lib/supabase";
 import { MERCH_URL } from "@/content/figures";
+import { REGISTRATIONS, whatsappLink } from "@/content/contact";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -136,6 +137,7 @@ export function Footer() {
             <span className="font-mono">© {year} PlotArmour</span>
             <Link to="/about" className="hover:text-ink">Privacy</Link>
             <Link to="/about" className="hover:text-ink">Terms</Link>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink">WhatsApp <ArrowUpRight className="h-3 w-3" /></a>
             <a href={MERCH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink">Merch <ArrowUpRight className="h-3 w-3" /></a>
             <a
               href={STUDIO.mainSite}
@@ -151,6 +153,11 @@ export function Footer() {
             {STUDIO.status} · {STUDIO.ventureCount} ventures
           </span>
         </div>
+        <ul className="mt-5 flex flex-col gap-1 text-xs text-subtle md:flex-row md:flex-wrap md:gap-x-5" aria-label="Business registrations">
+          {REGISTRATIONS.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
