@@ -60,6 +60,8 @@ const ROUTES = [
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
   { path: "/solutions", title: "Solutions · PlotArmour Studio", description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases." },
+  { path: "/industries", title: "Industries · PlotArmour", description: "Software, automation, design and commerce solutions PlotArmour can assemble for manufacturing, textiles, distribution, retail, real estate, healthcare, education, logistics and more." },
+  ...["Engineering", "Enterprise", "Intelligence", "Automation", "Creative", "Commerce", "Growth", "Operations"].map((name) => ({ path: `/services/${name.toLowerCase()}`, title: `${name} services · PlotArmour`, description: `PlotArmour ${name.toLowerCase()} services: capabilities, delivery readiness and example blueprints.` })),
   { path: "/services", title: "Services · PlotArmour Studio", description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries." },
   { path: "/experiments", title: "Experiments · PlotArmour Studio", description: "Time-boxed PlotArmour Studio experiments — hypothesis, intended learning, status, and outcomes." },
   { path: "/journal", title: "Journal · PlotArmour", description: "The PlotArmour journal: studio notes, venture updates and perspectives on building brands, products and companies." },

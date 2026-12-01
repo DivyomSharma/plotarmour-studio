@@ -80,3 +80,5 @@ rejected and deleted.
 ## Work blueprint covers (2026-12-01)
 
 28 covers, generated as seven 2x2 sheets (`assets/generated/work-covers/`), cropped to 768x512 in `public/images/work/`. Illustrations, not product screenshots.
+
+Sheets 8 to 14 (2026-12-01) add 28 more covers for the department blueprints, same method.

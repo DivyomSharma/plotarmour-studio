@@ -1,31 +1,76 @@
-import { EditorialPage } from "@/components/content/EditorialPage";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { StudioPage } from "@/components/site/StudioPage";
+import { DEPARTMENTS, READINESS_NOTE, type Readiness } from "@/content/departments";
+import { BLUEPRINTS } from "@/content/workListings";
+import { whatsappLink } from "@/content/contact";
 
 export default function Services() {
   return (
-    <EditorialPage
+    <StudioPage
       title="Services · PlotArmour Studio"
-      description="Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries."
+      description="PlotArmour's eight service departments: engineering, enterprise systems, AI, automation, creative, commerce, growth and operations, each with honest delivery readiness."
       path="/services"
-      breadcrumbLabel="Services"
-      kicker="Scoped engagements"
-      heading="Focused engagements, where we intentionally offer them."
-      intro="A service is a scoped collaboration — distinct from building a venture together. The Studio offers services deliberately, with clear deliverables and ownership boundaries, not as a general agency menu."
-      cta={{ label: "Start a conversation", href: "/contact" }}
-      sections={[
-        {
-          title: "How a service engagement works",
-          columns: 3,
-          items: [
-            { title: "Scoped, not open-ended", body: "A defined problem, deliverables, and a collaboration model agreed up front." },
-            { title: "Clear ownership", body: "Who owns what — code, brand, IP — is explicit before work begins." },
-            { title: "Honest cadence", body: "A realistic working rhythm and review points, not a promised delivery date." },
-          ],
-        },
-        {
-          title: "Before you enquire",
-          body: "A service is the right fit when you need a specific, bounded outcome. If the problem is really about building a company, the venture-building path fits better. Tell us the problem and we'll point you to the right one.",
-        },
+      breadcrumb={[
+        { label: "Home", href: "/" },
+        { label: "Services", href: "/services" },
       ]}
-    />
+    >
+      <section className="container-wide pb-12 pt-14 md:pt-20">
+        <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
+          One business problem. The right mix of teams.
+        </h1>
+        <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-subtle">
+          PlotArmour works across technology, intelligence, design, commerce and operations. We build software,
+          intelligent systems, digital experiences and commercial infrastructure, and support them with sourcing,
+          manufacturing coordination and execution, shaped around your organisation.
+        </p>
+        <Link to="/industries" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink">
+          Or start from your industry
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
+
+      <section className="container-wide pb-20" aria-label="Service departments">
+        <ul className="grid gap-6 md:grid-cols-2">
+          {DEPARTMENTS.map((d) => (
+            <li key={d.slug} className="group relative flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)] focus-within:border-ink">
+              <div className="aspect-[16/9] overflow-hidden">
+                <img src={`/images/work/${d.cover}.webp`} alt="" width={768} height={512} loading="lazy" className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" />
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
+                  <Link to={`/services/${d.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                    {d.name}
+                  </Link>
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-subtle">{d.purpose}</p>
+                <p className="mt-4 text-sm leading-relaxed text-ink">{d.groups.map((g) => g.title).join(" · ")}</p>
+                <p className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-subtle">
+                  {BLUEPRINTS.filter((b) => b.category === d.name).length} blueprints
+                  <ArrowRight className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5" />
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-20 border-t border-[var(--hairline-strong)] pt-10">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">How to read readiness</h2>
+          <dl className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {(Object.entries(READINESS_NOTE) as [Readiness, string][]).map(([term, note]) => (
+              <div key={term} className="border-t border-[var(--hairline)] py-4">
+                <dt className="font-display text-base font-semibold text-ink">{term}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-subtle">{note}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={whatsappLink("Hi PlotArmour, I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary mt-8">
+            Describe your problem on WhatsApp
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+    </StudioPage>
   );
 }

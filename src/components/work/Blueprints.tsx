@@ -54,7 +54,7 @@ export function Blueprints() {
   );
 }
 
-function BlueprintCard({ blueprint: b }: { blueprint: Blueprint }) {
+export function BlueprintCard({ blueprint: b }: { blueprint: Blueprint }) {
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1 transition-colors duration-standard hover:border-[var(--hairline-strong)] focus-within:border-ink">
       <div className="relative aspect-[3/2] overflow-hidden bg-surface-0">
@@ -72,7 +72,9 @@ function BlueprintCard({ blueprint: b }: { blueprint: Blueprint }) {
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink">{b.name}</h3>
-        <p className="mt-1 text-[13px] text-subtle">{b.category}</p>
+        <p className="mt-1 text-[13px] text-subtle">
+          {b.category} · {b.readiness}
+        </p>
         <p className="mt-4 text-[15px] leading-relaxed text-subtle">{b.summary}</p>
         <ul className="mt-4 list-disc space-y-1 pl-4 text-sm text-ink marker:text-subtle">
           {b.features.map((feature) => (

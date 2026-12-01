@@ -37,6 +37,8 @@ export const NAV_GROUPS: NavGroup[] = [
     intro: "What we make, what we build, and proof that we ship it.",
     items: [
       { label: "Store", href: "/store", blurb: "Streetwear, institutional merchandise and gifting." },
+      { label: "Services", href: "/services", blurb: "Eight departments, from engineering to operations." },
+      { label: "Industries", href: "/industries", blurb: "Solutions assembled around your sector." },
       { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
       { label: "Work", href: "/work", blurb: "Client builds, Store programmes and our ventures." },
       { label: "Ventures", href: "/ventures", blurb: "Seven ventures, from research to operating." },
@@ -79,6 +81,8 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     title: "Execution",
     items: [
       { label: "Store", href: "/store" },
+      { label: "Services", href: "/services" },
+      { label: "Industries", href: "/industries" },
       { label: "Capabilities", href: "/capabilities" },
       { label: "Work", href: "/work" },
       { label: "Ventures", href: "/ventures" },
