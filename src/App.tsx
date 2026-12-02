@@ -32,6 +32,8 @@ const Solutions = lazy(() => import("./views/Solutions"));
 const Services = lazy(() => import("./views/Services"));
 const ServiceDepartment = lazy(() => import("./views/ServiceDepartment"));
 const Industries = lazy(() => import("./views/Industries"));
+const Partnerships = lazy(() => import("./views/Partnerships"));
+const PartnerIndustry = lazy(() => import("./views/PartnerIndustry"));
 const Fellowship = lazy(() => import("./views/Fellowship"));
 const FellowshipTracks = lazy(() => import("./views/FellowshipTracks"));
 const Journal = lazy(() => import("./views/Journal"));
@@ -148,6 +150,8 @@ const App = () => (
           <Route path="/services" element={<Suspense fallback={routeFallback}><Services /></Suspense>} />
           <Route path="/services/:slug" element={<Suspense fallback={routeFallback}><ServiceDepartment /></Suspense>} />
           <Route path="/industries" element={<Suspense fallback={routeFallback}><Industries /></Suspense>} />
+          <Route path="/partnerships" element={<Suspense fallback={routeFallback}><Partnerships /></Suspense>} />
+          <Route path="/partnerships/:slug" element={<Suspense fallback={routeFallback}><PartnerIndustry /></Suspense>} />
           <Route path="/fellowship" element={<Suspense fallback={routeFallback}><Fellowship /></Suspense>} />
           <Route path="/fellowship/tracks" element={<Suspense fallback={routeFallback}><FellowshipTracks /></Suspense>} />
           <Route path="/journal" element={<Suspense fallback={routeFallback}><Journal /></Suspense>} />

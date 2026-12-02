@@ -29,6 +29,10 @@ export default function Services() {
           Or start from your industry
           <ArrowRight className="h-4 w-4" />
         </Link>
+        <Link to="/partnerships" className="mt-3 ml-0 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink sm:ml-6">
+          Have customers already? Add a new revenue stream
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
       <section className="container-wide pb-20" aria-label="Service departments">

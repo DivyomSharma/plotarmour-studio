@@ -60,6 +60,21 @@ const ROUTES = [
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
   { path: "/solutions", title: "Solutions · PlotArmour Studio", description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases." },
+  { path: "/partnerships", title: "Partner programme: add a new revenue stream · PlotArmour", description: "PlotArmour's partner programme lets businesses add a new paid service for their existing customers without building another department. 12 industries, six reusable systems, referral, white-label and revenue-share models." },
+  ...[
+    ["weddings-events", "Weddings, celebrations and events", "wedding planners, venues, photographers and exhibition organisers", "Wedding guest concierge, Personalised guest commerce, Family memory vault, Exhibition business exchange"],
+    ["real-estate-interiors", "Real estate, construction and interiors", "builders, brokers, architects and interior designers", "Home possession concierge, Digital property passport, Remote property assurance, Interior aftercare membership"],
+    ["manufacturing-industrial", "Manufacturing and industrial businesses", "machinery manufacturers, equipment makers and factories", "Industrial product passport, Connected equipment subscription, Spare parts commerce network, Physical AI data partnerships"],
+    ["automotive-mobility", "Automotive and mobility", "car dealerships, workshops, rental companies, driving schools and fleet operators", "Verified vehicle history, Ownership concierge, Annual maintenance membership, Charger installation and management"],
+    ["hospitality-travel", "Hotels, hospitality and tourism", "hotels, resorts, homestays, travel agencies and tour operators", "Private guest concierge, In-room product storefront, Guest photography and merchandise, Travel assistance membership"],
+    ["restaurants-cafes", "Restaurants, cafes and cloud kitchens", "restaurants, cafes, bakeries, caterers and cloud kitchens", "Prepaid dining memberships, Coffee subscriptions and merchandise, Corporate meal plans, Celebration packages"],
+    ["education-institutions", "Education, schools and coaching institutes", "schools, colleges, coaching institutes, training centres and study-abroad consultants", "Annual school merchandise and student kits, Student achievement portfolio, Campus merchandise storefronts, Remote practical labs"],
+    ["healthcare-wellness", "Healthcare and wellness", "clinics, laboratories, hospitals, veterinary practices, gyms and elder-care providers", "Dental aftercare plans, Rehabilitation follow-up, Personal medical record vault, Discharge and home-care coordination"],
+    ["retail-jewellery", "Retail, jewellery and consumer brands", "jewellers, boutiques, tailors and furniture and premium retailers", "Jewellery ownership passport, Luxury product aftercare, Personal wardrobe account, Furniture lifecycle membership"],
+    ["professional-services", "Professional services and corporate businesses", "CA firms, law firms, recruiters, consultants, coworking spaces and gifting firms", "Client document and compliance workspace, Contract repository with obligation tracking, Credential and onboarding verification, Employee onboarding kits"],
+    ["home-services", "Home services and local businesses", "electricians, plumbers, installers, cleaners, dealers and packers and movers", "Household electrical maintenance plan, Plumbing records and emergency membership, Multi-brand maintenance membership, Camera health monitoring"],
+    ["agriculture-logistics", "Agriculture, logistics and other industries", "equipment dealers, cooperatives, logistics firms, exporters, academies and NGOs", "Machine maintenance subscription, Produce traceability and pooled selling, Digital chain of custody, Customer-facing inventory assurance"],
+  ].map(([slug, name, partners, offers]) => ({ path: `/partnerships/${slug}`, title: `${name}: partner revenue programmes · PlotArmour`, description: `Partner programmes for ${partners}: ${offers} and more. New paid services for your existing customers, built and fulfilled by PlotArmour.` })),
   { path: "/industries", title: "Industries · PlotArmour", description: "Software, automation, design and commerce solutions PlotArmour can assemble for manufacturing, textiles, distribution, retail, real estate, healthcare, education, logistics and more." },
   ...["Engineering", "Enterprise", "Intelligence", "Automation", "Creative", "Commerce", "Growth", "Operations"].map((name) => ({ path: `/services/${name.toLowerCase()}`, title: `${name} services · PlotArmour`, description: `PlotArmour ${name.toLowerCase()} services: capabilities, delivery readiness and example blueprints.` })),
   { path: "/services", title: "Services · PlotArmour Studio", description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries." },
@@ -346,7 +361,7 @@ writeFileSync(
 // robots.txt — private/auth-gated paths blocked; general crawlers and the
 // major AI-answer-engine bots explicitly allowed so the site is sourceable.
 const disallow = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join("\n");
-const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
+const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot"];
 const aiBotBlocks = AI_BOTS.map((bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\n`).join("\n");
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n${disallow}\n\n${aiBotBlocks}\nSitemap: ${SITE}/sitemap.xml\n`);
 
@@ -356,6 +371,12 @@ const llmsLines = [
   "# PlotArmour",
   "",
   "> PlotArmour builds brands, products, technology and businesses. Two arms: PlotArmour Store (streetwear, institutional and corporate merchandise) and PlotArmour Studio (design, technology, growth and venture building), plus seven ventures.",
+  "",
+  "## What PlotArmour offers",
+  "- Services: eight departments (engineering, enterprise systems, intelligence, automation, creative, commerce, growth, operations), each labelled with how ready it is to deliver: core, project-based, emerging, with partners, with specialists.",
+  "- Partner programme: businesses that already have customers can add a new paid service without building a department. PlotArmour builds, operates and fulfils it; the partner offers it to its customers. Models: referral, white-label, revenue sharing. Programmes are pilot concepts scoped with a partner, not finished services.",
+  "- Work: delivered projects (VEDA, PRO1ST, institutional merchandise) and 56 blueprints, which are example scopes rather than past client projects.",
+  "- Contact: WhatsApp +91 87440 69597, or the contact form.",
   "",
   "## Pages",
   ...pages.map((p) => `- [${p.title}](${urlFor(p.path)}): ${p.description}`),
