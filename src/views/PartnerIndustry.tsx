@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { whatsappLink } from "@/content/contact";
 import { DEFAULT_SITE_URL } from "@/lib/site";
-import { ENGINES, PARTNER_INDUSTRIES } from "@/content/partnerships";
+import { ENGINES, PARTNER_FAQ, PARTNER_INDUSTRIES } from "@/content/partnerships";
 import NotFound from "./NotFound";
 
 export default function PartnerIndustry() {
@@ -18,11 +18,14 @@ export default function PartnerIndustry() {
       q: `What can ${industry.partners} add with PlotArmour?`,
       a: `${topThree.map((o) => `${o.name} for ${o.partner.toLowerCase()}: ${o.summary}`).join(" ")} ${industry.offerings.length > 3 ? `There are ${industry.offerings.length} programmes in this industry in total.` : ""}`.trim(),
     },
-    { q: "Do we need a technology team?", a: "No. PlotArmour builds, operates and fulfils the service. You provide your customers, your industry knowledge and your relationships." },
-    { q: "How are partners paid?", a: "Terms are agreed per programme: a referral commission, a white-label wholesale rate or revenue sharing. For early pilots we prefer white-label or revenue sharing with no upfront partner investment, and we do not promise a level of revenue." },
+    ...PARTNER_FAQ.filter(({ q }) => [
+      "Do partners need a technology team?",
+      "How does the 15-day trial work?",
+      "How do partners earn?",
+    ].includes(q)),
     industry.faq,
   ];
-  const description = `Partner programmes for ${industry.partners}: ${industry.offerings.map((o) => o.name).slice(0, 4).join(", ")} and more. New paid services for your existing customers, built and fulfilled by PlotArmour.`;
+  const description = `Partner programmes for ${industry.partners}: ${industry.offerings.map((o) => o.name).slice(0, 4).join(", ")} and more. Examples of paid offers you could test with your existing customers, supported by PlotArmour technology.`;
   const engineIds = [...new Set(industry.offerings.map((o) => o.engine))];
 
   const schema = {
@@ -84,10 +87,10 @@ export default function PartnerIndustry() {
 
       <section className="container-wide border-t border-[var(--hairline-strong)] py-14" aria-labelledby="programmes">
         <h2 id="programmes" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-          {industry.offerings.length} programmes for this industry
+          {industry.offerings.length} examples for this industry
         </h2>
         <p className="mt-3 max-w-[62ch] text-base text-subtle">
-          Each is a pilot concept we scope with a partner before building. None is a finished service yet.
+          These are starting points, not products ready to buy. We scope the offer around your customers and choose the technology after that.
         </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {industry.offerings.map((offering) => {
@@ -110,7 +113,7 @@ export default function PartnerIndustry() {
 
       <section className="container-wide border-t border-[var(--hairline-strong)] py-14" aria-labelledby="systems">
         <h2 id="systems" className="font-display text-[clamp(1.6rem,3.5vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-          Systems used
+          Reusable systems that may fit
         </h2>
         <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
           {engineIds.map((id) => {
