@@ -26,16 +26,16 @@ export const ENGINES: Engine[] = [
 ];
 
 export const PARTNER_MODELS = [
-  { name: "Referral", body: "PlotArmour serves the end customer and pays the partner a commission." },
-  { name: "White-label", body: "The partner sells under its own brand and PlotArmour charges a wholesale rate." },
-  { name: "Revenue sharing", body: "Both parties deliver together and divide the revenue or contribution margin." },
+  { name: "Build and maintain", body: "You sell under your brand. We agree a build fee and ongoing maintenance for the technology." },
+  { name: "Maintenance and performance share", body: "Where both sides can clearly track what the new offer earns, we can agree a maintenance fee and a share of the results." },
+  { name: "Referral", body: "If an introduction is a better fit than a new offer under your brand, we can discuss a separate referral arrangement." },
 ];
 
 export const PARTNER_TESTS = [
   { name: "New revenue", body: "The partner can charge its customers for something new." },
   { name: "Existing customers", body: "The partner already has the people who would buy it." },
   { name: "Not a do-it-yourself job", body: "A customer could not rebuild the whole service with a general chatbot or design tool." },
-  { name: "Built once", body: "The core system is built once and reused across partners." },
+  { name: "Small enough to test", body: "We can put one offer in front of real buyers before committing to a full build." },
   { name: "No new department", body: "The partner does not have to set up a team to offer it." },
   { name: "Fits a purchase", body: "It follows naturally from something the customer already buys." },
 ];
@@ -296,12 +296,13 @@ export const PARTNER_INDUSTRIES: PartnerIndustry[] = [
 ];
 
 export const PARTNER_FAQ = [
-  { q: "What is the PlotArmour partner programme?", a: "It is a way for a business that already has customers to add a new paid service without building another department. PlotArmour develops, operates and fulfils the service, and the partner offers it to its existing customers." },
-  { q: "How do partners earn?", a: "Terms are agreed per programme. The options are a referral commission, a white-label wholesale rate or revenue sharing. For early pilots we prefer white-label or revenue sharing with no upfront partner investment." },
-  { q: "Are these services already running?", a: "They are programmes we are building with partners, and we start each one as a pilot. Listing a programme here means we can scope it, not that a finished service already exists for it." },
-  { q: "Do partners need a technology team?", a: "No. PlotArmour provides the technology, integrations, operations and fulfilment. The partner contributes its customers, industry knowledge and relationships." },
-  { q: "Is this the same as buying custom software?", a: "No. A custom software project is paid for by the business. In a partner programme the end customer pays for the new service, and the partner shares in that revenue." },
-  { q: "How do I start?", a: "Message PlotArmour on WhatsApp or use the contact form with your type of business and customers. We shortlist one or two programmes and agree a pilot before building anything." },
+  { q: "What is the PlotArmour partner programme?", a: "We help businesses sell something new to the customers they already serve. We start with what those customers would pay for, then scope the technology to launch it. A learning platform is one example, not a requirement." },
+  { q: "How does the 15-day trial work?", a: "For eligible software, we agree one workflow and a 15-day free trial. You can test it with real customers before committing. A full custom build, production integrations, and ongoing service are scoped separately." },
+  { q: "How do partners earn?", a: "In a branded partnership you set your customer pricing and retain the customer relationship. Our terms may be a build fee plus maintenance or ongoing maintenance plus a share of results, agreed separately. We do not guarantee revenue." },
+  { q: "Are these services already running?", a: "The industry listings are examples, not a catalogue of finished services. We choose what to test with each partner before building." },
+  { q: "Do partners need a technology team?", a: "No. PlotArmour builds and maintains the agreed technology. That may include a branded landing page, customer portal, app or storefront. We agree who operates and fulfils the service before launch." },
+  { q: "Is this the same as buying custom software?", a: "No. In a Studio project, the business pays for a tool or website that helps it run or sell better. In the Partner Program, the partner sells a new paid offering to its customers." },
+  { q: "How do I start?", a: "Tell us what you sell today, who buys from you and what those customers regularly ask for. We will start with one potential paid offer and decide how to test it." },
 ];
 
 export const offeringCount = () => PARTNER_INDUSTRIES.reduce((n, i) => n + i.offerings.length, 0);
