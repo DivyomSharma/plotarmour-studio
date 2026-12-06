@@ -1,6 +1,8 @@
 # Partner-led revenue programme: research, full listing and search visibility plan
 
-Date: 2026-12-02. Internal. Contains untested price ideas and a subjective ranking that must not be published as fact.
+Date: 2026-12-02. Internal historical research. Contains untested price ideas and a subjective ranking that must not be published as fact.
+
+**Dec 6 operating update:** Start from each prospect's customers, assets and potential paid offer, not from a product shortlist or an industry ranking. Pick one end buyer, one unit of sale and one test of willingness to pay. The examples below are prompts for discovery, not defaults. PlotArmour scopes the technology and only takes on operational fulfilment when explicitly agreed. Eligible software trials are 15 days on one workflow; production builds and commercial terms are scoped separately. Hold the small-broker/indie-builder partner pitch for now, without excluding qualified direct Studio projects.
 
 ## 1. What the business model is
 
