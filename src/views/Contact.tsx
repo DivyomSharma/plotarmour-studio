@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, AlertCircle } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import {
@@ -12,7 +12,7 @@ import {
 import { useVentures } from "@/hooks/useContent";
 import { STUDIO } from "@/content/studio";
 import { insertContact } from "@/lib/supabase";
-import { WHATSAPP_DISPLAY, whatsappLink } from "@/content/contact";
+import { SALES_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/content/contact";
 import { ApplyMenu } from "@/components/shared/ApplyMenu";
 
 /**
@@ -33,14 +33,23 @@ const ENQUIRY_TYPES = [
   "Other Inquiry"
 ];
 
+const CONTACT_TYPES: Record<string, string> = {
+  software: "AI & Workflow Automation System",
+  website: "Brand & Digital Product Development",
+  partner: "New Venture / Ecosystem Partnership",
+};
+
 export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const entryType = searchParams.get("type") ?? "";
+  const preset = Object.prototype.hasOwnProperty.call(CONTACT_TYPES, entryType) ? CONTACT_TYPES[entryType] : "";
   const { data: ventures } = useVentures();
   const [values, setValues] = useState({
     name: "",
     email: "",
     organization: "",
     role: "",
-    enquiryType: "",
+    enquiryType: preset,
     relatedVenture: "",
     problem: "",
     timeline: "",
@@ -60,7 +69,7 @@ export default function Contact() {
   const validate = (): Errors => {
     const e: Errors = {};
     if (!values.name.trim()) e.name = "Enter your name.";
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = "Enter a valid work email.";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) e.email = "Enter a valid email.";
     if (!values.organization.trim()) e.organization = "Enter your organization.";
     if (!values.enquiryType) e.enquiryType = "Choose an enquiry type.";
     if (values.problem.trim().length < 20) e.problem = "Add a little more detail (at least 20 characters).";
@@ -108,7 +117,7 @@ export default function Contact() {
   return (
     <StudioPage
       title="Contact · PlotArmour"
-      description="Start a project with PlotArmour: a merchandise or bulk apparel order, a brand or product build, automation, or a venture partnership."
+      description="Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise."
       path="/contact"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -123,8 +132,8 @@ export default function Contact() {
               Tell us what you're building.
             </h1>
             <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-subtle">
-              A merchandise order for your college or company, a brand or product to design and build, or a problem
-              worth a venture. One form, and a real person replies.
+              Tell us the business problem and what you want customers or staff to be able to do.
+              We’ll review it and reply by email about fit and next steps.
             </p>
 
             {submitted ? (
@@ -160,7 +169,7 @@ export default function Contact() {
 
                 <div className="grid gap-5">
                   <TextField id="f-name" label="Name" required value={values.name} onChange={(v) => set("name", v)} onBlur={() => validateField("name")} error={errors.name} />
-                  <TextField id="f-email" label="Work email" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={errors.email} />
+                  <TextField id="f-email" label="Email" type="email" required value={values.email} onChange={(v) => set("email", v)} onBlur={() => validateField("email")} error={errors.email} />
                   <TextField id="f-organization" label="Organization" required value={values.organization} onChange={(v) => set("organization", v)} onBlur={() => validateField("organization")} error={errors.organization} />
                   <TextField id="f-role" label="Role" hint="Optional" value={values.role} onChange={(v) => set("role", v)} />
 
@@ -194,7 +203,7 @@ export default function Contact() {
                     onChange={(v) => set("problem", v)}
                     onBlur={() => validateField("problem")}
                     error={errors.problem}
-                    placeholder="What do you need? For merchandise, include rough quantity and delivery date."
+                    placeholder={entryType === "software" ? "Which workflow would you start with? Tell us how it works today." : entryType === "website" ? "What should visitors be able to do? Include your current website if you have one." : entryType === "partner" ? "Who are your customers, and what new service might they pay for?" : "What do you need, and what would a good outcome look like?"}
                   />
 
                   <TextField id="f-timeline" label="Desired timeline" hint="Optional" value={values.timeline} onChange={(v) => set("timeline", v)} />
@@ -230,15 +239,6 @@ export default function Contact() {
 
           {/* Talent path — separate from the venture form */}
           <aside className="lg:pt-16">
-            <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-6">
-              <p className="mono-label">Talent & programs</p>
-              <h2 className="mt-3 font-display text-lg font-semibold text-ink">Looking to build with us?</h2>
-              <p className="mt-2 text-sm leading-relaxed text-subtle">
-                Internships, fellowships, and the wider builder network have their own path — with
-                their own application and consent.
-              </p>
-              <ApplyMenu variant="secondary" align="end" className="mt-5 w-full" />
-            </div>
             <p className="mt-4 px-1 text-[13px] leading-relaxed text-subtle">
               For a project, message us on WhatsApp:{" "}
               <a href={whatsappLink("Hi PlotArmour, I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
@@ -248,11 +248,21 @@ export default function Contact() {
             </p>
             <p className="mt-2 px-1 text-[13px] leading-relaxed text-subtle">
               Prefer email? Reach the team at{" "}
-              <a href="mailto:career.theplotarmour@gmail.com" className="text-ink underline underline-offset-4">
-                career.theplotarmour@gmail.com
+              <a href={`mailto:${SALES_EMAIL}?subject=PlotArmour%20Studio%20enquiry`} className="text-ink underline underline-offset-4">
+                {SALES_EMAIL}
               </a>
               .
             </p>
+            <p className="my-5 px-1 text-sm text-subtle">Buying apparel or kits? <a href="https://merch.plotarmour.in/order" className="text-ink underline underline-offset-4">Request a bulk merch quote.</a></p>
+            <div className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-6">
+              <p className="mono-label">Talent & programs</p>
+              <h2 className="mt-3 font-display text-lg font-semibold text-ink">Looking to build with us?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-subtle">
+                Internships, fellowships, and the wider builder network have their own path — with
+                their own application and consent.
+              </p>
+              <ApplyMenu variant="secondary" align="end" className="mt-5 w-full" />
+            </div>
           </aside>
         </div>
       </section>
