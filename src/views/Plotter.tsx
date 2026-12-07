@@ -19,7 +19,7 @@ export default function Plotter() {
   if (!page) return null;
 
   return (
-    <StudioPage title={`${page.heading} · PlotArmour`} description={page.description} path={path}
+    <StudioPage title={path === "/plotter" ? page.heading : `${page.heading} · PlotArmour`} description={page.description} path={path}
       breadcrumb={[{ label: "Home", href: "/" }, { label: "Plotter", href: "/plotter" }, ...(path === "/plotter" ? [] : [{ label: page.label, href: path }])]}>
       <section className="container-wide pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="max-w-3xl">
