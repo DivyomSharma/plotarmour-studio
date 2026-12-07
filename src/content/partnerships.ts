@@ -26,9 +26,9 @@ export const ENGINES: Engine[] = [
 ];
 
 export const PARTNER_MODELS = [
-  { name: "Build and maintain", body: "You sell under your brand. We agree a build fee and ongoing maintenance for the technology." },
-  { name: "Maintenance and performance share", body: "Where both sides can clearly track what the new offer earns, we can agree a maintenance fee and a share of the results." },
-  { name: "Referral", body: "If an introduction is a better fit than a new offer under your brand, we can discuss a separate referral arrangement." },
+  { name: "Subscription by customer count", body: "Your tier is based on how many active customer accounts your new product or service serves, not the size of your entire customer list." },
+  { name: "Separately scoped services", body: "We quote maintenance, support, hosting and integrations separately based on what your launch needs." },
+  { name: "Your sales stay yours", body: "You use your own brand and domain, set what customers pay, and keep the customer relationships and all sales revenue. PlotArmour takes no percentage of your sales or profit." },
 ];
 
 export const PARTNER_TESTS = [
@@ -298,7 +298,8 @@ export const PARTNER_INDUSTRIES: PartnerIndustry[] = [
 export const PARTNER_FAQ = [
   { q: "What is the PlotArmour partner programme?", a: "We help businesses sell something new to the customers they already serve. We start with what those customers would pay for, then scope the technology to launch it. A learning platform is one example, not a requirement." },
   { q: "How does the 15-day trial work?", a: "For eligible software, we agree one workflow and a 15-day free trial. You can test it with real customers before committing. A full custom build, production integrations, and ongoing service are scoped separately." },
-  { q: "How do partners earn?", a: "In a branded partnership you set your customer pricing and retain the customer relationship. Our terms may be a build fee plus maintenance or ongoing maintenance plus a share of results, agreed separately. We do not guarantee revenue." },
+  { q: "What does PlotArmour charge?", a: "After the pilot, if you decide to launch, we quote a subscription tier based on the number of your active customer accounts using the product. Maintenance, support, hosting and integrations are scoped and quoted separately as needed." },
+  { q: "How do partners earn?", a: "You sell the new product or service under your own brand and domain. You set the price, own the customer relationship and keep all sales revenue. PlotArmour does not take a cut of sales or profits. A pilot tests demand; it does not guarantee sales." },
   { q: "Are these services already running?", a: "The industry listings are examples, not a catalogue of finished services. We choose what to test with each partner before building." },
   { q: "Do partners need a technology team?", a: "No. PlotArmour builds and maintains the agreed technology. That may include a branded landing page, customer portal, app or storefront. We agree who operates and fulfils the service before launch." },
   { q: "Is this the same as buying custom software?", a: "No. In a Studio project, the business pays for a tool or website that helps it run or sell better. In the Partner Program, the partner sells a new paid offering to its customers." },

@@ -21,6 +21,7 @@ export default function PartnerIndustry() {
     ...PARTNER_FAQ.filter(({ q }) => [
       "Do partners need a technology team?",
       "How does the 15-day trial work?",
+      "What does PlotArmour charge?",
       "How do partners earn?",
     ].includes(q)),
     industry.faq,
