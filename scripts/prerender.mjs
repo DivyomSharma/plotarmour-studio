@@ -79,8 +79,10 @@ const ROUTES = [
   ...["Engineering", "Enterprise", "Intelligence", "Automation", "Creative", "Commerce", "Growth", "Operations"].map((name) => ({ path: `/services/${name.toLowerCase()}`, title: `${name} services · PlotArmour`, description: `PlotArmour ${name.toLowerCase()} services: capabilities, delivery readiness and example blueprints.` })),
   { path: "/services", title: "Services · PlotArmour Studio", description: "Scoped PlotArmour Studio engagement offerings with audience, deliverables, collaboration model, and boundaries." },
   { path: "/experiments", title: "Experiments · PlotArmour Studio", description: "Time-boxed PlotArmour Studio experiments — hypothesis, intended learning, status, and outcomes." },
-  { path: "/journal", title: "Journal · PlotArmour", description: "The PlotArmour journal: studio notes, venture updates and perspectives on building brands, products and companies." },
-  { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour", description: "The seven-stage method behind every PlotArmour venture: the question each stage answers, its output, and the gate that decides whether it continues." },
+  { path: "/journal", title: "Journal & Buyer Guides · PlotArmour", description: "Practical guides on buying business software, websites and storefronts, plus notes on how PlotArmour Studio builds products and ventures." },
+  { path: "/journal/factory-job-tracking-paper-excel", title: "Factory Job Tracking Beyond Paper and Excel · PlotArmour", description: "See which factory job records to digitise first, how workers, quality and dispatch share updates, and what to test before replacing spreadsheets.", lastmod: "2026-12-07", type: "article" },
+  { path: "/journal/catalogue-website-vs-online-store", title: "Catalogue Website vs Online Store vs Dealer Portal · PlotArmour", description: "Choose a quote-led catalogue, an online store or a dealer portal based on how customers buy. Includes a practical test with three recent orders.", lastmod: "2026-12-07", type: "article" },
+  { path: "/journal/how-we-structure-a-new-venture", title: "How we structure a new venture · PlotArmour", description: "The seven-stage method behind every PlotArmour Studio venture — the question each stage answers, its output, and the gate that decides whether it continues.", lastmod: "2026-08-13", type: "article" },
   { path: "/team", title: "Team · PlotArmour", description: "PlotArmour's Founders' Office and leadership: Divyom Sharma, Nakshatra Aggarwal, Shubhankar Rakshit, Ayushmaan Gaur and the people building the Store, Studio and ventures." },
   { path: "/intern", title: "Paid Internships · PlotArmour", description: "Apply to a PlotArmour internship: paid, remote roles on live builds across product, design, engineering and growth, working with the founders." },
   { path: "/fellowship", title: "Fellowship · PlotArmour", description: "The PlotArmour Fellowship: a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
@@ -118,7 +120,7 @@ function breadcrumbs(path, titleFor) {
   };
 }
 
-function pageHtml(template, { path, title, description, body = "", schemas = [], crumbs = null }) {
+function pageHtml(template, { path, title, description, body = "", schemas = [], crumbs = null, type = "website" }) {
   const url = urlFor(path);
   const t = esc(title);
   const d = esc(description);
@@ -128,6 +130,7 @@ function pageHtml(template, { path, title, description, body = "", schemas = [],
   html = upsert(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
   html = upsert(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}" />`);
   html = upsert(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`);
+  html = upsert(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${type}" />`);
   html = upsert(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
   html = upsert(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${ogFor(path)}" />`);
   html = upsert(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`);
@@ -146,8 +149,8 @@ function pageHtml(template, { path, title, description, body = "", schemas = [],
     },
     ...(crumbs ? [crumbs] : []),
   ];
-  const ld = (obj) => `<script type="application/ld+json" data-prerender-schema="true">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
-  html = html.replace("</head>", `  ${ld({ "@context": "https://schema.org", "@graph": graph })}\n${schemas.map((s) => `  ${ld(s)}\n`).join("")}</head>`);
+  const ld = (obj, kind = "page") => `<script type="application/ld+json" data-prerender-schema="true" data-prerender-kind="${kind}">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+  html = html.replace("</head>", `  ${ld({ "@context": "https://schema.org", "@graph": graph })}\n${schemas.map((s) => `  ${ld(s, "content")}\n`).join("")}</head>`);
 
   // Text mirror for crawlers that don't run JS. Hidden from users and removed by
   // src/main.tsx once the app mounts, so it never duplicates the live page.
@@ -227,6 +230,16 @@ function extractPage() {
         if (!(n.tagName === "A" && a.name === "href" && SAFE_HREF.test(a.value))) n.removeAttribute(a.name);
       }
     }
+    // Keep standalone anchors and the destination of linked card headings.
+    // The Journal index wraps each heading, summary and date inside one card link.
+    if (clone.tagName === "A" && clone.hasAttribute("href")) return `<${tag}>${clone.outerHTML}</${tag}>`;
+    const cardHref = /^h[1-6]$/.test(tag) ? el.closest("a[href]")?.getAttribute("href") : null;
+    if (cardHref && SAFE_HREF.test(cardHref) && !clone.querySelector("a[href]")) {
+      const link = document.createElement("a");
+      link.setAttribute("href", cardHref);
+      link.append(...clone.childNodes);
+      return `<${tag}>${link.outerHTML}</${tag}>`;
+    }
     return `<${tag}>${clone.innerHTML.trim()}</${tag}>`;
   };
 
@@ -246,6 +259,7 @@ function extractPage() {
     title: document.title,
     description: meta('meta[name="description"]'),
     robots: meta('meta[name="robots"]'),
+    type: meta('meta[property="og:type"]'),
     h1: document.querySelector("h1")?.textContent.trim() ?? "",
     schemas: [...document.querySelectorAll('script[data-seo-schema="true"]')].map((s) => s.text),
     links: [...root.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
@@ -338,8 +352,8 @@ const pages = [];
 for (const path of new Set([...ROUTES.map((r) => r.path), ...rendered.keys()])) {
   const data = rendered.get(path);
   if (data?.robots.includes("noindex")) continue;
-  const { title, description } = TABLE.get(path) ?? metaFromRender(path, data);
-  pages.push({ path, title, description, body: data?.body ?? "", schemas: (data?.schemas ?? []).map((s) => JSON.parse(s)) });
+  const { title, description, lastmod, type } = TABLE.get(path) ?? metaFromRender(path, data);
+  pages.push({ path, title, description, lastmod, type: type ?? (data?.type || "website"), body: data?.body ?? "", schemas: (data?.schemas ?? []).map((s) => JSON.parse(s)) });
 }
 const crumbTitle = new Map(pages.map((p) => [p.path, p.title.replace(SUFFIX_RE, "").replace(/ \| .*$/, "")]));
 
@@ -351,19 +365,24 @@ for (const p of pages) {
 }
 
 // sitemap.xml — only canonical, indexable URLs. changefreq/priority are ignored by
-// Google and lastmod is omitted rather than faked with the build date.
-const urls = pages.map((p) => `  <url><loc>${urlFor(p.path)}</loc></url>`).join("\n");
+// Google. Only use dates declared by the published record, never the build date.
+const urls = pages.map((p) => `  <url><loc>${esc(urlFor(p.path))}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`).join("\n");
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 );
 
-// robots.txt — private/auth-gated paths blocked; general crawlers and the
-// major AI-answer-engine bots explicitly allowed so the site is sourceable.
-const disallow = PRIVATE_PATHS.map((p) => `Disallow: ${p}`).join("\n");
-const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot"];
-const aiBotBlocks = AI_BOTS.map((bot) => `User-agent: ${bot}\nAllow: /\n${disallow}\n`).join("\n");
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n${disallow}\n\n${aiBotBlocks}\nSitemap: ${SITE}/sitemap.xml\n`);
+// Separate answer/search access from training directives. Match the four
+// training denies already served by Cloudflare to avoid contradictory rules.
+const disallow = PRIVATE_PATHS.map((p) => "Disallow: " + p).join("\n");
+const SEARCH_BOTS = ["ChatGPT-User", "OAI-SearchBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Bingbot"];
+const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"];
+const groups = [
+  "User-agent: *\nAllow: /\n" + disallow,
+  ...SEARCH_BOTS.map((bot) => "User-agent: " + bot + "\nAllow: /\n" + disallow),
+  ...TRAINING_BOTS.map((bot) => "User-agent: " + bot + "\nDisallow: /"),
+];
+writeFileSync(join(DIST, "robots.txt"), groups.join("\n\n") + "\n\nSitemap: " + SITE + "/sitemap.xml\n");
 
 // llms.txt — plain-language index for LLM/AI-answer-engine crawlers that
 // don't render JS or parse sitemaps the way search engines do.
@@ -377,6 +396,7 @@ const llmsLines = [
   "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, pricing and customer relationship. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
   "- Work: delivered projects (VEDA, PRO1ST, institutional merchandise) and 56 blueprints, which are example scopes rather than past client projects.",
   "- Contact: WhatsApp +91 87440 69597, or the contact form.",
+  "- Buyer guides: learn what factory job records to digitise first and when to use a catalogue, online store or dealer portal. See the Journal.",
   "",
   "## Pages",
   ...pages.map((p) => `- [${p.title}](${urlFor(p.path)}): ${p.description}`),

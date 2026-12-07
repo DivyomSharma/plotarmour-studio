@@ -44,6 +44,7 @@ export default function Services() {
             <div className="mt-3 flex flex-wrap gap-x-5">
               <Link to="/services/enterprise" className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4">Explore business software</Link>
               <Link to="/contact?type=software" className="inline-flex min-h-11 items-center text-sm text-subtle hover:text-ink">Show us one workflow</Link>
+              <Link to="/journal/factory-job-tracking-paper-excel" className="inline-flex min-h-11 items-center text-sm text-subtle underline underline-offset-4">Guide: factory job tracking</Link>
             </div>
           </article>
           <article className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5">
@@ -52,6 +53,7 @@ export default function Services() {
             <div className="mt-3 flex flex-wrap gap-x-5">
               <Link to="/work/pro1st" className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4">See the PRO1ST build</Link>
               <Link to="/contact?type=website" className="inline-flex min-h-11 items-center text-sm text-subtle hover:text-ink">Discuss a website or portal</Link>
+              <Link to="/journal/catalogue-website-vs-online-store" className="inline-flex min-h-11 items-center text-sm text-subtle underline underline-offset-4">Guide: catalogue vs online store</Link>
             </div>
           </article>
         </div>

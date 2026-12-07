@@ -10,8 +10,8 @@ export default function Journal() {
 
   return (
     <StudioPage
-      title="Journal · PlotArmour"
-      description="The PlotArmour Studio journal — studio notes, venture updates, and perspectives on building operating companies."
+      title="Journal & Buyer Guides · PlotArmour"
+      description="Practical guides on buying business software, websites and storefronts, plus notes on how PlotArmour Studio builds products and ventures."
       path="/journal"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -19,13 +19,12 @@ export default function Journal() {
       ]}
     >
       <section className="container-wide py-14 md:py-20">
-        <p className="mono-label">Studio notes</p>
+        <p className="mono-label">Buyer guides and studio notes</p>
         <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-          Notes from building the Studio in public.
+          Guides for business buyers. Notes from the Studio.
         </h1>
         <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-subtle">
-          Dated editorial updates — studio notes, venture updates, and perspectives. A journal entry
-          is not a research paper; claims that need methodology say so.
+          Use these guides to scope a project before you commit. We also share dated notes on how we build products and ventures.
         </p>
 
         <div className="mt-12">

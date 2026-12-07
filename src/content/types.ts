@@ -203,6 +203,9 @@ export interface JournalPost extends Entity {
   /** Required here — an undated journal entry is not publishable. */
   publishedAt: string;
   readingMinutes: number;
+  /** Optional buyer-focused action; existing editorial posts keep the programmes link. */
+  ctaPath?: string;
+  ctaLabel?: string;
   /** Markdown subset — see components/content/Markdown.tsx. */
   body: string;
   accent: SemanticAccent;

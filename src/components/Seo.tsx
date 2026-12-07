@@ -89,6 +89,15 @@ export function Seo({
     const canonicalUrl = toAbsoluteUrl(path, siteUrl);
     const imageUrl = toAbsoluteUrl(image, siteUrl);
 
+    // A direct load has baked route metadata; SPA navigation must not keep
+    // another page's JSON-LD. On the initial route, replace only the duplicate
+    // component schema and retain the corresponding WebPage and breadcrumb graph.
+    const previousCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+    const sameCanonical = previousCanonical?.replace(/\/+$/, '') === canonicalUrl.replace(/\/+$/, '');
+    document.head.querySelectorAll<HTMLScriptElement>('script[data-prerender-schema="true"]').forEach((entry) => {
+      if (!sameCanonical || (schema && entry.dataset.prerenderKind === 'content')) entry.remove();
+    });
+
     document.title = title;
 
     upsertMeta('name', 'description', description);
