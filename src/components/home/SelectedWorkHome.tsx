@@ -6,7 +6,8 @@ const CLIENT_WORK = [
     title: "VEDA for Carxen",
     category: "Manufacturing software",
     summary: "Workers update jobs on their phones. Inspectors record proof at quality checks. Managers see how jobs move from production to dispatch.",
-    image: "/veda.png",
+    image: "/images/work-veda.webp",
+    height: 828,
     href: "/work/veda",
     cta: "See the factory workflow",
     contact: "/contact?type=software",
@@ -16,7 +17,8 @@ const CLIENT_WORK = [
     title: "PRO1ST Audio",
     category: "Storefront and dealer portal",
     summary: "Buyers browse and configure professional audio equipment online. Dealers apply through a dedicated portal.",
-    image: "/pro1st.png",
+    image: "/images/work-pro1st.webp",
+    height: 740,
     href: "/work/pro1st",
     cta: "See the storefront",
     contact: "/contact?type=website",
@@ -41,7 +43,18 @@ export function SelectedWorkHome() {
           {CLIENT_WORK.map((item) => (
             <article key={item.href} className="overflow-hidden rounded-lg border border-[var(--hairline)] bg-surface-1">
               <div className="aspect-[16/8] overflow-hidden border-b border-[var(--hairline)] bg-surface-0">
-                <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                <img
+                  src={item.image}
+                  srcSet={`${item.image.replace(".webp", "-480.webp")} 480w, ${item.image.replace(".webp", "-800.webp")} 800w, ${item.image} 1600w`}
+                  sizes="(min-width: 1440px) 660px, (min-width: 768px) 46vw, calc(100vw - 42px)"
+                  width={1600}
+                  height={item.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
               <div className="p-5 md:p-7">
                 <p className="mono-label">{item.category}</p>

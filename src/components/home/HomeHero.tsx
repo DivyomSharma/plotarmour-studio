@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -29,13 +29,86 @@ function useSplineEligible() {
 }
 
 /**
- * Hero copy enters on mount (no intro loader gate): two headline lines, then
- * the paragraph, buttons and strip as single fades. Reduced motion renders the
+ * Let the headline and buying links paint before the optional WebGL player
+ * competes for the network and main thread. Don't start it after the visitor
+ * has already moved past the hero or hidden the tab.
+ */
+function useDeferredSpline(eligible: boolean) {
+  const heroRef = useRef<HTMLElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!eligible || ready) return;
+
+    let delay: number | undefined;
+    let idle: number | undefined;
+    let firstFrame: number | undefined;
+    let secondFrame: number | undefined;
+
+    const visible = () => {
+      const bounds = heroRef.current?.getBoundingClientRect();
+      return Boolean(bounds && bounds.bottom > 0 && bounds.top < window.innerHeight)
+        && document.visibilityState === "visible";
+    };
+
+    const mount = () => {
+      idle = undefined;
+      if (visible()) setReady(true);
+    };
+
+    const schedule = () => {
+      if (document.readyState !== "complete" || !visible()
+        || firstFrame !== undefined || secondFrame !== undefined || delay !== undefined || idle !== undefined) return;
+      firstFrame = window.requestAnimationFrame(() => {
+        firstFrame = undefined;
+        secondFrame = window.requestAnimationFrame(() => {
+          secondFrame = undefined;
+          delay = window.setTimeout(() => {
+            delay = undefined;
+            if (!visible()) return;
+            if (typeof window.requestIdleCallback === "function") {
+              idle = window.requestIdleCallback(mount, { timeout: 1600 });
+            } else {
+              mount();
+            }
+          }, 1000);
+        });
+      });
+    };
+
+    const observer = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(schedule)
+      : undefined;
+    if (heroRef.current) observer?.observe(heroRef.current);
+    if (!observer) window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+
+    return () => {
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("scroll", schedule);
+      window.removeEventListener("load", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+      if (firstFrame !== undefined) window.cancelAnimationFrame(firstFrame);
+      if (secondFrame !== undefined) window.cancelAnimationFrame(secondFrame);
+      if (delay !== undefined) window.clearTimeout(delay);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+    };
+  }, [eligible, ready]);
+
+  return { heroRef, showScene: eligible && ready };
+}
+
+/**
+ * The headline appears immediately (no intro loader gate); supporting
+ * copy and buttons use short fades. Reduced motion renders the
  * final state directly.
  */
 export function HomeHero() {
   const reduce = useReducedMotion();
-  const showScene = useSplineEligible();
+  const eligible = useSplineEligible();
+  const { heroRef, showScene } = useDeferredSpline(eligible);
   const fade = (delay: number, y = 12) => ({
     initial: reduce ? false : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
@@ -43,7 +116,7 @@ export function HomeHero() {
   });
 
   return (
-    <section className="relative flex min-h-[86svh] items-center overflow-hidden" aria-labelledby="hero-heading">
+    <section ref={heroRef} className="relative flex min-h-[86svh] items-center overflow-hidden" aria-labelledby="hero-heading">
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_52%_70%_at_82%_58%,rgba(255,255,255,0.15),rgba(255,255,255,0.035)_36%,transparent_68%)]" />
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#050505_0%,#050505_42%,rgba(5,5,5,0.76)_60%,rgba(5,5,5,0.15)_100%)]" />
       <Spotlight className="from-white/20 via-white/8 to-transparent" size={560} springOptions={{ stiffness: 120, damping: 24 }} />
