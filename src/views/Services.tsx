@@ -35,6 +35,28 @@ export default function Services() {
         </Link>
       </section>
 
+      <section className="container-wide pb-12" aria-labelledby="buying-paths">
+        <h2 id="buying-paths" className="mb-5 font-display text-2xl font-semibold text-ink">Start with what you need</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          <article className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5">
+            <h3 className="font-display text-lg font-semibold text-ink">Run your operations better</h3>
+            <p className="mt-2 text-sm leading-relaxed text-subtle">Start with one workflow, such as production, stock, quality checks or service visits. We scope what changes and what stays in your existing tools.</p>
+            <div className="mt-3 flex flex-wrap gap-x-5">
+              <Link to="/services/enterprise" className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4">Explore business software</Link>
+              <Link to="/contact?type=software" className="inline-flex min-h-11 items-center text-sm text-subtle hover:text-ink">Show us one workflow</Link>
+            </div>
+          </article>
+          <article className="rounded-lg border border-[var(--hairline)] bg-surface-1 p-5">
+            <h3 className="font-display text-lg font-semibold text-ink">Help customers find, buy or reorder</h3>
+            <p className="mt-2 text-sm leading-relaxed text-subtle">Choose a catalogue for quote requests, a storefront for online orders, or a portal for customers and dealers who return.</p>
+            <div className="mt-3 flex flex-wrap gap-x-5">
+              <Link to="/work/pro1st" className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4">See the PRO1ST build</Link>
+              <Link to="/contact?type=website" className="inline-flex min-h-11 items-center text-sm text-subtle hover:text-ink">Discuss a website or portal</Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="container-wide pb-20" aria-label="Service departments">
         <ul className="grid gap-6 md:grid-cols-2">
           {DEPARTMENTS.map((d) => (
