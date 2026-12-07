@@ -6,7 +6,7 @@ export default function WorkPro1st() {
   return (
     <StudioPage
       title="PRO1ST Case Study · PlotArmour"
-      description="Read how PlotArmour Studio redesigned the PRO1ST brand, engineered a custom e-commerce solution, and built a physical-to-digital QR clothing verification system."
+      description="How PlotArmour Studio built PRO1ST Audio’s storefront, professional audio configurator and dealer application flow."
       path="/work/pro1st"
     >
       <article className="container-wide py-12 md:py-20">
@@ -183,10 +183,10 @@ export default function WorkPro1st() {
                 Let's discuss how we can build brand systems, e-commerce networks, or custom automations for your business.
               </p>
               <Link
-                to="/contact"
+                to="/contact?type=website"
                 className="studio-button studio-button-primary w-full text-center inline-block"
               >
-                Start a project
+                Discuss a website or portal
               </Link>
             </div>
           </aside>
