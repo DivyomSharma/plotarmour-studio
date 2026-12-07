@@ -7,16 +7,20 @@ import { Markdown } from "@/components/content/Markdown";
 import { useJournalPost, useRelated } from "@/hooks/useContent";
 import { JOURNAL_TYPE_LABEL, formatPostDate } from "@/content/journalDisplay";
 import type { JournalPost as Post } from "@/content/types";
+import { DEFAULT_SITE_URL } from "@/lib/site";
 
 export default function JournalPost() {
   const { slug = "" } = useParams();
   const { data: post, isLoading, isError, refetch } = useJournalPost(slug);
 
-  const shell = (children: ReactNode, title = "Journal · PlotArmour", description?: string) => (
+  const shell = (children: ReactNode, title = "Journal · PlotArmour", description?: string, robots?: string) => (
     <StudioPage
       title={title}
       description={description ?? "A PlotArmour Studio journal entry."}
-      path={`/journal/${slug}`}
+      path={post?.canonicalPath ?? `/journal/${slug}`}
+      robots={robots}
+      type={post ? "article" : undefined}
+      schema={post ? articleSchema(post) : undefined}
       breadcrumb={[
         { label: "Home", href: "/" },
         { label: "Journal", href: "/journal" },
@@ -39,9 +43,30 @@ export default function JournalPost() {
           action={{ label: "All journal entries", href: "/journal" }}
         />
       </div>,
+      "Entry not found · PlotArmour",
+      undefined,
+      "noindex, follow",
     );
 
-  return shell(<PostBody post={post} />, `${post.title} · PlotArmour`, post.seoDescription ?? post.summary);
+  return shell(<PostBody post={post} />, `${post.seoTitle ?? post.title} · PlotArmour`, post.seoDescription ?? post.summary);
+}
+
+function articleSchema(post: Post) {
+  const url = DEFAULT_SITE_URL + post.canonicalPath;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
+    headline: post.title,
+    description: post.seoDescription ?? post.summary,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: { "@type": "Organization", name: post.byline, url: `${DEFAULT_SITE_URL}/about` },
+    publisher: { "@id": `${DEFAULT_SITE_URL}/#org` },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "en-IN",
+  };
 }
 
 function PostBody({ post }: { post: Post }) {
@@ -91,8 +116,8 @@ function PostBody({ post }: { post: Post }) {
         <Link to="/journal" className="studio-button studio-button-secondary">
           <ArrowLeft className="h-4 w-4" /> All entries
         </Link>
-        <Link to="/intern" className="studio-button studio-button-primary">
-          See open programs <ArrowRight className="h-4 w-4" />
+        <Link to={post.ctaPath ?? "/intern"} className="studio-button studio-button-primary">
+          {post.ctaLabel ?? "See open programs"} <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </article>
