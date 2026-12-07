@@ -88,6 +88,10 @@ const ROUTES = [
   { path: "/fellowship", title: "Fellowship · PlotArmour", description: "The PlotArmour Fellowship: a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour", description: "PlotArmour Fellowship tracks: curricula, live projects, mentors and completion requirements." },
   { path: "/store", title: "PlotArmour Store · Custom Merchandise & Apparel", description: "PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies." },
+  { path: "/plotter", title: "Plotter by PlotArmour Studio", description: "Map how your business works and turn a guided ChatGPT conversation into a brief you can review and share." },
+  { path: "/plotter/support", title: "Plotter support · PlotArmour", description: "Get help using Plotter, correcting a brief, or sharing requirements with PlotArmour Studio." },
+  { path: "/plotter/privacy", title: "Plotter privacy policy · PlotArmour", description: "How Plotter handles discovery in ChatGPT and what PlotArmour receives only when you choose to share it." },
+  { path: "/plotter/terms", title: "Plotter terms of service · PlotArmour", description: "Terms for using Plotter's AI-assisted business discovery and its draft requirements and reference materials." },
   { path: "/contact", title: "Contact · PlotArmour", description: "Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
