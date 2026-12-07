@@ -42,7 +42,7 @@ const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "PlotArmour | Brands, Products, Technology & Ventures", description: "PlotArmour builds brands, products, technology and businesses: custom merchandise through PlotArmour Store, design and software through PlotArmour Studio, and seven ventures." },
+  { path: "/", title: "Custom Business Software, Websites & Apps · PlotArmour", description: "PlotArmour Studio builds custom business software, websites, storefronts and customer portals. Explore partner pilots and bulk merchandise." },
   { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
   { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki and Relay, grouped by how far each has moved from idea to scale." },
@@ -54,7 +54,7 @@ const ROUTES = [
   { path: "/ventures/neki", title: "Neki · PlotArmour", description: "Neki is PlotArmour's social impact venture, in research: making giving, volunteering and community support more accessible and transparent." },
   { path: "/ventures/relay", title: "Relay · PlotArmour", description: "Relay is PlotArmour's AI business acquisition venture, in research: conversational and WhatsApp-based customer journeys and automation." },
   { path: "/work", title: "Work · PlotArmour", description: "Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves." },
-  { path: "/work/pro1st", title: "PRO1ST Case Study · PlotArmour", description: "PRO1ST case study: a physical-digital streetwear experience with brand identity, e-commerce, QR verification tags and marketing systems by PlotArmour Studio." },
+  { path: "/work/pro1st", title: "PRO1ST Case Study · PlotArmour", description: "How PlotArmour Studio built PRO1ST Audio’s storefront, professional audio configurator and dealer application flow." },
   { path: "/work/veda", title: "VEDA Case Study · PlotArmour", description: "Case study for VEDA: a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to." },
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
@@ -86,7 +86,7 @@ const ROUTES = [
   { path: "/fellowship", title: "Fellowship · PlotArmour", description: "The PlotArmour Fellowship: a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour", description: "PlotArmour Fellowship tracks: curricula, live projects, mentors and completion requirements." },
   { path: "/store", title: "PlotArmour Store · Custom Merchandise & Apparel", description: "PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies." },
-  { path: "/contact", title: "Contact · PlotArmour", description: "Start a project with PlotArmour: a merchandise or bulk apparel order, a brand or product build, automation, or a venture partnership." },
+  { path: "/contact", title: "Contact · PlotArmour", description: "Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
 
