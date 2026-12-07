@@ -1,9 +1,26 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/internship", "destination": "/index.html" },
+    { "source": "/intern/agreement", "destination": "/index.html" },
+    { "source": "/intern/apply", "destination": "/index.html" },
+    { "source": "/intern/product-manager", "destination": "/index.html" },
+    { "source": "/handbook-outreach", "destination": "/index.html" },
+    { "source": "/handbook-pm", "destination": "/index.html" },
+    { "source": "/auth", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/dashboard/projects", "destination": "/index.html" },
+    { "source": "/dashboard/tasks", "destination": "/index.html" },
+    { "source": "/dashboard/learning", "destination": "/index.html" },
+    { "source": "/dashboard/certificates", "destination": "/index.html" },
+    { "source": "/dashboard/settings", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/login", "destination": "/index.html" },
+    { "source": "/admin/applications", "destination": "/index.html" },
+    { "source": "/admin/agreements", "destination": "/index.html" },
+    { "source": "/admin/completions", "destination": "/index.html" },
+    { "source": "/admin/waitlist", "destination": "/index.html" },
+    { "source": "/admin/contact", "destination": "/index.html" },
+    { "source": "/admin/subscribers", "destination": "/index.html" }
   ],
   "headers": [
     {
