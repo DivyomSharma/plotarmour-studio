@@ -60,7 +60,7 @@ const ROUTES = [
   { path: "/design-system", title: "Design system · PlotArmour Studio", description: "The PlotArmour Studio design system — foundation tokens, typography, spacing, and motion behind every surface." },
   { path: "/capabilities", title: "Capabilities · PlotArmour Studio", description: "The PlotArmour Studio capability catalogue, filterable by discipline and maturity — a browsable index of what the Studio does." },
   { path: "/solutions", title: "Solutions · PlotArmour Studio", description: "Problem-led PlotArmour Studio solutions — context, outcomes, included systems, and engagement phases." },
-  { path: "/partnerships", title: "Partner programme: add a new revenue stream · PlotArmour", description: "Launch a new paid offer for the customers you already serve. PlotArmour scopes the opportunity and builds the technology you need to test it, under your brand." },
+  { path: "/partnerships", title: "Partner programme: add a new revenue stream · PlotArmour", description: "Launch a paid offer under your own brand. Keep your sales revenue and pay a PlotArmour technology subscription based on active customer accounts." },
   ...[
     ["weddings-events", "Weddings, celebrations and events", "wedding planners, venues, photographers and exhibition organisers", "Wedding guest concierge, Personalised guest commerce, Family memory vault, Exhibition business exchange"],
     ["real-estate-interiors", "Real estate, construction and interiors", "builders, brokers, architects and interior designers", "Home possession concierge, Digital property passport, Remote property assurance, Interior aftercare membership"],
@@ -397,7 +397,7 @@ const llmsLines = [
   "",
   "## What PlotArmour offers",
   "- Services: eight departments (engineering, enterprise systems, intelligence, automation, creative, commerce, growth, operations), each labelled with how ready it is to deliver: core, project-based, emerging, with partners, with specialists.",
-  "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, pricing and customer relationship. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
+  "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, domain, pricing, customers and all sales revenue. PlotArmour charges a subscription based on active customer accounts, with maintenance, support, hosting and integrations scoped separately. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
   "- Work: delivered projects (VEDA, PRO1ST, institutional merchandise) and 56 blueprints, which are example scopes rather than past client projects.",
   "- Contact: WhatsApp +91 87440 69597, or the contact form.",
   "- Buyer guides: learn what factory job records to digitise first and when to use a catalogue, online store or dealer portal. See the Journal.",

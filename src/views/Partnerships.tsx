@@ -16,11 +16,11 @@ const STEPS = [
   { name: "Start with your customers", body: "Tell us what customers already buy from you, what else they ask for, and what you can deliver better than others." },
   { name: "Choose one paid offer", body: "We identify the buyer, what they would pay for, and a simple way to test demand." },
   { name: "Test it under your brand", body: "Where eligible, try one software workflow free for 15 days. We agree what to test and build only what that test needs." },
-  { name: "Decide how to launch", body: "If customers show interest, agree which technology to build, who delivers the service, and how the partnership is priced." },
+  { name: "Decide how to launch", body: "If you decide to launch after the pilot, we agree who delivers the service and quote the subscription tier and any separate technical services." },
 ];
 
 const DESCRIPTION =
-  "Launch a new paid offer for the customers you already serve. PlotArmour scopes the opportunity and builds the technology you need to test it, under your brand.";
+  "Launch a paid offer under your own brand. Keep your sales revenue and pay a PlotArmour technology subscription based on active customer accounts.";
 
 export default function Partnerships() {
   const total = offeringCount();
@@ -75,7 +75,7 @@ export default function Partnerships() {
         </h1>
         <p className="mt-6 max-w-[66ch] text-lg leading-relaxed text-subtle">
           What else would your customers pay you for? We start with the expertise, relationships or products you
-          already have, then help you launch one new paid offer. You keep your brand, pricing and customer relationships.
+          already have, then help you launch one new paid offer. You keep your brand, domain, pricing, customer relationships and all sales revenue.
           PlotArmour builds and maintains the technology you need, whether that is a launch page, a portal, an app or a storefront.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -174,7 +174,7 @@ export default function Partnerships() {
 
       <section className="container-wide border-t border-[var(--hairline-strong)] py-14" aria-labelledby="models">
         <h2 id="models" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-          Ways to structure a partnership
+          What you pay PlotArmour
         </h2>
         <dl className="mt-8 grid gap-x-10 md:grid-cols-3">
           {PARTNER_MODELS.map((model) => (
@@ -185,8 +185,8 @@ export default function Partnerships() {
           ))}
         </dl>
         <p className="mt-4 max-w-[62ch] text-sm text-subtle">
-          Terms are agreed per programme. We do not promise partner revenue; pilots measure what a partner's customers
-          actually buy.
+          If you decide to launch after the pilot, you get a quote for your subscription tier and any separately scoped
+          work before you commit.
         </p>
       </section>
 
