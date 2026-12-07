@@ -13,14 +13,14 @@ import {
 } from "@/content/partnerships";
 
 const STEPS = [
-  { name: "Choose a programme", body: "Pick one or two offerings that suit your customers from the list for your industry." },
-  { name: "We build and brand it", body: "PlotArmour builds the system, connects it to your customer records and puts your brand on it." },
-  { name: "You offer it to your customers", body: "You introduce it where you already sell, with our help on the material and the conversation." },
-  { name: "We fulfil, you earn", body: "PlotArmour operates and fulfils each order, and the agreed share goes to you." },
+  { name: "Start with your customers", body: "Tell us what customers already buy from you, what else they ask for, and what you can deliver better than others." },
+  { name: "Choose one paid offer", body: "We identify the buyer, what they would pay for, and a simple way to test demand." },
+  { name: "Test it under your brand", body: "Where eligible, try one software workflow free for 15 days. We agree what to test and build only what that test needs." },
+  { name: "Decide how to launch", body: "If customers show interest, agree which technology to build, who delivers the service, and how the partnership is priced." },
 ];
 
 const DESCRIPTION =
-  "PlotArmour's partner programme lets businesses add a new paid service for their existing customers without building another department. 12 industries, six reusable systems, referral, white-label and revenue-share models.";
+  "Launch a new paid offer for the customers you already serve. PlotArmour scopes the opportunity and builds the technology you need to test it, under your brand.";
 
 export default function Partnerships() {
   const total = offeringCount();
@@ -74,17 +74,17 @@ export default function Partnerships() {
           Your customers. Your brand. New revenue.
         </h1>
         <p className="mt-6 max-w-[66ch] text-lg leading-relaxed text-subtle">
-          PlotArmour's partner programme lets a business that already has customers add a new paid service without
-          setting up another department. We develop, operate and fulfil the service. You offer it to the people who
-          already buy from you, and both of us earn when they do.
+          What else would your customers pay you for? We start with the expertise, relationships or products you
+          already have, then help you launch one new paid offer. You keep your brand, pricing and customer relationships.
+          PlotArmour builds and maintains the technology you need, whether that is a launch page, a portal, an app or a storefront.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={whatsappLink("Hi PlotArmour, I want to explore the partner programme for my business.")} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
+          <a href={whatsappLink("Hi PlotArmour, I want to explore a paid offer for my existing customers. My business is:")} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary">
             Explore a pilot on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <a href="#industries" className="studio-button studio-button-secondary">
-            See {total} programmes by industry
+            See {total} examples by industry
             <ArrowRight className="h-4 w-4 rotate-90" />
           </a>
         </div>
@@ -107,11 +107,11 @@ export default function Partnerships() {
 
       <section id="industries" className="container-wide scroll-mt-24 border-t border-[var(--hairline-strong)] py-14" aria-labelledby="by-industry">
         <h2 id="by-industry" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-          Programmes by industry
+          Examples by industry
         </h2>
         <p className="mt-3 max-w-[60ch] text-base text-subtle">
-          {total} programmes across {PARTNER_INDUSTRIES.length} industries. Each is a pilot concept we scope with a
-          partner before building.
+          {total} examples across {PARTNER_INDUSTRIES.length} industries. Use them to get ideas, not to pick a template.
+          The right offer depends on what your customers need and would pay for.
         </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PARTNER_INDUSTRIES.map((industry) => (
@@ -156,10 +156,10 @@ export default function Partnerships() {
 
       <section className="container-wide border-t border-[var(--hairline-strong)] py-14" aria-labelledby="engines">
         <h2 id="engines" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-          Six systems behind every programme
+          Reusable systems we can build on
         </h2>
         <p className="mt-3 max-w-[62ch] text-base text-subtle">
-          We build each system once and tailor it per industry, so a new programme does not start from zero.
+          We reuse Verity and other shared components where they fit. Your customers’ needs determine what we build.
         </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ENGINES.map((engine) => (
@@ -174,7 +174,7 @@ export default function Partnerships() {
 
       <section className="container-wide border-t border-[var(--hairline-strong)] py-14" aria-labelledby="models">
         <h2 id="models" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-          Three ways to work together
+          Ways to structure a partnership
         </h2>
         <dl className="mt-8 grid gap-x-10 md:grid-cols-3">
           {PARTNER_MODELS.map((model) => (
@@ -202,7 +202,7 @@ export default function Partnerships() {
             </div>
           ))}
         </dl>
-        <a href={whatsappLink("Hi PlotArmour, I want to explore the partner programme for my business.")} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary mt-6">
+        <a href={whatsappLink("Hi PlotArmour, I want to explore a paid offer for my existing customers. My business is:")} target="_blank" rel="noopener noreferrer" className="studio-button studio-button-primary mt-6">
           Start with a WhatsApp message
           <ArrowUpRight className="h-4 w-4" />
         </a>

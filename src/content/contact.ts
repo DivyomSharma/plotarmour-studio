@@ -1,3 +1,6 @@
+/** Monitored business mailbox for project enquiries, separate from recruitment. */
+export const SALES_EMAIL = "theplotarmour@gmail.com";
+
 /** Business WhatsApp number, with the India country code wa.me requires. */
 export const WHATSAPP_NUMBER = "918744069597";
 export const WHATSAPP_DISPLAY = "+91 87440 69597";

@@ -280,8 +280,8 @@ export default function WorkVeda() {
                 We build vertical operations software around the process a business already runs —
                 not a generic platform it has to bend to fit.
               </p>
-              <Link to="/contact" className="studio-button studio-button-primary inline-block w-full text-center">
-                Start a project
+              <Link to="/contact?type=software" className="studio-button studio-button-primary inline-block w-full text-center">
+                Show us one workflow
               </Link>
             </div>
           </aside>
