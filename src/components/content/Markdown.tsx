@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 /**
  * Renderer for the markdown subset the journal is authored in: `##` headings,
  * `>` quotes, `-` lists, paragraphs, and inline `**bold**`, `` `code` ``, and
- * `[text](href)`.
+ * `[text](href)`. A standalone `::cta[label](https://...)` renders a primary link.
  *
  * Deliberately not a full markdown parser and deliberately not `dangerouslySet
  * InnerHTML` — content is authored in-repo, and everything renders as React
@@ -56,6 +56,17 @@ export function Markdown({ body }: { body: string }) {
       {blocks.map((block, i) => {
         const key = `b-${i}`;
         const lines = block.split("\n");
+        const cta = /^::cta\[([^\]\r\n]+)\]\((https:\/\/[^\s)]+)\)$/.exec(block);
+        if (cta) {
+          const [, label, href] = cta;
+          return (
+            <div key={key} className="mt-6">
+              <a href={href} className="studio-button studio-button-primary">
+                {label}
+              </a>
+            </div>
+          );
+        }
 
         if (block.startsWith("## ")) {
           return (
