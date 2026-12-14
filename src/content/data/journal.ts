@@ -37,6 +37,8 @@ Use the level your teams already hand over: a work order, a batch or a customer 
 
 For example, a fabrication team might cut enclosures against drawing revision C. Put that revision on the job record. If revision D is approved, show who approved it and whether material was already cut. A job marked “in production” can’t tell the team which drawing is valid.
 
+::cta[Book a free Verity demo](https://verity.plotarmour.in/demo/)
+
 ## Capture the handoff, not every keystroke
 
 - **Production:** a worker or supervisor updates the completed quantity, flags scrap or a blocker, and hands the job to QC. A phone form with the job already selected can be quicker to use than a dense spreadsheet.
