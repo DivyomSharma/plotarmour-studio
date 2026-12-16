@@ -42,7 +42,7 @@ const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "Custom Business Software, Websites & Apps · PlotArmour", description: "PlotArmour Studio builds custom business software, websites, storefronts and customer portals. Explore partner pilots and bulk merchandise." },
+  { path: "/", title: "Technology, Apparel & Commerce · PlotArmour", description: "PlotArmour is a technology and commerce company based in India. We build business software, make apparel and run online stores for artists, communities and brands." },
   { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
   { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki and Relay, grouped by how far each has moved from idea to scale." },
@@ -87,12 +87,13 @@ const ROUTES = [
   { path: "/intern", title: "Paid Internships · PlotArmour", description: "Apply to a PlotArmour internship: paid, remote roles on live builds across product, design, engineering and growth, working with the founders." },
   { path: "/fellowship", title: "Fellowship · PlotArmour", description: "The PlotArmour Fellowship: a work-first builder pathway where you learn by contributing to real ventures. Waitlist open." },
   { path: "/fellowship/tracks", title: "Fellowship tracks · PlotArmour", description: "PlotArmour Fellowship tracks: curricula, live projects, mentors and completion requirements." },
-  { path: "/store", title: "PlotArmour Store · Custom Merchandise & Apparel", description: "PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies." },
+  { path: "/store", title: "Apparel & Bulk Merch · PlotArmour", description: "Custom apparel, merchandise and kits for brands, communities, institutions and teams, from artwork and sampling to production and dispatch." },
   { path: "/plotter", title: "Plotter by PlotArmour Studio", description: "Map how your business works and turn a guided ChatGPT conversation into a brief you can review and share." },
   { path: "/plotter/support", title: "Plotter support · PlotArmour", description: "Get help using Plotter, correcting a brief, or sharing requirements with PlotArmour Studio." },
+  { path: "/launch-a-store", title: "Launch a Store · PlotArmour", description: "Plan and run an online store or merchandise drop with PlotArmour. For artists, communities and independent brands." },
   { path: "/plotter/privacy", title: "Plotter privacy policy · PlotArmour", description: "How Plotter handles discovery in ChatGPT and what PlotArmour receives only when you choose to share it." },
   { path: "/plotter/terms", title: "Plotter terms of service · PlotArmour", description: "Terms for using Plotter's AI-assisted business discovery and its draft requirements and reference materials." },
-  { path: "/contact", title: "Contact · PlotArmour", description: "Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise." },
+  { path: "/contact", title: "Contact · PlotArmour", description: "Tell PlotArmour what you need: custom business software, a website or portal, a managed storefront, a new partner offer, or bulk merchandise." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
 
@@ -393,9 +394,11 @@ writeFileSync(join(DIST, "robots.txt"), groups.join("\n\n") + "\n\nSitemap: " + 
 const llmsLines = [
   "# PlotArmour",
   "",
-  "> PlotArmour builds brands, products, technology and businesses. Two arms: PlotArmour Store (streetwear, institutional and corporate merchandise) and PlotArmour Studio (design, technology, growth and venture building), plus seven ventures.",
+  "> PlotArmour is a technology and commerce company based in India, open to working with teams worldwide. It builds business software, makes apparel and runs online stores.",
   "",
   "## What PlotArmour offers",
+  "- Apparel & Merch: custom garments and bulk merchandise. Request a quote through https://merch.plotarmour.in/order.",
+  "- Launch a Store: managed storefronts and merchandise drops for artists, communities and independent brands. Scope, markets and fulfilment are agreed before launch.",
   "- Services: eight departments (engineering, enterprise systems, intelligence, automation, creative, commerce, growth, operations), each labelled with how ready it is to deliver: core, project-based, emerging, with partners, with specialists.",
   "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, domain, pricing, customers and all sales revenue. PlotArmour charges a subscription based on active customer accounts, with maintenance, support, hosting and integrations scoped separately. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
   "- Work: delivered projects (VEDA, PRO1ST, institutional merchandise) and 56 blueprints, which are example scopes rather than past client projects.",

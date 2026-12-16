@@ -124,22 +124,22 @@ export function HomeHero() {
         <div className="pointer-events-auto max-w-[58rem]">
           <motion.p className="mono-label mb-6 flex items-center gap-3 !text-white/65" {...fade(0)}>
             <span className="h-1.5 w-1.5 rounded-full bg-engineering shadow-[0_0_14px_rgba(34,197,94,0.9)]" />
-            PlotArmour Studio
+            PlotArmour
           </motion.p>
           <h1
             id="hero-heading"
             className="font-display text-[clamp(3rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-ink"
           >
-            Custom business software, websites and apps.
+            Technology, apparel and online stores.
           </h1>
 
           <motion.p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.24)}>
-            From factory workflows to online storefronts and customer portals, we design, build and support systems around how your business works.
+            We’re a technology and commerce company based in India. We build for businesses, artists, communities and brands, wherever they’re based.
           </motion.p>
 
           <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.34)}>
             <Link to="/contact" className="studio-button studio-button-primary is-block">
-              Show us what you need
+              Tell us what you’re building
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/work" className="studio-button studio-button-secondary is-block">
@@ -149,9 +149,9 @@ export function HomeHero() {
           </motion.div>
 
           <nav aria-label="Choose what you need" className="mt-7 grid gap-2 border-t border-white/15 pt-4 sm:flex sm:flex-wrap sm:gap-x-6">
-            <Link to="/contact?type=software" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Build for my business <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            <Link to="/partnerships" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Launch a paid offer <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            <a href="https://merch.plotarmour.in/" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Order bulk merch <ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+            <Link to="/services" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Technology <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            <Link to="/store" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Apparel &amp; Merch <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            <Link to="/launch-a-store" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Launch a Store <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </nav>
         </div>
       </div>

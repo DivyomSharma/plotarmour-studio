@@ -26,6 +26,8 @@ type Errors = Partial<Record<Field, string>>;
 
 const ENQUIRY_TYPES = [
   "Merchandise, Bulk Apparel or Gifting (Store)",
+  "Custom Business Software",
+  "Managed Store or Merchandise Drop",
   "Brand & Digital Product Development",
   "Growth & Marketing Campaign",
   "AI & Workflow Automation System",
@@ -34,7 +36,9 @@ const ENQUIRY_TYPES = [
 ];
 
 const CONTACT_TYPES: Record<string, string> = {
-  software: "AI & Workflow Automation System",
+  software: "Custom Business Software",
+  apparel: "Merchandise, Bulk Apparel or Gifting (Store)",
+  store: "Managed Store or Merchandise Drop",
   website: "Brand & Digital Product Development",
   partner: "New Venture / Ecosystem Partnership",
 };
@@ -43,6 +47,7 @@ export default function Contact() {
   const [searchParams] = useSearchParams();
   const entryType = searchParams.get("type") ?? "";
   const preset = Object.prototype.hasOwnProperty.call(CONTACT_TYPES, entryType) ? CONTACT_TYPES[entryType] : "";
+  const audience = searchParams.get("audience") ?? "";
   const { data: ventures } = useVentures();
   const [values, setValues] = useState({
     name: "",
@@ -73,7 +78,7 @@ export default function Contact() {
     if (!values.organization.trim()) e.organization = "Enter your organization.";
     if (!values.enquiryType) e.enquiryType = "Choose an enquiry type.";
     if (values.problem.trim().length < 20) e.problem = "Add a little more detail (at least 20 characters).";
-    if (!values.consent) e.consent = "Please agree to the privacy notice to continue.";
+    if (!values.consent) e.consent = "Please confirm that we may use your details to respond.";
     return e;
   };
 
@@ -133,7 +138,7 @@ export default function Contact() {
             </h1>
             <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-subtle">
               Tell us the business problem and what you want customers or staff to be able to do.
-              We’ll review it and reply by email about fit and next steps.
+              We’ll review it and reply by email about fit and next steps. If you’re outside India, include your country or time zone and any delivery destination in the summary.
             </p>
 
             {submitted ? (
@@ -203,7 +208,7 @@ export default function Contact() {
                     onChange={(v) => set("problem", v)}
                     onBlur={() => validateField("problem")}
                     error={errors.problem}
-                    placeholder={entryType === "software" ? "Which workflow would you start with? Tell us how it works today." : entryType === "website" ? "What should visitors be able to do? Include your current website if you have one." : entryType === "partner" ? "Who are your customers, and what new service might they pay for?" : "What do you need, and what would a good outcome look like?"}
+                    placeholder={entryType === "software" ? "Which workflow would you start with? Tell us how it works today." : entryType === "website" ? "What should visitors be able to do? Include your current website if you have one." : entryType === "partner" ? "Who are your customers, and what new service might they pay for?" : entryType === "store" ? (audience === "artist" ? "Tell us about the release, audience, artwork rights and timing." : audience === "community" ? "Who is the drop for? Share the group, estimated quantity and when you need it." : audience === "brand" ? "Tell us about your product range, current sales and what you want us to handle." : "What are you selling, who is it for and when do you want to launch?") : entryType === "apparel" ? "Tell us the garment, quantity, delivery location and required date." : "What do you need, and what would a good outcome look like?"}
                   />
 
                   <TextField id="f-timeline" label="Desired timeline" hint="Optional" value={values.timeline} onChange={(v) => set("timeline", v)} />
@@ -223,7 +228,7 @@ export default function Contact() {
                       />
                       <span>
                         I agree that PlotArmour Studio may use these details to respond to this
-                        enquiry, per its privacy notice. We don't share them onward.
+                        enquiry.
                       </span>
                     </label>
                     {errors.consent && <FieldError id="f-consent-err">{errors.consent}</FieldError>}

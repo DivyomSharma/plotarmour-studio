@@ -15,23 +15,33 @@ interface Arm {
 const ARMS: Arm[] = [
   {
     id: "store",
-    name: "PlotArmour Store",
+    name: "Apparel & Merch",
     line: "Made to represent something.",
     image: "/images/arm-store.webp",
     alt: "A folded black t-shirt and hoodie on a graphite plinth with a blank hang tag",
     href: "/store",
-    cta: "Explore the Store",
+    cta: "Explore apparel & merch",
     items: ["Streetwear and apparel", "Institutional and bulk merchandise", "Corporate gifting", "Production and fulfilment"],
   },
   {
     id: "studio",
-    name: "PlotArmour Studio",
+    name: "Technology",
     line: "Research. Design. Engineer. Launch.",
     image: "/images/arm-studio.webp",
     alt: "A designer's desk with a laptop showing a wireframe, swatch cards and a pencil",
-    href: "/capabilities",
-    cta: "Explore the Studio",
+    href: "/services",
+    cta: "Explore technology",
     items: ["Brand strategy and identity", "Digital experiences", "Software engineering", "AI and interactive technology"],
+  },
+  {
+    id: "commerce",
+    name: "Managed Stores",
+    line: "A collection with a home of its own.",
+    image: "/images/store-hero.webp",
+    alt: "",
+    href: "/launch-a-store",
+    cta: "Plan your store",
+    items: ["Artist merchandise drops", "Community preorders", "Independent brands", "Store operations and fulfilment"],
   },
 ];
 
@@ -44,15 +54,14 @@ export function ExecutionArms() {
             id="arms-heading"
             className="font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink"
           >
-            Two arms. One way of building.
+            We build software. We make apparel. We run online stores.
           </h2>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
-            Physical products and digital products are made with the same habits: understand the real problem, design
-            it properly, build it, and see it through.
+            Start with the work you need today. Where software, apparel and commerce overlap, the same team can help connect them.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-2 lg:transition-[grid-template-columns] lg:duration-500 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:has-[[data-arm=store]:hover]:grid-cols-[1.35fr_1fr] lg:has-[[data-arm=studio]:hover]:grid-cols-[1fr_1.35fr] lg:has-[[data-arm=store]:focus-within]:grid-cols-[1.35fr_1fr] lg:has-[[data-arm=studio]:focus-within]:grid-cols-[1fr_1.35fr]">
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
           {ARMS.map((arm) => (
             <Link
               key={arm.id}

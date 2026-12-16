@@ -1,7 +1,6 @@
 /**
  * Primary navigation model (PRD §14.1 / spec §4).
- * Four groups: Studio · Ecosystem · Programs · Explore.
- * Labels reveal destination; no hover-only destinations (accessible on mobile).
+ * Direct buyer links, with legacy company and programme routes in secondary groups.
  */
 
 export interface NavItem {
@@ -19,16 +18,22 @@ export interface NavGroup {
   items: NavItem[];
 }
 
+export const PRIMARY_LINKS = [
+  { label: "Technology", href: "/services" },
+  { label: "Apparel & Merch", href: "/store" },
+  { label: "Launch a Store", href: "/launch-a-store" },
+  { label: "Our Work", href: "/work" },
+  { label: "About", href: "/about" },
+] as const;
+
 export const NAV_GROUPS: NavGroup[] = [
   {
     id: "studio",
     label: "Company",
     intro: "Who we are, where we came from, and who runs it.",
     items: [
-      { label: "About", href: "/about", blurb: "From a streetwear store to brands, products and ventures." },
       { label: "Venture building", href: "/venture-building", blurb: "Our seven-stage development framework." },
       { label: "Team", href: "/team", blurb: "The Founders' Office and leadership." },
-      { label: "Contact", href: "/contact", blurb: "Merchandise orders, builds and partnerships." },
     ],
   },
   {
@@ -36,12 +41,9 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Execution",
     intro: "What we make, what we build, and proof that we ship it.",
     items: [
-      { label: "Store", href: "/store", blurb: "Streetwear, institutional merchandise and gifting." },
       { label: "Partnerships", href: "/partnerships", blurb: "Add a new revenue stream for your existing customers." },
-      { label: "Services", href: "/services", blurb: "Eight departments, from engineering to operations." },
       { label: "Industries", href: "/industries", blurb: "Solutions assembled around your sector." },
       { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
-      { label: "Work", href: "/work", blurb: "Client builds, Store programmes and our ventures." },
       { label: "Ventures", href: "/ventures", blurb: "Seven ventures, from research to operating." },
     ],
   },
@@ -79,14 +81,12 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     ],
   },
   {
-    title: "Execution",
+    title: "What we do",
     items: [
-      { label: "Store", href: "/store" },
+      ...PRIMARY_LINKS.filter(({ href }) => href !== "/about"),
       { label: "Partnerships", href: "/partnerships" },
-      { label: "Services", href: "/services" },
       { label: "Industries", href: "/industries" },
       { label: "Capabilities", href: "/capabilities" },
-      { label: "Work", href: "/work" },
       { label: "Ventures", href: "/ventures" },
     ],
   },
