@@ -1,7 +1,5 @@
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
-import { STUDIO_FIGURES } from "@/content/figures";
 
 const OFFERINGS = [
   {
@@ -22,12 +20,12 @@ const OFFERINGS = [
   },
 ];
 
-const STEPS = ["Design", "Approvals", "Quantity planning", "Production", "Quality check", "Delivery"];
+const STEPS = ["Garment and artwork brief", "Fabric, fit and print sample", "Written scope and quantity approval", "Production", "Quality check and packaging", "Dispatch"];
 
 const Store = () => (
   <StudioPage
-    title="PlotArmour Store · Custom Merchandise & Apparel"
-    description="PlotArmour Store makes streetwear, institutional and bulk merchandise, corporate gifting and custom apparel for universities, schools, communities and companies."
+    title="Apparel & Bulk Merch · PlotArmour"
+    description="Custom apparel, merchandise and kits for brands, communities, institutions and teams, from artwork and sampling to production and dispatch."
     path="/store"
   >
     {/* Hero */}
@@ -43,16 +41,15 @@ const Store = () => (
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
       <div className="container-wide py-24 md:py-36">
         <h1 className="max-w-4xl font-display text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink">
-          From ideas people wear to merchandise organisations stand behind.
+          Custom apparel. Made for your brand.
         </h1>
         <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink/80 md:text-xl">
-          PlotArmour Store is the commerce and merchandise arm of PlotArmour. It began with streetwear and grew into
-          custom apparel for individuals, institutions, communities and companies.
+          We started by running our own online stores. Today we make garments and merchandise for brands, institutions, communities and teams. Bring an artwork file, a garment reference or an idea you want to sample.
         </p>
-        <Link to="/contact" className="studio-button studio-button-primary mt-9">
-          Start a merchandise order
+        <a href="https://merch.plotarmour.in/order" className="studio-button studio-button-primary mt-9">
+          Request a bulk merch quote
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </a>
       </div>
     </section>
 
@@ -88,10 +85,8 @@ const Store = () => (
             Built for how institutions actually buy.
           </h2>
           <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-subtle">
-            We have worked with {STUDIO_FIGURES.merchAndCompany[2].value}+ institutions. Institutional orders mean coordinated designs, approvals, quantity planning, production schedules
-            and fixed delivery dates.
+            We handle garment production and coordinate your order from sample to dispatch. The quote specifies which steps our team handles and which use specialist partners. Share quantities, size split, print placements, destination and required date so we can confirm feasibility before you commit.
           </p>
-          <p className="mt-4 text-sm text-subtle">{STUDIO_FIGURES.note}</p>
           <img
             src="/images/store-institutional.webp"
             alt="Packed cartons of folded apparel beside a navy varsity jacket"
@@ -130,10 +125,10 @@ const Store = () => (
           The design matters. The material matters. The production matters. Our job is to make the whole process
           easier, more coordinated and more professional.
         </p>
-        <Link to="/contact" className="studio-button studio-button-primary mt-10">
-          Talk to us about your order
+        <a href="https://merch.plotarmour.in/order" className="studio-button studio-button-primary mt-10">
+          Request a bulk merch quote
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </a>
       </div>
     </section>
   </StudioPage>

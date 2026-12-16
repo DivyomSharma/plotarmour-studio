@@ -135,8 +135,6 @@ export function Footer() {
         <div className="mt-12 flex flex-col gap-4 border-t border-[var(--hairline)] pt-8 text-xs text-subtle md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="font-mono">© {year} PlotArmour</span>
-            <Link to="/about" className="hover:text-ink">Privacy</Link>
-            <Link to="/about" className="hover:text-ink">Terms</Link>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink">WhatsApp <ArrowUpRight className="h-3 w-3" /></a>
             <a href={MERCH_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink">Merch <ArrowUpRight className="h-3 w-3" /></a>
             <a

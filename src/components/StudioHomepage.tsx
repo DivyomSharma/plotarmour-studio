@@ -19,10 +19,10 @@ export function StudioHomepage() {
       <main id="main">
         <HomeHero />
         <SelectedWorkHome />
+        <ExecutionArms />
         <OriginTimeline />
         <ProblemSystemProof />
         <MerchSection />
-        <ExecutionArms />
         <VentureUniverse />
         <FoundersOfficeHome />
         <BeliefLedger />

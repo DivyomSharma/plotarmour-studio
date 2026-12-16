@@ -18,19 +18,17 @@ export default function Services() {
     >
       <section className="container-wide pb-12 pt-14 md:pt-20">
         <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
-          One business problem. The right mix of teams.
+          Technology shaped around the way you work.
         </h1>
         <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-subtle">
-          PlotArmour works across technology, intelligence, design, commerce and operations. We build software,
-          intelligent systems, digital experiences and commercial infrastructure, and support them with sourcing,
-          manufacturing coordination and execution, shaped around your organisation.
+          We build custom business software, ERP workflows, websites and customer portals. Work directly with our India-based team or talk to us about implementation for your clients, wherever your business is based.
         </p>
         <Link to="/industries" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink">
           Or start from your industry
           <ArrowRight className="h-4 w-4" />
         </Link>
         <Link to="/partnerships" className="mt-3 ml-0 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink sm:ml-6">
-          Have customers already? Add a new revenue stream
+          Explore the separate software partner programme
           <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
