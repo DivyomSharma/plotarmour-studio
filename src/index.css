@@ -285,3 +285,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The PlotArmour wordmark is separate from the site's display typography. */
+.plotarmour-wordmark {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.025em;
+}
