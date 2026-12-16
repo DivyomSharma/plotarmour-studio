@@ -124,19 +124,17 @@ export function HomeHero() {
         <div className="pointer-events-auto max-w-[58rem]">
           <motion.p className="mono-label mb-6 flex items-center gap-3 !text-white/65" {...fade(0)}>
             <span className="h-1.5 w-1.5 rounded-full bg-engineering shadow-[0_0_14px_rgba(34,197,94,0.9)]" />
-            Technology and commerce · Based in India
+            PlotArmour
           </motion.p>
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(2.5rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-ink"
+            className="font-display text-[clamp(3rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-ink"
           >
-            <span className="block">We build software.</span>
-            <span className="block">We make apparel.</span>
-            <span className="block">We run online stores.</span>
+            Technology, apparel and online stores.
           </h1>
 
           <motion.p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.24)}>
-            Custom technology for businesses, garment manufacturing for organisations, and managed stores for artists, communities and independent brands. Based in India, open to working with teams worldwide.
+            We’re a technology and commerce company based in India. We build for businesses, artists, communities and brands, wherever they’re based.
           </motion.p>
 
           <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.34)}>

@@ -54,7 +54,7 @@ export function ExecutionArms() {
             id="arms-heading"
             className="font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink"
           >
-            Three ways to work with us.
+            We build software. We make apparel. We run online stores.
           </h2>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
             Start with the work you need today. Where software, apparel and commerce overlap, the same team can help connect them.
