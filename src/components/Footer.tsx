@@ -41,8 +41,8 @@ export function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-2.5" aria-label="PlotArmour home">
               <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-7 w-auto" />
-              <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-ink">
-                PlotArmour
+              <span className="plotarmour-wordmark text-[15px] text-ink">
+                PLOTARMOUR
               </span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-subtle">{STUDIO.mission}</p>
