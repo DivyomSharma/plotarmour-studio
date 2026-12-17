@@ -70,7 +70,7 @@ export function SiteHeader() {
             >
               <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
               <span className="hidden plotarmour-wordmark text-[15px] text-ink sm:inline">
-                PLOTARMOUR
+                <span className="plotarmour-wordmark-label">PLOTARMOUR</span>
               </span>
             </Link>
 
@@ -193,7 +193,9 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
       <div className="flex h-[76px] items-center justify-between border-b border-[var(--hairline)] px-5">
         <span className="flex items-center gap-2.5">
           <img src="/logo-mark.png" alt="" aria-hidden="true" className="h-6 w-auto" />
-          <span className="plotarmour-wordmark text-[15px] text-ink">PLOTARMOUR</span>
+          <span className="plotarmour-wordmark text-[15px] text-ink">
+            <span className="plotarmour-wordmark-label">PLOTARMOUR</span>
+          </span>
         </span>
         <button
           type="button"

@@ -293,3 +293,39 @@
   font-style: normal;
   letter-spacing: -0.025em;
 }
+
+@supports (mask-image: url("/plotarmour-wordmark.svg")) or (-webkit-mask-image: url("/plotarmour-wordmark.svg")) {
+  .plotarmour-wordmark::before {
+    content: "";
+    display: inline-block;
+    width: 6.68em;
+    max-width: 100%;
+    aspect-ratio: 142.31 / 15.63;
+    background-color: currentColor;
+    -webkit-mask: url("/plotarmour-wordmark.svg") center / contain no-repeat;
+    mask: url("/plotarmour-wordmark.svg") center / contain no-repeat;
+  }
+
+  .plotarmour-wordmark-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .plotarmour-wordmark::before {
+    display: none;
+  }
+
+  .plotarmour-wordmark-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
