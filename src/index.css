@@ -298,9 +298,9 @@
   .plotarmour-wordmark::before {
     content: "";
     display: inline-block;
-    width: 6.68em;
+    width: 7.16em;
     max-width: 100%;
-    aspect-ratio: 142.31 / 15.63;
+    aspect-ratio: 156.90 / 16.08;
     background-color: currentColor;
     -webkit-mask: url("/plotarmour-wordmark.svg") center / contain no-repeat;
     mask: url("/plotarmour-wordmark.svg") center / contain no-repeat;
