@@ -10,7 +10,7 @@ const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode
 const HERO_LINES = [
   "We build business software.",
   "We design brands and websites.",
-  "We automate everyday work.",
+  "We automate work with AI.",
   "We make apparel and merch.",
   "We launch and run online stores.",
 ] as const;
@@ -176,13 +176,13 @@ export function HomeHero() {
             id="hero-heading"
             className="font-display text-[clamp(2.5rem,4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-ink"
           >
-            <span className="sr-only">PlotArmour builds business software, designs brands and websites, automates work, makes apparel and merchandise, and runs online stores.</span>
+            <span className="sr-only">PlotArmour builds business software, designs brands and websites, automates work with AI, makes apparel and merchandise, and runs online stores.</span>
             {/* All lines occupy the same grid cell so changes never move the buying links. */}
             <span aria-hidden="true" className="grid">
               {HERO_LINES.map((line, index) => (
                 <span
                   key={line}
-                  className={`col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none ${activeHeadline === index ? "opacity-100" : "opacity-0"}`}
+                  className={`col-start-1 row-start-1 ${activeHeadline === index ? "opacity-100 transition-opacity duration-300 motion-reduce:transition-none" : "opacity-0"}`}
                 >
                   {line}
                 </span>
