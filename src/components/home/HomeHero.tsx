@@ -7,6 +7,16 @@ import { Spotlight } from "@/components/ui/spotlight";
 
 const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
+const HERO_LINES = [
+  "We build business software.",
+  "We design brands and websites.",
+  "We automate work with AI.",
+  "We make apparel and merch.",
+  "We launch and run online stores.",
+] as const;
+
+const HEADLINE_HOLD_MS = 3800;
+
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
 /**
  * The 3D scene mounts only where it is actually shown. A `hidden lg:block`
@@ -109,6 +119,32 @@ export function HomeHero() {
   const reduce = useReducedMotion();
   const eligible = useSplineEligible();
   const { heroRef, showScene } = useDeferredSpline(eligible);
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [headlinePaused, setHeadlinePaused] = useState(false);
+
+  useEffect(() => {
+    if (reduce || headlinePaused) return;
+
+    let timer: number | undefined;
+    const sync = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+      if (document.visibilityState === "visible") {
+        timer = window.setInterval(() => {
+          setHeadlineIndex((index) => (index + 1) % HERO_LINES.length);
+        }, HEADLINE_HOLD_MS);
+      }
+    };
+
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [headlinePaused, reduce]);
+
+  const activeHeadline = reduce ? 0 : headlineIndex;
   const fade = (delay: number, y = 12) => ({
     initial: reduce ? false : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
@@ -125,16 +161,37 @@ export function HomeHero() {
           <motion.p className="mono-label mb-6 flex items-center gap-3 !text-white/65" {...fade(0)}>
             <span className="h-1.5 w-1.5 rounded-full bg-engineering shadow-[0_0_14px_rgba(34,197,94,0.9)]" />
             PlotArmour
+            {!reduce && (
+              <button
+                type="button"
+                aria-label={headlinePaused ? "Resume headline rotation" : "Pause headline rotation"}
+                onClick={() => setHeadlinePaused((paused) => !paused)}
+                className="ml-1 min-h-11 rounded px-2 font-sans text-xs font-medium normal-case tracking-normal text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              >
+                {headlinePaused ? "Resume" : "Pause"}
+              </button>
+            )}
           </motion.p>
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(3rem,4vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-ink"
+            className="font-display text-[clamp(2.5rem,4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-ink"
           >
-            Technology, apparel and online stores.
+            <span className="sr-only">PlotArmour builds business software, designs brands and websites, automates work with AI, makes apparel and merchandise, and runs online stores.</span>
+            {/* All lines occupy the same grid cell so changes never move the buying links. */}
+            <span aria-hidden="true" className="grid">
+              {HERO_LINES.map((line, index) => (
+                <span
+                  key={line}
+                  className={`col-start-1 row-start-1 ${activeHeadline === index ? "opacity-100 transition-opacity duration-300 motion-reduce:transition-none" : "opacity-0"}`}
+                >
+                  {line}
+                </span>
+              ))}
+            </span>
           </h1>
 
           <motion.p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.24)}>
-            We’re a technology and commerce company based in India. We build for businesses, artists, communities and brands, wherever they’re based.
+            We build software, make apparel and run online stores for businesses, artists and communities. Based in India, open to working worldwide.
           </motion.p>
 
           <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.34)}>
