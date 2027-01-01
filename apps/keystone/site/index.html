@@ -20,7 +20,9 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preload" href="./assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cinematic.css">
   <script src="./app.js" defer></script>
+  <script type="module" src="./model.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,48 +42,40 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-meta"><p class="eyebrow"><span class="dot"></span> Business acceleration / Keystone</p><span class="hero-index">PLOTARMOUR / KEYSTONE</span></div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">Enterprise<br class="desktop-break"> advisory &amp; managed<br class="desktop-break"> <em>operations.</em></h1>
-          <p class="hero-intro">Keystone helps owners and leadership teams turn business decisions into defined work: from strategy and operating processes to workforce, procurement and technology.</p>
-          <div class="hero-actions"><a class="button primary" href="#enquire">Discuss your business <span aria-hidden="true">↗</span></a><a class="text-link" href="#practice">Explore our practices <span aria-hidden="true">↓</span></a></div>
-        </div>
-        <figure class="hero-figure">
-          <svg viewBox="0 0 640 620" role="img" aria-labelledby="structure-title structure-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="structure-title">Keystone's K mark in an operating-model diagram</title>
-  <desc id="structure-desc">The original three-part Keystone mark on a structured navy and blue grid, with direction, people, supply and operations at its four edges.</desc>
-  <defs>
-    <pattern id="fine" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#4DA3FF" stroke-opacity=".12" fill="none"/></pattern>
-    <radialGradient id="hero-glow" cx=".64" cy=".56" r=".72"><stop stop-color="#16448A"/><stop offset=".67" stop-color="#0A1B2E"/><stop offset="1" stop-color="#071426"/></radialGradient>
-    <linearGradient id="hero-mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4DA3FF"/><stop offset=".56" stop-color="#1565FF"/><stop offset="1" stop-color="#1565FF"/></linearGradient>
-  </defs>
-  <rect width="640" height="620" fill="url(#hero-glow)"/><rect width="640" height="620" fill="url(#fine)"/>
-  <path d="M46 76H594V544H46Z" fill="none" stroke="#4DA3FF" stroke-opacity=".32" stroke-dasharray="4 7"/>
-  <path d="M320 76V544M46 310H594" stroke="#4DA3FF" stroke-opacity=".32" stroke-dasharray="8 6"/>
-  <circle cx="320" cy="310" r="188" fill="none" stroke="#4DA3FF" stroke-opacity=".14"/>
-  <circle cx="320" cy="310" r="228" fill="none" stroke="#4DA3FF" stroke-opacity=".08"/>
-  <g transform="translate(157 149) scale(.77)"><path d="M9 0H140Q149 0 149 9V195L41 390Q38 396 31 396H8Q0 396 0 388V9Q0 0 9 0Z" fill="#FFFFFF"/><path d="M279 0H417Q426 0 421 8L315 170Q312 175 307 175L152 193L271 5Q274 0 279 0Z" fill="#FFFFFF"/><path d="M152 196L313 212Q318 213 321 218L416 386Q422 396 411 396H270Q265 396 261 390Z" fill="url(#hero-mark)"/></g>
-  <g fill="none" stroke="#4DA3FF" stroke-width="1.5">
-    <path d="M157 225H76V160H47M483 225h82v-65h28M157 399H76v66H47M483 399h82v66h28"/>
-    <path d="M47 76h16m-16 0v16m547-16h-16m16 0v16M47 544h16m-16 0v-16m547 16h-16m16 0v-16"/>
-  </g>
-  <g fill="#00C49A"><circle cx="76" cy="160" r="3"/><circle cx="565" cy="160" r="3"/><circle cx="76" cy="465" r="3"/><circle cx="565" cy="465" r="3"/></g>
-  <g fill="#E5EDF8" font-size="13" font-family="Inter,Arial,sans-serif" letter-spacing="1.8" font-weight="700">
-    <text x="48" y="145">DIRECTION</text><text x="592" y="145" text-anchor="end">PEOPLE</text>
-    <text x="48" y="488">OPERATIONS</text><text x="592" y="488" text-anchor="end">SUPPLY</text>
-  </g>
-  <g fill="#A8C9F6" font-size="10" font-family="Inter,Arial,sans-serif" letter-spacing="2"><text x="46" y="51">KEYSTONE / OPERATING MODEL</text><text x="594" y="574" text-anchor="end">01 — 04</text></g>
-</svg>
-          <figcaption><span>01 / THE KEYSTONE OPERATING MODEL</span><span>One operating model, connected.</span></figcaption>
-        </figure>
-      </div>
-      <div class="hero-bottom"><span>For owners, operators &amp; next-generation leadership</span><span>India based &nbsp;·&nbsp; Engagements scoped individually</span></div>
-    </section>
+    <section class="hero cinema-hero" aria-labelledby="hero-title" id="model-story">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy cinema-copy">
+          <p class="eyebrow chapter-kicker"><span class="dot"></span> 01 / CONNECTING THE BUSINESS</p>
+          <h1 id="hero-title">Complexity,<br><span class="hero-line">made <em>workable.</em></span></h1>
+          <p class="hero-intro">Enterprise advisory and managed operations by PlotArmour. We help growing businesses bring direction, people, procurement and technology into a workable operating model.</p>
 
-    <section id="approach" class="section section-line container">
-      <div class="section-heading"><p class="eyebrow"><span class="section-n">01</span> When to work with us</p><h2>Every growing business reaches an inflection point.</h2></div>
+        </div>
+        <div class="model-stage">
+          <div class="model-badge"><span>CONCEPTUAL MODEL</span><span>ILLUSTRATIVE · NOT TO SCALE</span></div>
+          <div id="operating-model" data-render="fallback" data-stage="2">
+            <img id="model-fallback" src="./assets/model-fallback.svg" alt="Illustrative four-layer architecture of stock, operations, people and technology joined by a blue line">
+            <canvas id="model-canvas" aria-label="Interactive conceptual model of four operating layers"></canvas>
+            <span class="model-label model-label-top">Technology<br>&amp; systems</span><span class="model-label model-label-mid">Enterprise<br>advisory</span><span class="model-label model-label-bottom">Supply<br>&amp; operations</span>
+          </div>
+          <div class="model-toolbar"><span id="model-count" class="model-counter">03 / 04</span><span class="interaction-note">Select a stage · Drag to rotate</span><button id="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button></div>
+        </div>
+        <div class="hero-interactions">
+          <div class="model-controls" aria-label="Explore the operating model stages">
+            <button type="button" data-model-stage="0" aria-pressed="false">Discover <span>01</span></button>
+            <button type="button" data-model-stage="1" aria-pressed="false">Design <span>02</span></button>
+            <button type="button" data-model-stage="2" aria-pressed="true">Deliver <span>03</span></button>
+            <button type="button" data-model-stage="3" aria-pressed="false">Improve <span>04</span></button>
+          </div>
+          <p class="stage-description" aria-live="polite"><strong id="model-stage-name">Deliver</strong><span id="model-stage-copy">Move agreed priorities into a practical operating milestone.</span></p>
+          <div class="hero-actions"><a class="button primary" href="#enquire">Discuss your business <span aria-hidden="true">↗</span></a><a class="text-link" href="#practice">Explore practices <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </div>
+      <div class="container cinema-footer"><span>FOR OWNERS, OPERATORS &amp; NEXT-GENERATION LEADERSHIP</span><a href="#approach">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="motion-chapter" aria-labelledby="motion-heading"><div class="container motion-inner"><div><p class="eyebrow"><span class="section-n">02</span> THE OPERATING MODEL</p><h2 id="motion-heading" class="reveal">Four connected layers.<br><em>One direction.</em></h2><p class="reveal">Decisions only matter when they reach the work. The same operating model should connect people, material, process and technology. Keystone starts where your business needs it most.</p></div><div class="motion-rail" aria-label="Four connected business stages"><div class="rail-path" aria-hidden="true"></div><article class="reveal"><span>01 /</span><h3>Direction</h3><p>Define the problem, priority and owner.</p></article><article class="reveal"><span>02 /</span><h3>People</h3><p>Connect capacity, roles and accountability.</p></article><article class="reveal"><span>03 /</span><h3>Operations</h3><p>Connect processes, suppliers and delivery.</p></article><article class="reveal"><span>04 /</span><h3>Systems</h3><p>Choose the technology that supports the work.</p></article></div><p class="motion-caption">Illustrative operating layers · Not a software dashboard or an assertion of completed client work.</p></div></section>
+    <section id="approach" class="section section-line container story-section">
+      <div class="section-heading reveal"><p class="eyebrow"><span class="section-n">03</span> When to work with us</p><h2>Every growing business reaches an inflection point.</h2></div>
       <div class="trigger-layout">
         <div class="trigger-lead"><p>The challenge is rarely just one tool or one department. It is the gap between an ambition and the people, systems and processes needed to realise it.</p><p class="muted">Start with the one issue that would make the greatest difference.</p></div>
         <div class="trigger-list">
@@ -93,23 +87,23 @@
       </div>
     </section>
 
-    <section id="practice" class="section practices">
+    <section id="practice" class="section practices story-section">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow"><span class="section-n">02</span> Our practices</p><h2>Advice with an execution path.</h2><p>Choose a specific problem or engage across connected disciplines. Every piece of work starts with discovery and an agreed scope.</p></div>
+        <div class="section-heading reveal"><p class="eyebrow"><span class="section-n">04</span> Our practices</p><h2>Advice with an execution path.</h2><p>Choose a specific problem or engage across connected disciplines. Every piece of work starts with discovery and an agreed scope.</p></div>
         <div class="practice-list">
-          <article class="practice-item"><div class="practice-no">01 / STRATEGY</div><div><h3>Business strategy &amp; transformation</h3><p>Business diagnosis, operating model, growth planning, diversification, change roadmaps and next-generation family business handover.</p><ul><li>Priority roadmap &amp; baselines</li><li>Role clarity &amp; process handover</li><li>Implementation oversight</li></ul></div><a href="#enquire" data-focus="Strategy & transformation" class="practice-link" aria-label="Discuss strategy and transformation">↗</a></article>
-          <article class="practice-item"><div class="practice-no">02 / OPERATIONS</div><div><h3>Operations &amp; organisation</h3><p>Standardise work, assign accountability, strengthen management information, improve supplier and service workflows, and plan capacity.</p><ul><li>Process mapping &amp; SOPs</li><li>Quality and throughput</li><li>Management reporting</li></ul></div><a href="#enquire" data-focus="Operations & organisation" class="practice-link" aria-label="Discuss operations and organisation">↗</a></article>
-          <article class="practice-item"><div class="practice-no">03 / PEOPLE</div><div><h3>Workforce &amp; managed HR</h3><p>Scope recruitment, role design, staffing, training, onboarding and attendance workflows. Where external staffing or payroll support is needed, agree responsibility with suitable partners.</p><ul><li>Hiring &amp; workforce planning</li><li>Onboarding &amp; deployment</li><li>HR operations coordination</li></ul></div><a href="#enquire" data-focus="Workforce & managed HR" class="practice-link" aria-label="Discuss workforce and managed HR">↗</a></article>
-          <article class="practice-item"><div class="practice-no">04 / SUPPLY</div><div><h3>Procurement &amp; facilities</h3><p>Build a clear specification, compare vendors, plan recurring supply, and coordinate quality, delivery and reconciliation. Scope vendor-managed facilities where appropriate.</p><ul><li>Sourcing &amp; supplier evaluation</li><li>Recurring supplies &amp; workwear</li><li>Maintenance &amp; facilities coordination</li></ul></div><a href="#enquire" data-focus="Procurement & facilities" class="practice-link" aria-label="Discuss procurement and facilities">↗</a></article>
-          <article class="practice-item"><div class="practice-no">05 / COMMERCIAL</div><div><h3>Commercial growth &amp; market entry</h3><p>Assess customer channels, distributor relationships, sales operations, domestic sourcing and export readiness before making a market commitment.</p><ul><li>Channel &amp; account strategy</li><li>Distribution &amp; partnerships</li><li>Trade coordination</li></ul></div><a href="#enquire" data-focus="Commercial growth & market entry" class="practice-link" aria-label="Discuss commercial growth and market entry">↗</a></article>
-          <article class="practice-item"><div class="practice-no">06 / SYSTEMS</div><div><h3>Technology &amp; digital transformation</h3><p>Identify where existing tools fall short. Define target workflows, data ownership, permissions and acceptance; then scope the implementation with the right PlotArmour capability.</p><ul><li>Workflow &amp; systems assessment</li><li>Custom software &amp; operations tools</li><li>Integration &amp; change adoption</li></ul></div><a href="#enquire" data-focus="Technology & digital transformation" class="practice-link" aria-label="Discuss technology and digital transformation">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">01 / STRATEGY</div><div><h3>Business strategy &amp; transformation</h3><p>Business diagnosis, operating model, growth planning, diversification, change roadmaps and next-generation family business handover.</p><ul><li>Priority roadmap &amp; baselines</li><li>Role clarity &amp; process handover</li><li>Implementation oversight</li></ul></div><a href="#enquire" data-focus="Strategy & transformation" class="practice-link" aria-label="Discuss strategy and transformation">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">02 / OPERATIONS</div><div><h3>Operations &amp; organisation</h3><p>Standardise work, assign accountability, strengthen management information, improve supplier and service workflows, and plan capacity.</p><ul><li>Process mapping &amp; SOPs</li><li>Quality and throughput</li><li>Management reporting</li></ul></div><a href="#enquire" data-focus="Operations & organisation" class="practice-link" aria-label="Discuss operations and organisation">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">03 / PEOPLE</div><div><h3>Workforce &amp; managed HR</h3><p>Scope recruitment, role design, staffing, training, onboarding and attendance workflows. Where external staffing or payroll support is needed, agree responsibility with suitable partners.</p><ul><li>Hiring &amp; workforce planning</li><li>Onboarding &amp; deployment</li><li>HR operations coordination</li></ul></div><a href="#enquire" data-focus="Workforce & managed HR" class="practice-link" aria-label="Discuss workforce and managed HR">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">04 / SUPPLY</div><div><h3>Procurement &amp; facilities</h3><p>Build a clear specification, compare vendors, plan recurring supply, and coordinate quality, delivery and reconciliation. Scope vendor-managed facilities where appropriate.</p><ul><li>Sourcing &amp; supplier evaluation</li><li>Recurring supplies &amp; workwear</li><li>Maintenance &amp; facilities coordination</li></ul></div><a href="#enquire" data-focus="Procurement & facilities" class="practice-link" aria-label="Discuss procurement and facilities">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">05 / COMMERCIAL</div><div><h3>Commercial growth &amp; market entry</h3><p>Assess customer channels, distributor relationships, sales operations, domestic sourcing and export readiness before making a market commitment.</p><ul><li>Channel &amp; account strategy</li><li>Distribution &amp; partnerships</li><li>Trade coordination</li></ul></div><a href="#enquire" data-focus="Commercial growth & market entry" class="practice-link" aria-label="Discuss commercial growth and market entry">↗</a></article>
+          <article class="practice-item reveal"><div class="practice-no">06 / SYSTEMS</div><div><h3>Technology &amp; digital transformation</h3><p>Identify where existing tools fall short. Define target workflows, data ownership, permissions and acceptance; then scope the implementation with the right PlotArmour capability.</p><ul><li>Workflow &amp; systems assessment</li><li>Custom software &amp; operations tools</li><li>Integration &amp; change adoption</li></ul></div><a href="#enquire" data-focus="Technology & digital transformation" class="practice-link" aria-label="Discuss technology and digital transformation">↗</a></article>
         </div>
         <div class="scope-note"><span aria-hidden="true">↳</span><p>External staffing, trade, facilities, safety-critical and regulated work depends on verified capability, availability, applicable rules and written terms. Keystone does not offer legal, regulated financial, tax or audit advice; those matters require qualified professionals.</p></div>
       </div>
     </section>
 
-    <section id="industries" class="section container">
-      <div class="section-heading compact"><p class="eyebrow"><span class="section-n">03</span> Where we can start</p><h2>Different businesses.<br>Specific starting points.</h2><p>Illustrative engagement scopes, not claims of completed client work.</p></div>
+    <section id="industries" class="section container story-section">
+      <div class="section-heading compact reveal"><p class="eyebrow"><span class="section-n">05</span> Where we can start</p><h2>Different businesses.<br>Specific starting points.</h2><p>Illustrative engagement scopes, not claims of completed client work.</p></div>
       <div class="industry-layout">
         <div class="industry-intro"><div class="industry-graphic" aria-hidden="true"><span>INPUT</span><i></i><span>WORK</span><i></i><span>OUTCOME</span><svg viewBox="0 0 240 56" fill="none"><rect x="2" y="2" width="54" height="52" stroke="currentColor"/><rect x="93" y="2" width="54" height="52" stroke="currentColor"/><rect x="184" y="2" width="54" height="52" fill="currentColor"/><path d="M56 28H93M147 28H184" stroke="currentColor" stroke-dasharray="4 4"/><path d="m170 20 10 8-10 8M80 20l10 8-10 8" stroke="currentColor"/></svg></div><p>One clear objective beats a generic package. Choose the relevant context and agree what a useful first result looks like.</p></div>
         <div class="industry-list">
@@ -122,9 +116,9 @@
       </div>
     </section>
 
-    <section class="section delivery" aria-labelledby="method-heading">
+    <section class="section delivery story-section" aria-labelledby="method-heading">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow"><span class="section-n">04</span> How an engagement works</p><h2 id="method-heading">From diagnosis to delivery.</h2><p>We agree what success looks like before committing to the work. No predetermined software or service bundle.</p></div>
+        <div class="section-heading reveal"><p class="eyebrow"><span class="section-n">06</span> How an engagement works</p><h2 id="method-heading">From diagnosis to delivery.</h2><p>We agree what success looks like before committing to the work. No predetermined software or service bundle.</p></div>
         <div class="delivery-steps">
           <article><span>01</span><h3>Understand</h3><p>Discuss the business, the decision-maker, the present process and the most pressing objective.</p><span class="step-output">Output / A defined problem</span></article>
           <article><span>02</span><h3>Scope</h3><p>Set a first deliverable, measurable acceptance, dependencies, responsibilities and commercial terms.</p><span class="step-output">Output / A written proposal</span></article>
@@ -136,7 +130,7 @@
     </section>
 
     <section class="section container ecosystem" aria-labelledby="ecosystem-heading">
-      <div class="section-heading"><p class="eyebrow"><span class="section-n">05</span> The PlotArmour ecosystem</p><h2 id="ecosystem-heading">One business relationship. The right execution capability.</h2><p>Keystone connects the problem with the work. PlotArmour brings specialist capabilities into each engagement only where they fit.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow"><span class="section-n">07</span> The PlotArmour ecosystem</p><h2 id="ecosystem-heading">One business relationship. The right execution capability.</h2><p>Keystone connects the problem with the work. PlotArmour brings specialist capabilities into each engagement only where they fit.</p></div>
       <div class="ecosystem-rows">
         <article><div class="ecosystem-name"><span>↳</span><h3>Studio</h3></div><p>Custom engineering, digital products, integrations and implementation.</p><a href="https://www.plotarmour.in/services">View capabilities <span aria-hidden="true">↗</span></a></article>
         <article><div class="ecosystem-name"><span>↳</span><h3>Verity</h3></div><p>Business operating systems and role-based workflows, subject to scoped implementation.</p><a href="https://verity.plotarmour.in/">Explore Verity <span aria-hidden="true">↗</span></a></article>
@@ -146,13 +140,13 @@
 
     <section id="partners" class="partners section">
       <div class="container partners-grid">
-        <div><p class="eyebrow"><span class="section-n">06</span> Delivery &amp; channel partnerships</p><h2>Work with Keystone.</h2></div>
+        <div><p class="eyebrow"><span class="section-n">08</span> Delivery &amp; channel partnerships</p><h2>Work with Keystone.</h2></div>
         <div><p>We welcome relevant service providers, suppliers, independent specialists and advisers interested in a defined delivery, sourcing or referral relationship.</p><p class="muted">Tell us your capability, current coverage, relevant experience and commercial model. Any partnership is evaluated individually; enquiries do not constitute onboarding or job allocation.</p><a href="#enquire" class="button secondary" data-focus="Delivery & channel partnership">Discuss a partnership <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
     <section class="section container faq" aria-labelledby="faq-heading">
-      <div class="section-heading"><p class="eyebrow"><span class="section-n">07</span> Frequently asked questions</p><h2 id="faq-heading">Before we begin.</h2></div>
+      <div class="section-heading reveal"><p class="eyebrow"><span class="section-n">09</span> Frequently asked questions</p><h2 id="faq-heading">Before we begin.</h2></div>
       <div class="faq-list">
         <details><summary>Do we have to replace our current software?<span aria-hidden="true">+</span></summary><p>No. We first look at what is already working. Any replacement, integration or separate workflow is chosen and documented against your requirements.</p></details>
         <details><summary>Can we start with a single process or requirement?<span aria-hidden="true">+</span></summary><p>Yes. A clearly scoped diagnostic, procurement requirement or first improvement can be the right starting point. The timeline and fee depend on what is agreed.</p></details>
@@ -164,7 +158,7 @@
 
     <section id="enquire" class="section enquiry">
       <div class="container enquiry-grid">
-        <div class="enquiry-copy"><p class="eyebrow"><span class="section-n">08</span> Get in touch</p><h2>Let's talk about<br>what comes next.</h2><p>Tell us what your business needs to change or what you'd like to build. A defined starting point is enough.</p><div class="contact-routes"><a href="mailto:theplotarmour@gmail.com?subject=Keystone%20business%20enquiry">theplotarmour@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.plotarmour.in/contact">Use PlotArmour's enquiry form <span aria-hidden="true">↗</span></a></div></div>
+        <div class="enquiry-copy"><p class="eyebrow"><span class="section-n">10</span> Get in touch</p><h2>Let's talk about<br>what comes next.</h2><p>Tell us what your business needs to change or what you'd like to build. A defined starting point is enough.</p><div class="contact-routes"><a href="mailto:theplotarmour@gmail.com?subject=Keystone%20business%20enquiry">theplotarmour@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.plotarmour.in/contact">Use PlotArmour's enquiry form <span aria-hidden="true">↗</span></a></div></div>
         <form id="brief-form" class="brief-form">
           <p class="form-label">PREPARE AN ENQUIRY</p>
           <div class="field"><label for="company">Business / organisation <span>(optional)</span></label><input id="company" name="company" maxlength="120" autocomplete="organization" placeholder="Your organisation"></div>

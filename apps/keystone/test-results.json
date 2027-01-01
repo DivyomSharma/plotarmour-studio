@@ -1,77 +1,71 @@
 [
   {
     "viewport": "1440x960",
+    "motion": "no-preference",
+    "webgl": "webgl",
+    "stage_controls": "pass",
+    "keyboard": "pass",
+    "pause": "pass",
     "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
+    "mail_draft": "pass",
     "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
-  },
-  {
-    "viewport": "1024x768",
-    "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
-    "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
-  },
-  {
-    "viewport": "768x1024",
-    "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
-    "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
+    "external_except_font": "none",
+    "errors": []
   },
   {
     "viewport": "390x844",
+    "motion": "no-preference",
+    "webgl": "webgl",
+    "stage_controls": "pass",
+    "keyboard": "pass",
+    "pause": "pass",
     "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
+    "mail_draft": "pass",
     "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
+    "external_except_font": "none",
+    "errors": []
   },
   {
-    "viewport": "360x800",
+    "viewport": "768x1024",
+    "motion": "no-preference",
+    "webgl": "webgl",
+    "stage_controls": "pass",
+    "keyboard": "pass",
+    "pause": "pass",
     "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
+    "mail_draft": "pass",
     "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
+    "external_except_font": "none",
+    "errors": []
   },
   {
     "viewport": "320x700",
+    "motion": "reduce",
+    "webgl": "webgl",
+    "stage_controls": "pass",
+    "keyboard": "pass",
+    "pause": "pass",
     "layout": "pass",
-    "menu": "pass",
-    "accordion": "pass",
-    "brief_validation": "pass",
-    "mailto_encoding": "pass",
+    "mail_draft": "pass",
     "storage": "none",
-    "external_network": "Fontshare font only",
-    "satoshi": "loaded",
-    "console_errors": []
+    "external_except_font": "none",
+    "errors": []
   },
   {
-    "no_javascript_mobile": "pass"
+    "viewport": "1440x960",
+    "motion": "reduce",
+    "webgl": "webgl",
+    "stage_controls": "pass",
+    "keyboard": "pass",
+    "pause": "pass",
+    "layout": "pass",
+    "mail_draft": "pass",
+    "storage": "none",
+    "external_except_font": "none",
+    "errors": []
+  },
+  {
+    "no_javascript": "pass",
+    "static_fallback": "visible"
   }
 ]
