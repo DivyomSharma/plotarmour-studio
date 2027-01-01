@@ -20,6 +20,7 @@ Last updated: 2027-01-01
 
 ## Open
 - Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The main site does not link to that domain yet.
+- Keystone runs the 3D operating model from PR #26. Its layer names (Supply, Operations, People, Systems) are shared by the buttons, model labels and next section.
 - `claude/eager-goodall-13tbka` (Remotion brand film, 2026-10-12, no PR) is unmerged. `lovable-fallback` is kept and has nothing that `main` lacks.
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
 - GitHub writes need the `DivyomSharma` account; `theverityai-dev` is read-only on this repo.

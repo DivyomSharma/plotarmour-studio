@@ -34,7 +34,7 @@ with sync_playwright() as p:
   assert page.evaluate("document.fonts.check('700 16px Satoshi')")
   assert not errs,errs
   page.locator('[data-model-stage="0"]').click();assert page.locator('[data-model-stage="0"]').get_attribute('aria-pressed')=='true'
-  assert 'Discover' in page.locator('#model-stage-name').inner_text()
+  assert 'Supply' in page.locator('#model-stage-name').inner_text()
   page.locator('[data-model-stage="0"]').press('ArrowRight');assert page.locator('[data-model-stage="1"]').get_attribute('aria-pressed')=='true'
   page.locator('[data-model-stage="3"]').click();assert page.locator('#model-count').inner_text()=='04 / 04'
   page.wait_for_timeout(400)

@@ -11,24 +11,27 @@ const activeCopy=document.querySelector('#model-stage-copy');
 const label=document.querySelector('#model-count');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const stages=[
-  ['Discover','Map the business, the people and the work that matters.'],
-  ['Design','Connect workflows, suppliers and systems into a clear plan.'],
-  ['Deliver','Move agreed priorities into a practical operating milestone.'],
-  ['Improve','Review the result, resolve gaps and decide what comes next.']
+  ['Supply','Materials, vendors and the stock the work depends on.'],
+  ['Operations','The processes and facilities that turn supply into delivery.'],
+  ['People','Roles, capacity and accountability for the work.'],
+  ['Systems','The technology that records and supports all of it.']
 ];
-let stage=2,paused=reduce.matches,ready=false,visible=true,dragging=false,downX=0,downYaw=0,yaw=0,targetYaw=0,raf=0,dirty=true;
+const overview=['All layers','Choose one to see where it sits in the business.'];
+// -1 shows every layer at full strength; selecting one fades the others.
+let stage=-1,paused=reduce.matches,ready=false,visible=true,dragging=false,downX=0,downYaw=0,yaw=0,targetYaw=0,raf=0,dirty=true;
 function choose(i, focus=false){
  stage=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- activeName.textContent=stages[i][0];activeCopy.textContent=stages[i][1];
- label.textContent='0'+(i+1)+' / 04';mount.dataset.stage=String(i);
+ const [name,copy]=stages[i]||overview;
+ activeName.textContent=name;activeCopy.textContent=copy;
+ label.textContent=i<0?'4 layers':'0'+(i+1)+' / 04';mount.dataset.stage=String(i);
  if(focus)buttons[i].focus();dirty=true;request();
 }
-buttons.forEach((b,i)=>{b.addEventListener('click',()=>choose(i));
+buttons.forEach((b,i)=>{b.addEventListener('click',()=>choose(stage===i?-1:i));
  b.addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+4)%4;choose(n,true)}})});
 function setPaused(value){paused=value;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play motion':'Pause motion';document.documentElement.classList.toggle('motion-paused',paused);dirty=true;request()}
 pause.addEventListener('click',()=>setPaused(!paused));
 reduce.addEventListener('change',e=>setPaused(e.matches));
-pause.hidden=false;setPaused(paused);choose(2);
+pause.hidden=false;setPaused(paused);choose(-1);
 const navLinks=document.querySelectorAll('.chapter-link');
 const story=document.querySelector('#model-story');
 document.documentElement.classList.add('motion-ready');
@@ -37,7 +40,8 @@ document.querySelectorAll('.reveal').forEach(x=>chapterObserver.observe(x));
 navLinks.forEach(a=>a.addEventListener('click',()=>{if(a.dataset.modelGo!==undefined)choose(Number(a.dataset.modelGo))}));
 const intersection=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;dirty=visible;request()},{rootMargin:'120px'});
 intersection.observe(mount);
-let renderer,scene,camera,root,layers,bands,pulses,route,tick=0,last=0,light;
+let renderer,scene,camera,root,layers,bands,pulses,route,tick=0,last=0,light,tints;
+const fades=[0,0,0,0],haze=new THREE.Color(0xeeece9);
 function request(){if(ready&&visible&&!raf)raf=requestAnimationFrame(frame)}
 function frame(now){
  raf=0;if(!ready||!visible)return;
@@ -48,11 +52,14 @@ function frame(now){
  let moving=false;
  const ybase=[.30,2.15,4.00,5.92];
  for(let i=0;i<4;i++){
-  const target=ybase[i]+(i>stage?.33:0)+(i===stage?.07:0);
+  const target=ybase[i]+(stage>=0&&i>stage?.33:0)+(i===stage?.07:0);
   const layer=layers[i],diff=target-layer.position.y;
   layer.position.y+=diff*ease;moving ||=Math.abs(diff)>.001;
   const intensity=i===stage?.72:.18;
   bands[i].material.emissiveIntensity += (intensity-bands[i].material.emissiveIntensity)*ease;
+  const dim=stage<0||i===stage?0:.8;
+  fades[i]+=(dim-fades[i])*ease;moving ||=Math.abs(dim-fades[i])>.002;
+  if(tints)for(const {material,color,emissive} of tints[i]){material.color.copy(color).lerp(haze,fades[i]);if(emissive)material.emissive.copy(emissive).multiplyScalar(1-fades[i])}
  }
  const idle=paused?0:Math.sin(tick*.38)*.038;
  const realYaw=targetYaw+idle;const yd=realYaw-yaw;yaw+=yd*ease;moving ||=Math.abs(yd)>.001;
@@ -119,6 +126,8 @@ function init(){
  lineTube(g2,[[-3.8,.07,1.7],[.22,.07,1.7],[.22,.07,-1.45],[3.65,.07,-1.45]],blue,.025);
  const g3=layers[3];screen(g3,-2.86,.20,1.16,1.27,2);screen(g3,-1.4,-.48,1.68,1.62,1);screen(g3,.31,.22,1.40,1.10,2);screen(g3,1.86,-.45,1.66,1.55,0);screen(g3,3.23,.43,1.26,1.14,1);
  lineTube(g3,[[-3.75,.07,1.6],[.1,.07,1.6],[.1,.07,-1.5],[3.65,.07,-1.5]],blue,.026);
+ // Decks share materials, so each gets its own copies before one can be faded alone.
+ tints=layers.map(layer=>{const own=new Map();layer.traverse(o=>{if(!o.isMesh)return;if(!own.has(o.material))own.set(o.material,o.material.clone());o.material=own.get(o.material)});return [...own.values()].map(material=>({material,color:material.color.clone(),emissive:material.emissive?.clone()}))});
  // Connected data/operation path: right angles across the four exploded decks.
  route=lineTube(root,[[-3.5,.37,1.57],[-.9,.37,1.57],[-.9,2.22,1.57],[3.35,2.22,1.57],[3.35,4.07,1.57],[.15,4.07,1.57],[.15,6,1.57],[3.52,6,1.57]],blue,.035);
  pulses=[];const pm=new THREE.MeshBasicMaterial({color:0x84c8ff});for(let i=0;i<4;i++){const bead=sphere(root,0,0,0,.075,pm);bead.castShadow=false;pulses.push(bead)}
