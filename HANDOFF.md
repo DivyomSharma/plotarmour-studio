@@ -24,3 +24,4 @@ Last updated: 2027-01-01
 - `claude/eager-goodall-13tbka` (Remotion brand film, 2026-10-12, no PR) is unmerged. `lovable-fallback` is kept and has nothing that `main` lacks.
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
 - GitHub writes need the `DivyomSharma` account; `theverityai-dev` is read-only on this repo.
+- Keystone keeps functional text at 11px or larger (end of `cinematic.css`).
