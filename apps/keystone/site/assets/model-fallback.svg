@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-labelledby="title">
+<title id="title">Illustrative exploded architectural operating model with four connected layers</title>
+<defs><linearGradient id="side" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#5b6572"/><stop offset="1" stop-color="#272f3a"/></linearGradient><linearGradient id="slab" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dadad6"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#cbdaf5" stop-opacity=".5"/><stop offset="1" stop-color="#9cabcf" stop-opacity=".8"/></linearGradient><filter id="sh"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<ellipse cx="412" cy="602" rx="300" ry="42" fill="#0a1b2e" opacity=".15" filter="url(#sh)"/>
+<g stroke="#a1a8b2" stroke-width=".5">
+<path d="M105 525 480 457 672 535 296 608Z" fill="url(#slab)"/><path d="M105 525 296 608 296 638 105 554Z" fill="url(#side)"/><path d="M296 608 672 535 672 565 296 638Z" fill="url(#side)"/>
+<path d="M153 423 487 361 658 430 325 495Z" fill="url(#slab)"/><path d="M153 423 325 495v13l-172-72Z" fill="#bbbcb8"/><path d="M325 495 658 430v13l-333 65Z" fill="#c7c8c4"/>
+<path d="M174 297 496 238 656 304 334 365Z" fill="url(#slab)"/><path d="M174 297 334 365v12l-160-68Z" fill="#c0c1bd"/><path d="M334 365 656 304v12l-322 61Z" fill="#c7c8c4"/>
+<path d="M180 169 500 109 659 175 339 237Z" fill="url(#slab)"/><path d="M180 169 339 237v13l-159-68Z" fill="#bfc0bc"/><path d="M339 237 659 175v13l-320 62Z" fill="#c9cac5"/>
+</g>
+<g stroke="#384656" fill="#d6c9b5" stroke-width="1.3">
+<path d="M188 493l36-7 28 11-35 7Z M188 493v26l29 12v-27Z M217 504l35-7v26l-35 8Z"/><path d="M263 480l36-7 27 11-35 7Z M263 480v26l28 12v-27Z M291 491l35-7v26l-35 8Z"/><path d="M343 472l40-8 28 12-40 8Z M343 472v28l28 12v-28Z M371 484l40-8v28l-40 8Z"/><path d="M430 460l45-9 25 12-45 9Z M430 460v30l25 11v-29Z M455 472l45-9v30l-45 9Z"/><path d="M331 517l39-8 28 12-40 8Z M331 517v27l27 12v-27Z M358 529l40-8v27l-40 8Z"/>
+</g>
+<g stroke="#425264" stroke-width="3" fill="none"><path d="M236 386v-63l92-17v65m-92-29 92-17m-92 36 92-17"/><path d="M353 367v-63l90-17v63m-90-26 90-17m-90 36 90-17"/><path d="M465 347v-63l91-17v63m-91-26 91-17m-91 36 91-17"/></g>
+<g fill="#d6c9b5"><path d="M243 338l20-4v15l-20 4z M272 332l20-4v15l-20 4z M301 327l20-4v15l-20 4z M243 361l20-4v15l-20 4z M272 355l20-4v15l-20 4z M301 350l20-4v15l-20 4z M361 320l20-4v15l-20 4z M390 315l20-4v15l-20 4z M418 310l20-4v15l-20 4z M473 299l20-4v15l-20 4z M501 294l20-4v15l-20 4z M530 289l20-4v15l-20 4z"/></g>
+<g fill="none" stroke="#425264" stroke-width="2"><path d="M407 277v-72l136-25v71m-136-46 26 11v68m110-104 28 11v68m-138-43 138-25m-138 68 138-25" fill="url(#glass)"/><path d="M249 282v-22l67-13v22m-67-9 67-13m-35 7v-18l34-6v18" /></g>
+<g fill="#bfc0bd" stroke="#838c9a"><circle cx="235" cy="235" r="7"/><path d="M228 245h14v29l-14 3Z"/><circle cx="330" cy="225" r="7"/><path d="M323 235h14v29l-14 3Z"/><circle cx="376" cy="237" r="7"/><path d="M369 247h14v29l-14 3Z"/></g>
+<g stroke-width="1.5" stroke="#8493b0"><path d="M250 155v-72l75-14v72Z" fill="url(#glass)"/><path d="M344 138v-95l111-21v95Z" fill="#0a1b2e"/><path d="M473 115v-70l104-19v70Z" fill="url(#glass)"/><path d="M555 144V87l55-10v57Z" fill="#eef3fd"/></g>
+<g stroke="#4da3ff" stroke-width="2"><path d="M356 62l49-9m-49 24 59-11m-59 25 41-8m-41 23 66-12 M484 62l56-10m-56 22 67-12m-67 23 43-8 M260 101l54-10m-54 22 43-8"/></g>
+<path d="M183 531l125-24v-42l294-57V330l-191 36v-85l185-35v-71l-102 18" fill="none" stroke="#1565ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#1565ff"><circle cx="183" cy="531" r="5"/><circle cx="308" cy="465" r="5"/><circle cx="411" cy="281" r="5"/><circle cx="494" cy="193" r="5"/></g>
+</svg>
