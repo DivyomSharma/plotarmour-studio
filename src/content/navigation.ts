@@ -19,11 +19,11 @@ export interface NavGroup {
 }
 
 export const PRIMARY_LINKS = [
+  { label: "Keystone", href: "/ventures/keystone" },
   { label: "Technology", href: "/services" },
   { label: "Apparel & Merch", href: "/store" },
   { label: "Launch a Store", href: "/launch-a-store" },
   { label: "Our Work", href: "/work" },
-  { label: "About", href: "/about" },
 ] as const;
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -32,6 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Company",
     intro: "Who we are, where we came from, and who runs it.",
     items: [
+      { label: "About", href: "/about", blurb: "Our history, direction and business offerings." },
       { label: "Venture building", href: "/venture-building", blurb: "Our seven-stage development framework." },
       { label: "Team", href: "/team", blurb: "The Founders' Office and leadership." },
     ],
@@ -41,10 +42,11 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Execution",
     intro: "What we make, what we build, and proof that we ship it.",
     items: [
+      { label: "Solutions", href: "/solutions", blurb: "Find a path starting from your business problem." },
       { label: "Partnerships", href: "/partnerships", blurb: "Add a new revenue stream for your existing customers." },
       { label: "Industries", href: "/industries", blurb: "Solutions assembled around your sector." },
       { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
-      { label: "Ventures", href: "/ventures", blurb: "Seven ventures, from research to operating." },
+      { label: "Ventures", href: "/ventures", blurb: "The current ecosystem and readiness of each initiative." },
     ],
   },
   {
@@ -78,12 +80,14 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
       { label: "Process", href: "/venture-building" },
       { label: "Team", href: "/team" },
       { label: "Contact", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
     ],
   },
   {
     title: "What we do",
     items: [
-      ...PRIMARY_LINKS.filter(({ href }) => href !== "/about"),
+      ...PRIMARY_LINKS,
+      { label: "Solutions", href: "/solutions" },
       { label: "Partnerships", href: "/partnerships" },
       { label: "Industries", href: "/industries" },
       { label: "Capabilities", href: "/capabilities" },
@@ -108,3 +112,14 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
     ],
   },
 ];
+
+export const ECOSYSTEM_LINKS = [
+  { name: "Keystone", mark: "KS", href: "/ventures/keystone" },
+  { name: "Studio", mark: "ST", href: "/services" },
+  { name: "Verity", mark: "VR", href: "/ventures/verity" },
+  { name: "Relay", mark: "RL", href: "/ventures/relay" },
+  { name: "Merch", mark: "ME", href: "/store" },
+  { name: "Store", mark: "SO", href: "/launch-a-store" },
+  { name: "Convoke", mark: "CV", href: "/ventures/convoke" },
+  { name: "Battalion", mark: "BT", href: "/ventures/battalion" },
+] as const;

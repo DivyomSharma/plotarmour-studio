@@ -42,18 +42,16 @@ const MAX_PAGES = 60;
 
 /** path → { title, description }. Descriptions 120–160 chars where practical. */
 const ROUTES = [
-  { path: "/", title: "Technology, Apparel & Commerce · PlotArmour", description: "PlotArmour is a technology and commerce company based in India. We build business software, make apparel and run online stores for artists, communities and brands." },
+  { path: "/", title: "Business Acceleration Ecosystem · PlotArmour", description: "PlotArmour is an India-based Business Acceleration Ecosystem bringing business advisory, technology, people, procurement and commerce together through scoped engagements." },
   { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
-  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour venture portfolio: Verity, Convoke, Candor, Battalion, Keystone, Neki and Relay, grouped by how far each has moved from idea to scale." },
-  { path: "/ventures/convoke", title: "Convoke · PlotArmour", description: "Convoke is PlotArmour's talent and community venture: events, hackathons, internships, fellowships and an opportunity marketplace." },
-  { path: "/ventures/keystone", title: "Keystone · PlotArmour", description: "Keystone is PlotArmour's enterprise workforce venture: acquisition, deployment, payroll, compliance, EOR and facility management." },
-  { path: "/ventures/verity", title: "Verity · PlotArmour", description: "Verity is PlotArmour's enterprise operations platform: CRM, workforce, workflows, inventory, quality and analytics, configured per industry." },
-  { path: "/ventures/candor", title: "Candor · PlotArmour", description: "Candor is PlotArmour's conversation-first AI product, built around natural interaction and personalisation rather than productivity screens." },
-  { path: "/ventures/battalion", title: "Battalion · PlotArmour", description: "Battalion is PlotArmour's gaming venture: original interactive IP across multiplayer, competitive and story-driven experiences." },
-  { path: "/ventures/neki", title: "Neki · PlotArmour", description: "Neki is PlotArmour's social impact venture, in research: making giving, volunteering and community support more accessible and transparent." },
+  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour ecosystem: current service offerings, developing products and exploratory initiatives." },
+  { path: "/ventures/convoke", title: "Convoke · PlotArmour", description: "Convoke is an exploratory talent and community concept, not a publicly available marketplace." },
+  { path: "/ventures/keystone", title: "Keystone · PlotArmour", description: "Keystone is PlotArmour’s developing business advisory and managed operations practice. Discuss business diagnostics, workforce and procurement scope." },
+  { path: "/ventures/verity", title: "Verity · PlotArmour", description: "Native Verity is in development; Verity Labs supports scoped operational demos and implementations." },
+  { path: "/ventures/battalion", title: "Battalion · PlotArmour", description: "Battalion is an exploratory interactive entertainment initiative." },
   { path: "/ventures/relay", title: "Relay · PlotArmour", description: "Relay is PlotArmour's AI business acquisition venture, in research: conversational and WhatsApp-based customer journeys and automation." },
-  { path: "/work", title: "Work · PlotArmour", description: "Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves." },
+  { path: "/work", title: "Work · PlotArmour", description: "Selected client software and institutional merchandise work, separate from concepts and example scopes." },
   { path: "/work/pro1st", title: "PRO1ST Case Study · PlotArmour", description: "How PlotArmour Studio built PRO1ST Audio’s storefront, professional audio configurator and dealer application flow." },
   { path: "/work/veda", title: "VEDA Case Study · PlotArmour", description: "Case study for VEDA: a mobile-first factory quality and operations PWA built for Carxen, replacing paper QC for an automotive seat-cover manufacturer." },
   { path: "/engineering", title: "Engineering · PlotArmour Studio", description: "How PlotArmour Studio engineers software — the products we build, frontend and systems capability, our engineering method, and the standards every surface is held to." },
@@ -93,6 +91,7 @@ const ROUTES = [
   { path: "/launch-a-store", title: "Launch a Store · PlotArmour", description: "Plan and run an online store or merchandise drop with PlotArmour. For artists, communities and independent brands." },
   { path: "/plotter/privacy", title: "Plotter privacy policy · PlotArmour", description: "How Plotter handles discovery in ChatGPT and what PlotArmour receives only when you choose to share it." },
   { path: "/plotter/terms", title: "Plotter terms of service · PlotArmour", description: "Terms for using Plotter's AI-assisted business discovery and its draft requirements and reference materials." },
+  { path: "/privacy", title: "Privacy notice · PlotArmour", description: "How to contact PlotArmour about information submitted through this site." },
   { path: "/contact", title: "Contact · PlotArmour", description: "Tell PlotArmour what you need: custom business software, a website or portal, a managed storefront, a new partner offer, or bulk merchandise." },
 ];
 const TABLE = new Map(ROUTES.map((r) => [r.path, r]));
@@ -356,7 +355,7 @@ try {
 const pages = [];
 for (const path of new Set([...ROUTES.map((r) => r.path), ...rendered.keys()])) {
   const data = rendered.get(path);
-  if (data?.robots.includes("noindex")) continue;
+  if (data?.robots.includes("noindex") || ["/ventures/candor", "/ventures/neki"].includes(path)) continue;
   const { title, description, lastmod, type } = TABLE.get(path) ?? metaFromRender(path, data);
   pages.push({ path, title, description, lastmod, type: type ?? (data?.type || "website"), body: data?.body ?? "", schemas: (data?.schemas ?? []).map((s) => JSON.parse(s)) });
 }
@@ -394,14 +393,16 @@ writeFileSync(join(DIST, "robots.txt"), groups.join("\n\n") + "\n\nSitemap: " + 
 const llmsLines = [
   "# PlotArmour",
   "",
-  "> PlotArmour is a technology and commerce company based in India, open to working with teams worldwide. It builds business software, makes apparel and runs online stores.",
+  "> PlotArmour is an India-based Business Acceleration Ecosystem bringing business advisory, technology, people, procurement and commerce together through scoped engagements.",
   "",
   "## What PlotArmour offers",
+  "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Enquire at /ventures/keystone; scope and delivery arrangements are agreed case by case.",
+  "- Verity: native platform in development; Labs supports scoped demonstrations and implementations. Relay is internal-first exploration. Convoke and Battalion are exploratory.",
   "- Apparel & Merch: custom garments and bulk merchandise. Request a quote through https://merch.plotarmour.in/order.",
   "- Launch a Store: managed storefronts and merchandise drops for artists, communities and independent brands. Scope, markets and fulfilment are agreed before launch.",
   "- Services: eight departments (engineering, enterprise systems, intelligence, automation, creative, commerce, growth, operations), each labelled with how ready it is to deliver: core, project-based, emerging, with partners, with specialists.",
   "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, domain, pricing, customers and all sales revenue. PlotArmour charges a subscription based on active customer accounts, with maintenance, support, hosting and integrations scoped separately. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
-  "- Work: delivered projects (VEDA, PRO1ST, institutional merchandise) and 56 blueprints, which are example scopes rather than past client projects.",
+  "- Work: selected projects (VEDA, PRO1ST and institutional merchandise). Solutions contains example blueprints, not past client projects.",
   "- Contact: WhatsApp +91 87440 69597, or the contact form.",
   "- Buyer guides: learn what factory job records to digitise first and when to use a catalogue, online store or dealer portal. See the Journal.",
   "",

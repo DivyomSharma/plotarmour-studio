@@ -49,6 +49,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:p-3 focus:text-surface-0">Skip to content</a>
       <div
         className={`border-b transition-colors duration-standard ${
           scrolled

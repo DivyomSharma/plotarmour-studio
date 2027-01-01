@@ -9,7 +9,7 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   { title: "Learned in commerce", body: "An online store made sourcing, pricing, printing, logistics and customer expectations tangible.", image: "/images/origin-1-commerce.webp", alt: "A black streetwear hoodie on a steel rail" },
   { title: "Made it repeatable", body: "Institutional merchandise and creative work turned one-off execution into approvals, delivery and design systems.", image: "/images/origin-2-institutions.webp", alt: "Stacked identical hoodies on a warehouse pallet" },
-  { title: "Build connected ventures", body: "Today, the Studio applies that operating knowledge to original products, enterprise software and connected ventures.", image: "/images/origin-5-ecosystem.webp", alt: "Connected spheres representing the venture ecosystem" },
+  { title: "Build connected ventures", body: "Today, PlotArmour is bringing that operating knowledge into business advisory, software and commerce.", image: "/images/origin-5-ecosystem.webp", alt: "Connected spheres representing the venture ecosystem" },
 ];
 
 export function OriginTimeline() {

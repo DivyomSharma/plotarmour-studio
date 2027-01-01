@@ -2,16 +2,15 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { OriginTimeline } from "@/components/home/OriginTimeline";
-import { ScaleStatement } from "@/components/home/ScaleStatement";
 import { FOUNDERS_OFFICE } from "@/content/studio";
 
 const DISCIPLINES = [
-  { verb: "Build", body: "Software, apps, SaaS, websites, platforms and games." },
-  { verb: "Design", body: "Brands, UI and UX, identities, packaging and creative direction." },
+  { verb: "Advise", body: "Keystone: business diagnostics, operational planning, workforce and procurement, scoped around the company." },
+  { verb: "Build", body: "Studio: software, digital products, websites, brand systems and engineering." },
   { verb: "Grow", body: "Marketing, content, SEO, campaigns and community." },
-  { verb: "Operate", body: "Automation, business systems, workforce and enterprise tools." },
-  { verb: "Make", body: "Apparel, merchandise and physical products, through the Store." },
-  { verb: "Launch", body: "Go-to-market, deployment and getting a product in front of people." },
+  { verb: "Operate", body: "Verity and Relay: operational software and acquisition automation, at their stated stages of readiness." },
+  { verb: "Make", body: "Merch: bulk apparel, institutional merchandise and gifting." },
+  { verb: "Launch", body: "Store: managed online commerce and artist or brand storefronts." },
 ];
 
 export default function About() {
@@ -37,7 +36,6 @@ export default function About() {
       </section>
 
       <OriginTimeline />
-      <ScaleStatement />
 
       <section className="border-t border-[var(--hairline)] py-20 md:py-28" aria-labelledby="disciplines-heading">
         <div className="container-wide">
@@ -48,8 +46,7 @@ export default function About() {
             Six kinds of work, one team.
           </h2>
           <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-subtle">
-            The Store makes things people wear. The Studio makes everything else. Most projects use more than one of
-            these.
+            The ecosystem starts from a company’s needs, then scopes the relevant offering. Developing initiatives are not presented as available products.
           </p>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border border-[var(--hairline-strong)] bg-[var(--hairline)] sm:grid-cols-2 lg:grid-cols-3">
             {DISCIPLINES.map((d, i) => (
@@ -61,6 +58,7 @@ export default function About() {
             ))}
           </ol>
           <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/ventures/keystone" className="studio-button studio-button-secondary">Keystone advisory <ArrowRight className="h-4 w-4" /></Link>
             <Link to="/store" className="studio-button studio-button-secondary">
               The Store <ArrowRight className="h-4 w-4" />
             </Link>
@@ -81,8 +79,7 @@ export default function About() {
               Run by the people who started it.
             </h2>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-subtle">
-              The Founders' Office sets direction across the Store, the Studio and every venture. Interns and fellows
-              work directly alongside them.
+              The Founders’ Office sets direction across PlotArmour. Project teams and responsibilities are scoped individually.
             </p>
             <Link to="/team" className="studio-button studio-button-primary mt-8">
               Meet the team <ArrowRight className="h-4 w-4" />

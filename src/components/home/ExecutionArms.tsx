@@ -54,11 +54,12 @@ export function ExecutionArms() {
             id="arms-heading"
             className="font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink"
           >
-            We build software. We make apparel. We run online stores.
+            Advisory, technology, apparel and commerce.
           </h2>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
-            Start with the work you need today. Where software, apparel and commerce overlap, the same team can help connect them.
+            Start with the work you need today. Keystone brings business advisory and managed operations into the same conversation as technology, apparel and commerce.
           </p>
+          <Link to="/ventures/keystone" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline underline-offset-4">Explore Keystone advisory <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>
         </div>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-3">

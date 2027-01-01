@@ -1,12 +1,6 @@
 import type { Venture } from "../types";
 
-/**
- * The seven ventures (group doc, 2026-11-13; earlier five-venture spec in docs/studio-spec.md). These are
- * `public` — real and honestly staged. Record timestamps reflect when the record
- * was authored/updated; no fabricated traction, customers, or market figures
- * (PRD §2, §16.2). Candor and Battalion are early-stage: no stack is claimed
- * until each publishes one, so their detail pages show the Studio standard.
- */
+/** Public product and practice profiles. Statuses describe readiness, not traction. */
 const NOW = "2026-08-02";
 const UPDATED = "2026-08-14";
 
@@ -18,25 +12,16 @@ export const VENTURES: Venture[] = [
     name: "Convoke",
     mark: "CV",
     domain: "Talent & community infrastructure",
-    stage: "validation",
-    status: "validation",
+    stage: "research",
+    status: "research",
     availability: "researching",
     thesis:
-      "Talent infrastructure connecting students, professionals, creators, communities, and organizations through opportunities and real-world participation.",
+      "Exploring talent infrastructure connecting students, professionals, creators, communities, and organizations through opportunities and real-world participation.",
     problemStatement:
       "Students and early professionals lack a credible path from learning to real work, while organizations lack a trusted pipeline of demonstrated builders and a place to run their opportunities.",
-    systemRole: "Infrastructure layer — the talent and community network that feeds the ecosystem.",
+    systemRole: "Exploratory talent and community concept; not an available opportunity marketplace.",
     focus: ["Events & hackathons", "Communities", "Internships & jobs", "Fellowships", "Opportunity marketplace"],
-    currentPhase: 5,
-    stack: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL (Supabase)",
-      "Prisma",
-      "Meilisearch",
-      "Supabase Auth",
-      "Supabase Realtime"
-    ],
+    currentPhase: 1,
     accent: "ai",
     summary:
       "Talent and community infrastructure connecting students, professionals, and organizations through opportunities, events, and living portfolios.",
@@ -47,9 +32,9 @@ export const VENTURES: Venture[] = [
     canonicalPath: "/ventures/convoke",
     seoTitle: "Convoke — Talent & community infrastructure",
     seoDescription:
-      "Convoke is PlotArmour Studio's talent and community infrastructure: events, hackathons, internships, fellowships, and an opportunity marketplace.",
+      "Convoke explores talent and community infrastructure: events, hackathons, internships, fellowships, and an opportunity marketplace.",
     tags: ["talent", "community", "events"],
-    relatedContentIds: ["venture-keystone", "venture-candor"],
+    relatedContentIds: ["venture-keystone"],
   },
   {
     kind: "venture",
@@ -57,39 +42,26 @@ export const VENTURES: Venture[] = [
     slug: "keystone",
     name: "Keystone",
     mark: "KS",
-    domain: "Enterprise workforce infrastructure",
-    stage: "build",
-    status: "building",
-    availability: "in-development",
-    thesis:
-      "Reliable people, compliant operations, and scalable execution across the full workforce lifecycle — acquisition, deployment, management, payroll, and long-term support.",
-    problemStatement:
-      "Organizations that depend on deployed people juggle recruitment, compliance, payroll, and facility operations across disconnected vendors and spreadsheets, with no single accountable system.",
-    systemRole: "Infrastructure layer — supplies the operating workforce other ventures deploy against.",
-    focus: ["Contract & managed staffing", "Workforce deployment", "Payroll & compliance", "EOR", "Facility management"],
-    currentPhase: 4,
-    stack: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL (Supabase)",
-      "Prisma",
-      "Redis",
-      "Temporal",
-      "S3-Compatible Object Storage"
-    ],
+    domain: "Business advisory & managed operations",
+    stage: "research",
+    status: "research",
+    availability: "researching",
+    thesis: "Business advisory, organisational development, workforce, procurement and managed operations, scoped around the next stage of a company.",
+    problemStatement: "Established businesses and growing teams often face disconnected processes, hiring and purchasing decisions, and operational bottlenecks without a clear implementation plan.",
+    systemRole: "Keystone is PlotArmour’s developing consultancy and execution practice. Start with a business discussion; services and qualified delivery partners are scoped case by case.",
+    focus: ["Business diagnostics", "Growth & transition planning", "Workforce planning", "Procurement", "Managed operations"],
+    currentPhase: 1,
     accent: "operations",
-    summary:
-      "Enterprise workforce infrastructure for acquisition, deployment, payroll, compliance, EOR, and facility management.",
+    summary: "A developing consultancy practice for business acceleration, people, procurement and managed operations.",
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: NOW,
     updatedAt: UPDATED,
     canonicalPath: "/ventures/keystone",
-    seoTitle: "Keystone — Enterprise workforce infrastructure",
-    seoDescription:
-      "Keystone is PlotArmour Studio's enterprise workforce infrastructure: acquisition, deployment, payroll, compliance, EOR, and facility management.",
+    seoTitle: "Keystone — Business advisory & managed operations",
+    seoDescription: "Keystone is PlotArmour’s developing business advisory and managed operations practice. Discuss a scoped engagement.",
     tags: ["workforce", "operations", "compliance"],
-    relatedContentIds: ["venture-convoke"],
+    relatedContentIds: ["venture-verity"],
   },
   {
     kind: "venture",
@@ -105,21 +77,11 @@ export const VENTURES: Venture[] = [
       "A configurable operating system for service-driven and operational businesses — customers, workforce, workflows, scheduling, inventory, quality, and analytics in one platform.",
     problemStatement:
       "Service and operational businesses run customers, staff, inventory, quality, and reporting across tools that don't talk to each other, so work and evidence fall through the gaps.",
-    systemRole: "Operations layer — a modular operational engine configured per industry, from clinics and salons to workshops and small manufacturers.",
+    systemRole: "Native Verity is in development. Verity Labs provides a scoped route to demonstrate and, where agreed, implement the same operational goals while the native platform progresses.",
     focus: ["CRM & bookings", "Workforce & scheduling", "Workflows & tasks", "Inventory & assets", "Quality & compliance"],
     currentPhase: 4,
-    stack: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL (Supabase)",
-      "Prisma",
-      "React Flow",
-      "PostGIS",
-      "Supabase Realtime"
-    ],
     accent: "research",
-    summary:
-      "A configurable operating system for service and operational businesses: CRM, workforce, workflows, inventory, quality, and analytics in one platform.",
+    summary: "Configurable business operations software; native Verity is in development and Verity Labs supports scoped demonstrations and implementations.",
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: NOW,
@@ -133,65 +95,21 @@ export const VENTURES: Venture[] = [
   },
   {
     kind: "venture",
-    id: "venture-candor",
-    slug: "candor",
-    name: "Candor",
-    mark: "CD",
-    domain: "Conversation-First AI",
-    stage: "build",
-    status: "building",
-    availability: "in-development",
-    thesis: "A conversation-first AI product centered around natural interaction rather than traditional productivity interfaces.",
-    problemStatement: "Most AI applications force users into complex search, click, and configure cycles instead of natural conversational discovery.",
-    systemRole: "Consumer layer — human-first interface for AI exploration and personality-aware interaction.",
-    focus: ["AI Conversations", "Personality expressions", "Contextual memory", "Conversational discovery"],
-    currentPhase: 4,
-    stack: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL (Supabase)",
-      "Prisma",
-      "Meilisearch",
-      "Supabase Auth",
-      "Supabase Realtime"
-    ],
-    accent: "ai",
-    summary: "A conversation-first AI product centered around natural interaction rather than traditional productivity interfaces.",
-    visibility: "public",
-    ownerId: "person-studio-lead",
-    createdAt: "2026-08-02",
-    updatedAt: "2026-08-02",
-    canonicalPath: "/ventures/candor",
-    seoTitle: "Candor — Conversation-first AI",
-    seoDescription: "Candor is PlotArmour Studio's conversation-first AI application designed around conversational discovery.",
-    tags: ["ai", "conversational", "consumer"],
-    relatedContentIds: []
-  },
-  {
-    kind: "venture",
     id: "venture-battalion",
     slug: "battalion",
     name: "Battalion",
     mark: "BT",
     domain: "Interactive Entertainment",
-    stage: "build",
-    status: "building",
-    availability: "in-development",
-    thesis: "Original interactive IP built on high-fidelity gameplay and community economies.",
+    stage: "research",
+    status: "research",
+    availability: "researching",
+    thesis: "Exploring original interactive entertainment and gameplay concepts.",
     problemStatement: "Venture models often neglect consumer gaming IP, missing out on massive engagement and digital economy opportunities.",
     systemRole: "Entertainment layer — multiplayer gaming, interactive storytelling, and digital economies.",
     focus: ["Game design", "Gameplay programming", "Asset design", "Multiplayer networks", "In-game economies"],
-    currentPhase: 4,
-    stack: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL (Supabase)",
-      "Prisma",
-      "Supabase Auth",
-      "Supabase Realtime"
-    ],
+    currentPhase: 1,
     accent: "experiments",
-    summary: "PlotArmour Studio's interactive entertainment and original gaming IP venture.",
+    summary: "Exploratory interactive entertainment initiative.",
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: "2026-08-02",
@@ -201,35 +119,6 @@ export const VENTURES: Venture[] = [
     seoDescription: "Battalion is PlotArmour Studio's interactive gaming IP and multiplayer entertainment platform.",
     tags: ["gaming", "entertainment", "multiplayer"],
     relatedContentIds: []
-  },
-  {
-    kind: "venture",
-    id: "venture-neki",
-    slug: "neki",
-    name: "Neki",
-    mark: "NK",
-    domain: "Social impact",
-    stage: "research",
-    status: "research",
-    availability: "researching",
-    thesis: "Humanity, delivered: making giving, volunteering and community support easier to find, coordinate and trust.",
-    problemStatement:
-      "People who want to help struggle to find verified causes, and organisations that need support lack transparent infrastructure to show where help went.",
-    systemRole: "Impact layer — connects people who want to help with communities and organisations that need support.",
-    focus: ["Verified missions", "Contributions & donations", "Volunteering", "Mission progress", "Impact verification"],
-    currentPhase: 2,
-    accent: "journal",
-    summary: "A social impact initiative making giving, volunteering and community support more accessible and transparent.",
-    visibility: "public",
-    ownerId: "person-studio-lead",
-    createdAt: "2026-11-13",
-    updatedAt: "2026-11-13",
-    canonicalPath: "/ventures/neki",
-    seoTitle: "Neki — Social impact infrastructure",
-    seoDescription:
-      "Neki is a PlotArmour social impact initiative: verified missions, volunteering and transparent contributions in one place.",
-    tags: ["social-impact", "volunteering", "community"],
-    relatedContentIds: ["venture-convoke"],
   },
   {
     kind: "venture",
@@ -248,7 +137,7 @@ export const VENTURES: Venture[] = [
     focus: ["Inbound enquiry handling", "AI lead qualification", "Follow-up automation", "Sales pipeline", "After-sales workflows"],
     currentPhase: 2,
     accent: "engineering",
-    summary: "AI-powered acquisition and automation, exploring conversational and WhatsApp-based customer journeys.",
+    summary: "An internal-first exploration of conversational acquisition and follow-up workflows; no self-serve release is claimed.",
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: "2026-11-13",
