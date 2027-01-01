@@ -72,3 +72,7 @@ body{background:var(--ivory)}
 .cinema-copy .hero-actions{margin-bottom:22px}
 .stage-description{display:none}.motion-ready .stage-description{display:flex}
 @media(min-width:821px){.hero-inner{grid-template-rows:auto auto;align-content:center}}
+
+/* 11px floor: nothing functional reads smaller, at any width. */
+.brand-parent,.chapter-kicker,.model-badge,.model-label,.model-toolbar,.model-counter,.model-controls button span,.cinema-footer,.motion-caption{font-size:.6875rem}
+.model-badge{letter-spacing:.05em;flex-wrap:wrap}
