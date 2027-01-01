@@ -2,7 +2,7 @@ import type { Venture } from "../types";
 
 /** Public product and practice profiles. Statuses describe readiness, not traction. */
 const NOW = "2026-08-02";
-const UPDATED = "2026-08-14";
+const UPDATED = "2027-01-01";
 
 export const VENTURES: Venture[] = [
   {
@@ -24,7 +24,7 @@ export const VENTURES: Venture[] = [
     currentPhase: 1,
     accent: "ai",
     summary:
-      "Talent and community infrastructure connecting students, professionals, and organizations through opportunities, events, and living portfolios.",
+      "Exploratory talent and community infrastructure concept for connecting students, professionals and organizations.",
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: NOW,
@@ -89,7 +89,7 @@ export const VENTURES: Venture[] = [
     canonicalPath: "/ventures/verity",
     seoTitle: "Verity — Enterprise operations platform",
     seoDescription:
-      "Verity is PlotArmour Studio's enterprise operations platform: CRM, workforce, workflows, inventory, quality, and analytics, configured per industry.",
+      "Native Verity is in development; Verity Labs supports scoped operational demonstrations and implementations.",
     tags: ["enterprise", "operations", "field", "manufacturing"],
     relatedContentIds: ["venture-keystone"],
   },
@@ -113,10 +113,10 @@ export const VENTURES: Venture[] = [
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: "2026-08-02",
-    updatedAt: "2026-08-02",
+    updatedAt: UPDATED,
     canonicalPath: "/ventures/battalion",
     seoTitle: "Battalion — Interactive entertainment",
-    seoDescription: "Battalion is PlotArmour Studio's interactive gaming IP and multiplayer entertainment platform.",
+    seoDescription: "Battalion is an exploratory interactive entertainment initiative.",
     tags: ["gaming", "entertainment", "multiplayer"],
     relatedContentIds: []
   },
@@ -133,7 +133,7 @@ export const VENTURES: Venture[] = [
     thesis: "From the first enquiry to a real customer: AI-assisted lead qualification and follow-up, starting in WhatsApp.",
     problemStatement:
       "Businesses lose prospects between the first message and the sale because qualification, follow-up and handover run through scattered chats and spreadsheets.",
-    systemRole: "Acquisition layer — connects enquiries, communication and conversion to the business operating system.",
+    systemRole: "Internal-first exploration of how enquiry handling, communication and conversion can connect to business operations.",
     focus: ["Inbound enquiry handling", "AI lead qualification", "Follow-up automation", "Sales pipeline", "After-sales workflows"],
     currentPhase: 2,
     accent: "engineering",
@@ -141,7 +141,7 @@ export const VENTURES: Venture[] = [
     visibility: "public",
     ownerId: "person-studio-lead",
     createdAt: "2026-11-13",
-    updatedAt: "2026-11-13",
+    updatedAt: UPDATED,
     canonicalPath: "/ventures/relay",
     seoTitle: "Relay — AI-powered business acquisition",
     seoDescription:

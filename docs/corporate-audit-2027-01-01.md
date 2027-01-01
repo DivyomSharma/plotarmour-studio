@@ -17,3 +17,10 @@ Scope: existing main-site visual design, layout components, hero robot, Spline s
 - Production must be verified after approved merge/deployment, including real mobile and desktop, screen reader/keyboard, robot behaviour, navigation and forms; no DNS/hosting changes in this PR.
 - Retired pages use noindex headers and render a not-found state. Static SPA fallback may still return HTTP 200; use host-level 404/410 when routing access is available, and request search index refresh after release.
 - Performance, security and accessibility require full environment checks; no Lighthouse score or production verification is claimed.
+
+## Source verification (initial commit)
+- TypeScript compiler transpile syntax checks: all 27 changed TS/TSX/MJS files parsed with zero syntax diagnostics. This is not a full typecheck or application build.
+- 13 targeted static checks passed: byte-identical hero robot URL/load/render logic, five public venture profiles excluding retired names, no roster fetch, no public numeric figure component usage in About/Work, proof and blueprints separated, Keystone intake and privacy routes, retired routes excluded from sitemap with a noindex header, context-menu restored, no standalone app or style/media changes.
+- GitHub compare confirms exact changed file scope. GitHub Actions returned no push or pull_request workflow runs and no combined status checks on the initial commit. No private authenticated local checkout was available; full dependency build and rendered branch testing remain unverified.
+
+- Follow-up: all 11 modified TS/TSX modules in the follow-up also passed transpile syntax parsing with zero diagnostics. Final head includes 32 unique changed files; the two new public modules are privacy and homepage metadata changes (homepage module existed previously).

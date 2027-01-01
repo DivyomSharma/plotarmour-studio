@@ -60,8 +60,7 @@ export default function Ventures() {
           One ecosystem, different stages of readiness.
         </h1>
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-subtle">
-          Enterprise software, talent, consumer AI, games, social impact and sales automation. Some are operating, some are being
-          built, some are still research. They are listed by how far they have come.
+          Studio, Merch and Store provide scoped service and commerce enquiries. Keystone, Verity, Relay, Convoke and Battalion are developing or exploratory initiatives, each with its current readiness stated.
         </p>
 
         <div className="mt-8 grid gap-3 md:grid-cols-3">

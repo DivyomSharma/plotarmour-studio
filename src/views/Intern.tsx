@@ -91,7 +91,7 @@ const softBenefits = [
 
 const Intern = () => {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+    <main id="main" className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="studio-noise" />
       <SiteHeader />
 

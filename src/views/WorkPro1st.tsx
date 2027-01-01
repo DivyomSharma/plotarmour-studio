@@ -39,7 +39,7 @@ export default function WorkPro1st() {
               </p>
 
               <p className="text-xl leading-relaxed text-subtle">
-                A detailed lookup at how PlotArmour Studio redesigned the PRO1ST digital catalog, engineered a high-speed headless storefront, and automated the dealer acquisition pipeline.
+                A detailed lookup at how PlotArmour Studio redesigned the PRO1ST digital catalog, engineered a headless storefront designed for catalogue browsing, and automated the dealer acquisition pipeline.
               </p>
             </div>
             <a
@@ -131,7 +131,7 @@ export default function WorkPro1st() {
                     <tr>
                       <td className="py-4 pr-4 font-semibold text-ink">Online Store</td>
                       <td className="py-4 px-4 text-subtle/80">Standard template site with slow product loading.</td>
-                      <td className="py-4 pl-4 text-ink">Custom, high-speed headless storefront with rapid catalog navigation.</td>
+                      <td className="py-4 pl-4 text-ink">Custom, headless storefront designed for catalogue browsing with catalog navigation.</td>
                     </tr>
                     <tr>
                       <td className="py-4 pr-4 font-semibold text-ink">System Specification</td>

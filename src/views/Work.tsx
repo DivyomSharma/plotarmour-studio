@@ -73,7 +73,7 @@ const FIXED: Project[] = [
       h: 934,
     },
     link: "/store",
-    cta: "See the Store",
+    cta: "Explore bulk merchandise",
     tags: ["Bulk apparel", "Gifting", "Production"],
   },
 ];

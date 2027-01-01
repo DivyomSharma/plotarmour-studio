@@ -60,7 +60,7 @@ export default function Contact() {
     relatedVenture: entryType === "keystone" ? "Keystone" : "",
     problem: "",
     timeline: "",
-    heardVia: "",
+    heardVia: preset ? `Website: ${entryType}${entryType === "store" && ["artist", "community", "brand"].includes(audience) ? ` / ${audience}` : ""}` : "Website",
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -130,7 +130,7 @@ export default function Contact() {
   return (
     <StudioPage
       title="Contact · PlotArmour"
-      description="Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise."
+      description="Discuss business advisory, managed operations, custom software, websites, storefronts, partnerships or bulk merchandise."
       path="/contact"
       breadcrumb={[
         { label: "Home", href: "/" },

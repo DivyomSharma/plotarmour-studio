@@ -60,7 +60,7 @@ export default function About() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/ventures/keystone" className="studio-button studio-button-secondary">Keystone advisory <ArrowRight className="h-4 w-4" /></Link>
             <Link to="/store" className="studio-button studio-button-secondary">
-              The Store <ArrowRight className="h-4 w-4" />
+              Merch <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/capabilities" className="studio-button studio-button-secondary">
               Studio capabilities <ArrowRight className="h-4 w-4" />
