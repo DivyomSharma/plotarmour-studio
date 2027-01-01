@@ -19,7 +19,7 @@ Last updated: 2027-01-01
 - A push to `main` does not appear to deploy by itself: none was listed 45 seconds after a push on 2027-01-01. Check the project's Git connection in Vercel, or keep deploying by CLI.
 
 ## Open
-- Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The venture page, home page and footer link to it (on `fix/keystone-funnel`, not yet deployed).
+- Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The venture page, home page and footer link to it .
 - Keystone runs the 3D operating model from PR #26. Its layer names (Supply, Operations, People, Systems) are shared by the buttons, model labels and next section.
 - `claude/eager-goodall-13tbka` (Remotion brand film, 2026-10-12, no PR) is unmerged. `lovable-fallback` is kept and has nothing that `main` lacks.
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
@@ -27,5 +27,5 @@ Last updated: 2027-01-01
 - Keystone keeps functional text at 11px or larger (end of `cinematic.css`).
 - Keystone glass styles live in `glass.css` and `glass.js`. Header refraction is Chromium only; other browsers get frosted blur. The header is an SVG filter under a strict CSP, so no inline style attributes.
 - A full ecosystem audit from 2027-01-01 is kept outside this public repo: `D:/Code/pa-audit-2027-01-01.md`.
-- Branch `fix/keystone-funnel` (worktree `D:/Code/cxw/pa-fix`, not pushed): Keystone links, Keystone enquiry form writing to `contact_submissions`, PRO1ST link, unused team component removed.
+- `7a94d9d` is on `main` and the main site is deployed by CLI (2027-01-01). The Keystone project is NOT redeployed: its new enquiry form waits for the database.
 - BLOCKER (2027-01-01): the Supabase host used by the live site does not resolve (NXDOMAIN on public DNS), most likely a paused or removed project. Every live form that writes to it fails until the project is restored. Deploy the new Keystone form after that, then send one real test enquiry.
