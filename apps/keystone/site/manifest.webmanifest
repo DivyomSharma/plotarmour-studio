@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Keystone by PlotArmour",
+  "short_name": "Keystone",
+  "description": "Enterprise advisory and managed operations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eeece5",
+  "theme_color": "#222422",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
