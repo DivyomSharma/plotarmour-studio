@@ -19,6 +19,15 @@ assert not any(s in js for s in ['localStorage','sessionStorage','fetch(', 'XMLH
 assert h.xpath('//form[@id="brief-form"]//button[@type="submit"]')
 assert h.xpath('//noscript')
 assert len(h.xpath('//section[@id="practice"]//article'))==6
+assert all((root/x).exists() for x in h.xpath('//img[starts-with(@src,"./")]/@src'))
+assert 'workforce. engineered.' not in (root/'index.html').read_text().lower()
+assert h.xpath('//header//img[@class="brand-icon"]/@src')==['./assets/mark.svg']
+assert h.xpath('//header//img[@class="brand-name"]/@src')==['./assets/wordmark-navy.png']
+for c in ['#0A1B2E','#1565FF','#4DA3FF','#00C49A','#6B7280','#F2F4F7']: assert c in (root/'styles.css').read_text()
+assert 'font-family:Satoshi' in (root/'styles.css').read_text()
+assert 'font-family:Inter' in (root/'styles.css').read_text()
+for svg in ['mark.svg','mark-reverse.svg','icon.svg']: etree.parse(str(root/'assets'/svg))
+for logo in ['wordmark-navy.png','wordmark-white.png']: assert Image.open(root/'assets'/logo).mode=='RGBA'
 assert len(h.xpath('//section[@id="industries"]//details'))==5
 assert len(h.xpath('//a[@data-focus]'))==7
 options=[x.strip() for x in h.xpath('//select[@id="focus"]/option/text()')]

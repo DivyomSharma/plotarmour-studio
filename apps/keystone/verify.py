@@ -2,12 +2,12 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-import functools, json, re
+import functools, json, re, os
 from playwright.sync_api import sync_playwright
 BASE=Path(__file__).resolve().parent
 class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
-        self.send_header("Content-Security-Policy","default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy","default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self' https://cdn.fontshare.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'")
         super().end_headers()
     def log_message(self,*a): pass
 server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(BASE/"site")))
@@ -16,10 +16,13 @@ url=f"http://127.0.0.1:{server.server_address[1]}/"
 out=BASE/'evidence';out.mkdir(exist_ok=True)
 issues=[];results=[]
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+    browser=p.chromium.launch(executable_path=os.environ.get('KEYSTONE_TEST_CHROMIUM') or None,headless=True,args=['--no-sandbox'])
     for width,height in [(1440,960),(1024,768),(768,1024),(390,844),(360,800),(320,700)]:
         context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,permissions=['clipboard-read','clipboard-write'])
         page=context.new_page();errors=[];failed=[];external=[]
+        font_url='https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2'
+        if os.environ.get('KEYSTONE_TEST_SATOSHI_FILE'):
+            context.route(font_url, lambda route: route.fulfill(path=os.environ['KEYSTONE_TEST_SATOSHI_FILE'],content_type='font/woff2',headers={'Access-Control-Allow-Origin':'*'}))
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("console",lambda m:errors.append(m.text) if m.type=='error' else None)
         page.on("requestfailed",lambda req:failed.append(req.url))
@@ -27,6 +30,8 @@ with sync_playwright() as p:
         status=page.goto(url,wait_until='networkidle').status
         assert status==200
         page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.fonts.check('700 16px Satoshi')"), 'Satoshi brand font failed to load'
+        assert 'Satoshi' in page.locator('h1').evaluate("e=>getComputedStyle(e).fontFamily")
         page.screenshot(path=str(out/f'{width}-hero.png'))
         if width in (1440,390):page.screenshot(path=str(out/f'{width}-full.png'),full_page=True)
         over=page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
@@ -59,7 +64,7 @@ with sync_playwright() as p:
         assert q['subject']==['Keystone enquiry — Procurement & facilities']
         assert 'Synthetic QA company' in q['body'][0]
         assert 'Synthetic test only' in q['body'][0]
-        assert len(external)==0
+        assert all(u==font_url for u in external),external
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
         if width in [1440,390]:
             page.locator('#copy-draft').click()
@@ -67,10 +72,10 @@ with sync_playwright() as p:
         page.locator('#need').fill('Another synthetic update for reset')
         assert not page.locator('#draft-result').is_visible()
         # Check public static PWA files and crawler files.
-        for filename in ['manifest.webmanifest','robots.txt','sitemap.xml','assets/icon-192.png','assets/icon-512.png','assets/social-card.png','assets/manrope-bold.woff']:
+        for filename in ['manifest.webmanifest','robots.txt','sitemap.xml','assets/icon-192.png','assets/icon-512.png','assets/social-card.png','assets/inter-bold.woff']:
             assert context.request.get(url+filename).status==200
         assert not errors and not failed,(width, errors,failed)
-        results.append({'viewport':f'{width}x{height}','layout':'pass','menu':'pass','accordion':'pass','brief_validation':'pass','mailto_encoding':'pass','storage':'none','external_network':'none','console_errors':errors})
+        results.append({'viewport':f'{width}x{height}','layout':'pass','menu':'pass','accordion':'pass','brief_validation':'pass','mailto_encoding':'pass','storage':'none','external_network':'Fontshare font only','satoshi':'loaded','console_errors':errors})
         context.close()
     # No-JS users see direct routes only; no dead form or menu.
     c=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=False)
