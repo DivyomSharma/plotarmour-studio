@@ -9,7 +9,7 @@ Last updated: 2027-01-01
 - Merged remote branches were deleted. Each can be restored from its pull request.
 
 ## Production
-- `72dc14f` was deployed on 2027-01-01 with `vercel deploy --prod` and serves `www.plotarmour.in`. All 58 sitemap URLs returned 200 and unknown URLs 404.
+- `53992ab` (typing headline) was deployed on 2027-01-01 with `vercel deploy --prod` and serves `www.plotarmour.in`. The earlier `72dc14f` deploy had all 58 sitemap URLs at 200 and unknown URLs at 404.
 - Deploy from the Vercel account `divosharma`, team `divyom-sharmas-projects`, project `plotarmour-studio`. The older `divo1803` login gets `402` (team blocked).
 - Deploy from a clean checkout of `main`, because the main checkout holds uncommitted work.
 
