@@ -8,6 +8,8 @@ import { Spotlight } from "@/components/ui/spotlight";
 const HERO_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 const HERO_LINES = [
+  "We help businesses grow.",
+  "We plan people and procurement.",
   "We build business software.",
   "We design brands and websites.",
   "We automate work with AI.",
@@ -176,7 +178,7 @@ export function HomeHero() {
             id="hero-heading"
             className="font-display text-[clamp(2.5rem,4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-ink"
           >
-            <span className="sr-only">PlotArmour builds business software, designs brands and websites, automates work with AI, makes apparel and merchandise, and runs online stores.</span>
+            <span className="sr-only">PlotArmour — Business Acceleration Ecosystem.</span>
             {/* All lines occupy the same grid cell so changes never move the buying links. */}
             <span aria-hidden="true" className="grid">
               {HERO_LINES.map((line, index) => (
@@ -191,12 +193,12 @@ export function HomeHero() {
           </h1>
 
           <motion.p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-subtle md:text-xl" {...fade(0.24)}>
-            We build software, make apparel and run online stores for businesses, artists and communities. Based in India, open to working worldwide.
+            Business advisory, operations, technology, people, procurement and commerce. Based in India, open to working worldwide.
           </motion.p>
 
           <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.34)}>
             <Link to="/contact" className="studio-button studio-button-primary is-block">
-              Tell us what you’re building
+              Discuss your business
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/work" className="studio-button studio-button-secondary is-block">
@@ -206,6 +208,7 @@ export function HomeHero() {
           </motion.div>
 
           <nav aria-label="Choose what you need" className="mt-7 grid gap-2 border-t border-white/15 pt-4 sm:flex sm:flex-wrap sm:gap-x-6">
+            <Link to="/ventures/keystone" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Keystone advisory <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             <Link to="/services" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Technology <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             <Link to="/store" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Apparel &amp; Merch <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             <Link to="/launch-a-store" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink underline-offset-4 hover:underline">Launch a Store <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>

@@ -10,16 +10,16 @@ export default function Experiments() {
       kicker="Time-boxed & provisional"
       heading="Short experiments that test a signal."
       intro="Experiments are explicitly time-boxed and provisional. Each states a hypothesis, intended learning, and an end condition. They are how the Studio tests product, brand, and technical signals before committing."
-      cta={{ label: "Play Battalion", href: "https://thebattalion.xyz/", external: true }}
+      cta={{ label: "View Battalion concept", href: "/ventures/battalion" }}
       sections={[
         {
-          title: "Live experiment",
+          title: "Exploratory initiative",
           columns: 2,
           items: [
             {
               title: "Battalion",
-              body: "A tactical multiplayer game system built to test repeatable match depth, sharp interfaces, and live iteration. Playable now.",
-              meta: "Active · Product",
+              body: "An exploratory interactive entertainment concept. No public availability or commercial launch is claimed.",
+              meta: "Research · Product",
             },
           ],
         },

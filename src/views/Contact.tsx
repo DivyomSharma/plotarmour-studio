@@ -25,7 +25,8 @@ type Field = "name" | "email" | "organization" | "enquiryType" | "problem" | "co
 type Errors = Partial<Record<Field, string>>;
 
 const ENQUIRY_TYPES = [
-  "Merchandise, Bulk Apparel or Gifting (Store)",
+  "Business Advisory & Managed Operations (Keystone)",
+  "Merchandise, Bulk Apparel or Gifting (Merch)",
   "Custom Business Software",
   "Managed Store or Merchandise Drop",
   "Brand & Digital Product Development",
@@ -36,6 +37,7 @@ const ENQUIRY_TYPES = [
 ];
 
 const CONTACT_TYPES: Record<string, string> = {
+  keystone: "Business Advisory & Managed Operations (Keystone)",
   software: "Custom Business Software",
   apparel: "Merchandise, Bulk Apparel or Gifting (Store)",
   store: "Managed Store or Merchandise Drop",
@@ -55,10 +57,10 @@ export default function Contact() {
     organization: "",
     role: "",
     enquiryType: preset,
-    relatedVenture: "",
+    relatedVenture: entryType === "keystone" ? "Keystone" : "",
     problem: "",
     timeline: "",
-    heardVia: "",
+    heardVia: preset ? `Website: ${entryType}${entryType === "store" && ["artist", "community", "brand"].includes(audience) ? ` / ${audience}` : ""}` : "Website",
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -89,6 +91,7 @@ export default function Contact() {
 
   const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
+    if (loading) return;
     const e = validate();
     setErrors(e);
     setAttempt((n) => n + 1);
@@ -96,6 +99,7 @@ export default function Contact() {
     const ref = `PA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
     setLoading(true);
     setSubmitError("");
+    try {
     const { error } = await insertContact({
       name: values.name.trim(),
       email: values.email.trim(),
@@ -108,13 +112,17 @@ export default function Contact() {
       heard_via: values.heardVia.trim() || undefined,
       reference: ref,
     });
-    setLoading(false);
     if (error) {
       setSubmitError("Something went wrong — please try again or reach us on WhatsApp.");
       return;
     }
     setReference(ref);
     setSubmitted(true);
+    } catch {
+      setSubmitError("We could not confirm receipt. Contact us by email or WhatsApp, or try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
@@ -122,7 +130,7 @@ export default function Contact() {
   return (
     <StudioPage
       title="Contact · PlotArmour"
-      description="Tell PlotArmour what you need: custom business software, a website or storefront, a new paid partner offer, or bulk merchandise."
+      description="Discuss business advisory, managed operations, custom software, websites, storefronts, partnerships or bulk merchandise."
       path="/contact"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -134,7 +142,7 @@ export default function Contact() {
           {/* Form / confirmation */}
           <div>
             <h1 className="max-w-2xl font-display text-[clamp(2.2rem,5.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.035em] text-ink">
-              Tell us what you're building.
+              Tell us about your business.
             </h1>
             <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-subtle">
               Tell us the business problem and what you want customers or staff to be able to do.
@@ -149,9 +157,7 @@ export default function Contact() {
                 <h2 className="mt-4 font-display text-xl font-semibold text-ink">Enquiry received</h2>
                 <p className="mt-2 text-sm leading-relaxed text-subtle">
                   Your reference is{" "}
-                  <span className="font-mono text-ink">{reference}</span>. We read every enquiry
-                  and reply directly. We use your details only to respond to
-                  this enquiry.
+                  <span className="font-mono text-ink">{reference}</span>. Your submission was accepted. Keep this reference if you need to follow up.
                 </p>
                 <a
                   href={STUDIO.ventureEnquiry}
@@ -208,7 +214,7 @@ export default function Contact() {
                     onChange={(v) => set("problem", v)}
                     onBlur={() => validateField("problem")}
                     error={errors.problem}
-                    placeholder={entryType === "software" ? "Which workflow would you start with? Tell us how it works today." : entryType === "website" ? "What should visitors be able to do? Include your current website if you have one." : entryType === "partner" ? "Who are your customers, and what new service might they pay for?" : entryType === "store" ? (audience === "artist" ? "Tell us about the release, audience, artwork rights and timing." : audience === "community" ? "Who is the drop for? Share the group, estimated quantity and when you need it." : audience === "brand" ? "Tell us about your product range, current sales and what you want us to handle." : "What are you selling, who is it for and when do you want to launch?") : entryType === "apparel" ? "Tell us the garment, quantity, delivery location and required date." : "What do you need, and what would a good outcome look like?"}
+                    placeholder={entryType === "keystone" ? "Tell us what is changing in your business, which process or decision needs attention, and what a good outcome would be." : entryType === "software" ? "Which workflow would you start with? Tell us how it works today." : entryType === "website" ? "What should visitors be able to do? Include your current website if you have one." : entryType === "partner" ? "Who are your customers, and what new service might they pay for?" : entryType === "store" ? (audience === "artist" ? "Tell us about the release, audience, artwork rights and timing." : audience === "community" ? "Who is the drop for? Share the group, estimated quantity and when you need it." : audience === "brand" ? "Tell us about your product range, current sales and what you want us to handle." : "What are you selling, who is it for and when do you want to launch?") : entryType === "apparel" ? "Tell us the garment, quantity, delivery location and required date." : "What do you need, and what would a good outcome look like?"}
                   />
 
                   <TextField id="f-timeline" label="Desired timeline" hint="Optional" value={values.timeline} onChange={(v) => set("timeline", v)} />
@@ -227,8 +233,7 @@ export default function Contact() {
                         className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                       />
                       <span>
-                        I agree that PlotArmour Studio may use these details to respond to this
-                        enquiry.
+                        I agree that PlotArmour may use these details to respond to this enquiry. <Link to="/privacy" className="underline underline-offset-4">Privacy notice.</Link>
                       </span>
                     </label>
                     {errors.consent && <FieldError id="f-consent-err">{errors.consent}</FieldError>}

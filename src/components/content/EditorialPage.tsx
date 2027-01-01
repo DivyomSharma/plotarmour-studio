@@ -6,7 +6,7 @@ export interface EditorialSection {
   title: string;
   body?: string;
   /** Rendered as a card grid when present. */
-  items?: { title: string; body: string; meta?: string }[];
+  items?: { title: string; body: string; meta?: string; href?: string; ctaLabel?: string }[];
   columns?: 2 | 3;
 }
 
@@ -95,6 +95,7 @@ export function EditorialPage({
                     {item.meta && <p className="mono-label mb-2">{item.meta}</p>}
                     <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-subtle">{item.body}</p>
+                    {item.href && <Link to={item.href} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm text-ink underline underline-offset-4">{item.ctaLabel ?? "Explore"} <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>}
                   </div>
                 ))}
               </div>

@@ -122,7 +122,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
     id: "ventures",
     label: "Ventures",
-    description: "Operating companies with roadmaps, ownership, and compounding value.",
+    description: "Operating offerings and developing or exploratory initiatives with clearly stated readiness.",
     href: "/ventures",
     accent: "operations",
   },
@@ -407,28 +407,23 @@ export interface Leader {
 }
 
 export const LEADERSHIP: Leader[] = [
-  { name: "Divyom Sharma", slug: "divyom-sharma", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/divyomsharma/", foundersOffice: true },
-  { name: "Nakshatra Aggarwal", slug: "nakshatra-aggarwal", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/nakshatra-aggarwal/", foundersOffice: true },
+  { name: "Divyom Sharma", slug: "divyom-sharma", title: "Founder", linkedin: "https://www.linkedin.com/in/divyomsharma/", foundersOffice: true },
+  { name: "Nakshatra Aggarwal", slug: "nakshatra-aggarwal", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/nakshatra-aggarwal/", foundersOffice: true },
   { name: "Shubhankar Rakshit", slug: "shubhankar-rakshit", title: "CFO", linkedin: "https://www.linkedin.com/in/shubhankar-rakshit-ab36012aa/", foundersOffice: true },
   { name: "Ayushmaan Gaur", slug: "ayushmaan-gaur", title: "COO", linkedin: "https://www.linkedin.com/in/ayushmaan-gaur-20b544321/", foundersOffice: true },
 ];
 
 export const FOUNDERS_OFFICE = LEADERSHIP.filter((leader) => leader.foundersOffice);
 
-/** Names the live team sheet must not list: leaders (shown as cards) and people removed from the site. */
-export const ROSTER_EXCLUDED_NAMES = new Set(
-  [...LEADERSHIP.map((leader) => leader.name), "Rishit Sansanwal", "Ujjwal Khera"].map((name) => name.toLowerCase()),
-);
-
 export const STUDIO = {
   name: "PlotArmour Studio",
   mission:
-    "Ideas into reality. We build brands, products, technology and businesses.",
+    "Business Acceleration Ecosystem — advisory, technology, people, procurement and commerce.",
 
   status: "Actively building",
   ventureCount: VENTURES.length,
   mainSite: "https://plotarmour.in",
-  ventureEnquiry: "https://wa.me/8744069597",
+  ventureEnquiry: "https://wa.me/918744069597",
   careerEmail: "career.theplotarmour@gmail.com",
   internshipForm:
     "https://docs.google.com/forms/d/e/1FAIpQLSflq3iojscv-9dgWYQe55a3ScQqsNfgEbTqT_TnRRKDON3N2A/viewform?usp=dialog",

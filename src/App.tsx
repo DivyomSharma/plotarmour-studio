@@ -21,6 +21,7 @@ const InternRoleDetail = lazy(() => import("./views/InternRoleDetail"));
 const Team = lazy(() => import("./views/Team"));
 const Ventures = lazy(() => import("./views/Ventures"));
 const VentureDetail = lazy(() => import("./views/VentureDetail"));
+const Privacy = lazy(() => import("./views/Privacy"));
 const Contact = lazy(() => import("./views/Contact"));
 const Plotter = lazy(() => import("./views/Plotter"));
 const Store = lazy(() => import("./views/Store"));
@@ -141,6 +142,9 @@ const App = () => (
               </Suspense>
             }
           />
+          <Route path="/ventures/candor" element={<NotFound />} />
+          <Route path="/ventures/neki" element={<NotFound />} />
+          <Route path="/privacy" element={<Suspense fallback={routeFallback}><Privacy /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={routeFallback}><Contact /></Suspense>} />
           <Route path="/plotter" element={<Suspense fallback={routeFallback}><Plotter /></Suspense>} />
           <Route path="/plotter/support" element={<Suspense fallback={routeFallback}><Plotter /></Suspense>} />

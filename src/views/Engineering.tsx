@@ -44,7 +44,7 @@ export default function Engineering() {
       path="/engineering"
       breadcrumbLabel="Engineering"
       kicker="Design engineering"
-      heading="We don't design websites. We engineer the systems companies run on."
+      heading="We engineer the systems companies run on. We engineer the systems companies run on."
       intro="Engineering at PlotArmour is not a phase that starts once design is finished. It is the discipline that carries a decision from strategy through architecture, interface, deployment, and the iteration that follows — for our own ventures and for the companies we build with."
       cta={{ label: "Start a project", href: "/contact" }}
       sections={[

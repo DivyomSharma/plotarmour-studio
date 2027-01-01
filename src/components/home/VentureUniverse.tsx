@@ -16,7 +16,7 @@ const point = (i: number, n: number) => {
 export function VentureUniverse() {
   const reduce = useReducedMotion();
   const [activeSlug, setActiveSlug] = useState(
-    VENTURES.find((v) => v.slug === "verity")?.slug ?? VENTURES[0].slug,
+    VENTURES.find((v) => v.slug === "keystone")?.slug ?? VENTURES[0].slug,
   );
   const active = VENTURES.find((v) => v.slug === activeSlug) ?? VENTURES[0];
   const stageIndex = VENTURE_PIPELINE.findIndex((s) => s.id === active.stage);
@@ -33,7 +33,7 @@ export function VentureUniverse() {
             Different problems. One building philosophy.
           </h2>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
-            {VENTURES.length} ventures across technology, commerce, communities, human connection and entertainment.
+            Developing product and practice initiatives, alongside Studio, Merch and Store. Explore each initiative's actual readiness.
             Each stage is stated plainly: what is being built, what is still being researched.
           </p>
         </div>

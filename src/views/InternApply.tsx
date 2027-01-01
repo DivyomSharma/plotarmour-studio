@@ -11,7 +11,7 @@ const transition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const };
 
 const InternApply = () => {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+    <main id="main" className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="studio-noise" />
       <SiteHeader />
 

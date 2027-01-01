@@ -131,14 +131,14 @@ Draw the simplest path that handles most of the real cases. Keep a clear route f
     seoDescription:
       "The seven-stage method behind every PlotArmour Studio venture — the question each stage answers, its output, and the gate that decides whether it continues.",
     tags: ["method", "venture-building", "studio"],
-    relatedContentIds: ["venture-convoke", "venture-keystone", "venture-verity", "venture-candor", "venture-battalion"],
+    relatedContentIds: ["venture-convoke", "venture-keystone", "venture-verity", "venture-battalion"],
     body: `Most people picture company-building as an idea followed by a build. In practice the
 idea is the cheapest part. What decides whether a venture survives is the sequence of
 questions asked before anyone writes production code — and, more importantly, who is
 allowed to say no at each step.
 
 Every venture inside the Studio moves through the same seven stages. Convoke, Keystone,
-Verity, Candor, and Battalion are all somewhere on this path right now, and none of them
+Verity and other developing initiatives are examples of this path, and none of them
 skipped a step to get there.
 
 ## The seven stages

@@ -21,7 +21,8 @@ export default function VentureDetail() {
   const shell = (children: ReactNode, title = "Venture · PlotArmour") => (
     <StudioPage
       title={title}
-      description="A PlotArmour Studio venture profile — problem, system role, and updates."
+      description={venture?.seoDescription ?? "A PlotArmour initiative profile."}
+      robots={!venture && !isLoading ? "noindex, follow" : undefined}
       path={`/ventures/${slug}`}
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -41,7 +42,7 @@ export default function VentureDetail() {
       <div className="container-wide py-16">
         <StateEmpty
           title="Venture not found"
-          body="This venture doesn't exist or isn't public yet. Browse the ventures index to find the operating companies in the ecosystem."
+          body="This venture doesn't exist or isn't public yet. Browse the ventures index to find the current offerings and initiatives."
           action={{ label: "All ventures", href: "/ventures" }}
         />
       </div>
@@ -58,7 +59,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
   // Only sections with public material appear in the anchor nav (PRD §16.2).
   const sections = [
     { id: "overview", label: "Overview" },
-    { id: "build", label: "Build" },
+    { id: "build", label: v.slug === "keystone" ? "Engagement" : "Build" },
     { id: "problem", label: "Problem" },
     ...(updates && updates.length ? [{ id: "updates", label: "Updates" }] : []),
     ...(related && related.length ? [{ id: "documentation", label: "Related" }] : []),
@@ -87,7 +88,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
               className="grid h-14 w-14 shrink-0 place-items-center rounded-md border border-[var(--hairline-strong)] bg-surface-1 font-mono text-sm font-semibold text-ink overflow-hidden"
               style={{ boxShadow: `inset 0 0 0 1px ${accentVar[v.accent]}33` }}
             >
-              {["convoke", "keystone", "candor", "battalion"].includes(v.slug) ? (
+              {["convoke", "keystone", "battalion"].includes(v.slug) ? (
                 <img
                   src={`/assets/logos/${v.slug}.png`}
                   alt={`${v.name} logo`}
@@ -121,7 +122,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           <Meta label="Stage">{STAGE_LABEL[v.stage]}</Meta>
           <Meta label="Status">{statusLabel}</Meta>
-          <Meta label="Owner">PlotArmour</Meta>
+          <Meta label="Ecosystem">PlotArmour</Meta>
           <Meta label="Updated">{formatDate(v.updatedAt)}</Meta>
         </dl>
       </section>
@@ -146,8 +147,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         <Block id="overview" title="Overview">
           <p className="max-w-[68ch] text-base leading-relaxed text-ink">{v.systemRole}</p>
           <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-subtle">
-            Availability: {statusLabel}. This venture is in active development within the Studio; no
-            public traction or customer figures are claimed.
+            Status: {statusLabel}. This profile describes its current scope, not a claim of commercial availability or traction.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {v.focus.map((f) => (
@@ -162,7 +162,13 @@ function VentureBody({ venture: v }: { venture: Venture }) {
         </Block>
 
         {/* Build — where the venture actually is, and what it is built on */}
-        <Block id="build" title="Build">
+        <Block id="build" title={v.slug === "keystone" ? "How an engagement works" : "Build"}>
+          {v.slug === "keystone" ? (
+            <div className="space-y-4 max-w-[68ch]">
+              <p className="text-subtle">Start with a conversation about your current business, desired outcome and constraints. Agree the diagnostic, deliverables, responsibilities and commercial terms before work starts. Workforce and procurement arrangements depend on confirmed requirements and qualified delivery capacity.</p>
+              <Link to="/contact?type=keystone" className="studio-button studio-button-primary">Discuss your business <ArrowUpRight className="h-4 w-4" /></Link>
+            </div>
+          ) : <>
           <PhaseRail current={v.currentPhase} />
 
           <div className="mt-10">
@@ -186,13 +192,15 @@ function VentureBody({ venture: v }: { venture: Venture }) {
               </p>
             )}
           </div>
+          {v.slug === "verity" && <Link to="/contact?type=software" className="studio-button studio-button-primary mt-6">Discuss an operational pilot <ArrowUpRight className="h-4 w-4" /></Link>}
+          </>}
         </Block>
 
         {/* Problem */}
         <Block id="problem" title="Problem">
           <p className="max-w-[68ch] text-base leading-relaxed text-ink">{v.problemStatement}</p>
           <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">
-            Framed as a hypothesis — validated through Studio research.
+            Problem framing, not a claim of market validation.
           </p>
         </Block>
 

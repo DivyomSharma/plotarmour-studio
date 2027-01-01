@@ -20,7 +20,7 @@ export function FoundersOfficeHome() {
           </p>
         </div>
 
-        <Link to="/team" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-4 hover:underline">Meet the full team <ArrowRight className="h-4 w-4" /></Link>
+        <Link to="/team" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-4 hover:underline">Meet the leadership <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
     <LeadershipCards leaders={FOUNDERS_OFFICE} />

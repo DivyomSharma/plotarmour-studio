@@ -1,16 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useVentures } from "@/hooks/useContent";
-import { VENTURE_COVERS } from "@/content/ventureCovers";
-import { STUDIO_FIGURES } from "@/content/figures";
-import { STAGE_LABEL } from "@/content/studio";
-import { Blueprints } from "@/components/work/Blueprints";
-import { BLUEPRINTS } from "@/content/workListings";
 
-type Kind = "client" | "store" | "venture";
+type Kind = "client" | "store";
 
 interface Project {
   slug: string;
@@ -29,14 +23,12 @@ interface Project {
 const KIND_LABEL: Record<Kind, string> = {
   client: "Client build",
   store: "Store",
-  venture: "Venture",
 };
 
 const FILTER_LABEL: Record<"all" | Kind, string> = {
   all: "All work",
   client: "Client builds",
   store: "Store",
-  venture: "Ventures",
 };
 
 const FIXED: Project[] = [
@@ -47,7 +39,7 @@ const FIXED: Project[] = [
     kind: "client",
     type: "Manufacturing quality and operations",
     description:
-      "A factory quality platform for Carxen, an automotive seat-cover manufacturer. A mobile-first PWA that replaced paper QC with role-specific workflows, automatic inspection templates and photo-verified sign-off. It later grew into Verity.",
+      "A factory quality platform for Carxen, an automotive seat-cover manufacturer. A mobile-first PWA that replaced paper QC with role-specific workflows, automatic inspection templates and photo-verified sign-off. This work informs our operations software direction.",
     image: { src: "/images/work-veda.webp", alt: "VEDA quality-control screens on a phone and tablet", w: 1600, h: 828 },
     link: "/work/veda",
     cta: "Read the case study",
@@ -69,9 +61,9 @@ const FIXED: Project[] = [
   {
     slug: "institutional",
     name: "Institutional merchandise",
-    stage: "Ongoing",
+    stage: "Previous work",
     kind: "store",
-    type: `${STUDIO_FIGURES.merchAndCompany[2].value}+ institutions`,
+    type: "Bulk apparel programmes",
     description:
       "Coordinated apparel programmes for universities, societies, events and companies: artwork, approvals, quantity planning, production, quality checks and fixed delivery dates.",
     image: {
@@ -81,7 +73,7 @@ const FIXED: Project[] = [
       h: 934,
     },
     link: "/store",
-    cta: "See the Store",
+    cta: "Explore bulk merchandise",
     tags: ["Bulk apparel", "Gifting", "Production"],
   },
 ];
@@ -118,32 +110,9 @@ const INSPECTOR_PROJECTS = [
 ] as const;
 
 export default function Work() {
-  const { data: ventures } = useVentures();
   const [filter, setFilter] = useState<"all" | Kind>("all");
 
-  const ventureItems = useMemo<Project[]>(
-    () =>
-      (ventures ?? []).map((v) => {
-        const cover = VENTURE_COVERS[v.slug];
-        return {
-          slug: v.slug,
-          name: v.name,
-          kind: "venture",
-          stage: STAGE_LABEL[v.stage],
-          type: v.domain,
-          description: v.summary,
-          image: cover
-            ? { src: cover.src, alt: cover.alt, w: 1600, h: 1067 }
-            : { src: `/assets/ventures/${v.slug}.png`, alt: "", w: 1600, h: 1067 },
-          link: v.canonicalPath,
-          cta: "Open venture",
-          tags: v.tags.slice(0, 2),
-        };
-      }),
-    [ventures],
-  );
-
-  const all = useMemo(() => [...FIXED, ...ventureItems], [ventureItems]);
+  const all = FIXED;
   const items = filter === "all" ? all : all.filter((p) => p.kind === filter);
   const count = (k: "all" | Kind) => (k === "all" ? all.length : all.filter((p) => p.kind === k).length);
 
@@ -152,7 +121,7 @@ export default function Work() {
   return (
     <StudioPage
       title="Work · PlotArmour"
-      description="Selected PlotArmour work: client products like VEDA and PRO1ST, institutional merchandise programmes from the Store, and the ventures we build ourselves."
+      description="Selected client software and institutional merchandise work, separate from concepts and example scopes."
       path="/work"
       breadcrumb={[
         { label: "Home", href: "/" },
@@ -164,16 +133,15 @@ export default function Work() {
           Things we have shipped, worn and launched.
         </h1>
         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-subtle">
-          Software for clients, merchandise for institutions, and companies of our own. The same team works across all
-          three.
+          Selected software for clients and merchandise programmes for institutions. Proposed systems are listed separately as example scopes.
         </p>
-        <a href="#blueprints" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink">
-          See {BLUEPRINTS.length} systems we can build for you
-          <ArrowRight className="h-4 w-4 rotate-90" />
-        </a>
+        <Link to="/solutions" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-[var(--hairline-strong)] underline-offset-4 hover:decoration-ink">
+          Explore example solution scopes
+          <ArrowRight className="h-4 w-4" />
+        </Link>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter work">
-          {(["all", "client", "store", "venture"] as const).map((k) => {
+          {(["all", "client", "store"] as const).map((k) => {
             const on = filter === k;
             return (
               <button
@@ -207,7 +175,6 @@ export default function Work() {
 
         <WorkInspector />
 
-        <Blueprints />
 
         <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[var(--hairline-strong)] pt-10 md:flex-row md:items-end">
           <p className="max-w-[22ch] font-display text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">

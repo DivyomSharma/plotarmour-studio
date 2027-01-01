@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { FOOTER_GROUPS } from "@/content/navigation";
-import { STUDIO, VENTURES } from "@/content/studio";
+import { ECOSYSTEM_LINKS, FOOTER_GROUPS } from "@/content/navigation";
+import { STUDIO } from "@/content/studio";
 import { supabase } from "@/lib/supabase";
 import { MERCH_URL } from "@/content/figures";
 import { REGISTRATIONS, whatsappLink } from "@/content/contact";
@@ -17,20 +17,26 @@ export function Footer() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!consent || !email) return;
+    if (loading || !consent) return;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setSubmitError("Enter a valid email address."); return; }
     setLoading(true);
     setSubmitError("");
     // Upsert — re-subscribing a lapsed address restores 'active' status cleanly.
+    try {
     const { error } = await supabase
       .from("newsletter_subscribers")
       .upsert({ email: email.trim() }, { onConflict: "email" })
       .select();
-    setLoading(false);
     if (error) {
       setSubmitError("Something went wrong — try again.");
       return;
     }
     setSubmitted(true);
+    } catch {
+      setSubmitError("Subscription could not be confirmed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -50,10 +56,10 @@ export function Footer() {
             <div className="mt-6">
               <p className="mono-label">Ecosystem</p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {VENTURES.map((v) => (
-                  <li key={v.slug}>
+                {ECOSYSTEM_LINKS.map((v) => (
+                  <li key={v.href}>
                     <Link
-                      to={`/ventures/${v.slug}`}
+                      to={v.href}
                       className="inline-flex items-center gap-2 rounded-md border border-[var(--hairline)] bg-surface-1 px-3 py-1.5 text-xs text-ink transition-colors duration-fast hover:border-[var(--hairline-strong)]"
                     >
                       <span className="font-mono text-[10px] text-subtle">{v.mark}</span>
@@ -71,10 +77,9 @@ export function Footer() {
               <p className="mt-3 rounded-md border border-engineering/25 bg-engineering/10 px-4 py-3 text-sm text-ink">
                 Thanks — you're on the list. We'll only send PlotArmour updates.
               </p>
-            ) : submitError ? (
-              <p className="mt-3 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{submitError}</p>
             ) : (
               <form onSubmit={onSubmit} className="mt-3 space-y-3" noValidate>
+                {submitError && <p role="alert" className="rounded-md border border-red-500/30 px-4 py-3 text-sm text-red-400">{submitError}</p>}
                 <label htmlFor="footer-email" className="sr-only">
                   Work email
                 </label>
@@ -95,7 +100,7 @@ export function Footer() {
                     className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                   />
                   <span>
-                    I agree to receive PlotArmour updates by email. I can unsubscribe at any time.
+                    I agree to receive PlotArmour updates by email. I can request removal at any time. <Link to="/privacy" className="underline underline-offset-4">Privacy notice.</Link>
                   </span>
                 </label>
                 <button
@@ -148,7 +153,7 @@ export function Footer() {
           </div>
           <span className="inline-flex items-center gap-2 font-mono">
             <span className="h-1.5 w-1.5 rounded-full bg-engineering" />
-            {STUDIO.status} · {STUDIO.ventureCount} ventures
+            {STUDIO.status}
           </span>
         </div>
         <ul className="mt-5 flex flex-col gap-1 text-xs text-subtle md:flex-row md:flex-wrap md:gap-x-5" aria-label="Business registrations">

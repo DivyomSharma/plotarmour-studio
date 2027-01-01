@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from "react-router-dom";
-import { ArrowRight, ShieldCheck, Hammer } from "lucide-react";
+import { ArrowRight, Hammer } from "lucide-react";
 import { StudioPage } from "@/components/site/StudioPage";
 import { useAuth } from "@/auth/AuthContext";
 
@@ -15,9 +15,9 @@ export default function Auth() {
   const { signIn } = useAuth();
   const from = (location.state as { from?: string } | null)?.from;
 
-  const enter = (role: "builder" | "admin") => {
+  const enter = (role: "builder") => {
     signIn(role);
-    navigate(from ?? (role === "admin" ? "/admin" : "/dashboard"), { replace: true });
+    navigate(from?.startsWith("/dashboard") ? from : "/dashboard", { replace: true });
   };
 
   return (
@@ -25,6 +25,7 @@ export default function Auth() {
       title="Sign in · PlotArmour Studio"
       description="Preview the PlotArmour Studio authenticated workspace."
       path="/auth"
+      robots="noindex, nofollow"
     >
       <section className="container-read py-16 md:py-24">
         <p className="mono-label">Workspace preview</p>
@@ -32,8 +33,7 @@ export default function Auth() {
           Enter the workspace.
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-subtle">
-          This is a demonstration of the authenticated builder and admin surfaces. Pick a role to
-          preview it — no account or password is required or collected.
+          This is a demonstration of the builder workspace. Enter the preview — no account or password is required or collected.
         </p>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -52,20 +52,6 @@ export default function Auth() {
             </span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => enter("admin")}
-            className="group flex flex-col items-start rounded-lg border border-[var(--hairline)] bg-surface-1 p-6 text-left transition-colors duration-standard hover:border-[var(--hairline-strong)]"
-          >
-            <span className="grid h-10 w-10 place-items-center rounded-md border border-[var(--hairline-strong)] text-operations">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            <h2 className="mt-4 font-display text-lg font-semibold text-ink">Enter as Studio admin</h2>
-            <p className="mt-2 text-sm leading-relaxed text-subtle">Applications, projects, and the action queue.</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-subtle group-hover:text-ink">
-              Go to admin <ArrowRight className="h-4 w-4" />
-            </span>
-          </button>
         </div>
 
         <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">
