@@ -76,3 +76,4 @@ body{background:var(--ivory)}
 /* 11px floor: nothing functional reads smaller, at any width. */
 .brand-parent,.chapter-kicker,.model-badge,.model-label,.model-toolbar,.model-counter,.model-controls button span,.cinema-footer,.motion-caption{font-size:.6875rem}
 .model-badge{letter-spacing:.05em;flex-wrap:wrap}
+@media(max-width:360px){.model-badge{position:static;margin-bottom:6px}}
