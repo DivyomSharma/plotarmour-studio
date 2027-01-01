@@ -26,55 +26,58 @@ const media = window.matchMedia('(min-width: 821px)');
 media.addEventListener('change', () => { if (media.matches) closeMenu(); });
 const form = document.querySelector('#brief-form');
 const focusField = document.querySelector('#focus');
-const result = document.querySelector('#draft-result');
-const mail = document.querySelector('#draft-link');
-const preview = document.querySelector('#draft-preview');
-const status = document.querySelector('#draft-status');
-const copy = document.querySelector('#copy-draft');
+const button = form.querySelector('button[type="submit"]');
+const status = document.querySelector('#form-status');
+const fallback = document.querySelector('#mail-fallback');
 const address = 'theplotarmour@gmail.com';
-let subject = '';
-let body = '';
-function clearDraft() {
-  result.hidden = true; preview.value = ''; status.textContent = '';
-  mail.href = 'mailto:' + address;
-  subject = ''; body = '';
-}
+// Publishable anon key, the same one the main site ships. Row-level security allows insert only.
+const endpoint = 'https://uladioxfshywugmjgfou.supabase.co/rest/v1/contact_submissions';
+const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsYWRpb3hmc2h5d3VnbWpnZm91Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MzY5NTcsImV4cCI6MjEwMjIxMjk1N30.t8ABVIJILqbMx3aM3b4ntsDqQCbfVNwjxZVsq-8P-4c';
+let sending = false;
 document.querySelectorAll('[data-focus]').forEach(link => {
-  link.addEventListener('click', () => {
-    focusField.value = link.dataset.focus;
-    clearDraft();
-  });
+  link.addEventListener('click', () => { focusField.value = link.dataset.focus; });
 });
-form.addEventListener('input', clearDraft);
-form.addEventListener('submit', event => {
+['company', 'name', 'need'].forEach(field => {
+  form.elements[field].addEventListener('input', () => form.elements[field].setCustomValidity(''));
+});
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
-  const company = form.elements.company.value.trim();
-  const focus = focusField.value;
-  const need = form.elements.need.value.trim();
-  if (need.length < 12) {
-    form.elements.need.setCustomValidity('Please add a little more detail (at least 12 characters).');
-    form.elements.need.reportValidity();
-    return;
+  if (sending) return;
+  const value = field => form.elements[field].value.trim();
+  for (const [field, minimum] of [['name', 1], ['company', 1], ['need', 12]]) {
+    form.elements[field].setCustomValidity(value(field).length < minimum ? 'Please add a little more detail.' : '');
   }
-  subject = 'Keystone enquiry — ' + focus;
-  body = 'Hello Keystone team,\n\nI would like to discuss the following requirement.\n\n'
-      + (company ? 'Organisation: ' + company + '\n' : '')
-      + 'Area: ' + focus + '\n\nObjective / current situation:\n' + need + '\n\nPlease let me know the appropriate next step.\n';
-  mail.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  preview.value = 'To: ' + address + '\nSubject: ' + subject + '\n\n' + body;
-  result.hidden = false;
-  status.textContent = 'Draft prepared, not sent.';
-  mail.focus();
-});
-form.elements.need.addEventListener('input', () => form.elements.need.setCustomValidity(''));
-copy.addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  const focus = focusField.value;
+  const reference = 'KS-' + Date.now().toString(36).toUpperCase();
+  sending = true;
+  button.disabled = true;
+  fallback.hidden = true;
+  status.textContent = 'Sending…';
   try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard not available');
-    await navigator.clipboard.writeText(preview.value);
-    status.textContent = 'Draft copied. Nothing has been sent.';
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        name: value('name'),
+        email: value('email'),
+        organization: value('company'),
+        enquiry_type: 'Business Advisory & Managed Operations (Keystone)',
+        related_venture: 'Keystone',
+        problem: 'Area: ' + focus + '\n\n' + value('need'),
+        heard_via: 'keystone.plotarmour.in',
+        reference
+      })
+    });
+    if (!response.ok) throw new Error('Rejected');
+    form.reset();
+    status.textContent = 'Enquiry received. Your reference is ' + reference + '.';
   } catch {
-    preview.focus(); preview.select();
-    status.textContent = 'Select and copy the text below. Nothing has been sent.';
+    fallback.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Keystone enquiry — ' + focus) + '&body=' + encodeURIComponent(value('need'));
+    fallback.hidden = false;
+    status.textContent = 'We could not confirm receipt. Your text is still here.';
+  } finally {
+    sending = false;
+    button.disabled = false;
   }
 });

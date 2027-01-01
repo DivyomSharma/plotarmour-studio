@@ -396,7 +396,7 @@ const llmsLines = [
   "> PlotArmour is an India-based Business Acceleration Ecosystem bringing business advisory, technology, people, procurement and commerce together through scoped engagements.",
   "",
   "## What PlotArmour offers",
-  "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Enquire at /ventures/keystone; scope and delivery arrangements are agreed case by case.",
+  "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Site: https://keystone.plotarmour.in/ ; scope and delivery arrangements are agreed case by case.",
   "- Verity: native platform in development; Labs supports scoped demonstrations and implementations. Relay is internal-first exploration. Convoke and Battalion are exploratory.",
   "- Apparel & Merch: custom garments and bulk merchandise. Request a quote through https://merch.plotarmour.in/order.",
   "- Launch a Store: managed storefronts and merchandise drops for artists, communities and independent brands. Scope, markets and fulfilment are agreed before launch.",

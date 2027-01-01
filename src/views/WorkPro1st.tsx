@@ -43,7 +43,7 @@ export default function WorkPro1st() {
               </p>
             </div>
             <a
-              href="https://pro1st.vercel.app"
+              href="https://pro1st.in"
               target="_blank"
               rel="noopener noreferrer"
               className="studio-button studio-button-primary inline-flex items-center gap-2"

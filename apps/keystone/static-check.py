@@ -15,9 +15,12 @@ assert all((root/x).exists() for x in h.xpath('//link[starts-with(@href,"./")]/@
 for x in regex.findall(r'url\("\./([^"]+)"\)',(root/'styles.css').read_text()): assert (root/x).exists(),x
 for fp in root.rglob('*.woff'): assert fp.read_bytes()[:4]==b'wOFF'
 js=(root/'app.js').read_text()
-assert not any(s in js for s in ['localStorage','sessionStorage','fetch(', 'XMLHttpRequest', 'sendBeacon','window.open'])
+assert not any(s in js for s in ['localStorage','sessionStorage', 'XMLHttpRequest', 'sendBeacon','window.open'])
 assert h.xpath('//form[@id="brief-form"]//button[@type="submit"]')
 assert h.xpath('//noscript')
+assert js.count('fetch(')==1 and '/rest/v1/contact_submissions' in js
+assert h.xpath('//form[@id="brief-form"]//input[@id="consent"][@required]')
+assert "connect-src 'self' https://" in (root/'vercel.json').read_text()
 assert len(h.xpath('//section[@id="practice"]//article'))==6
 assert all((root/x).exists() for x in h.xpath('//img[starts-with(@src,"./")]/@src'))
 assert 'workforce. engineered.' not in (root/'index.html').read_text().lower()
@@ -44,4 +47,4 @@ assert Image.open(root/'assets/social-card.png').size==(1200,630)
 assert m['scope']=='/' and m['start_url']=='/'
 etree.parse(str(root/'sitemap.xml'))
 assert (root/'robots.txt').read_text().count('https://keystone.plotarmour.in/sitemap.xml')==1
-print('PASS static markup: 1 H1, unique IDs, anchors, field labels/aria-controls, assets/fonts, contact scope mapping, no network/store APIs, manifest 192/512 icons, crawler metadata and CSP.')
+print('PASS static markup: 1 H1, unique IDs, anchors, field labels/aria-controls, assets/fonts, contact scope mapping, one enquiry endpoint, consent field, no storage APIs, manifest 192/512 icons, crawler metadata and CSP.')

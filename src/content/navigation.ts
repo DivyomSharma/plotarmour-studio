@@ -114,7 +114,7 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
 ];
 
 export const ECOSYSTEM_LINKS = [
-  { name: "Keystone", mark: "KS", href: "/ventures/keystone" },
+  { name: "Keystone", mark: "KS", href: "https://keystone.plotarmour.in/" },
   { name: "Studio", mark: "ST", href: "/services" },
   { name: "Verity", mark: "VR", href: "/ventures/verity" },
   { name: "Relay", mark: "RL", href: "/ventures/relay" },

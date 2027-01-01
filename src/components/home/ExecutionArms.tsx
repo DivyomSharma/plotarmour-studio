@@ -60,6 +60,7 @@ export function ExecutionArms() {
             Start with the work you need today. Keystone brings business advisory and managed operations into the same conversation as technology, apparel and commerce.
           </p>
           <Link to="/ventures/keystone" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline underline-offset-4">Explore Keystone advisory <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>
+          <a href="https://keystone.plotarmour.in/" className="mt-5 ml-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline underline-offset-4">Visit the Keystone site <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>
         </div>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-3">

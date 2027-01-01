@@ -50,7 +50,7 @@
         <div class="hero-copy cinema-copy">
           <p class="eyebrow chapter-kicker"><span class="dot"></span> 01 / CONNECTING THE BUSINESS</p>
           <h1 id="hero-title">Complexity,<br><span class="hero-line">made <em>workable.</em></span></h1>
-          <p class="hero-intro">Enterprise advisory and managed operations by PlotArmour. We help growing businesses bring direction, people, procurement and technology into a workable operating model.</p>
+          <p class="hero-intro">A developing PlotArmour practice in enterprise advisory and managed operations. We help growing businesses bring direction, people, procurement and technology into a workable operating model.</p>
           <div class="hero-actions"><a class="button primary" href="#enquire">Discuss your business <span aria-hidden="true">↗</span></a><a class="text-link" href="#practice">Explore practices <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="model-stage">
@@ -161,14 +161,17 @@
       <div class="container enquiry-grid">
         <div class="enquiry-copy"><p class="eyebrow"><span class="section-n">10</span> Get in touch</p><h2>Let's talk about<br>what comes next.</h2><p>Tell us what your business needs to change or what you'd like to build. A defined starting point is enough.</p><div class="contact-routes"><a href="mailto:theplotarmour@gmail.com?subject=Keystone%20business%20enquiry">theplotarmour@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.plotarmour.in/contact">Use PlotArmour's enquiry form <span aria-hidden="true">↗</span></a></div></div>
         <form id="brief-form" class="brief-form">
-          <p class="form-label">PREPARE AN ENQUIRY</p>
-          <div class="field"><label for="company">Business / organisation <span>(optional)</span></label><input id="company" name="company" maxlength="120" autocomplete="organization" placeholder="Your organisation"></div>
+          <p class="form-label">SEND AN ENQUIRY</p>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" maxlength="120" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="200" autocomplete="email" required></div>
+          <div class="field"><label for="company">Business / organisation</label><input id="company" name="company" maxlength="120" autocomplete="organization" placeholder="Your organisation" required></div>
           <div class="field"><label for="focus">Area of interest</label><select id="focus" name="focus" required><option value="">Choose an area</option><option>Strategy &amp; transformation</option><option>Operations &amp; organisation</option><option>Workforce &amp; managed HR</option><option>Procurement &amp; facilities</option><option>Commercial growth &amp; market entry</option><option>Technology &amp; digital transformation</option><option>Delivery &amp; channel partnership</option><option>Other / not sure yet</option></select></div>
           <div class="field"><label for="need">What are you trying to achieve?</label><textarea id="need" name="need" minlength="12" maxlength="1000" rows="4" required placeholder="A short description of your objective and the current issue."></textarea></div>
-          <p class="privacy-note">Do not enter confidential or personal records. This creates an email draft on your device; Keystone does not automatically send or store these fields.</p>
-          <button type="submit" class="button primary">Prepare email draft <span aria-hidden="true">↗</span></button>
-          <div id="draft-result" class="draft-result" hidden><p>Your draft is ready. Open it in your email app, or copy it to send from your preferred account.</p><div class="draft-actions"><a id="draft-link" href="mailto:theplotarmour@gmail.com">Open email app ↗</a><button id="copy-draft" type="button">Copy draft</button></div><p id="draft-status" role="status" aria-live="polite"></p><textarea id="draft-preview" readonly rows="6" aria-label="Prepared email draft"></textarea></div>
-          
+          <p class="privacy-note">Do not enter confidential or personal records. PlotArmour stores these details to respond to you. <a href="https://www.plotarmour.in/privacy">Privacy notice</a></p>
+          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>I agree that PlotArmour may use these details to respond to this enquiry.</span></label>
+          <button type="submit" class="button primary">Send enquiry <span aria-hidden="true">↗</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          <a id="mail-fallback" class="mail-fallback" href="mailto:theplotarmour@gmail.com" hidden>Send it by email instead ↗</a>
         </form><noscript><p>Use the direct email link or PlotArmour’s enquiry form to contact us.</p></noscript>
       </div>
     </section>
@@ -177,7 +180,7 @@
     <div class="container footer-main">
       <div><a href="#top" class="footer-logo" aria-label="Keystone home"><img src="./assets/mark-reverse.svg" alt="" width="41" height="38"><span><img src="./assets/wordmark-white.png" alt="Keystone" width="151" height="31"><span class="brand-parent">BY PLOTARMOUR</span></span></a><p>Enterprise advisory &amp; managed operations.<br>Part of PlotArmour, India.</p></div>
       <nav aria-label="Footer"><a href="#approach">Approach</a><a href="#practice">Practices</a><a href="#industries">Industries</a><a href="#partners">Partner enquiries</a><a href="https://www.plotarmour.in/">PlotArmour website ↗</a></nav>
-      <div><p class="footer-privacy">This standalone informational site does not collect or store enquiry fields. Sending an email or using PlotArmour's main contact form follows the relevant contact route's own data handling.</p><a href="#enquire">Contact Keystone ↗</a></div>
+      <div><p class="footer-privacy">Enquiries sent with the form on this page are stored by PlotArmour so that we can reply. Sending an email follows your email provider's own data handling.</p><a href="#enquire">Contact Keystone ↗</a></div>
     </div>
     <div class="container footer-bottom"><span>© 2027 PlotArmour. Keystone is a PlotArmour practice.</span><a href="#top">Back to top ↑</a></div>
   </footer>

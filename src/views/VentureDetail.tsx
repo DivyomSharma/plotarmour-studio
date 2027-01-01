@@ -112,7 +112,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
               rel="noopener noreferrer"
               className="studio-button studio-button-secondary"
             >
-              Visit product <ArrowUpRight className="h-4 w-4" />
+              {v.slug === "keystone" ? "Visit the Keystone site" : "Visit product"} <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>
