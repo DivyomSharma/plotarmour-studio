@@ -8,13 +8,13 @@ Last updated: 2027-01-01
 - `tsc -p tsconfig.app.json` reports errors in FloatingContact, Fields, TeamPreviewSection and two admin views. The three merged PRs did not touch those files.
 - Merged remote branches were deleted. Each can be restored from its pull request.
 
-## Blocked: production deploy
-- The last production deployment GitHub records is `e37ed5c` (2026-12-17). Nothing after it is live.
-- The Vercel CLI returns `402`: "Your Team exceeded our fair use limits and has been blocked" (team `divoproject`, project `plotarmour-studio`). See http://vercel.link/fair-use.
+## Production
+- `72dc14f` was deployed on 2027-01-01 with `vercel deploy --prod` and serves `www.plotarmour.in`. All 58 sitemap URLs returned 200 and unknown URLs 404.
+- Deploy from the Vercel account `divosharma`, team `divyom-sharmas-projects`, project `plotarmour-studio`. The older `divo1803` login gets `402` (team blocked).
+- Deploy from a clean checkout of `main`, because the main checkout holds uncommitted work.
 
 ## Next step
-1. Owner resolves the block with Vercel (dashboard or support).
-2. Deploy current `main`, then check that `/`, every sitemap URL and `/intern/apply` return 200 and an unknown URL returns 404.
+- A push to `main` does not appear to deploy by itself: none was listed 45 seconds after a push on 2027-01-01. Check the project's Git connection in Vercel, or keep deploying by CLI.
 
 ## Open
 - Keystone is not deployed. It needs its own project rooted at `apps/keystone/site` and the `keystone.plotarmour.in` domain. Its `static-check.py` was not run here (`lxml` missing).
