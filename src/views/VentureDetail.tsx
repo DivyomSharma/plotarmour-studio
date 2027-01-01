@@ -11,6 +11,7 @@ import {
   STUDIO_PLATFORM_STACK,
 } from "@/content/studio";
 import type { Venture } from "@/content/types";
+import { ECOSYSTEM } from "@/content/ecosystem";
 import { VENTURE_COVERS } from "@/content/ventureCovers";
 import { accentVar, formatDate } from "@/lib/utils";
 
@@ -55,6 +56,8 @@ function VentureBody({ venture: v }: { venture: Venture }) {
   const { data: related } = useRelated(v.relatedContentIds);
   const { data: updates } = useUpdatesFor(v.id);
   const statusLabel = AVAILABILITY_LABEL[v.availability] ?? v.status;
+  const entry = ECOSYSTEM.find(item => item.id === v.slug);
+  const publicSite = entry?.action.href.startsWith("https://") ? entry.action : undefined;
 
   // Only sections with public material appear in the anchor nav (PRD §16.2).
   const sections = [
@@ -105,14 +108,14 @@ function VentureBody({ venture: v }: { venture: Venture }) {
               </h1>
             </div>
           </div>
-          {v.externalUrl && (
+          {(publicSite || v.externalUrl) && (
             <a
-              href={v.externalUrl}
+              href={publicSite?.href ?? v.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="studio-button studio-button-secondary"
             >
-              Visit product <ArrowUpRight className="h-4 w-4" />
+              {publicSite?.label ?? "Visit website"} <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>
