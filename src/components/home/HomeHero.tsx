@@ -17,7 +17,9 @@ const HERO_LINES = [
   "We launch and run online stores.",
 ] as const;
 
-const HEADLINE_HOLD_MS = 3800;
+const HOLD_MS = 2200;
+const TYPE_MS = 55;
+const ERASE_MS = 25;
 
 const EASE_OUT_QUART = [0.165, 0.84, 0.44, 1] as const;
 /**
@@ -121,32 +123,23 @@ export function HomeHero() {
   const reduce = useReducedMotion();
   const eligible = useSplineEligible();
   const { heroRef, showScene } = useDeferredSpline(eligible);
-  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [typing, setTyping] = useState({ line: 0, count: HERO_LINES[0].length, erasing: false });
   const [headlinePaused, setHeadlinePaused] = useState(false);
 
+  // The first line starts fully typed so the headline paints with the page.
   useEffect(() => {
     if (reduce || headlinePaused) return;
+    const { line, count, erasing } = typing;
+    const full = !erasing && count === HERO_LINES[line].length;
+    const timer = window.setTimeout(() => {
+      if (full) setTyping({ line, count, erasing: true });
+      else if (erasing && count === 0) setTyping({ line: (line + 1) % HERO_LINES.length, count: 0, erasing: false });
+      else setTyping({ line, count: count + (erasing ? -1 : 1), erasing });
+    }, full ? HOLD_MS : erasing ? ERASE_MS : TYPE_MS);
+    return () => window.clearTimeout(timer);
+  }, [typing, headlinePaused, reduce]);
 
-    let timer: number | undefined;
-    const sync = () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-      if (document.visibilityState === "visible") {
-        timer = window.setInterval(() => {
-          setHeadlineIndex((index) => (index + 1) % HERO_LINES.length);
-        }, HEADLINE_HOLD_MS);
-      }
-    };
-
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [headlinePaused, reduce]);
-
-  const activeHeadline = reduce ? 0 : headlineIndex;
+  const activeLine = reduce ? 0 : typing.line;
   const fade = (delay: number, y = 12) => ({
     initial: reduce ? false : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
@@ -166,7 +159,7 @@ export function HomeHero() {
             {!reduce && (
               <button
                 type="button"
-                aria-label={headlinePaused ? "Resume headline rotation" : "Pause headline rotation"}
+                aria-label={headlinePaused ? "Resume headline typing" : "Pause headline typing"}
                 onClick={() => setHeadlinePaused((paused) => !paused)}
                 className="ml-1 min-h-11 rounded px-2 font-sans text-xs font-medium normal-case tracking-normal text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
               >
@@ -181,14 +174,21 @@ export function HomeHero() {
             <span className="sr-only">PlotArmour — Business Acceleration Ecosystem.</span>
             {/* All lines occupy the same grid cell so changes never move the buying links. */}
             <span aria-hidden="true" className="grid">
-              {HERO_LINES.map((line, index) => (
-                <span
-                  key={line}
-                  className={`col-start-1 row-start-1 ${activeHeadline === index ? "opacity-100 transition-opacity duration-300 motion-reduce:transition-none" : "opacity-0"}`}
-                >
-                  {line}
-                </span>
-              ))}
+              {HERO_LINES.map((line, index) => {
+                const active = index === activeLine;
+                // Pausing or reduced motion shows the whole sentence, never half a word.
+                const count = reduce || headlinePaused || !active ? line.length : typing.count;
+                return (
+                  <span key={line} className={`col-start-1 row-start-1 ${active ? "" : "invisible"}`}>
+                    {/* The caret is the right edge of this shadow: a border or extra
+                        box would add width or a break point and rewrap mid-type. */}
+                    <span className={active && !reduce ? "shadow-[0.06em_0_0_rgb(var(--engineering-rgb))]" : undefined}>
+                      {line.slice(0, count)}
+                    </span>
+                    <span className="invisible">{line.slice(count)}</span>
+                  </span>
+                );
+              })}
             </span>
           </h1>
 

@@ -13,11 +13,13 @@ Last updated: 2027-01-01
 - Deploy from the Vercel account `divosharma`, team `divyom-sharmas-projects`, project `plotarmour-studio`. The older `divo1803` login gets `402` (team blocked).
 - Deploy from a clean checkout of `main`, because the main checkout holds uncommitted work.
 
+- The homepage headline types and erases (`HomeHero.tsx`). The caret is a box-shadow on the typed text: a border or extra element there rewraps the line at 1440px.
+
 ## Next step
 - A push to `main` does not appear to deploy by itself: none was listed 45 seconds after a push on 2027-01-01. Check the project's Git connection in Vercel, or keep deploying by CLI.
 
 ## Open
-- Keystone is not deployed. It needs its own project rooted at `apps/keystone/site` and the `keystone.plotarmour.in` domain. Its `static-check.py` was not run here (`lxml` missing).
+- Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The main site does not link to that domain yet.
 - `claude/eager-goodall-13tbka` (Remotion brand film, 2026-10-12, no PR) is unmerged. `lovable-fallback` is kept and has nothing that `main` lacks.
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
 - GitHub writes need the `DivyomSharma` account; `theverityai-dev` is read-only on this repo.
