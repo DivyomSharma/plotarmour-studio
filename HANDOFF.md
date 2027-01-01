@@ -25,3 +25,5 @@ Last updated: 2027-01-01
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
 - GitHub writes need the `DivyomSharma` account; `theverityai-dev` is read-only on this repo.
 - Keystone keeps functional text at 11px or larger (end of `cinematic.css`).
+- Keystone glass styles live in `glass.css` and `glass.js`. Header refraction is Chromium only; other browsers get frosted blur. The header is an SVG filter under a strict CSP, so no inline style attributes.
+- A full ecosystem audit from 2027-01-01 is kept outside this public repo: `D:/Code/pa-audit-2027-01-01.md`.
