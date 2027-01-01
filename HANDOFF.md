@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 ## State
 - `main` holds all reviewed work. PRs #16 (real 404s), #18 (Verity demo CTA) and #24 (Keystone page, `apps/keystone/`) were merged on 2027-01-01.
@@ -27,5 +27,6 @@ Last updated: 2027-01-01
 - Keystone keeps functional text at 11px or larger (end of `cinematic.css`).
 - Keystone glass styles live in `glass.css` and `glass.js`. Header refraction is Chromium only; other browsers get frosted blur. The header is an SVG filter under a strict CSP, so no inline style attributes.
 - A full ecosystem audit from 2027-01-01 is kept outside this public repo: `D:/Code/pa-audit-2027-01-01.md`.
-- `7a94d9d` is on `main` and the main site is deployed by CLI (2027-01-01). The Keystone project is NOT redeployed: its new enquiry form waits for the database.
-- BLOCKER (2027-01-01): the Supabase host used by the live site does not resolve (NXDOMAIN on public DNS), most likely a paused or removed project. Every live form that writes to it fails until the project is restored. Deploy the new Keystone form after that, then send one real test enquiry.
+- `7a94d9d` is on `main` and the main site is deployed by CLI (2027-01-01).
+- The Supabase project was restored. The new Keystone enquiry form (from `87202a8`) was deployed on 2027-01-02, and one test enquiry was accepted (reference `KS-MYDEH1OD`, name "TEST enquiry (please delete)"). Delete that row from `contact_submissions`.
+- The main-site forms have not been re-tested since the restore.
