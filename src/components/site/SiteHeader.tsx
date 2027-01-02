@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Menu, X, ChevronDown, Search } from "lucide-react";
-import { NAV_GROUPS, PRIMARY_LINKS } from "@/content/navigation";
+import { CORE_NAV, NAV_GROUPS, PRIMARY_LINKS } from "@/content/navigation";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { MERCH_URL } from "@/content/figures";
 
@@ -9,6 +9,9 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
+  const [ecosystemOpen, setEcosystemOpen] = useState(false);
+  const ecosystemRef = useRef<HTMLDivElement>(null);
+  const ecosystemButton = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -34,10 +37,16 @@ export function SiteHeader() {
   // Dismiss the secondary menu without trapping focus.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMoreOpen(false);
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        if (ecosystemOpen) { setEcosystemOpen(false); ecosystemButton.current?.focus(); }
+      }
     };
     const onPointerDown = (e: PointerEvent) => {
-      if (e.target instanceof Node && !moreRef.current?.contains(e.target)) setMoreOpen(false);
+      if (e.target instanceof Node) {
+        if (!moreRef.current?.contains(e.target)) setMoreOpen(false);
+        if (!ecosystemRef.current?.contains(e.target)) setEcosystemOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointerDown);
@@ -45,7 +54,7 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, []);
+  }, [ecosystemOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
@@ -76,13 +85,26 @@ export function SiteHeader() {
             </Link>
 
             <nav className="hidden items-center lg:flex" aria-label="Primary">
+              <div ref={ecosystemRef} className="relative">
+                <button ref={ecosystemButton} type="button" aria-expanded={ecosystemOpen} aria-controls="nav-panel-ecosystem" onClick={() => { setEcosystemOpen(!ecosystemOpen); setMoreOpen(false); }} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2 text-sm font-medium text-ink hover:text-ink/80 xl:px-3">
+                  Ecosystem <ChevronDown aria-hidden="true" className="h-3.5 w-3.5"/>
+                </button>
+                <div id="nav-panel-ecosystem" hidden={!ecosystemOpen} className="absolute left-0 top-full w-80 pt-2">
+                  <div className="surface-panel max-h-[70vh] overflow-y-auto p-3 shadow-2xl shadow-black/60">
+                    <Link to="/ventures" onClick={() => setEcosystemOpen(false)} className="block rounded-md border-b border-[var(--hairline)] px-3 py-3 font-medium text-ink hover:bg-surface-2">Explore the full ecosystem</Link>
+                    <ul className="mt-2">
+                      {CORE_NAV.map(item => <li key={item.href}><Link to={item.href} onClick={() => setEcosystemOpen(false)} className="block rounded-md px-3 py-2.5 hover:bg-surface-2"><span className="block font-medium text-ink">{item.label}</span><span className="mt-1 block text-xs text-subtle">{item.blurb}</span></Link></li>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
               {PRIMARY_LINKS.map((item) => (
-                <Link key={item.href} to={item.href} onClick={() => setMoreOpen(false)} className="inline-flex min-h-11 items-center whitespace-nowrap px-2 text-sm text-subtle hover:text-ink xl:px-3">
+                <Link key={item.href} to={item.href} onClick={() => {setMoreOpen(false);setEcosystemOpen(false);}} className="inline-flex min-h-11 items-center whitespace-nowrap px-2 text-sm text-subtle hover:text-ink xl:px-3">
                   {item.label}
                 </Link>
               ))}
               <div ref={moreRef} className="relative">
-                <button type="button" aria-expanded={moreOpen} aria-controls="nav-panel-more" onClick={() => setMoreOpen(!moreOpen)} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm text-subtle hover:text-ink">
+                <button type="button" aria-expanded={moreOpen} aria-controls="nav-panel-more" onClick={() => {setMoreOpen(!moreOpen);setEcosystemOpen(false);}} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm text-subtle hover:text-ink">
                   More <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
                 </button>
                 <div id="nav-panel-more" hidden={!moreOpen} className="absolute right-0 top-full w-72 pt-2">
@@ -120,7 +142,7 @@ export function SiteHeader() {
                 to="/contact"
                 className="hidden studio-button studio-button-primary sm:inline-flex"
               >
-                Start a project
+                Discuss your business
               </Link>
               <button
                 type="button"
@@ -218,8 +240,12 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
           className="mb-4 flex w-full items-center gap-2.5 rounded-md border border-[var(--hairline-strong)] px-4 py-3 text-left text-sm text-subtle"
         >
           <Search className="h-4 w-4" />
-          Search the Studio
+          Search PlotArmour
         </button>
+        <nav aria-label="Ecosystem" className="mb-3 border-b border-[var(--hairline)] pb-3">
+          <Link to="/ventures" onClick={onClose} className="flex min-h-11 items-center px-3 text-base font-semibold text-ink">Explore the ecosystem <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4"/></Link>
+          <ul className="mt-1">{CORE_NAV.map(item => <li key={item.href}><Link to={item.href} onClick={onClose} className="block min-h-11 rounded-md px-3 py-2.5 hover:bg-surface-1"><span className="block text-[15px] font-medium text-ink">{item.label}</span><span className="mt-1 block text-xs text-subtle">{item.blurb}</span></Link></li>)}</ul>
+        </nav>
         <nav aria-label="Primary" className="mb-2 border-b border-[var(--hairline)] pb-2">
           {PRIMARY_LINKS.map((item) => <Link key={item.href} to={item.href} onClick={onClose} className="flex min-h-11 items-center px-3 text-[15px] text-ink hover:bg-surface-1">{item.label}</Link>)}
         </nav>
@@ -263,7 +289,7 @@ function MobileNav({ onClose, onSearch }: { onClose: () => void; onSearch: () =>
 
       <div className="border-t border-[var(--hairline)] p-5">
         <Link to="/contact" onClick={onClose} className="studio-button studio-button-primary is-block w-full">
-          Start a project
+          Discuss your business
         </Link>
         <a
           href={MERCH_URL}

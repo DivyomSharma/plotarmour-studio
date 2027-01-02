@@ -45,7 +45,7 @@ const ROUTES = [
   { path: "/", title: "Business Acceleration Ecosystem · PlotArmour", description: "PlotArmour is an India-based Business Acceleration Ecosystem bringing business advisory, technology, people, procurement and commerce together through scoped engagements." },
   { path: "/about", title: "About · PlotArmour", description: "PlotArmour started as a streetwear store and grew into a company that builds brands, products, technology and ventures. Its story, its work and who runs it." },
   { path: "/venture-building", title: "Venture building · PlotArmour Studio", description: "The seven-stage venture-building method, engagement paths, and what an early conversation with PlotArmour Studio commits to." },
-  { path: "/ventures", title: "Ventures · PlotArmour", description: "The PlotArmour ecosystem: current service offerings, developing products and exploratory initiatives." },
+  { path: "/ventures", title: "Ecosystem · PlotArmour", description: "The PlotArmour Business Acceleration Ecosystem: Keystone, Studio, Verity, Relay, Merch and Store, with distinct roles and readiness." },
   { path: "/ventures/convoke", title: "Convoke · PlotArmour", description: "Convoke is an exploratory talent and community concept, not a publicly available marketplace." },
   { path: "/ventures/keystone", title: "Keystone · PlotArmour", description: "Keystone is PlotArmour’s developing business advisory and managed operations practice. Discuss business diagnostics, workforce and procurement scope." },
   { path: "/ventures/verity", title: "Verity · PlotArmour", description: "Native Verity is in development; Verity Labs supports scoped operational demos and implementations." },
@@ -397,9 +397,9 @@ const llmsLines = [
   "",
   "## What PlotArmour offers",
   "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Site: https://keystone.plotarmour.in/ ; scope and delivery arrangements are agreed case by case.",
-  "- Verity: native platform in development; Labs supports scoped demonstrations and implementations. Relay is internal-first exploration. Convoke and Battalion are exploratory.",
+  "- Studio: operating project-based digital design, creative and engineering work, including Plotter as guided discovery. Verity: native platform in development; Labs supports scoped demonstrations and implementations. Relay: internal-first exploration of commercial action, no commercial launch. Convoke and Battalion are exploratory.",
   "- Apparel & Merch: custom garments and bulk merchandise. Request a quote through https://merch.plotarmour.in/order.",
-  "- Launch a Store: managed storefronts and merchandise drops for artists, communities and independent brands. Scope, markets and fulfilment are agreed before launch.",
+  "- Store: separate consumer shopping hub at https://store.plotarmour.in/ and managed storefront enquiries at /launch-a-store. Scope, rights, pricing, stock and fulfilment are agreed before launch.",
   "- Services: eight departments (engineering, enterprise systems, intelligence, automation, creative, commerce, growth, operations), each labelled with how ready it is to deliver: core, project-based, emerging, with partners, with specialists.",
   "- Partner programme: start with what an existing customer would pay for, then build only the technology needed for that offer. The partner keeps its brand, domain, pricing, customers and all sales revenue. PlotArmour charges a subscription based on active customer accounts, with maintenance, support, hosting and integrations scoped separately. Eligible trials last 15 days on one software workflow. Industry programmes are examples, not finished services.",
   "- Work: selected projects (VEDA, PRO1ST and institutional merchandise). Solutions contains example blueprints, not past client projects.",
@@ -414,3 +414,4 @@ writeFileSync(join(DIST, "llms.txt"), llmsLines.join("\n") + "\n");
 console.log(
   `prerender: ${pages.length} routes (${rendered.size} rendered, ${pages.length - rendered.size} metadata-only) + sitemap.xml + robots.txt + llms.txt written to dist/`
 );
+

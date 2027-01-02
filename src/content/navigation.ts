@@ -1,7 +1,5 @@
-/**
- * Primary navigation model (PRD §14.1 / spec §4).
- * Direct buyer links, with legacy company and programme routes in secondary groups.
- */
+/** Corporate navigation and shared public portfolio routes. */
+import { ECOSYSTEM, CORE_ECOSYSTEM } from "./ecosystem";
 
 export interface NavItem {
   label: string;
@@ -19,12 +17,13 @@ export interface NavGroup {
 }
 
 export const PRIMARY_LINKS = [
-  { label: "Keystone", href: "/ventures/keystone" },
-  { label: "Technology", href: "/services" },
-  { label: "Apparel & Merch", href: "/store" },
-  { label: "Launch a Store", href: "/launch-a-store" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Industries", href: "/industries" },
   { label: "Our Work", href: "/work" },
+  { label: "About", href: "/about" },
 ] as const;
+
+export const CORE_NAV = CORE_ECOSYSTEM.map(entry => ({ label: entry.name, href: entry.id === "keystone" ? entry.action.href : entry.href, blurb: entry.role }));
 
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -32,7 +31,6 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Company",
     intro: "Who we are, where we came from, and who runs it.",
     items: [
-      { label: "About", href: "/about", blurb: "Our history, direction and business offerings." },
       { label: "Venture building", href: "/venture-building", blurb: "Our seven-stage development framework." },
       { label: "Team", href: "/team", blurb: "The Founders' Office and leadership." },
     ],
@@ -42,11 +40,9 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Execution",
     intro: "What we make, what we build, and proof that we ship it.",
     items: [
-      { label: "Solutions", href: "/solutions", blurb: "Find a path starting from your business problem." },
       { label: "Partnerships", href: "/partnerships", blurb: "Add a new revenue stream for your existing customers." },
-      { label: "Industries", href: "/industries", blurb: "Solutions assembled around your sector." },
       { label: "Capabilities", href: "/capabilities", blurb: "Brand, design, engineering, growth and automation." },
-      { label: "Ventures", href: "/ventures", blurb: "The current ecosystem and readiness of each initiative." },
+      { label: "Studio services", href: "/services", blurb: "Scoped design, technology and engineering services." },
     ],
   },
   {
@@ -86,12 +82,11 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
   {
     title: "What we do",
     items: [
-      ...PRIMARY_LINKS,
-      { label: "Solutions", href: "/solutions" },
+      { label: "Ecosystem", href: "/ventures" },
+      ...PRIMARY_LINKS.filter(item => item.href !== "/about"),
       { label: "Partnerships", href: "/partnerships" },
-      { label: "Industries", href: "/industries" },
       { label: "Capabilities", href: "/capabilities" },
-      { label: "Ventures", href: "/ventures" },
+
     ],
   },
   {
@@ -113,13 +108,5 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
   },
 ];
 
-export const ECOSYSTEM_LINKS = [
-  { name: "Keystone", mark: "KS", href: "https://keystone.plotarmour.in/" },
-  { name: "Studio", mark: "ST", href: "/services" },
-  { name: "Verity", mark: "VR", href: "/ventures/verity" },
-  { name: "Relay", mark: "RL", href: "/ventures/relay" },
-  { name: "Merch", mark: "ME", href: "/store" },
-  { name: "Store", mark: "SO", href: "/launch-a-store" },
-  { name: "Convoke", mark: "CV", href: "/ventures/convoke" },
-  { name: "Battalion", mark: "BT", href: "/ventures/battalion" },
-] as const;
+export const ECOSYSTEM_LINKS = ECOSYSTEM.map(({ id, name, mark, href, action }) => ({ name, mark, href: id === "keystone" ? action.href : href }));
+

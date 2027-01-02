@@ -39,7 +39,7 @@ const ENQUIRY_TYPES = [
 const CONTACT_TYPES: Record<string, string> = {
   keystone: "Business Advisory & Managed Operations (Keystone)",
   software: "Custom Business Software",
-  apparel: "Merchandise, Bulk Apparel or Gifting (Store)",
+  apparel: "Merchandise, Bulk Apparel or Gifting (Merch)",
   store: "Managed Store or Merchandise Drop",
   website: "Brand & Digital Product Development",
   partner: "New Venture / Ecosystem Partnership",
