@@ -27,3 +27,6 @@
 @media(min-width:960px){.journey-stage-nav{padding-right:46px}.journey-model-controls{padding-right:46px}}
 /* Keep the final stage pinned below the fixed global header until its content is read. */
 @media(min-width:960px) and (min-height:541px) and (prefers-reduced-motion:no-preference){.journey-chapter:last-child{min-height:max(790px,calc(100svh - 8px))}}
+
+/* Avoid covering stage controls with the global contact launcher on small screens. */
+@media(max-width:959px){html.journey-contact-clearance .plotarmour-floating-contact[data-open=false]{visibility:hidden;pointer-events:none}}

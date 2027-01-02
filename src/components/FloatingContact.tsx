@@ -76,7 +76,8 @@ export function FloatingContact() {
       ref={rootRef}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
-      className="fixed bottom-5 right-5 z-50 sm:bottom-8 sm:right-8"
+      data-open={open}
+      className="plotarmour-floating-contact fixed bottom-5 right-5 z-50 sm:bottom-8 sm:right-8"
     >
       <AnimatePresence>
         {open && (

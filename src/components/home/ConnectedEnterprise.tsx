@@ -54,12 +54,12 @@ export function ConnectedEnterprise(){
  },[motionAllowed,choose]);
  useEffect(()=>{
    const read=()=>{
-     frameRef.current=0;const n=section.current;if(!n)return;const bounds=n.getBoundingClientRect();if(bounds.bottom<0||bounds.top>window.innerHeight)return;
+     frameRef.current=0;const n=section.current;if(!n)return;const controls=panel.current?.getBoundingClientRect();document.documentElement.classList.toggle("journey-contact-clearance", Boolean(window.innerWidth<960 && controls && controls.bottom>window.innerHeight-100 && controls.top<window.innerHeight));const bounds=n.getBoundingClientRect();if(bounds.bottom<0||bounds.top>window.innerHeight)return;
      // The active chapter follows the reading cursor, not the scene or an arbitrary timer.
      const pivot=window.innerWidth<960?window.innerHeight*.76:window.innerHeight*.47;
      let idx=0,p=0,overview=true;for(let i=0;i<STEPS.length;i++){const r=chapters.current[i]?.getBoundingClientRect();if(!r)continue;if(r.top<=pivot){overview=false;idx=i;p=Math.max(0,Math.min(.98,(pivot-r.top)/Math.max(1,r.height)))}}
      update(idx,p,overview);
-   };const schedule=()=>{if(!frameRef.current)frameRef.current=requestAnimationFrame(read)};schedule();window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});return()=>{window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);cancelAnimationFrame(frameRef.current)};
+   };const schedule=()=>{if(!frameRef.current)frameRef.current=requestAnimationFrame(read)};schedule();window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});return()=>{window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);cancelAnimationFrame(frameRef.current);document.documentElement.classList.remove("journey-contact-clearance")};
  },[update]);
  const toggle=()=>{if(!initialMotion.current)return;if(!motionAllowed){setMotionAllowed(true);setPaused(false);pauseRef.current=false;return}const next=!pauseRef.current;pauseRef.current=next;setPaused(next);renderer.current?.setPaused(next)};
  const keyControl=(event:KeyboardEvent<HTMLAnchorElement>,i:number)=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(event.key))return;event.preventDefault();const next=event.key==="Home"?0:event.key==="End"?5:(i+(["ArrowRight","ArrowDown"].includes(event.key)?1:-1)+6)%6;buttons.current[next]?.focus({preventScroll:true});choose(next)};
@@ -75,9 +75,9 @@ export function ConnectedEnterprise(){
      <a className="journey-scroll" href="#keystone" onClick={e=>{e.preventDefault();choose(0)}}><ArrowDown aria-hidden="true" size={16}/> Scroll through the business journey</a>
     </div>
     <div ref={panel} className="journey-model" data-stage={active} data-overview={String(isOverview)} data-visual={visualState}>
-     <div className="journey-model-top"><div><p className="journey-meta">CONNECTED ENTERPRISE / ILLUSTRATIVE</p><p className="journey-model-name">{entry.name}<span> / {STEPS[active].verb}</span></p></div><p className="journey-model-number"><b>{pad(active+1)}</b><span> / 06</span></p></div>
+     <div className="journey-model-top"><div><p className="journey-meta">CONNECTED ENTERPRISE / ILLUSTRATIVE</p><p className="journey-model-name">{isOverview ? "One connected enterprise" : entry.name}<span> / {isOverview ? "Overview" : STEPS[active].verb}</span></p></div><p className="journey-model-number"><b>{pad(active+1)}</b><span> / 06</span></p></div>
      <figure className="journey-viewport" aria-label="Illustrative four-level operating model; select a stage below to explore the journey">
-      <img className={`journey-fallback ${visualState==='webgl'?'is-hidden':''}`} src="/images/connected-enterprise-fallback.webp" width={937} height={957} alt="Four connected enterprise layers: strategy and procurement, design and engineering, operating and commercial systems, and merchandise and storefronts." fetchPriority="high"/>
+      <img className={`journey-fallback ${visualState==='webgl'?'is-hidden':''}`} src="/images/connected-enterprise-fallback.webp" width={753} height={616} alt="Four connected enterprise layers: strategy and procurement, design and engineering, operating and commercial systems, and merchandise and storefronts." fetchPriority="high"/>
       <canvas ref={canvas} className={`journey-canvas ${visualState==='webgl'?'is-visible':''}`} aria-hidden="true"/>
       <div className="journey-pins" aria-hidden="true">{LAYERS.map((l,i)=><div key={l.label} ref={el=>{pins.current[i]=el}} className={`journey-pin ${i===0||i===3?'pin-left':'pin-right'} ${DECK[active]===i?'pin-active':''}`}><span><b>{l.label}</b><small>{l.small}</small></span><i/></div>)}</div>
      </figure>

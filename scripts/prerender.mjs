@@ -275,6 +275,8 @@ async function renderPage(browser, origin, path) {
   const page = await browser.newPage();
   try {
     await page.setViewport({ width: 1280, height: 900 });
+    // SEO mirrors are about text and links, not GPU previews; use the accessible static state.
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.setRequestInterception(true);
     page.on("request", (req) => {
       const heavy = ["image", "media", "font"].includes(req.resourceType()) || /spline\.design/.test(req.url());
