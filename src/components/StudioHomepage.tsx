@@ -1,7 +1,7 @@
 import { SiteHeader } from "./site/SiteHeader";
 import { Footer } from "./Footer";
-import { HomeHero } from "./home/HomeHero";
-import { EcosystemPortfolio, EmergingEcosystem } from "./home/EcosystemPortfolio";
+import { ConnectedEnterprise } from "./home/ConnectedEnterprise";
+import { EmergingEcosystem } from "./home/EcosystemPortfolio";
 import { BusinessPathways } from "./home/BusinessPathways";
 import { SelectedWorkHome } from "./home/SelectedWorkHome";
 import { FoundersOfficeHome } from "./home/FoundersOfficeHome";
@@ -14,8 +14,7 @@ export function StudioHomepage() {
     <div className="min-h-screen bg-surface-0 text-ink">
       <SiteHeader />
       <main id="main">
-        <HomeHero />
-        <EcosystemPortfolio />
+        <ConnectedEnterprise />
         <BusinessPathways />
         <SelectedWorkHome />
         <EmergingEcosystem />
