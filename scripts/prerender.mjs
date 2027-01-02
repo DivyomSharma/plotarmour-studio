@@ -396,7 +396,7 @@ const llmsLines = [
   "> PlotArmour is an India-based Business Acceleration Ecosystem bringing business advisory, technology, people, procurement and commerce together through scoped engagements.",
   "",
   "## What PlotArmour offers",
-  "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Explore https://keystone.plotarmour.in/; scope and delivery arrangements are agreed case by case.",
+  "- Keystone: developing business advisory, workforce, procurement and managed operations practice. Site: https://keystone.plotarmour.in/ ; scope and delivery arrangements are agreed case by case.",
   "- Studio: operating project-based digital design, creative and engineering work, including Plotter as guided discovery. Verity: native platform in development; Labs supports scoped demonstrations and implementations. Relay: internal-first exploration of commercial action, no commercial launch. Convoke and Battalion are exploratory.",
   "- Apparel & Merch: custom garments and bulk merchandise. Request a quote through https://merch.plotarmour.in/order.",
   "- Store: separate consumer shopping hub at https://store.plotarmour.in/ and managed storefront enquiries at /launch-a-store. Scope, rights, pricing, stock and fulfilment are agreed before launch.",
@@ -414,3 +414,4 @@ writeFileSync(join(DIST, "llms.txt"), llmsLines.join("\n") + "\n");
 console.log(
   `prerender: ${pages.length} routes (${rendered.size} rendered, ${pages.length - rendered.size} metadata-only) + sitemap.xml + robots.txt + llms.txt written to dist/`
 );
+

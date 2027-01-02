@@ -1,11 +1,11 @@
 # Handoff
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 ## State
 - `main` holds all reviewed work. PRs #16 (real 404s), #18 (Verity demo CTA) and #24 (Keystone page, `apps/keystone/`) were merged on 2027-01-01.
 - The merged tree passed a local `npm run build` (58/58 routes prerendered). The build needs `.env.local`; without it every prerender waits on a blank page.
-- `tsc -p tsconfig.app.json` reports errors in FloatingContact, Fields, TeamPreviewSection and two admin views. The three merged PRs did not touch those files.
+- `tsc -p tsconfig.app.json` reports errors in FloatingContact, Fields and several admin views. The three merged PRs did not touch those files.
 - Merged remote branches were deleted. Each can be restored from its pull request.
 
 ## Production
@@ -19,9 +19,14 @@ Last updated: 2027-01-01
 - A push to `main` does not appear to deploy by itself: none was listed 45 seconds after a push on 2027-01-01. Check the project's Git connection in Vercel, or keep deploying by CLI.
 
 ## Open
-- Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The main site does not link to that domain yet.
+- Keystone is live at `keystone.plotarmour.in`: Vercel project `keystone` (same team), deployed by CLI from `apps/keystone/site`, no Git connection. DNS is a proxied CNAME plus a `_vercel` TXT in Cloudflare. The venture page, home page and footer link to it .
 - Keystone runs the 3D operating model from PR #26. Its layer names (Supply, Operations, People, Systems) are shared by the buttons, model labels and next section.
 - `claude/eager-goodall-13tbka` (Remotion brand film, 2026-10-12, no PR) is unmerged. `lovable-fallback` is kept and has nothing that `main` lacks.
 - Uncommitted local work in `trailer/` and `assets/generated/work-covers/` was left as found.
 - GitHub writes need the `DivyomSharma` account; `theverityai-dev` is read-only on this repo.
 - Keystone keeps functional text at 11px or larger (end of `cinematic.css`).
+- Keystone glass styles live in `glass.css` and `glass.js`. Header refraction is Chromium only; other browsers get frosted blur. The header is an SVG filter under a strict CSP, so no inline style attributes.
+- A full ecosystem audit from 2027-01-01 is kept outside this public repo: `D:/Code/pa-audit-2027-01-01.md`.
+- `7a94d9d` is on `main` and the main site is deployed by CLI (2027-01-01).
+- The Supabase project was restored. The new Keystone enquiry form (from `87202a8`) was deployed on 2027-01-02, and one test enquiry was accepted (reference `KS-MYDEH1OD`, name "TEST enquiry (please delete)"). Delete that row from `contact_submissions`.
+- The main-site forms have not been re-tested since the restore.

@@ -47,14 +47,16 @@ with sync_playwright() as p:
   if w<=820:
    menu=page.locator('.menu-toggle');menu.click();assert menu.get_attribute('aria-expanded')=='true';page.keyboard.press('Escape');assert menu.get_attribute('aria-expanded')=='false'
   page.locator('#practice a[data-focus]').nth(3).click();assert page.locator('#focus').input_value()=='Procurement & facilities'
-  page.locator('#brief-form button[type=submit]').click();assert not page.locator('#draft-result').is_visible()
-  page.locator('#company').fill('Synthetic QA')
-  page.locator('#need').fill('Synthetic local draft test only. Nothing should be sent.')
-  page.locator('#brief-form button[type=submit]').click();assert page.locator('#draft-result').is_visible();assert 'mailto:theplotarmour@gmail.com?' in page.locator('#draft-link').get_attribute('href')
+  sent=[];c.route('**/rest/v1/contact_submissions',lambda r:(sent.append(r.request.post_data_json),r.fulfill(status=201,headers={'Access-Control-Allow-Origin':'*'})))
+  page.locator('#brief-form button[type=submit]').click();assert not sent
+  for field,text in [('#name','Synthetic QA'),('#email','qa@example.com'),('#company','Synthetic QA'),('#need','Synthetic test only, answered by a local stub.')]: page.locator(field).fill(text)
+  page.locator('#consent').check()
+  page.locator('#brief-form button[type=submit]').click();page.wait_for_function("document.querySelector('#form-status').textContent.startsWith('Enquiry received')")
+  external[:]=[u for u in external if not u.endswith('/rest/v1/contact_submissions')]
   assert page.evaluate('localStorage.length===0 && sessionStorage.length===0')
   assert not external,external
   assert not errs,errs
-  results.append({'viewport':f'{w}x{h}','motion':mode,'webgl':render,'stage_controls':'pass','keyboard':'pass','pause':'pass','layout':'pass','mail_draft':'pass','storage':'none','external_except_font':'none','errors':errs})
+  results.append({'viewport':f'{w}x{h}','motion':mode,'webgl':render,'stage_controls':'pass','keyboard':'pass','pause':'pass','layout':'pass','enquiry_stubbed':'pass','storage':'none','external_except_font':'none','errors':errs})
   if w==1440 and mode=='no-preference' or w==390:
    # Revisit pristine page, scroll through chapters to trigger reveals, then capture full page.
    page.reload(wait_until='networkidle');page.locator('#motion-toggle').click()

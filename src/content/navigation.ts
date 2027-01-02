@@ -23,7 +23,7 @@ export const PRIMARY_LINKS = [
   { label: "About", href: "/about" },
 ] as const;
 
-export const CORE_NAV = CORE_ECOSYSTEM.map(entry => ({ label: entry.name, href: entry.href, blurb: entry.role }));
+export const CORE_NAV = CORE_ECOSYSTEM.map(entry => ({ label: entry.name, href: entry.id === "keystone" ? entry.action.href : entry.href, blurb: entry.role }));
 
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -108,4 +108,5 @@ export const FOOTER_GROUPS: { title: string; items: { label: string; href: strin
   },
 ];
 
-export const ECOSYSTEM_LINKS = ECOSYSTEM.map(({ name, mark, href }) => ({ name, mark, href }));
+export const ECOSYSTEM_LINKS = ECOSYSTEM.map(({ id, name, mark, href, action }) => ({ name, mark, href: id === "keystone" ? action.href : href }));
+

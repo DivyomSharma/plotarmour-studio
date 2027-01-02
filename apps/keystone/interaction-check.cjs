@@ -10,14 +10,15 @@ class El {
   reportValidity(){return this.valid!==false}
   setCustomValidity(x){this.customValidity=x}
 }
-const elements=Object.fromEntries(['.menu-toggle','#primary-nav','#brief-form','#focus','#draft-result','#draft-link','#draft-preview','#draft-status','#copy-draft'].map(k=>[k,new El()]));
+const elements=Object.fromEntries(['.menu-toggle','#primary-nav','#brief-form','#focus','#form-status','#mail-fallback'].map(k=>[k,new El()]));
 const doc=new El();doc.documentElement=new El();doc.querySelector=k=>elements[k];
 const service=new El();service.dataset.focus='Procurement & facilities';doc.querySelectorAll=()=>[service];
 const media=new El();media.matches=false;
-const form=elements['#brief-form'];form.elements={company:new El(),need:new El()};
-const nav=elements['#primary-nav'],menu=elements['.menu-toggle'],focus=elements['#focus'],result=elements['#draft-result'],mail=elements['#draft-link'],preview=elements['#draft-preview'],status=elements['#draft-status'],copy=elements['#copy-draft'];
-const clip=[];const navigator={clipboard:{writeText:async x=>clip.push(x)}};
-const ctx={document:doc,window:{matchMedia:()=>media},navigator,encodeURIComponent};
+const button=new El();const form=elements['#brief-form'];form.elements={name:new El(),email:new El(),company:new El(),need:new El()};
+form.querySelector=()=>button;form.reset=()=>{form.cleared=true};
+const nav=elements['#primary-nav'],menu=elements['.menu-toggle'],focus=elements['#focus'],status=elements['#form-status'],fallback=elements['#mail-fallback'];
+const sent=[];let ok=true;const fetch=async(url,options)=>{sent.push({url,options});return {ok}};
+const ctx={document:doc,window:{matchMedia:()=>media},fetch,encodeURIComponent};
 vm.runInNewContext(fs.readFileSync('site/app.js','utf8'),ctx);
 (async()=>{
  assert(doc.documentElement.cls.has('js'));
@@ -25,20 +26,19 @@ vm.runInNewContext(fs.readFileSync('site/app.js','utf8'),ctx);
  await doc.fire('keydown',{key:'Escape'});assert(!nav.cls.has('is-open'));assert(menu.focused);
  await menu.fire('click');media.matches=true;await media.fire('change');assert(!nav.cls.has('is-open'));
  await service.fire('click');assert.equal(focus.value,'Procurement & facilities');
+ form.elements.name.value='Synthetic QA';form.elements.email.value='qa@example.com';
  form.elements.company.value='Synthetic QA company';form.elements.need.value='Short';
- await form.fire('submit');assert(result.hidden);assert(form.elements.need.customValidity);
+ form.valid=false;await form.fire('submit');assert.equal(sent.length,0);assert(form.elements.need.customValidity);
  await form.elements.need.fire('input');assert.equal(form.elements.need.customValidity,'');
- form.elements.need.value='We need a test only. No real information.';
- form.valid=false;await form.fire('submit');assert(result.hidden);
- form.valid=true;await form.fire('submit');
- assert(!result.hidden);assert.equal(status.textContent,'Draft prepared, not sent.');assert(mail.focused);
- const u=new URL(mail.href);
- assert.equal(u.pathname,'theplotarmour@gmail.com');
- assert.equal(u.searchParams.get('subject'),'Keystone enquiry — Procurement & facilities');
- assert(u.searchParams.get('body').includes('Synthetic QA company'));
- assert(u.searchParams.get('body').includes('We need a test only.'));
- await copy.fire('click');assert.equal(clip[0],preview.value);assert(status.textContent.includes('Nothing has been sent'));
- navigator.clipboard=null;await copy.fire('click');assert(preview.selected);
- await form.fire('input');assert(result.hidden);assert.equal(preview.value,'');assert.equal(mail.href,'mailto:theplotarmour@gmail.com');
- console.log('PASS JS logic with mocked DOM: menu open/escape/resize, practice selection, validation, email encoding, draft only, copy success/fallback and reset. No actual browser/send.');
+ form.valid=true;form.elements.need.value='We need a test only. No real information.';
+ ok=false;await form.fire('submit');
+ assert(!fallback.hidden);assert(!form.cleared);assert(status.textContent.includes('could not confirm'));
+ assert.equal(new URL(fallback.href).pathname,'theplotarmour@gmail.com');
+ ok=true;await form.fire('submit');
+ assert(form.cleared);assert(fallback.hidden);assert(status.textContent.startsWith('Enquiry received. Your reference is KS-'));
+ const row=JSON.parse(sent[1].options.body);
+ assert(sent[1].url.endsWith('/rest/v1/contact_submissions'));
+ assert.equal(row.related_venture,'Keystone');assert.equal(row.organization,'Synthetic QA company');
+ assert(row.problem.startsWith('Area: Procurement & facilities'));assert(!button.disabled);
+ console.log('PASS JS logic with mocked DOM and fetch: menu, practice selection, validation, insert payload, failure fallback. No network.');
 })().catch(x=>{console.error(x);process.exitCode=1});

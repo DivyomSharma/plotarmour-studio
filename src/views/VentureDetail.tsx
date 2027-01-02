@@ -115,7 +115,7 @@ function VentureBody({ venture: v }: { venture: Venture }) {
               rel="noopener noreferrer"
               className="studio-button studio-button-secondary"
             >
-              {publicSite?.label ?? "Visit website"} <ArrowUpRight className="h-4 w-4" />
+              {v.slug === "keystone" ? "Visit the Keystone site" : publicSite?.label ?? "Visit product"} <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>
@@ -314,3 +314,4 @@ function Block({ id, title, children }: { id: string; title: string; children: R
     </section>
   );
 }
+

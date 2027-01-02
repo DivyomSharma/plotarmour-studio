@@ -51,31 +51,22 @@ with sync_playwright() as p:
         assert page.locator('#industries details').nth(1).get_attribute('open') is not None
         page.locator('#practice a[data-focus]').nth(3).click()
         assert page.locator('#focus').input_value()=='Procurement & facilities'
-        # Confirm no draft on invalid submit.
+        # The insert is answered by a local stub: no real enquiry is ever sent.
+        sent=[];context.route('**/rest/v1/contact_submissions',lambda r:(sent.append(r.request.post_data_json),r.fulfill(status=201,headers={'Access-Control-Allow-Origin':'*'})))
         page.locator('#brief-form button[type=submit]').click()
-        assert not page.locator('#draft-result').is_visible()
-        page.locator('#company').fill('Synthetic QA company')
-        page.locator('#need').fill('We need a recurring supply review. Synthetic test only.')
+        assert not sent
+        for field,text in [('#name','Synthetic QA'),('#email','qa@example.com'),('#company','Synthetic QA company'),('#need','We need a recurring supply review. Synthetic test only.')]: page.locator(field).fill(text)
+        page.locator('#consent').check()
         page.locator('#brief-form button[type=submit]').click()
-        assert page.locator('#draft-result').is_visible()
-        assert 'not sent' in page.locator('#draft-status').inner_text()
-        mail=page.locator('#draft-link').get_attribute('href');u=urlparse(mail);q=parse_qs(u.query)
-        assert u.scheme=='mailto' and u.path=='theplotarmour@gmail.com'
-        assert q['subject']==['Keystone enquiry — Procurement & facilities']
-        assert 'Synthetic QA company' in q['body'][0]
-        assert 'Synthetic test only' in q['body'][0]
-        assert all(u==font_url for u in external),external
+        page.wait_for_function("document.querySelector('#form-status').textContent.startsWith('Enquiry received')")
+        assert sent[0]['related_venture']=='Keystone' and sent[0]['organization']=='Synthetic QA company'
+        assert all(u==font_url or u.endswith('/rest/v1/contact_submissions') for u in external),external
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
-        if width in [1440,390]:
-            page.locator('#copy-draft').click()
-            assert 'Nothing has been sent' in page.locator('#draft-status').inner_text()
-        page.locator('#need').fill('Another synthetic update for reset')
-        assert not page.locator('#draft-result').is_visible()
         # Check public static PWA files and crawler files.
         for filename in ['manifest.webmanifest','robots.txt','sitemap.xml','assets/icon-192.png','assets/icon-512.png','assets/social-card.png','assets/inter-bold.woff']:
             assert context.request.get(url+filename).status==200
         assert not errors and not failed,(width, errors,failed)
-        results.append({'viewport':f'{width}x{height}','layout':'pass','menu':'pass','accordion':'pass','brief_validation':'pass','mailto_encoding':'pass','storage':'none','external_network':'Fontshare font only','satoshi':'loaded','console_errors':errors})
+        results.append({'viewport':f'{width}x{height}','layout':'pass','menu':'pass','accordion':'pass','brief_validation':'pass','enquiry_stubbed':'pass','storage':'none','external_network':'Fontshare font and stubbed enquiry','satoshi':'loaded','console_errors':errors})
         context.close()
     # No-JS users see direct routes only; no dead form or menu.
     c=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=False)
