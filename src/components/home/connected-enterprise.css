@@ -67,3 +67,30 @@
 @media(max-width:900px){.journey-3d-mobile{display:flex;margin:14px 0 0}}
 .enterprise-live-model canvas[hidden]{display:none}
 @media(max-width:900px){.journey-hero-art img{width:100%;height:auto;mask-image:linear-gradient(0deg,transparent 0%,#000 13%,#000 87%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}.journey-mobile-art{mask-image:linear-gradient(0deg,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}}
+
+/* Keep the detailed scale model prominent: reduce only interface density. */
+@media(min-width:901px){
+ .journey-hero-art{inset:0 0 0 35%;justify-content:center}
+ .journey-hero-art img{width:100%;height:auto;max-width:1250px;aspect-ratio:1200/1000;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent),linear-gradient(0deg,transparent,#000 7%,#000 96%,transparent);mask-composite:intersect}
+ .journey-hero-art:after{background:linear-gradient(90deg,#080909 0%,transparent 12%),linear-gradient(0deg,#080909 0%,transparent 9%,transparent 92%,#080909 100%)}
+ .journey-grid{grid-template-columns:minmax(0,.70fr) minmax(0,1.30fr);gap:clamp(24px,3vw,50px)}
+ .journey-frame{aspect-ratio:1.2}
+ .journey-chapter h3{font-size:clamp(2.5rem,4.1vw,4.6rem);font-weight:600;letter-spacing:-.06em;line-height:1.01;color:#f4f1ea}
+ .journey-venture{font-size:clamp(1rem,1.4vw,1.4rem);letter-spacing:-.018em;color:#d4c2a3;line-height:1.3;margin:0 0 14px}
+ .journey-chapter-copy{font-size:15px;max-width:42ch}
+}
+.journey-capabilities{margin:20px 0 0;border-top:1px solid #ffffff1a}
+.journey-capabilities summary{cursor:pointer;display:list-item;padding:13px 0;color:#d2c8b6;font-size:13px}
+.journey-capabilities .journey-capability-list{margin:0;padding:5px 0 12px;border:0}
+.journey-capabilities .journey-readiness{margin:0 0 8px}
+@media(max-width:900px){.journey-hero-art{aspect-ratio:1.2}.journey-mobile-art{aspect-ratio:1.2;object-fit:contain;max-height:480px}.journey-venture{font-size:1.15rem;letter-spacing:-.02em;color:#d4c2a3;line-height:1.3}.journey-chapter h3{font-size:clamp(2.2rem,8vw,3.7rem);font-weight:600;color:#f4f1ea}}
+/* The architectural sequence is the hero narrative. Keep art fully visible and
+   remove the multi-layer masks from earlier experiments. */
+@media(min-width:901px){
+ .journey-hero-art{inset:74px 1.4% 50px 34%;align-items:center}
+ .journey-hero-art img{width:100%;max-height:100%;object-fit:contain;object-position:center}
+ .journey-frame:after{background:linear-gradient(0deg,#080909 0%,transparent 6%,transparent 95%,#080909 100%),linear-gradient(90deg,#080909 0%,transparent 4%,transparent 97%,#080909 100%)}
+ .journey-visual{padding-top:12px}
+ .journey-scroll{width:calc(100% - 2 * clamp(24px,7vw,116px));justify-content:flex-end}
+ .journey-scroll:before{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d8c7aa 0 16.66%,#ffffff23 16.66% 100%);margin-right:20px}
+}
