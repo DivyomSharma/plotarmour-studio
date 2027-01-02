@@ -57,7 +57,7 @@ export function ConnectedEnterprise(){
  useEffect(()=>{if(ready.has(active+1))setDisplayed(active+1)},[active,ready]);
  return <section className="journey" ref={section} id="ventures" aria-labelledby="journey-title">
    <header className="journey-intro">
-     <div className="journey-hero-art" aria-hidden="true"><img src={sceneUrl(0)} width={1000} height={722} alt="" fetchPriority="high"/></div>
+     <div className="journey-hero-art" aria-hidden="true"><img src={sceneUrl(0)} width={1200} height={1000} alt="" fetchPriority="high"/></div>
      <div className="journey-hero-copy">
        <p className="journey-kicker">BUSINESS ACCELERATION ECOSYSTEM</p>
        <h1 id="journey-title">PlotArmour<br/>for your business.</h1>
@@ -71,21 +71,20 @@ export function ConnectedEnterprise(){
      <div className="journey-grid">
        <div className="journey-chapters">
        {STEPS.map((step,i)=>{const v=ENTRIES[i];return <article id={step.id} ref={el=>{chapters.current[i]=el}} key={step.id} className="journey-chapter" aria-labelledby={`journey-${step.id}`}>
-         <img className="journey-mobile-art" src={sceneUrl(i+1)} width={1000} height={722} alt="" loading="lazy" decoding="async"/>
+         <img className="journey-mobile-art" src={sceneUrl(i+1)} width={1200} height={1000} alt="" loading="lazy" decoding="async"/>
          <div className="journey-chapter-inner">
            <p className="journey-chapter-tag">{pad(i+1)} / {step.verb}</p>
            <p className="journey-venture">{v.name}</p>
            <h3 id={`journey-${step.id}`}>{step.headline}</h3>
            <p className="journey-chapter-copy">{step.detail}</p>
-           <ul className="journey-capability-list" aria-label={`${v.name} capabilities`}>{step.capabilities.map(capability=><li key={capability}>{capability}</li>)}</ul>
-           <p className="journey-readiness">{v.readiness}</p>
+           <details className="journey-capabilities"><summary>What we can help with</summary><ul className="journey-capability-list" aria-label={`${v.name} capabilities`}>{step.capabilities.map(capability=><li key={capability}>{capability}</li>)}</ul><p className="journey-readiness">{v.readiness}</p></details>
            <div className="journey-chapter-links"><CTA {...v.action}/>{v.secondary&&<CTA {...v.secondary}/>}</div>
          </div>
        </article>})}
        </div>
        <aside className="journey-visual" ref={panel} aria-label="Illustrative enterprise model" data-stage={active}>
          <div className="journey-frame">
-           {[0,1,2,3,4,5,6].filter(i=>ready.has(i)).map(i=><img key={i} className={`journey-scene ${i===displayed?"scene-active":""}`} src={sceneUrl(i)} width={1000} height={722} alt="" decoding="async"/>)}
+           {[0,1,2,3,4,5,6].filter(i=>ready.has(i)).map(i=><img key={i} className={`journey-scene ${i===displayed?"scene-active":""}`} src={sceneUrl(i)} width={1200} height={1000} alt="" decoding="async"/>)}
          </div>
          <div className="journey-caption"><span>{active<0?"One connected enterprise":ENTRIES[active].name}</span><span>{active<0?"Illustrative model":`${pad(active+1)} / 06`}</span></div>
          <nav className="journey-stage-nav" aria-label="Explore business stages">{STEPS.map((s,i)=><a key={s.id} href={`#${s.id}`} aria-label={`${ENTRIES[i].name}: ${s.verb}`} aria-current={active===i?"step":undefined} onClick={e=>{e.preventDefault();select(i)}}><span>{pad(i+1)}</span></a>)}</nav>
